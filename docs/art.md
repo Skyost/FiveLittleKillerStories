@@ -8,7 +8,7 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | --- | --- |
 | `assets/side/rooms/` | Sets drawn by `tool/draw_side_rooms.py`. Walls, floors, skies and weather are drawn room by room in `tool/side/<tale>.py`; furniture, doors, lamps and far silhouettes come from `tool/side/props.py`. Colour ramps give each tale its identity. The moss floor is used for Jason’s board. |
 | `assets/side/actors/` | Sheets drawn by `tool/draw_side_people.py`. Each character has ten poses in four directions, in 32 × 48 pixel cells. |
-| `assets/camp/clearing.png` | Original illustration of the clearing made with ImageGen. The stone ring is part of the painting. The game adds the campers, their shadows, the flame and drifting sparks. |
+| `assets/camp/clearing.png` | The lakeside clearing, painted with ImageGen and fitted to the camp sprites at 600 × 400 pixels. The stone ring is part of the painting. The game adds the campers, their shadows, the flame and drifting sparks. |
 | `assets/figures/` | Camp and forest board figures in 48 × 56 pixel cells. They share the tale actors’ heads, torsos and pixel scale. Seated knees and hand-held props are posed separately. |
 | `assets/portraits/` | `tool/draw_people.py` reads the tales’ conversations and draws the six front-facing expressions used in dialogues. Each cell is 48 × 56 pixels. |
 | `assets/puzzles/` | The depot illustration, made with ImageGen, is cut into tiles for Freddy’s photo puzzle. The three frames of Émile’s negative are composed from the circus characters. |
@@ -24,3 +24,9 @@ Lamps, rain, mist and hiding places are rendered above the backdrop. The prowler
 Dimensions, the scripts to rerun and the mapping between a place and its objects are detailed in the [development guide](development.md).
 
 In the prologue, the hat handoff and Freddy’s bareheaded poses are drawn by `opening_props()` in `tool/draw_people.py`, with the same palettes and the same felt hat as the seated characters.
+
+## Camp scale and light
+
+Measure the visible figure at the clearing’s native resolution. A standing camper occupies 39–43 pixels from headwear to soles. The face is about 10–12 pixels wide and a jacket is 13 pixels tall from shoulder to hem. The packs beside the tent are about 15 pixels tall including their handles. The tent is roughly 60 pixels wide and 36 high, with a low entrance that a camper can crawl through. A seated camper’s knees are about ten pixels above the soles. Fit the top of each log under the thighs and keep its painted outline aligned with the walking mask in `lib/ui/camp/camp_world.dart`.
+
+The lake and jetty are already in blue-hour light on the title screen. As the tales progress, the circle of firelight contracts. The warmest ground lies inside the seats and cools when only the coals remain. After editing the stone ring, run `python tool/draw_app_icon.py` to update the README, the Web loading screen and the platform icons from the same pixels.

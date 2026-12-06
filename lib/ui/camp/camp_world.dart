@@ -121,7 +121,7 @@ class _CampWorld extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double light = [1.0, 1.0, .90, .78, .66][chapter.clamp(0, 4)];
+    final int flameOffset = chapter >= 4 ? 8 : 0;
     return ClipRect(
       child: FittedBox(
         fit: BoxFit.cover,
@@ -132,10 +132,7 @@ class _CampWorld extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // A plain tint, rather than a color filter layer, so every renderer
-              // lights the oversized background identically up to its edges.
               const _Art(_camp, fit: BoxFit.fill),
-              ColoredBox(color: Color.fromRGBO(4, 10, 26, 1 - light.clamp(0, 1))),
               if (onGround != null) GestureDetector(excludeFromSemantics: true, behavior: HitTestBehavior.opaque, onTapUp: (event) => onGround!(_campCell(event.localPosition))),
               IgnorePointer(
                 child: fallen
@@ -150,7 +147,7 @@ class _CampWorld extends StatelessWidget {
                               top: _hearth.dy - 29,
                               width: 32,
                               height: 32,
-                              child: _Actor.campStrip('flame', tick % 8 + (chapter >= 4 ? 8 : 0), columns: 16),
+                              child: _Actor.campStrip('flame', flameOffset + tick % 8, columns: 16),
                             ),
                           ],
                         ),
@@ -238,6 +235,14 @@ class _LastEmbers extends CustomPainter {
   const _LastEmbers();
   @override
   void paint(Canvas canvas, Size size) {
+    // Let the firelit ground cool along with the fire, before drawing the coals.
+    final Rect hearthLight = Rect.fromCenter(center: _hearth, width: 184, height: 172);
+    final Paint dusk = Paint()
+      ..shader = const RadialGradient(
+        colors: [Color(0xc5172634), Color(0xb9172634), Color(0x00172634)],
+        stops: [0, .38, 1],
+      ).createShader(hearthLight);
+    canvas.drawOval(hearthLight, dusk);
     final Paint coal = Paint()..isAntiAlias = false;
     for (final (x, y, w) in const [(-6, 1, 4), (0, 3, 3), (4, -1, 2)]) {
       canvas.drawRect(Rect.fromLTWH(_hearth.dx + x, _hearth.dy + y, w.toDouble(), 1), coal..color = const Color(0xffa45539));
@@ -265,11 +270,12 @@ class _CampElements extends CustomPainter {
       final double t = ((tick + 9 * i) % 39) / 39;
       pixel((_hearth.dx + math.sin(t * 7 + i) * 6 + t * 13).roundToDouble(), (_hearth.dy - 12 - t * 34).roundToDouble(), 1.5, 2, Color.fromRGBO(255, 202, 105, 1 - t));
     }
-    for (int i = 0; i < 12; i++) {
+    // Open water north of the jetty. Only short fragments of the ripples catch light.
+    const ripples = [Offset(464, 12), Offset(504, 31), Offset(528, 21), Offset(554, 45), Offset(579, 69)];
+    for (int i = 0; i < ripples.length; i++) {
       final int phase = (tick + i * 3) % 25;
-      final double x = 445.0 + (i * 29) % 139;
-      final double y = 5.0 + (i * 7) % 29;
-      pixel(x + phase ~/ 5, y, 3.0 + phase % 6, 1, Color.fromRGBO(178, 241, 219, .1 + .45 * math.sin(phase * math.pi / 25)));
+      final double crest = math.sin(phase * math.pi / 25);
+      pixel(ripples[i].dx + phase ~/ 8, ripples[i].dy, 2 + (3 * crest).roundToDouble(), 1, Color.fromRGBO(96, 137, 171, .26 * crest));
     }
   }
 
@@ -277,8 +283,7 @@ class _CampElements extends CustomPainter {
   bool shouldRepaint(_CampElements old) => tick != old.tick;
 }
 
-/// The hour of the evening: a warm haze at first, then darkness closing in
-/// around the fire as each tale is told.
+/// The clearing is painted at dusk. With each tale the circle of firelight shrinks.
 class _Nightfall extends CustomPainter {
   const _Nightfall(this.tick, this.chapter);
   final int tick;
@@ -287,22 +292,15 @@ class _Nightfall extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect field = Offset.zero & size;
     final int hour = chapter.clamp(0, 4);
-    if (hour == 0) {
-      canvas.drawRect(field, Paint()..color = const Color(0x1cffa94d));
-      return;
-    }
     final double flicker = 1 + .03 * math.sin(tick * 1.3) + .02 * math.sin(tick * 2.9);
-    final double reach = [0.0, 190.0, 150.0, 120.0, 95.0][hour] * flicker;
-    final double depth = [0.0, .26, .42, .56, .68][hour];
+    final double reach = [180.0, 153.0, 132.0, 113.0, 95.0][hour] * flicker;
+    final double depth = [.04, .13, .22, .32, .43][hour];
     final Paint shade = Paint()
       ..shader = RadialGradient(
         colors: [const Color(0x00050a14), Color.fromRGBO(5, 10, 22, depth * .55), Color.fromRGBO(5, 10, 22, depth)],
         stops: const [.35, .7, 1],
       ).createShader(Rect.fromCircle(center: _hearth, radius: reach));
     canvas.drawRect(field, shade);
-    if (hour == 1) {
-      canvas.drawRect(field, Paint()..color = const Color(0x14c0507a));
-    }
   }
 
   @override

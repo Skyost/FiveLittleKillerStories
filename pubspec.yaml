@@ -1,6 +1,7 @@
 name: five_little_killer_stories
 description: A pixel-art horror adventure in five tales told around a campfire at Bluestock Lake.
 publish_to: none
+repository: https://github.com/Skyost/FiveLittleKillerStories
 version: 1.0.0+1
 
 environment:
@@ -24,6 +25,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  release: ^0.2.0
 
 flutter:
   uses-material-design: true
@@ -48,3 +50,9 @@ flutter:
     - family: Spectral
       fonts:
         - asset: assets/fonts/Spectral-Regular.ttf
+
+release:
+  changelog:
+    header: '# 📰 Five Little Killer Stories changelog'
+    defaultIgnoredScopes: ['docs', 'version', 'deps']
+    defaultIgnoredTypes: ['test', 'ci']

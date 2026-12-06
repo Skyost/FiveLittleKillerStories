@@ -71,6 +71,10 @@ The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head t
 
 An object resting on furniture moves down with it, and so does its interactive position. Nothing may float: a lamp hangs from a cord, a wire hangs from hooks or posts, a device rests on a stand or an arm.
 
+## Application identifiers
+
+Android, iOS, macOS and Linux use `fr.skyost.fivelittlekillerstories`. The Android APK published in 0.1.0 used `fr.skyost.fivelittlekillerstories.side`. Android installs the two packages separately and keeps each package’s saved games in its own storage.
+
 ## Checking a change
 
 `flutter analyze` and `flutter test` cover the rules, the saves, the translations and the campaign played through the interface. The tests play in English: `test/flutter_test_config.dart` sets the language for the whole suite, so interface tests find buttons by their English caption, and only the tests about switching language use French. `test/prowler_test.dart` checks the lantern and the prowler without widgets, and `test/support.dart` sets up the window and the reduced animations of the interface tests. `test/side_view_test.dart` checks, among other things, the doors, the hitboxes, the reading of a dark scene and the continuity of footsteps. For a visual change, also look at the place in a small landscape window and in a tall window, in both languages.

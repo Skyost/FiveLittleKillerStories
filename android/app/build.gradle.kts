@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "fr.skyost.fivelittlekillerstories.side"
+        applicationId = "fr.skyost.fivelittlekillerstories"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

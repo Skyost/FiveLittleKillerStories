@@ -29,8 +29,8 @@ void main() {
   });
 
   test('Translated choices and camp dialogues keep their gameplay indices in every locale', () {
-    final Translations base = AppLocale.fr.translations;
-    for (final AppLocale locale in AppLocale.values) {
+    final Translations base = AppLocale.values.first.translations;
+    for (final AppLocale locale in AppLocale.values.skip(1)) {
       final Translations text = locale.translations;
       expect(text.camp.names.length, base.camp.names.length);
       expect(text.camp.asides.map((chapter) => chapter.length), base.camp.asides.map((chapter) => chapter.length));
@@ -85,9 +85,9 @@ Map<String, Object?> _language(String code) {
 }
 
 void localeFiles() {
-  test('Every translation has the files, keys, list lengths and parameters of the French reference', () {
-    final Map<String, Object?> reference = _language('fr');
-    for (final AppLocale locale in AppLocale.values) {
+  test('Files, keys, list lengths and parameters match across locales', () {
+    final Map<String, Object?> reference = _language(AppLocale.values.first.languageCode);
+    for (final AppLocale locale in AppLocale.values.skip(1)) {
       expect(_language(locale.languageCode), reference, reason: locale.languageTag);
     }
   });

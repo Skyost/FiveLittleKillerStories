@@ -1,6 +1,6 @@
 # Translating
 
-The game is written in French and fully translated into English. All of the text lives in `assets/languages/<locale>/` and is compiled into Dart by [Slang](https://pub.dev/packages/slang). French (`fr/`) is the reference: other languages must have exactly the same files and keys.
+The game is available in English and French. Each locale has the same files and keys under `assets/languages/<locale>/`. [Slang](https://pub.dev/packages/slang) compiles them into Dart.
 
 ## Where the text is
 
@@ -22,7 +22,7 @@ The tale files share the `StoryText` interface declared in `slang.yaml`, so the 
 
 ## Adding a language
 
-1. Copy the `assets/languages/fr/` folder to `assets/languages/<locale>/` (for example `de/`) and translate every value.
+1. Copy any existing locale folder to `assets/languages/<locale>/` (for example `assets/languages/de/`) and translate every value.
 2. Run `dart run slang` to regenerate `lib/i18n/`.
 3. Add the language’s own name to `languageNames` in `lib/platform/language.dart`. It appears in the settings, written in that language.
 4. For iOS and macOS, add the locale to `CFBundleLocalizations` in `ios/Runner/Info.plist` and `macos/Runner/Info.plist`.
@@ -45,4 +45,4 @@ At first launch, the game uses the first of the device’s preferred languages t
 
 Switching language reloads the tales and hands them to the running session (`Session.retell`). Saves only store keys, so a game started in one language resumes in another.
 
-`test/localization_test.dart` checks that every translation has the keys, list lengths and parameters of the French reference, and that a save carries over from one language to the other.
+`test/localization_test.dart` checks that the files, keys, list lengths and parameters match across locales and that a save carries over when the player switches languages.

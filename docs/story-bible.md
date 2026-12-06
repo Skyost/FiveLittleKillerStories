@@ -1,6 +1,6 @@
 # Story bible
 
-This page fixes the canon of Five Little Killer Stories and the rules for writing its text. Read it before you write a line of dialogue, a discovery or a puzzle prompt, in any language. French is the reference text; other languages follow it idiomatically, not word for word.
+This page fixes the canon of Five Little Killer Stories and the rules for writing its text. Read it before you write a line of dialogue, a discovery or a puzzle prompt, in any language.
 
 ## The frame
 
@@ -48,6 +48,6 @@ Recurring objects of Adrian: the yellow umbrella sized for a child, the spool of
 - **One mechanism of each kind per tale.** Prefer a plain action to a second puzzle of the same type.
 - **Past rooms carry their date.** Rooms reached through a tale’s threshold are named with a suffix that sets them in the past, such as “· la crue” / “· the flood”.
 - **The campfire dialogue sets the tone:** short, natural, each speaker recognisable.
-- **Write French first, then an idiomatic pass in every other locale**, keeping the same keys, list lengths and parameters (see [Translating](translating.md)).
+- **Write naturally in each language.** Preserve each character’s voice and the clues the player needs. Keep the same keys, list lengths and parameters across locales (see [Translating](translating.md)).
 
 Check this page whenever a text gives a number of children or names who said what.

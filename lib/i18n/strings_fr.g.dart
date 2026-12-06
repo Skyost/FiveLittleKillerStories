@@ -395,9 +395,9 @@ class Translations$credits$fr {
   /// fr: 'Image et son'
   String get artAndSound => 'Image et son';
 
-  /// fr: 'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.'
+  /// fr: 'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. Les musiques des six récits ont été composées pour le jeu avec les instruments de FluidR3, la banque de sons de Frank Wen. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.'
   String get artAndSoundCredits =>
-      'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.';
+      'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. Les musiques des six récits ont été composées pour le jeu avec les instruments de FluidR3, la banque de sons de Frank Wen. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.';
 
   /// fr: 'Typographie'
   String get fonts => 'Typographie';

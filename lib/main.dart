@@ -22,6 +22,7 @@ Future<void> main() async {
     for (final font in ['barlowcondensed', 'spectral']) {
       yield LicenseEntryWithLineBreaks([font], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));
     }
+    yield LicenseEntryWithLineBreaks(['FluidR3 SoundFont'], await rootBundle.loadString('assets/audio/FluidR3-LICENSE.txt'));
   });
   final store = CampaignStore();
   final AppLocale? language = await store.language();

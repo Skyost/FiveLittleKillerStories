@@ -14,13 +14,26 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | `assets/portraits/` | `tool/draw_people.py` reads the tales’ conversations and draws the six front-facing expressions used in dialogues. Each cell is 48 × 56 pixels. |
 | `assets/puzzles/` | The depot illustration, made with ImageGen, is cut into tiles for Freddy’s photo puzzle. The three frames of Émile’s negative are composed from the circus characters. |
 | `assets/items/` | 16 × 16 pixel icons drawn by `tool/draw_items.py` in a shared palette with a dark outline. The variants distinguish, among others, the two states of the viewer and the magnet before and after assembly. |
-| `assets/audio/` | Ambiences for the tales and the camp, footsteps per floor type and sound effects. `tool/draw_foley.py` also synthesises the three radio call signs from the pulses in the script. |
+| `assets/audio/` | The camp ambience, six original tale scores, footsteps and effects. The instrumental recordings use Frank Wen’s FluidR3 GM SoundFont (MIT). The editable scores are in [tool/music/](../tool/music/). `tool/draw_foley.py` synthesises the three radio call signs from the pulses in the script. |
 | `assets/fonts/` | Barlow Condensed and Spectral, with their SIL Open Font License texts. |
 | `assets/camp/flame.png` and application icons | `tool/draw_app_icon.py` draws eight flame poses at two intensities. It combines one bright frame with the painted stone ring for the transparent README and Web loading icons. Launcher and window icons use a night background. |
 
 Every set, prop and icon is drawn by the scripts in `tool/`, which run from a public checkout. No third-party tiles are used. The 2023 scenario and other working files are kept out of the public repository, in `__private_resources/`. The Flutter bundle contains the game assets declared in `pubspec.yaml`.
 
 Lamps, rain, mist, hiding places and each room’s `ambience` (dust, moths, leaves, fireflies, drips, sparks, confetti, petals, stars, birds or lightning) are rendered above the backdrop. The prowler’s sound is doubled with a visual cue. The three call signs of the message office also have an indicator light and a transcription.
+
+## Music at the fire and in the tales
+
+The camp has its own recording. Entering a tale starts its score, which continues between rooms and into the confrontation. A conversation back at the fire returns to the camp ambience. At dawn the final choice and its aftermath stay with the piano theme.
+
+| Tale | Score | Arrangement |
+| --- | --- | --- |
+| Freddy | Rain on the Contact Sheet | A muted trumpet phrases behind the beat over upright piano, bass and brushes. The vibraphone answers the trumpet in the middle eight. |
+| Billy | Waiting for the Understudy | Pizzicato strings cue an oboe in triple time. When the stage empties, a cello takes its part. |
+| Jason | The Alder on the Far Bank | A wooden flute and fingerpicked nylon strings leave space between phrases in 6/8. Low viola carries the answer across the water. |
+| Michael | The Unpainted Smile | Accordion and tuba turn a crooked two-step. A music box takes over in the middle and the bassoon brings the tune back down. |
+| Adrian | Return Line | An electric piano sends a phrase into a quieter echo. The bass counts three beats, then two, under gently detuned chords. The receiver’s call signs are separate effects. |
+| Dawn | The First Bus | A spare piano slows down the four-note phrase from Freddy’s tale. Viola and a distant horn enter for the middle section. |
 
 Dimensions, the scripts to rerun and the mapping between a place and its objects are detailed in the [development guide](development.md).
 

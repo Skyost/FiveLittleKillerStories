@@ -63,6 +63,9 @@ const _silhouette = Color(0xff05060a);
 const _romans = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const _camp = 'assets/camp/clearing.png';
 
+/// Where the pines (red) and the lake (green) of [_camp] may move.
+const _campMotion = 'assets/camp/clearing-motion.png';
+
 /// Titles, names and every short interface label.
 TextStyle _display(double size, {Color color = _paper}) => TextStyle(fontFamily: 'Barlow Condensed', fontWeight: FontWeight.w700, color: color, fontSize: size, height: .98);
 

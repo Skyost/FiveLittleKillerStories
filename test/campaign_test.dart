@@ -59,6 +59,7 @@ void main() {
     final Map<String, Stage> stages = await loadStages();
     final Set<String> expected = {
       'assets/camp/clearing.png',
+      'assets/camp/clearing-motion.png',
       'assets/camp/flame.png',
       'assets/camp/handoff.png',
       'assets/camp/freddy-bareheaded.png',

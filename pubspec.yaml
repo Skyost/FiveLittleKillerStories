@@ -2,7 +2,7 @@ name: five_little_killer_stories
 description: A pixel-art horror adventure in five tales told around a campfire at Bluestock Lake.
 publish_to: none
 repository: https://github.com/Skyost/FiveLittleKillerStories
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.0

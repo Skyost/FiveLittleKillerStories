@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
@@ -189,7 +190,7 @@ void main() {
     s.cell = s.place.world.targets['shutters']!;
     await resume(tester, s);
     expect(paintedRoom(tester), endsWith('noir-bedroom.png'));
-    await tester.tap(find.bySemanticsLabel(s.story.discoveries['shutters']!.name).first);
+    await tester.tap(find.bySemanticsLabel('${s.story.discoveries['shutters']!.target}\n${strings.guide.inspectTitle}'));
     await tester.pumpAndSettle();
     expect(paintedRoom(tester), endsWith('noir-bedroom-closed.png'));
     await tester.pumpWidget(const SizedBox());
@@ -444,7 +445,7 @@ void main() {
   });
 
   /// The hotspot of an object, found by its name.
-  Finder marker(String name) => find.byWidgetPredicate((w) => w is Tooltip && w.message == name);
+  Finder marker(String name) => find.bySemanticsLabel('$name\n${strings.guide.inspectTitle}');
 
   /// What is left in the lantern, as the gauge reads it out.
   String oil(WidgetTester tester) => tester.getSemantics(find.byKey(const ValueKey('side-lantern'))).value;
@@ -480,14 +481,38 @@ void main() {
     // Put out, the lantern stops burning; under the safelight it fills again.
     await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
     await tester.pump();
-    expect(find.byTooltip(strings.explore.lanternOn), findsOneWidget);
+    String lanternCaption() => tester.widget<Tooltip>(find.descendant(of: find.byKey(const ValueKey('side-lantern')), matching: find.byType(Tooltip))).message!;
+    expect(lanternCaption(), '${oil(tester)}\n${strings.explore.lanternOn}');
+    expect(marker(story.discoveries['caption']!.target), findsNothing, reason: 'extinguishing the lantern hides the name even within reach');
+    expect(marker(strings.explore.inTheDark), findsOneWidget);
     await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
     await pumpUntil(tester, () => feet(tester, s) < 140, step: const Duration(milliseconds: 50));
     await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
     await pumpUntil(tester, () => oil(tester) == strings.explore.lanternLeft(percent: 100), reason: 'the safelight fills the lantern');
     await tester.tap(find.byKey(const ValueKey('side-lantern')));
     await tester.pump();
-    expect(find.byTooltip(strings.explore.lanternOff), findsOneWidget);
+    expect(lanternCaption(), '${oil(tester)}\n${strings.explore.lanternOff}');
+  });
+
+  testWidgets('Hover identifies the prop before examining it, even with markers off', (tester) async {
+    final Session s = noir(room: 3, seen: ['door'])..markers = false;
+    s.cell = s.place.world.targets['shutters']!;
+    await resume(tester, s);
+    final String caption = '${s.story.discoveries['shutters']!.target}\n${strings.guide.inspectTitle}';
+    final TestGesture mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer();
+    await mouse.moveTo(tester.getCenter(find.bySemanticsLabel(caption)));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text(caption), findsNothing);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.text(caption), findsOneWidget);
+    expect(tester.getRect(find.text(caption)).overlaps(tester.getRect(find.byKey(const ValueKey('side-object-shutters')))), isFalse);
+    expect(s.seen, isNot(contains('shutters')));
+    await mouse.moveTo(Offset.zero);
+    await tester.pumpAndSettle();
+    expect(find.text(caption), findsNothing);
+    await mouse.removePointer();
   });
 
   testWidgets('The breaker brings the light back to the landing', (tester) async {

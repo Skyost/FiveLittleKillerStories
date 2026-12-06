@@ -152,7 +152,7 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
     LogicalKeyboardKey.keyQ: 3,
   };
 
-  KeyEventResult _key(FocusNode _, KeyEvent event) {
+  KeyEventResult _key(FocusNode node, KeyEvent event) {
     final int? direction = _directions[event.logicalKey];
     if (direction != null) {
       if (event is KeyUpEvent) {
@@ -171,6 +171,10 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
     // storyteller's button for a player who does not know the camp keys.
     final Set<LogicalKeyboardKey> talk = {LogicalKeyboardKey.keyE, LogicalKeyboardKey.enter, LogicalKeyboardKey.numpadEnter, LogicalKeyboardKey.space};
     if (talk.contains(event.logicalKey) && event is KeyDownEvent) {
+      if (!node.hasPrimaryFocus && event.logicalKey != LogicalKeyboardKey.keyE) {
+        // Enter and Space activate the tabbed control, even across the fire.
+        return KeyEventResult.ignored;
+      }
       if (destinationPerson != null) {
         return KeyEventResult.handled;
       }

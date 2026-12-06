@@ -87,6 +87,7 @@
     },
     "cross": {
       "name": "Cross the stones",
+      "target": "The stepping stones",
       "text": "You go from stone to stone to the bank. Behind you, on the island, the Shadow waves an arm that looks like your mother’s.",
       "hint": "The logbook names the trees to follow, the sign at the trailhead their initials."
     },
@@ -96,15 +97,18 @@
     },
     "bark": {
       "name": "Read the notches",
+      "target": "The notches in the birch",
       "text": "As a child, you always made the lowest notch. On the first tree it faces east, on the second north, on the third west. The higher notches are fresh."
     },
     "call": {
       "name": "Answer the woods",
+      "target": "The stump",
       "text": "Your whistle drowns out the false voice. A flock of jays rises above the lookout.",
       "hint": "The voice is imitating your mother. You’d need a sound louder than hers."
     },
     "bearings": {
       "name": "Point the stakes",
+      "target": "The trail markers",
       "text": "The three stakes line up with your childhood notches. They point at the lookout’s ladder in the branches.",
       "hint": "Trust the lowest notches, the ones you made as a child."
     },
@@ -128,6 +132,7 @@
     },
     "lure": {
       "name": "Ring the bell",
+      "target": "The bell in the yew tree",
       "text": "You put the clapper back in the yew’s bell and pull the strap. The sound carries towards the river. The Shadow turns its head to the water, as on the night of the flood, and moves away from the path.",
       "hint": "The bell swings without a sound. Inside, an iron ring has been rubbed smooth."
     },
@@ -150,6 +155,7 @@
     },
     "level": {
       "name": "Rebuild the level",
+      "target": "The water gauge",
       "text": "You raise the gauge to the level painted on the quay. In its groove, an old float comes free. On the wood, three marker colours have survived the water.",
       "hint": "The gauge needs that night’s level. It’s painted somewhere on the quay."
     },
@@ -167,11 +173,13 @@
     },
     "plant": {
       "name": "Set the vanes back",
+      "target": "The weather vanes",
       "text": "You turn each weathervane to its tree’s wind. Behind the nursery, a path that stayed above the water leads to the shelter.",
       "hint": "The notebook in the wind station says which way each weathervane faces."
     },
     "restore": {
       "name": "Hold the float against the pane",
+      "target": "The map behind cracked glass",
       "text": "The bottom of the float settles on the waterline. At that height, the wave carved in the wood meets a pencil line on the map: your mother went round the basin by the hollow yew. At the end of the line, she drew her little bell.",
       "hint": "The float from the wind station bears the same wave as the map."
     },

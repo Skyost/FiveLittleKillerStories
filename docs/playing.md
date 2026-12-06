@@ -21,6 +21,8 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 
 At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
 
+Rest the mouse over a friend, witness, object, door or hiding place to see what you can do there. The same caption appears when you reach it with Tab. Enter or Space activates the focused target. The lantern shows how much oil remains and the item in your hand opens the bag.
+
 ## Mechanisms
 
 A mechanism gives way as soon as it is set right: there is nothing to confirm. Some react to every move: a set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like, and the notebook stays one tap away.

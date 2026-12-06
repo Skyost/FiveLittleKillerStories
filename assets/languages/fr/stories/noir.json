@@ -72,10 +72,12 @@
     },
     "map": {
       "name": "Consulter le plan",
+      "target": "Le plan du tram",
       "text": "La ligne fait Ormes, Pont, Cloches, puis Dépôt. Au Pont se trouve le théâtre, aux Cloches la halle."
     },
     "phone": {
       "name": "Appeler le central",
+      "target": "Le téléphone",
       "text": "« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.",
       "hint": "Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur."
     },
@@ -102,10 +104,12 @@
     },
     "key": {
       "name": "Ouvrir le tiroir",
+      "target": "Le tiroir",
       "text": "Dans le tiroir, une petite clé de laiton, glissée dans une enveloppe. Rose y a écrit : « Pour celui qui recommence »."
     },
     "letter": {
       "name": "Le dos du calendrier",
+      "target": "Le calendrier",
       "text": "Au dos du calendrier, un mot de Rose : « Fermer les volets avant de lire. Le jour efface mon encre. »"
     },
     "crockery": {
@@ -123,10 +127,12 @@
     },
     "shutters": {
       "name": "Fermer les volets",
+      "target": "Les volets",
       "text": "Tu fermes les volets. Dans la pénombre, quatre points pâles apparaissent sur une feuille posée au sol."
     },
     "foot": {
       "name": "Éclairer le papier",
+      "target": "La feuille au sol",
       "text": "Sous la lampe, une empreinte de chaussure s’allume sur la feuille, puis une autre sur le parquet. Elles mènent à la porte de service, et de l’autre côté du palier.",
       "hint": "Le jour efface l’encre de Rose. Relis le mot du calendrier."
     },
@@ -152,6 +158,7 @@
     },
     "threshold": {
       "name": "Entrer dans le négatif",
+      "target": "Le haut de l’escalier",
       "text": "Derrière le troisième négatif, tu sens un courant d’air. De l’autre côté du papier, il fait encore jour et un tram freine. Tu passes la main, puis l’épaule : c’est la veille du drame.",
       "hint": "Regarde d’abord les trois négatifs."
     },
@@ -186,6 +193,7 @@
     },
     "bath": {
       "name": "Préparer le bain",
+      "target": "Les bacs de développement",
       "text": "Le bain est juste. Sur l’épreuve, une deuxième rangée de fenêtres apparaît. Tu emportes la plaque de contact qui a servi au tirage.",
       "hint": "Les mesures émaillées et la dose sont près des bacs."
     },
@@ -199,6 +207,7 @@
     },
     "dispatch": {
       "name": "Corriger la feuille de marche",
+      "target": "Les leviers d’aiguillage",
       "text": "Le dernier tram suit tes aiguilles, dessert ses trois arrêts et rentre au dépôt. Le passage vers l’atelier est libre.",
       "hint": "La bande des cloches donne l’ordre des arrêts, et l’affiche du dépôt dit où le tram doit finir."
     },
@@ -209,6 +218,7 @@
     },
     "restore": {
       "name": "Recomposer le tirage",
+      "target": "La plaque sur le chevalet",
       "text": "L’image se recompose. Le petit garçon descend du tram et Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette : Blanc ne pourra plus dire qu’il n’y avait personne.",
       "hint": "Il faut la plaque de la chambre noire, et le garçon cadré dans la chambre photographique."
     },

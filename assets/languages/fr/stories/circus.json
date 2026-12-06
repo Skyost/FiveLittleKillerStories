@@ -71,6 +71,7 @@
     },
     "diary": {
       "name": "Le dos du miroir",
+      "target": "Le miroir de la roulotte",
       "text": "Derrière le miroir, un mot du clown : « Qu’on me laisse une photo où je fais la tête. Une seule. » Sur toutes les photos de la roulotte, quelqu’un a repeint son sourire au pinceau. Tu décroches aussi un manchon de carton noir, percé d’une fente."
     },
     "photo": {
@@ -97,6 +98,7 @@
     },
     "rehearse": {
       "name": "Répétition du carrousel",
+      "target": "Le carrousel",
       "text": "Les trois artistes sont à leur place. Une trappe s’ouvre sous la piste, vers l’atelier.",
       "hint": "Le refrain du tambour dit dans quel ordre saluer, les boîtes de fard qui porte quel dessin."
     },
@@ -110,6 +112,7 @@
     },
     "box": {
       "name": "Remonter la boîte",
+      "target": "La boîte à musique",
       "text": "La boîte joue sa berceuse. Au fond de l’atelier, une porte s’ouvre sur la galerie des glaces.",
       "hint": "Les boîtes de fard de la roulotte disent quel artiste porte chaque dessin."
     },
@@ -128,6 +131,7 @@
     },
     "name": {
       "name": "Appeler Émile",
+      "target": "Le miroir étroit",
       "text": "Tu prononces le nom écrit dans le nez. Derrière les miroirs, une voix d’homme répond : « Je termine mon numéro. » Un passage s’ouvre vers une petite piste.",
       "hint": "Personne ne connaît le vrai nom du clown. Il le gardait sur lui, dans un accessoire."
     },
@@ -138,6 +142,7 @@
     },
     "gift": {
       "name": "Poser le portrait",
+      "target": "La chaise au bord de la piste",
       "text": "Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.",
       "hint": "Sur la première chaise, un rectangle de bois clair se détache dans la poussière. Émile y jette un coup d’œil après chaque salut."
     },
@@ -155,6 +160,7 @@
     },
     "song": {
       "name": "Jouer le départ du convoi",
+      "target": "Le clavier de l’orgue",
       "text": "Tu joues l’air du départ. Le soufflet se replie et libère une boîte à charnières, cachée dans la caisse. Dedans, une bande de négatif aux silhouettes minuscules.",
       "hint": "La partition du départ est sur le pupitre."
     },
@@ -164,6 +170,7 @@
     },
     "wagons": {
       "name": "Reformer le convoi",
+      "target": "Les wagons miniatures",
       "text": "Le petit train repart dans le bon ordre. Les fanions montent, et la maquette se met en route vers le terminus.",
       "hint": "Le carnet du tailleur donne l’ordre de chargement, les bons la couleur de chaque wagon."
     },
@@ -178,6 +185,7 @@
     },
     "restore": {
       "name": "Choisir une vue sur le négatif",
+      "target": "Les wagons du cirque",
       "text": "Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne n’a repeint son sourire.",
       "hint": "Il faut regarder le négatif de près. Le photographe et Émile se partageaient la visionneuse."
     },

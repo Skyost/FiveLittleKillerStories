@@ -124,6 +124,7 @@ class Discovery {
   Discovery(RecordData data, DiscoveryText copy, PuzzleText? puzzleText)
     : id = data['id'] as String,
       name = copy.name,
+      target = copy.target ?? copy.name,
       text = copy.text,
       needs = _words(data, 'needs'),
       tools = [if (data['tool'] case final String tool) tool, ..._words(data, 'tools')],
@@ -140,6 +141,9 @@ class Discovery {
 
   /// Caption of the target.
   final String name;
+
+  /// What the player can recognise before examining the painted object.
+  final String target;
 
   /// Observation added to the journal.
   final String text;

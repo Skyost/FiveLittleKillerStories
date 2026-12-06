@@ -71,6 +71,7 @@
     },
     "diary": {
       "name": "The back of the mirror",
+      "target": "The caravan mirror",
       "text": "Behind the mirror, a note from the clown: “Let me keep one photo where I’m frowning. Just one.” On every photo in the caravan, someone has painted his smile back on. You also take down a black cardboard sleeve with a slot in it."
     },
     "photo": {
@@ -97,6 +98,7 @@
     },
     "rehearse": {
       "name": "Carousel rehearsal",
+      "target": "The carousel",
       "text": "The three artists are in place. A trapdoor opens under the ring, down to the workshop.",
       "hint": "The drum’s refrain gives the order of the bows, the make-up tins who wears which sign."
     },
@@ -110,6 +112,7 @@
     },
     "box": {
       "name": "Wind the box",
+      "target": "The music box",
       "text": "The box plays its lullaby. At the back of the workshop, a door opens onto the hall of mirrors.",
       "hint": "The make-up tins in the caravan say which artist wears each drawing."
     },
@@ -128,6 +131,7 @@
     },
     "name": {
       "name": "Call Émile",
+      "target": "The narrow mirror",
       "text": "You say the name written inside the nose. Behind the mirrors, a man’s voice answers: “I’m finishing my act.” A passage opens onto a small ring.",
       "hint": "Nobody knows the clown’s real name. He kept it on him, in one of his props."
     },
@@ -138,6 +142,7 @@
     },
     "gift": {
       "name": "Set down the portrait",
+      "target": "The chair by the ring",
       "text": "You set the portrait on the first chair. Émile stops bowing. He looks at the print for a long time: his hand, and the small hand in it. “That’s the right one,” he says. Then he picks up his balls again, without smiling.",
       "hint": "A rectangle of clean wood shows through the dust on the front chair. After every bow, Émile glances down at the empty spot."
     },
@@ -155,6 +160,7 @@
     },
     "song": {
       "name": "Play the convoy’s departure",
+      "target": "The organ keyboard",
       "text": "You play the departure tune. The bellows fold and release a hinged box hidden in the crate. Inside, a strip of negative with tiny figures.",
       "hint": "The departure score is on the music desk."
     },
@@ -164,6 +170,7 @@
     },
     "wagons": {
       "name": "Rebuild the convoy",
+      "target": "The model wagons",
       "text": "The little train sets off in the right order. The pennants rise, and the model heads for the terminus.",
       "hint": "The tailor’s notebook gives the loading order, the slips the colour of each wagon."
     },
@@ -178,6 +185,7 @@
     },
     "restore": {
       "name": "Choose a frame on the negative",
+      "target": "The circus wagons",
       "text": "Under the lens, you make out a child’s fingers in Émile’s hand. His other hand is holding the caravan door. You make a print. On the drying paper, nobody has painted on his smile.",
       "hint": "The negative needs a close look. The photographer and Émile shared the viewer."
     },

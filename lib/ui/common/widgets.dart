@@ -62,6 +62,34 @@ class _ActionButton extends StatelessWidget {
   );
 }
 
+/// A painted part of the world that can also be reached with Tab.
+class _SceneTarget extends StatelessWidget {
+  const _SceneTarget(this.label, this.activate, {this.child, this.paintScale = 1});
+
+  final String label;
+  final VoidCallback activate;
+  final Widget? child;
+  final double paintScale;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    child: Tooltip(
+      message: label,
+      excludeFromSemantics: true,
+      positionDelegate: (placement) => positionDependentBox(
+        size: placement.overlaySize,
+        childSize: placement.tooltipSize,
+        target: placement.target,
+        verticalOffset: placement.targetSize.height * paintScale / 2 + 6,
+        preferBelow: false,
+      ),
+      child: InkWell(onTap: activate, child: child),
+    ),
+  );
+}
+
 class _Tool extends StatelessWidget {
   const _Tool(this.label, this.icon, this.action);
   final String label;

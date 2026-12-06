@@ -13,6 +13,7 @@ class _SideScene extends StatelessWidget {
     required this.hidden,
     required this.speaking,
     required this.visible,
+    required this.lit,
     required this.darkness,
     required this.alert,
     required this.numbered,
@@ -30,11 +31,14 @@ class _SideScene extends StatelessWidget {
 
   /// Frame of the walk cycle, or -1 at rest.
   final int pose;
-  final bool hidden;
+  final StageSpot? hidden;
   final Resident? speaking;
 
   /// Whether an object can be seen from where the player stands.
   final bool Function(Discovery) visible;
+
+  /// An unlit object within reach can be felt without revealing its name.
+  final bool Function(double, double) lit;
 
   /// Reach of the lantern and oil left, in a room still dark.
   final ({double halo, double oil})? darkness;
@@ -62,7 +66,7 @@ class _SideScene extends StatelessWidget {
       final double scale = math.max(box.maxWidth / room.width, box.maxHeight / Stage.height);
       final double view = box.maxWidth / scale;
       final double camera = (x - view / 2).clamp(0, math.max(0, room.width - view)).toDouble();
-      final _Lens lens = _Lens(scale, camera, (box.maxHeight - Stage.height * scale) / 2);
+      final _Lens lens = _Lens(scale, camera, (box.maxHeight - Stage.height * scale) / 2, viewport: box.biggest);
       final Place place = s.place;
       // A latch and the opening behind it can share the same drawing.
       // Once unlocked, a touch on that drawing should take the passage.
@@ -109,9 +113,9 @@ class _SideScene extends StatelessWidget {
                         x,
                         IgnorePointer(
                           child: Opacity(
-                            opacity: hidden ? .45 : 1,
+                            opacity: hidden != null ? .45 : 1,
                             child: ColorFiltered(
-                              colorFilter: hidden ? const ColorFilter.mode(Color(0xb0000000), BlendMode.srcATop) : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
+                              colorFilter: hidden != null ? const ColorFilter.mode(Color(0xb0000000), BlendMode.srcATop) : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
                               child: _Actor.side(s.story.id, facing, pose >= 0 ? pose : (tick % 37 == 0 ? 1 : (tick ~/ 5 % 3 == 0 ? 2 : 0))),
                             ),
                           ),
@@ -184,27 +188,19 @@ class _SideScene extends StatelessWidget {
       edge ? 60 : 56,
       edge ? 22 : 28,
       Stage.floor - (edge ? 60 : 56),
-      Semantics(
-        button: true,
-        label: open ? strings.explore.passage(destination: name) : strings.explore.locked,
-        child: Tooltip(
-          message: open ? name : strings.explore.locked,
-          excludeFromSemantics: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => enter(destination),
-            child: s.markers && open
-                ? Align(
-                    alignment: edge ? Alignment.center : (door.kind == DoorKind.down ? const Alignment(0, .7) : Alignment.topCenter),
-                    child: FractionallySizedBox(
-                      widthFactor: edge ? .45 : .3,
-                      heightFactor: edge ? .16 : .14,
-                      child: CustomPaint(painter: _PassageMarker(direction)),
-                    ),
-                  )
-                : null,
-          ),
-        ),
+      _SceneTarget(
+        open ? strings.explore.passage(destination: name) : strings.explore.locked,
+        () => enter(destination),
+        child: s.markers && open
+            ? Align(
+                alignment: edge ? Alignment.center : (door.kind == DoorKind.down ? const Alignment(0, .7) : Alignment.topCenter),
+                child: FractionallySizedBox(
+                  widthFactor: edge ? .45 : .3,
+                  heightFactor: edge ? .16 : .14,
+                  child: CustomPaint(painter: _PassageMarker(direction)),
+                ),
+              )
+            : null,
       ),
     );
   }
@@ -212,20 +208,16 @@ class _SideScene extends StatelessWidget {
   /// A hiding place: its hit area, and corner marks that appear when the
   /// player comes near or when someone is coming.
   Widget _refuge(_Lens lens, StageSpot refuge) {
-    final bool shown = s.markers && (alert || (refuge.x - x).abs() < 64) && !(hidden && (refuge.x - x).abs() < 2);
+    final bool shown = s.markers && (alert || (refuge.x - x).abs() < 64) && hidden != refuge;
     return lens.place(
       refuge.x - refuge.extra / 2,
       Stage.floor - 34,
       refuge.extra.toDouble(),
       36,
-      Semantics(
-        button: true,
-        label: strings.explore.hide,
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onTap: () => hide(refuge),
-          child: shown ? _SceneClock(builder: (tick) => CustomPaint(painter: _HideMark(alert ? .55 + .45 * math.sin(tick * .35).abs() : .55))) : null,
-        ),
+      _SceneTarget(
+        hidden == refuge ? strings.explore.leaveHiding : strings.explore.hide,
+        () => hide(refuge),
+        child: shown ? _SceneClock(builder: (tick) => CustomPaint(painter: _HideMark(alert ? .55 + .45 * math.sin(tick * .35).abs() : .55))) : null,
       ),
     );
   }
@@ -238,31 +230,24 @@ class _SideScene extends StatelessWidget {
       hit.top,
       hit.width,
       hit.height,
-      Semantics(
-        button: true,
-        label: a.name,
-        child: Tooltip(
-          message: a.name,
-          excludeFromSemantics: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => approach(a),
-            child: s.markers
-                ? Stack(
-                    children: [
-                      Positioned(
-                        left: (spot.x - 4.5 - hit.left) * lens.scale,
-                        top: (spot.y - 4.5 - hit.top) * lens.scale,
-                        width: 9 * lens.scale,
-                        height: 9 * lens.scale,
-                        child: _Hotspot(seen: s.seen.contains(a.id), number: index >= 0 && index < _digitKeys.length ? index + 1 : null),
-                      ),
-                    ],
-                  )
-                : null,
-          ),
-        ),
+      _SceneTarget(
+        '${lit(spot.x, spot.y) ? a.target : strings.explore.inTheDark}\n${strings.guide.inspectTitle}',
+        () => approach(a),
+        child: s.markers
+            ? Stack(
+                children: [
+                  Positioned(
+                    left: (spot.x - 4.5 - hit.left) * lens.scale,
+                    top: (spot.y - 4.5 - hit.top) * lens.scale,
+                    width: 9 * lens.scale,
+                    height: 9 * lens.scale,
+                    child: _Hotspot(seen: s.seen.contains(a.id), number: index >= 0 && index < _digitKeys.length ? index + 1 : null),
+                  ),
+                ],
+              )
+            : null,
       ),
+      key: ValueKey('side-object-${a.id}'),
     );
   }
 
@@ -273,14 +258,10 @@ class _SideScene extends StatelessWidget {
     return [
       lens.figure(
         spot.x,
-        Semantics(
-          button: true,
-          label: action.name,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => approach(action),
-            child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
-          ),
+        _SceneTarget(
+          '${person.name}\n${strings.explore.speak}',
+          () => approach(action),
+          child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
         ),
         key: ValueKey('side-witness-${person.sprite}'),
       ),
@@ -291,7 +272,9 @@ class _SideScene extends StatelessWidget {
 
 /// Converts room pixels to screen pixels for one frame of the camera.
 class _Lens {
-  const _Lens(this.scale, this.camera, this.top);
+  const _Lens(this.scale, this.camera, this.top, {this.viewport});
+
+  final Size? viewport;
 
   /// Screen pixels per room pixel.
   final double scale;
@@ -304,8 +287,12 @@ class _Lens {
 
   Offset at(double x, double y) => Offset((x - camera) * scale, top + y * scale);
 
-  Widget place(double x, double y, double width, double height, Widget child, {Key? key}) =>
-      Positioned(key: key, left: (x - camera) * scale, top: top + y * scale, width: width * scale, height: height * scale, child: child);
+  Widget place(double x, double y, double width, double height, Widget child, {Key? key}) {
+    final Rect bounds = at(x, y) & Size(width * scale, height * scale);
+    // The camera clips the room. Keep targets beyond its edges out of Tab order.
+    final Widget content = child is _SceneTarget && viewport != null ? ExcludeFocus(excluding: !bounds.overlaps(Offset.zero & viewport!), child: child) : child;
+    return Positioned.fromRect(key: key, rect: bounds, child: content);
+  }
 
   /// A 32 × 48 figure whose soles touch the floor at [x].
   Widget figure(double x, Widget child, {Key? key}) => place(x - 16, Stage.floor - 45, 32, 48, child, key: key);
@@ -685,15 +672,16 @@ class _LanternGauge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String label = lit ? strings.explore.lanternOff : strings.explore.lanternOn;
+    final String remaining = strings.explore.lanternLeft(percent: (oil * 100).round());
     return Semantics(
+      key: const ValueKey('side-lantern'),
       button: true,
       label: label,
-      value: strings.explore.lanternLeft(percent: (oil * 100).round()),
-      excludeSemantics: true,
+      value: remaining,
       child: Tooltip(
-        message: label,
+        message: '$remaining\n$label',
+        excludeFromSemantics: true,
         child: InkWell(
-          key: const ValueKey('side-lantern'),
           onTap: toggle,
           customBorder: _bevel,
           child: Padding(

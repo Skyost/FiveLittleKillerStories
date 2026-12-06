@@ -354,7 +354,8 @@ class _Translations$credits$en extends Translations$credits$fr {
   @override
   String get artAndSound => 'Art and sound';
   @override
-  String get artAndSoundCredits => 'The characters, sets and sound effects were made for the game. The lakeside clearing and the photograph of the tram depot were created with ImageGen.';
+  String get artAndSoundCredits =>
+      'The characters, sets and sound effects were made for the game. The six tale scores were written for the game using instruments from Frank Wen’s FluidR3 SoundFont. The lakeside clearing and the photograph of the tram depot were created with ImageGen.';
   @override
   String get fonts => 'Typefaces';
   @override

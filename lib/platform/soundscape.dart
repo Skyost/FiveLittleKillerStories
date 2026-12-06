@@ -3,7 +3,7 @@ import 'dart:developer' as developer;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:five_little_killer_stories/i18n/strings.g.dart';
 
-/// One looping, original ambient track at a time.
+/// Loops the camp ambience or the current tale’s score.
 class Soundscape {
   final AudioPlayer _player = AudioPlayer()..positionUpdater = null;
   String? _current;
@@ -33,7 +33,7 @@ class Soundscape {
       } catch (error, stack) {
         _current = null;
         failure = strings.errors.soundtrack;
-        developer.log('Playing the ambience', error: error, stackTrace: stack);
+        developer.log('Playing the soundtrack', error: error, stackTrace: stack);
       }
     });
   }

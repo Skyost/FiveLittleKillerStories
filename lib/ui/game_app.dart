@@ -110,11 +110,11 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   void _syncAudio() {
     final String? track = !foreground || menu || !s.sound
         ? null
-        : s.phase == Phase.explore || s.phase == Phase.encounter
-        ? s.story.id
-        : s.phase == Phase.survived
-        ? 'dawn'
-        : 'camp';
+        : switch (s.phase) {
+            Phase.opening || Phase.closing || Phase.fireside => 'camp',
+            Phase.explore || Phase.encounter || Phase.choice || Phase.trapped => s.story.id,
+            Phase.survived => 'dawn',
+          };
     widget.audio?.select(track);
   }
 

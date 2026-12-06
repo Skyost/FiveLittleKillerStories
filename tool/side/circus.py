@@ -370,6 +370,20 @@ PALETTE = (
     ['#3a0c10', '#7a1820', '#c22a34', '#ee5a5a', '#ffb0a0'],
 )
 
+# What drifts in each room besides its weather; see docs/story-format.md.
+AMBIENCE = {
+    'boxOffice': ['stars', 'moths'],
+    'caravan': ['motes'],
+    'ring': ['confetti', 'motes'],
+    'workshop': ['motes'],
+    'mirrors': ['motes'],
+    'lastLaugh': ['confetti'],
+    'photoTent': ['motes'],
+    'organ': ['motes'],
+    'tailor': ['motes'],
+    'railway': ['stars', 'fireflies'],
+}
+
 ROOMS = {
     'boxOffice': circus_box,
     'caravan': circus_caravan,

@@ -286,6 +286,15 @@ PALETTE = (
     ['#3a140a', '#7a2a12', '#c24a1e', '#ee7a3a', '#ffc48a'],
 )
 
+# What drifts in each room besides its weather; see docs/story-format.md.
+AMBIENCE = {
+    'costumes': ['motes'],
+    'trail': ['leaves'],
+    'mirrors': ['motes'],
+    'rescue': ['sparks'],
+    'road': ['birds'],
+}
+
 ROOMS = {
     'ashes': dawn_ashes,
     'costumes': dawn_costumes,

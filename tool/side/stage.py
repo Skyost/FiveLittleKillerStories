@@ -400,6 +400,20 @@ PALETTE = (
     ['#3a2a0c', '#7a5a18', '#c2952a', '#eecb5a', '#fff0a8'],
 )
 
+# What drifts in each room besides its weather; see docs/story-format.md.
+AMBIENCE = {
+    'foyer': ['moths', 'motes'],
+    'dressingRoom': ['motes'],
+    'stage': ['motes'],
+    'flyLoft': ['motes'],
+    'pit': ['motes'],
+    'curtainCall': ['petals'],
+    'modelShop': ['motes'],
+    'seamstress': ['motes'],
+    'soundBooth': ['sparks'],
+    'rehearsal': ['motes'],
+}
+
 ROOMS = {
     'foyer': stage_foyer,
     'dressingRoom': stage_dressing,

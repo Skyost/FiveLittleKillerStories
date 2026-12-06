@@ -56,6 +56,7 @@ class StageRoom {
       backdropsAfter = Map<String, String>.from(data['backdropsAfter'] as RecordData? ?? {}),
       spawn = (data['spawn'] as num).toDouble(),
       weather = data['weather'] as String? ?? '',
+      ambience = {for (final kind in data['ambience'] as List<dynamic>? ?? []) kind as String},
       dark = data['dark'] as bool? ?? false,
       litBy = data['litBy'] as String? ?? '',
       doors = {
@@ -118,6 +119,15 @@ class StageRoom {
   /// What drifts over the room: `rain`, `fog`, `spray`, `ash`, or nothing
   /// when empty or `clear`.
   final String weather;
+
+  /// Small lives of the room drawn over it, from [ambiences].
+  final Set<String> ambience;
+
+  /// Every kind of [ambience]: dust in the lamplight, moths around the first
+  /// lamp, falling leaves, fireflies, drips from the ceiling, electric sparks
+  /// at the lamps, confetti, rose petals, twinkling stars, birds crossing the
+  /// sky and lightning.
+  static const List<String> ambiences = ['motes', 'moths', 'leaves', 'fireflies', 'drips', 'sparks', 'confetti', 'petals', 'stars', 'birds', 'lightning'];
 
   /// Whether only lamps and the player's lantern show what the room holds.
   final bool dark;

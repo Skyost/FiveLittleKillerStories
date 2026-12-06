@@ -20,7 +20,7 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 
 Every set, prop and icon is drawn by the scripts in `tool/`, which run from a public checkout. No third-party tiles are used. The 2023 scenario and other working files are kept out of the public repository, in `__private_resources/`. The Flutter bundle contains the game assets declared in `pubspec.yaml`.
 
-Lamps, rain, mist and hiding places are rendered above the backdrop. The prowler’s sound is doubled with a visual cue. The three call signs of the message office also have an indicator light and a transcription.
+Lamps, rain, mist, hiding places and each room’s `ambience` (dust, moths, leaves, fireflies, drips, sparks, confetti, petals, stars, birds or lightning) are rendered above the backdrop. The prowler’s sound is doubled with a visual cue. The three call signs of the message office also have an indicator light and a transcription.
 
 Dimensions, the scripts to rerun and the mapping between a place and its objects are detailed in the [development guide](development.md).
 

@@ -423,20 +423,7 @@
       "gate": "threshold",
       "actions": [
         {
-          "id": "model",
-          "puzzle": {
-            "kind": "lights",
-            "start": [
-              0,
-              0,
-              0
-            ],
-            "answer": [
-              1,
-              0,
-              1
-            ]
-          }
+          "id": "model"
         },
         {
           "id": "cast"

@@ -2,110 +2,110 @@
   "title": "The Sixth Voice",
   "who": "Toi",
   "time": "Avant l’aube",
-  "opening": "Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’écriture est encore humide.\n\n« Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Au-delà des pins, les phares du premier car glissent entre les troncs.",
+  "opening": "Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’encre est encore humide.\n\n« Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Autour du feu, les histoires de la nuit ont laissé leurs décors entre les pins. Au loin, les phares du premier car glissent entre les troncs.",
   "ending": "Tu t’assieds juste derrière le chauffeur. « Oui, laissez-la allumée, s’il vous plaît. » Il bascule le petit interrupteur au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
     "ashes": {
       "name": "Cercle des cendres",
-      "description": "L’odeur de laine mouillée vient du chapeau de Freddy. Les poches de ton manteau ont été retournées."
+      "description": "Le feu est mort. Le chapeau de Freddy sent la laine mouillée. Les poches de ton manteau ont été retournées."
     },
     "costumes": {
       "name": "Tente des costumes",
-      "description": "Les accessoires de Billy sont là. Au plafond, trois petites lampes de poursuite éclairent le même fil."
+      "description": "Une tente de théâtre a poussé entre les pins, pleine des accessoires de Billy. Au plafond, trois petites lampes de poursuite."
     },
     "trail": {
       "name": "Sentier des gardes",
-      "description": "Derrière toi la tente se dégonfle. Même si tu fermes les yeux, tu sais maintenant lire les arbres."
+      "description": "Derrière toi, la tente se dégonfle. Les arbres portent les balises de la mère de Jason."
     },
     "mirrors": {
       "name": "Roulotte des miroirs",
-      "description": "Sur les marches, la pièce de Michael tourne encore. Trois masques protègent la petite porte du fond."
+      "description": "La roulotte du cirque de Michael s’est arrêtée au bout de l’allée. Sur les marches, sa pièce tourne encore. Trois masques gardent la petite porte du fond."
     },
     "rescue": {
       "name": "Poste des secours",
-      "description": "L’antenne porte le numéro six. Adrian parle par chaque haut-parleur de la cabine. Derrière sa voix, tu entends le jour naître."
+      "description": "Un poste de secours, comme on en trouve au bord des routes. L’antenne porte le numéro six. Adrian parle dans chaque haut-parleur. Derrière sa voix, tu entends le jour se lever."
     },
     "road": {
       "name": "Route du matin",
-      "description": "Le premier car descend vers la vallée."
+      "description": "La route du matin. Le premier car descend vers la vallée."
     }
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "lamp": {
       "name": "La torche de Freddy",
-      "text": "La torche est vide, mais son interrupteur a gardé le fil rouge noué par Rose."
+      "text": "La torche de Freddy, tombée dans l’herbe. Elle n’a plus de pile."
     },
     "cell": {
       "name": "Le poste de poche",
-      "text": "Tu récupères la pile de secours sous le couvercle du récepteur."
+      "text": "Sous le couvercle du récepteur, une pile de secours."
     },
     "page": {
       "name": "Lire la dernière page",
-      "text": "Au dos du papier éclairé en transparence, Freddy a laissé les marques du théâtre. « Le centre seul révèle le chemin. » Une ligne de craie mène à la tente.",
-      "hint": "Comme chez Rose, assemble la torche et la pile."
+      "text": "Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.",
+      "hint": "La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire."
     },
     "embers": {
       "name": "Écouter les braises",
-      "text": "Quelque chose répète la phrase d’Adrian entre deux craquements. À chaque répétition, un mot manque."
+      "text": "Entre deux craquements, les braises répètent la phrase d’Adrian. À chaque fois, il manque un mot."
     },
     "play": {
       "name": "Donner la lumière",
-      "text": "Les fils ne projettent plus qu’une seule ombre. Elle pointe vers le sentier de Jason.",
-      "hint": "La page de Freddy demande une seule lampe allumée au centre."
+      "text": "Il ne reste qu’une ombre sur la toile. Elle pointe vers le sentier de Jason.",
+      "hint": "La dernière page du cahier dit quelle lampe laisser allumée."
     },
     "map": {
       "name": "La doublure du manteau",
-      "text": "Jason a cousu un itinéraire au revers. D’abord l’aulne A, ensuite le bouleau B. Le cèdre C est tombé dans la nuit."
+      "text": "Au revers d’un manteau, Jason a brodé un itinéraire : d’abord l’aulne, A, puis le bouleau, B. Le cèdre, C, est tombé dans la nuit."
     },
     "cross": {
       "name": "Suivre les balises",
-      "text": "Tu sors du cercle des arbres. Au bout de l’allée se tient la vieille roulotte du camp.",
-      "hint": "Jason a cousu le trajet dans le manteau de la tente."
+      "text": "Tu sors du cercle des arbres. Au bout de l’allée attend une roulotte.",
+      "hint": "L’itinéraire est brodé dans un manteau de la tente."
     },
     "reflection": {
       "name": "Les masques dans la vitre",
-      "text": "La vitre renvoie, dans l’ordre, la Lune, la Pluie, le Soleil. Michael trace de la buée sur le verre, du côté où tu ne peux pas mettre la main."
+      "text": "Dans la vitre de la roulotte, les masques se reflètent dans l’ordre Lune, Pluie, Soleil. Le reflet inverse tout, comme sous le chapiteau."
     },
     "wheel": {
       "name": "Retourner les trois masques",
-      "text": "La porte livre un passage vers une cabine de garde. La pièce s’abat enfin sur sa face lisse.",
-      "hint": "Recompose l’ordre réel, lu dans le sens inverse du miroir."
+      "text": "La petite porte s’ouvre sur un chemin vers la route. Sur les marches, la pièce de Michael tombe enfin, côté pile.",
+      "hint": "Les masques de la vitre sont à l’envers."
     },
     "label": {
       "name": "Les appels de l’aube",
-      "text": "Sur la fiche, l’opératrice a écrit : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez ce qui passe devant la vitre. »"
+      "text": "Une consigne est punaisée au mur : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez-leur ce qu’ils voient par la fenêtre. »"
     },
     "radio": {
       "name": "Appeler le poste de garde",
-      "text": "« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est derrière toi. »",
-      "hint": "Lis la consigne accrochée au mur. Une seule ligne peut te répondre en direct."
+      "text": "« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est juste derrière toi. »",
+      "hint": "Lis la consigne au mur. Une seule ligne répond en direct."
     },
     "exit": {
       "name": "Décrocher le casque",
-      "text": "Tu décroches le casque. Entre la voix d’Adrian et celle de l’opératrice, tu peux enfin choisir celle que tu suivras.",
-      "hint": "Trouve la ligne de garde avant de décrocher le casque."
+      "text": "Tu enlèves le casque. Entre la voix d’Adrian et celle de l’opératrice, tu choisis celle que tu suis.",
+      "hint": "Trouve d’abord la ligne qui répond en direct."
     },
     "driver": {
       "name": "Parler au chauffeur",
-      "text": "Le chauffeur garde le pied sur le frein. « Monte. Tu veux que je laisse la lumière allumée ? »"
+      "text": "Le chauffeur garde le pied sur le frein et t’ouvre la porte."
     },
     "bus": {
       "name": "Monter dans le car",
-      "text": "La porte se referme. Tu as quitté Bluestock.",
-      "hint": "Le chauffeur attend près de l’arrêt."
+      "text": "La porte se referme derrière toi. Le car quitte Bluestock.",
+      "hint": "Le chauffeur attend à l’arrêt."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
     "driver": {
       "name": "Le chauffeur",
       "aside": "Le lac est derrière nous. Tu peux te mettre près de la fenêtre.",
-      "greeting": "Monte. Le prochain passage est dans une heure. Tu veux que je laisse la lumière allumée ?"
+      "greeting": "Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?"
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "play": {
-      "prompt": "Rétablis le dernier éclairage de la Lune. Chaque touche inverse aussi ses voisines.",
+      "prompt": "Rétablis l’éclairage du salut. Chaque touche inverse sa lampe et les lampes voisines.",
       "labels": [
         "Jardin",
         "Centre",
@@ -113,7 +113,7 @@
       ]
     },
     "cross": {
-      "prompt": "Passe par les deux arbres du manteau et rejoins la sortie.",
+      "prompt": "Passe par les deux arbres du manteau, dans l’ordre, et rejoins la sortie.",
       "labels": [
         "Nord",
         "Est",
@@ -122,14 +122,14 @@
       ]
     },
     "wheel": {
-      "prompt": "Fais pivoter les masques pour ouvrir le passage de Michael.",
+      "prompt": "Remets les masques dans leur ordre réel pour ouvrir la porte.",
       "labels": [
         "Tourner le plateau",
         "Échanger les deux premières"
       ]
     },
     "radio": {
-      "prompt": "Deux lignes rejouent les essais de minuit. Interroge les postes, puis laisse ouverte la ligne qui voit la route ce matin.",
+      "prompt": "Deux lignes rejouent les essais de minuit. Interroge les postes, puis garde la ligne qui voit la route ce matin.",
       "labels": [
         "Appeler la jetée",
         "Appeler la vigie",
@@ -153,7 +153,7 @@
     "litTorch": "Torche allumée"
   },
   "recipes(map,fallback)": {
-    "litTorch": "Le faisceau passe au travers du papier comme la lampe de Freddy."
+    "litTorch": "La pile tient. Le faisceau traverse le papier comme celui de la torche de Freddy."
   },
   "objectives(map,fallback)": {
     "page": "Déchiffrer la page laissée près des cendres.",
@@ -161,7 +161,7 @@
     "cross": "Traverser le bois.",
     "wheel": "Ouvrir la roulotte de Michael.",
     "radio": "Entendre une voix extérieure au camp.",
-    "exit": "Récupérer le casque des secours.",
+    "exit": "Choisir la voix à suivre.",
     "bus": "Rejoindre le car sur la route du matin."
   }
 }

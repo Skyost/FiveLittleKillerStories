@@ -466,16 +466,7 @@
           "needs": [
             "pipes"
           ],
-          "item": "emileNegative",
-          "puzzle": {
-            "kind": "roll",
-            "answer": [
-              2,
-              1,
-              0,
-              1
-            ]
-          }
+          "item": "emileNegative"
         }
       ],
       "world": {

@@ -465,17 +465,7 @@
           "needs": [
             "depth"
           ],
-          "item": "carvedFloat",
-          "puzzle": {
-            "kind": "measure",
-            "start": [
-              7,
-              5
-            ],
-            "answer": [
-              2
-            ]
-          }
+          "item": "carvedFloat"
         },
         {
           "id": "wind"
@@ -526,20 +516,7 @@
           "needs": [
             "wind",
             "seed"
-          ],
-          "puzzle": {
-            "kind": "vanes",
-            "start": [
-              0,
-              1,
-              3
-            ],
-            "answer": [
-              3,
-              0,
-              1
-            ]
-          }
+          ]
         },
         {
           "id": "seedling",

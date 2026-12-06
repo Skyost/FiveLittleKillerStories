@@ -1388,13 +1388,13 @@ class Translations$camp$talks$noir_photo$fr with CampTalkText {
   @override
   String get ask => 'Ta photo de classe, tu l’as encore ?';
 
-  /// fr: '« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est cinq dessus. Toi, tu n’étais pas encore dans notre classe. »'
+  /// fr: '« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est quatre dessus. Toi, tu n’étais pas encore dans notre classe. »'
   @override
-  String get reply => '« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est cinq dessus. Toi, tu n’étais pas encore dans notre classe. »';
+  String get reply => '« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est quatre dessus. Toi, tu n’étais pas encore dans notre classe. »';
 
-  /// fr: 'Freddy dit que sa photo de classe montre cinq enfants. Dans son récit, elle portait six prénoms.'
+  /// fr: 'Freddy dit que sa photo de classe montre quatre enfants. Dans son récit, elle portait cinq prénoms.'
   @override
-  String? get note => 'Freddy dit que sa photo de classe montre cinq enfants. Dans son récit, elle portait six prénoms.';
+  String? get note => 'Freddy dit que sa photo de classe montre quatre enfants. Dans son récit, elle portait cinq prénoms.';
 }
 
 // Path: camp.talks.noir_crockery
@@ -1586,9 +1586,9 @@ class Translations$camp$talks$stage_plaster$fr with CampTalkText {
   @override
   String get ask => 'Tu te souviens du plâtre de Billy ?';
 
-  /// fr: '« On l’a tous signé. » Freddy fronce les sourcils. « Cinq signatures. Je me rappelle avoir pensé qu’il restait la place d’une sixième. »'
+  /// fr: '« On l’a tous signé. » Freddy fronce les sourcils. « Trois signatures, les nôtres. Je me rappelle avoir pensé qu’il restait la place d’une quatrième. »'
   @override
-  String get reply => '« On l’a tous signé. » Freddy fronce les sourcils. « Cinq signatures. Je me rappelle avoir pensé qu’il restait la place d’une sixième. »';
+  String get reply => '« On l’a tous signé. » Freddy fronce les sourcils. « Trois signatures, les nôtres. Je me rappelle avoir pensé qu’il restait la place d’une quatrième. »';
 }
 
 // Path: camp.talks.stage_mask
@@ -1654,17 +1654,17 @@ class Translations$camp$talks$stage_coat$fr with CampTalkText {
 
   // Translations
 
-  /// fr: 'Le manteau n° 6 du vestiaire, c’était le tien ?'
+  /// fr: 'Le manteau n° 5 du vestiaire, c’était le tien ?'
   @override
-  String get ask => 'Le manteau n° 6 du vestiaire, c’était le tien ?';
+  String get ask => 'Le manteau n° 5 du vestiaire, c’était le tien ?';
 
   /// fr: '« Je n’ai jamais eu de manteau à ma taille. » Adrian tire sur ses manches trop courtes. « Tu dois confondre. »'
   @override
   String get reply => '« Je n’ai jamais eu de manteau à ma taille. » Adrian tire sur ses manches trop courtes. « Tu dois confondre. »';
 
-  /// fr: 'Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 6 cachait pourtant une bobine de fil rouge.'
+  /// fr: 'Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 5 cachait pourtant une bobine de fil rouge.'
   @override
-  String? get note => 'Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 6 cachait pourtant une bobine de fil rouge.';
+  String? get note => 'Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 5 cachait pourtant une bobine de fil rouge.';
 }
 
 // Path: camp.talks.forest_mother
@@ -1721,9 +1721,9 @@ class Translations$camp$talks$forest_flood$fr with CampTalkText {
   @override
   String get ask => 'Tu étais au lac, l’année de la crue ?';
 
-  /// fr: '« On était tous là. Cinq gamins sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou six. Je ne sais plus. »'
+  /// fr: '« On était tous là. Nous quatre sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou cinq. Je ne sais plus. »'
   @override
-  String get reply => '« On était tous là. Cinq gamins sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou six. Je ne sais plus. »';
+  String get reply => '« On était tous là. Nous quatre sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou cinq. Je ne sais plus. »';
 }
 
 // Path: camp.talks.forest_fish
@@ -1937,10 +1937,10 @@ class Translations$stories$circus$fr with StoryText {
   @override
   String get time => 'Nuit noire';
 
-  /// fr: 'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe dans l’herbe. Tu la ramasses dans la sciure. Dans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires. Découvre ce que cache ce sourire.'
+  /// fr: 'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe. Quand tu la ramasses, tes doigts sentent de la sciure. Dans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires. Découvre ce que cache ce sourire.'
   @override
   String get opening =>
-      'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe dans l’herbe. Tu la ramasses dans la sciure.\n\nDans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires.\n\nDécouvre ce que cache ce sourire.';
+      'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe. Quand tu la ramasses, tes doigts sentent de la sciure.\n\nDans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires.\n\nDécouvre ce que cache ce sourire.';
 
   /// fr: 'Le dernier masque tombe. Le clown a ton visage, un jour de chagrin. Tu lui rends son vrai nez. Le rire continue, même quand le chapiteau se replie sur vous comme une boîte à musique. La pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.'
   @override
@@ -2013,7 +2013,6 @@ class Translations$stories$circus$fr with StoryText {
     'final': Translations$stories$circus$puzzles$final$fr.internal(_root),
     'photographer': Translations$stories$circus$puzzles$photographer$fr.internal(_root),
     'convoy': Translations$stories$circus$puzzles$convoy$fr.internal(_root),
-    'song': Translations$stories$circus$puzzles$song$fr.internal(_root),
     'wagons': Translations$stories$circus$puzzles$wagons$fr.internal(_root),
     'restore': Translations$stories$circus$puzzles$restore$fr.internal(_root),
   };
@@ -2034,18 +2033,18 @@ class Translations$stories$circus$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'hangingSou': 'Au bout du fil bleu, le sou devient le contrepoids d’un tout petit balancier.',
-    'viewer': 'Le verre tient dans le rebord du carton. Par l’œilleton, tu vois ton pouce en grand quand tu le passes devant la fente.',
+    'hangingSou': 'Tu passes le fil bleu dans le trou du sou. Il pend comme le poids d’un petit pendule.',
+    'viewer': 'La lentille s’emboîte dans le manchon de carton. Par l’œilleton, ton pouce paraît énorme devant la fente.',
     'loadedViewer': 'La bande glisse dans la fente. Contre la lumière, tu distingues les mains d’Émile sur trois vues de suite.',
-    'emilePortrait': 'L’épreuve glisse dans le cadre comme si elle avait été tirée à sa mesure. Émile, sourcils froncés, regarde enfin l’objectif. C’est la bonne.',
+    'emilePortrait': 'L’épreuve glisse dans le cadre comme si elle avait été tirée à sa mesure.',
   };
   @override
   Map<String, String> get objectives => {
     'till': 'Trouver le tarif des artistes.',
     'rehearse': 'Placer les artistes pour la répétition.',
     'box': 'Faire jouer le carton perforé.',
-    'name': 'Retrouver le nom du grand clown.',
-    'photographer': 'Identifier la retouche des affiches.',
+    'name': 'Trouver le vrai nom du grand clown.',
+    'photographer': 'Comprendre qui repeignait les sourires.',
     'convoy': 'Comprendre ce que contenait la caisse de l’orgue.',
     'wagons': 'Reconstituer le trajet du convoi.',
     'restore': 'Tirer la photo qu’Émile voulait garder.',
@@ -2074,10 +2073,10 @@ class Translations$stories$dawn$fr with StoryText {
   @override
   String get time => 'Avant l’aube';
 
-  /// fr: 'Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’écriture est encore humide. « Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Au-delà des pins, les phares du premier car glissent entre les troncs.'
+  /// fr: 'Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’encre est encore humide. « Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Autour du feu, les histoires de la nuit ont laissé leurs décors entre les pins. Au loin, les phares du premier car glissent entre les troncs.'
   @override
   String get opening =>
-      'Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’écriture est encore humide.\n\n« Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Au-delà des pins, les phares du premier car glissent entre les troncs.';
+      'Freddy, Billy, Jason et Michael ne respirent plus. À côté du récepteur, Adrian tient les cinq pages de son cahier. Sur la dernière, tu lis ton nom. L’encre est encore humide.\n\n« Si tu racontes l’histoire jusqu’au bout, je peux rentrer avec vous. » La voix vient du poste, pas du garçon. Autour du feu, les histoires de la nuit ont laissé leurs décors entre les pins. Au loin, les phares du premier car glissent entre les troncs.';
 
   /// fr: 'Tu t’assieds juste derrière le chauffeur. « Oui, laissez-la allumée, s’il vous plaît. » Il bascule le petit interrupteur au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.'
   @override
@@ -2133,7 +2132,7 @@ class Translations$stories$dawn$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'litTorch': 'Le faisceau passe au travers du papier comme la lampe de Freddy.',
+    'litTorch': 'La pile tient. Le faisceau traverse le papier comme celui de la torche de Freddy.',
   };
   @override
   Map<String, String> get objectives => {
@@ -2142,7 +2141,7 @@ class Translations$stories$dawn$fr with StoryText {
     'cross': 'Traverser le bois.',
     'wheel': 'Ouvrir la roulotte de Michael.',
     'radio': 'Entendre une voix extérieure au camp.',
-    'exit': 'Récupérer le casque des secours.',
+    'exit': 'Choisir la voix à suivre.',
     'bus': 'Rejoindre le car sur la route du matin.',
   };
 }
@@ -2167,15 +2166,15 @@ class Translations$stories$forest$fr with StoryText {
   @override
   String get time => 'Première nuit';
 
-  /// fr: 'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle prenait le chemin long. Il n’y a jamais eu de chemin long. » Dans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever la carte des sentiers et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre. Au pied du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de votre enfance. Suis ses balises jusqu’à elle.'
+  /// fr: 'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. » Dans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever les balises et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre. Au départ du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de ton enfance. Suis ses balises jusqu’à elle.'
   @override
   String get opening =>
-      'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle prenait le chemin long. Il n’y a jamais eu de chemin long. »\n\nDans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever la carte des sentiers et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre.\n\nAu pied du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de votre enfance. Suis ses balises jusqu’à elle.';
+      'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »\n\nDans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever les balises et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre.\n\nAu départ du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de ton enfance. Suis ses balises jusqu’à elle.';
 
-  /// fr: 'Au dernier bouleau, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Depuis l’autre rive, un enfant qui porte tes chaussures crie « Maman ! » L’Ombre rabat son capuchon sur vous deux. Jason remet une bûche au feu. Le vent sent la vase. Quelqu’un a tracé sur le sac d’Adrian les trois balises du sentier, dans le bon ordre.'
+  /// fr: 'Au bord de l’eau, près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Sur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! ». L’Ombre rabat son capuchon sur vous deux. Jason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.'
   @override
   String get ending =>
-      'Au dernier bouleau, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Depuis l’autre rive, un enfant qui porte tes chaussures crie « Maman ! » L’Ombre rabat son capuchon sur vous deux.\n\nJason remet une bûche au feu. Le vent sent la vase. Quelqu’un a tracé sur le sac d’Adrian les trois balises du sentier, dans le bon ordre.';
+      'Au bord de l’eau, près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Sur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! ». L’Ombre rabat son capuchon sur vous deux.\n\nJason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.';
 
   /// fr: 'La carte du chemin long'
   @override
@@ -2240,8 +2239,6 @@ class Translations$stories$forest$fr with StoryText {
     'final': Translations$stories$forest$puzzles$final$fr.internal(_root),
     'ferry': Translations$stories$forest$puzzles$ferry$fr.internal(_root),
     'passenger': Translations$stories$forest$puzzles$passenger$fr.internal(_root),
-    'level': Translations$stories$forest$puzzles$level$fr.internal(_root),
-    'plant': Translations$stories$forest$puzzles$plant$fr.internal(_root),
   };
   @override
   Map<String, String> get items => {
@@ -2256,17 +2253,17 @@ class Translations$stories$forest$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'strappedCompass': 'Le ruban maintient le couvercle. Pour la première fois, l’aiguille cesse de trembler.',
+    'strappedCompass': 'Tu noues le ruban autour du boîtier. Le couvercle tient, et l’aiguille cesse de trembler.',
     'strappedClapper': 'Tu passes la lanière dans l’anneau du battant et serres le nœud de ta mère. Le laiton heurte ta paume. Quelque part dans le bois, quelque chose tourne la tête.',
   };
   @override
   Map<String, String> get objectives => {
-    'drawer': 'Orienter la carte au poste de garde.',
+    'drawer': 'Orienter le plan de la cabane.',
     'cross': 'Franchir le gué sur les pas de la garde.',
     'call': 'Dissiper la fausse voix.',
     'ferry': 'Retrouver le témoin de la crue.',
     'passenger': 'Rendre un nom au second enfant de la barque.',
-    'level': 'Reconstituer la hauteur du lac.',
+    'level': 'Relever la hauteur de l’eau.',
     'restore': 'Suivre le dernier relevé de ta mère.',
     'lure': 'Éloigner l’Ombre du sentier comme ta mère l’avait fait.',
     'final': 'Traverser la clairière de l’If.',
@@ -2293,15 +2290,15 @@ class Translations$stories$noir$fr with StoryText {
   @override
   String get time => 'Fin d’après-midi';
 
-  /// fr: 'Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. » Dans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours. À toi de comprendre ce qui s’est passé. « Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois le billet qui colle au caniveau.'
+  /// fr: 'Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. » Dans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours. « Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois un billet collé au caniveau.'
   @override
   String get opening =>
-      'Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. »\n\nDans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours. À toi de comprendre ce qui s’est passé.\n\n« Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois le billet qui colle au caniveau.';
+      'Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. »\n\nDans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours.\n\n« Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois un billet collé au caniveau.';
 
-  /// fr: 'Blanc remet son insigne. « Maintenant, regarde bien qui prend la photo. » Dans le viseur, tu te vois, étendu sous le parapluie. L’éclair du flash efface la rue. Au camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner entre ses doigts une bobine de fil rouge. « Tu as oublié le bruit que ça faisait », dit-il. Freddy cesse de sourire.'
+  /// fr: 'Blanc remet son insigne. « Maintenant, regarde bien qui prend la photo. » Dans le viseur, tu te vois étendu sous le parapluie. L’éclair du flash efface la rue. Au camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner entre ses doigts une bobine de fil rouge. « Tu as oublié le bruit que ça faisait », dit-il. Freddy cesse de sourire.'
   @override
   String get ending =>
-      'Blanc remet son insigne. « Maintenant, regarde bien qui prend la photo. » Dans le viseur, tu te vois, étendu sous le parapluie. L’éclair du flash efface la rue.\n\nAu camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner entre ses doigts une bobine de fil rouge. « Tu as oublié le bruit que ça faisait », dit-il. Freddy cesse de sourire.';
+      'Blanc remet son insigne. « Maintenant, regarde bien qui prend la photo. » Dans le viseur, tu te vois étendu sous le parapluie. L’éclair du flash efface la rue.\n\nAu camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner entre ses doigts une bobine de fil rouge. « Tu as oublié le bruit que ça faisait », dit-il. Freddy cesse de sourire.';
 
   /// fr: 'La photo de Rose'
   @override
@@ -2393,19 +2390,19 @@ class Translations$stories$noir$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'litTorch': 'La lumière tient. Le faisceau découpe un rond net sur le mur.',
-    'wholeClassPhoto': 'Le petit visage retrouve sa place, tout à droite. Six enfants, maintenant. Le sixième a la raie sur le côté et regarde ailleurs, comme le garçon du tram.',
+    'litTorch': 'La pile tient. Le faisceau découpe un rond net sur le mur.',
+    'wholeClassPhoto': 'Le petit visage reprend sa place, tout à droite. Cinq enfants, maintenant. Le cinquième a la raie sur le côté et regarde ailleurs, comme le garçon du tram.',
   };
   @override
   Map<String, String> get objectives => {
     'phone': 'Identifier le bon arrêt de tram pour le lieutenant.',
     'door': 'Ouvrir la chambre de Rose.',
-    'foot': 'Lire la piste que le jour efface.',
+    'foot': 'Suivre la trace que le jour efface.',
     'breaker': 'Rétablir le courant sur le palier.',
-    'badge': 'Identifier le propriétaire de l’uniforme.',
+    'badge': 'Découvrir à qui appartient l’uniforme.',
     'threshold': 'Rejoindre le dépôt, la veille du drame.',
     'bath': 'Développer la plaque de Rose.',
-    'dispatch': 'Rétablir le dernier arrêt.',
+    'dispatch': 'Faire rentrer le dernier tram au dépôt.',
     'camera': 'Cadrer le garçon dans la chambre photographique.',
     'restore': 'Ramener le garçon dans la photographie.',
     'alibi': 'Mettre en défaut la version de Blanc.',
@@ -2433,10 +2430,10 @@ class Translations$stories$radio$fr with StoryText {
   @override
   String get time => 'Dernières braises';
 
-  /// fr: 'Adrian ne regarde personne quand il commence. « Parmi vous, qui sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises. Cette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. On ferme l’antenne à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration. Trouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.'
+  /// fr: 'Adrian ne regarde personne quand il commence. « Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises. Cette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. L’antenne ferme à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration. Trouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.'
   @override
   String get opening =>
-      'Adrian ne regarde personne quand il commence. « Parmi vous, qui sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. On ferme l’antenne à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.';
+      'Adrian ne regarde personne quand il commence. « Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. L’antenne ferme à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.';
 
   /// fr: 'L’enfant répond depuis le casque posé sur la table. « Merci de m’avoir prêté ta place. » Ta voix continue d’annoncer la météo à l’heure exacte où le lac monte au-dessus des vitres. Adrian se tait. Le feu s’éteint. Quand une branche éclate et que la lumière revient, quatre corps sont allongés sur la mousse. Adrian reste debout, le doigt sur le bouton d’émission. « C’est moi qui les ai fait taire. Je voulais qu’au moins une fois on m’écoute jusqu’au bout. » Il relâche le bouton. De la radio, sa voix continue et demande qui racontera la sixième histoire.'
   @override
@@ -2499,7 +2496,6 @@ class Translations$stories$radio$fr with StoryText {
   @override
   Map<String, PuzzleText> get puzzles => {
     'switch': Translations$stories$radio$puzzles$switch$fr.internal(_root),
-    'cabinet': Translations$stories$radio$puzzles$cabinet$fr.internal(_root),
     'tune': Translations$stories$radio$puzzles$tune$fr.internal(_root),
     'final': Translations$stories$radio$puzzles$final$fr.internal(_root),
     'engineer': Translations$stories$radio$puzzles$engineer$fr.internal(_root),
@@ -2523,16 +2519,16 @@ class Translations$stories$radio$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'lakeReel': 'Le trait de crayon passe entre les joues de la bobine. La voix peut être écoutée sur un magnétophone.',
+    'lakeReel': 'Tu enroules l’amorce sur la bobine. La bande peut passer sur un lecteur.',
     'patchCord': 'L’adaptateur s’emboîte sur une des fiches. Tu as maintenant une petite prise à un bout du cordon, une grosse à l’autre.',
     'watchHeadset': 'Tu dénudes le cordon et serres la fiche dessus. Dans les coussinets, un souffle arrive déjà, comme une respiration retenue.',
   };
   @override
   Map<String, String> get objectives => {
     'switch': 'Effectuer le tour d’appel de fermeture.',
-    'deck': 'Reconstituer la bande du lac.',
+    'deck': 'Écouter la bande du lac.',
     'tune': 'Accorder les trois molettes de veille.',
-    'engineer': 'Comprendre d’où vient la sixième voix.',
+    'engineer': 'Comprendre d’où vient la cinquième voix.',
     'curfew': 'Comprendre pourquoi Adrian n’a jamais parlé à l’antenne.',
     'patch': 'Rétablir la liaison avec le lac.',
     'pulsecode': 'Mesurer les silences de la bande.',
@@ -2564,7 +2560,7 @@ class Translations$stories$stage$fr with StoryText {
   /// fr: 'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes. Dans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang. Découvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.'
   @override
   String get opening =>
-      'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\nDans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang.\n\nDécouvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.';
+      'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\nDans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang.\n\nDécouvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.';
 
   /// fr: 'Le masque te fait une révérence. De l’autre côté du rideau, une salle comble se lève. Tu veux descendre saluer. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette. Billy reste debout au bord du feu. « Vous étiez où, vous, quand j’ai cassé ma jambe ? » Freddy se souvient du plâtre. Adrian se souvient du nombre de marches. Billy ne le lui avait jamais dit.'
   @override
@@ -2636,7 +2632,6 @@ class Translations$stories$stage$fr with StoryText {
     'score': Translations$stories$stage$puzzles$score$fr.internal(_root),
     'practice': Translations$stories$stage$puzzles$practice$fr.internal(_root),
     'final': Translations$stories$stage$puzzles$final$fr.internal(_root),
-    'model': Translations$stories$stage$puzzles$model$fr.internal(_root),
     'seam': Translations$stories$stage$puzzles$seam$fr.internal(_root),
     'testimony': Translations$stories$stage$puzzles$testimony$fr.internal(_root),
     'coat': Translations$stories$stage$puzzles$coat$fr.internal(_root),
@@ -2660,14 +2655,14 @@ class Translations$stories$stage$fr with StoryText {
   };
   @override
   Map<String, String> get recipes => {
-    'wholeTicket': 'Les fibres déchirées coïncident. Le nom de la régisseuse traverse la jointure.',
-    'magnetOnLace': 'Tu noues le lacet dans l’anneau de l’aimant. Il descend au bout du cordon sans se mettre de travers.',
-    'liseBouquet': 'Tu glisses la carte sous le ruban. « Pour Lise, qui n’a jamais eu son salut. » Cinq signatures de la troupe, et une sixième, effacée à la gomme.',
+    'wholeTicket': 'Les deux moitiés se rejoignent. Sur la jointure, le tampon « doublure » est complet.',
+    'magnetOnLace': 'Tu noues le lacet à l’anneau de l’aimant. Il pend bien droit au bout du cordon.',
+    'liseBouquet': 'Tu glisses la carte sous le ruban. « Pour Lise, qui n’a jamais eu son salut. » Quatre signatures de la troupe, et une cinquième, effacée à la gomme.',
   };
   @override
   Map<String, String> get objectives => {
     'bell': 'Annoncer les trois entrées du spectacle.',
-    'lift': 'Atteindre les cintres avec le billet de la doublure.',
+    'lift': 'Monter aux cintres.',
     'practice': 'Faire le noir sur scène.',
     'piano': 'Faire taire les applaudissements.',
     'model': 'Trouver la porte cachée dans la maquette.',
@@ -2692,9 +2687,9 @@ class Translations$stories$circus$rooms$boxOffice$fr with RoomText {
   @override
   String get name => 'Guichet des roulottes';
 
-  /// fr: 'Des ampoules bleues bordent la caisse. Dans le guichet, une marionnette remue les lèvres en même temps que toi.'
+  /// fr: 'Des ampoules bleues encadrent le guichet. Derrière la vitre, une marionnette remue les lèvres en même temps que toi.'
   @override
-  String get description => 'Des ampoules bleues bordent la caisse. Dans le guichet, une marionnette remue les lèvres en même temps que toi.';
+  String get description => 'Des ampoules bleues encadrent le guichet. Derrière la vitre, une marionnette remue les lèvres en même temps que toi.';
 }
 
 // Path: stories.circus.rooms.caravan
@@ -2709,9 +2704,9 @@ class Translations$stories$circus$rooms$caravan$fr with RoomText {
   @override
   String get name => 'Roulotte du clown';
 
-  /// fr: 'Des sourires peints sèchent sur la glace. Dans sa loge, le clown se maquillait toujours de dos.'
+  /// fr: 'Des sourires peints sèchent sur le miroir. Le clown se maquillait toujours dos à la porte.'
   @override
-  String get description => 'Des sourires peints sèchent sur la glace. Dans sa loge, le clown se maquillait toujours de dos.';
+  String get description => 'Des sourires peints sèchent sur le miroir. Le clown se maquillait toujours dos à la porte.';
 }
 
 // Path: stories.circus.rooms.ring
@@ -2726,9 +2721,9 @@ class Translations$stories$circus$rooms$ring$fr with RoomText {
   @override
   String get name => 'Piste aux trois tabourets';
 
-  /// fr: 'La sciure tourne lentement avec la piste. Un pendule dessine des ronds au-dessus de trois tabourets.'
+  /// fr: 'La sciure tourne lentement avec la piste. Au-dessus de trois tabourets, un pendule immobile.'
   @override
-  String get description => 'La sciure tourne lentement avec la piste. Un pendule dessine des ronds au-dessus de trois tabourets.';
+  String get description => 'La sciure tourne lentement avec la piste. Au-dessus de trois tabourets, un pendule immobile.';
 }
 
 // Path: stories.circus.rooms.workshop
@@ -2743,9 +2738,9 @@ class Translations$stories$circus$rooms$workshop$fr with RoomText {
   @override
   String get name => 'Atelier des automates';
 
-  /// fr: 'Une boîte à musique tourne sur un établi. Son cylindre s’arrête chaque fois que tu expires.'
+  /// fr: 'Une boîte à musique est posée sur l’établi, à côté de son carton perforé.'
   @override
-  String get description => 'Une boîte à musique tourne sur un établi. Son cylindre s’arrête chaque fois que tu expires.';
+  String get description => 'Une boîte à musique est posée sur l’établi, à côté de son carton perforé.';
 }
 
 // Path: stories.circus.rooms.mirrors
@@ -2760,9 +2755,9 @@ class Translations$stories$circus$rooms$mirrors$fr with RoomText {
   @override
   String get name => 'Galerie des glaces';
 
-  /// fr: 'Des cadres vides réfléchissent les pas. Le seul miroir véritable renvoie les mouvements en sens inverse.'
+  /// fr: 'Des dizaines de miroirs déformants. Un seul est un vrai miroir, et il renvoie tout à l’envers.'
   @override
-  String get description => 'Des cadres vides réfléchissent les pas. Le seul miroir véritable renvoie les mouvements en sens inverse.';
+  String get description => 'Des dizaines de miroirs déformants. Un seul est un vrai miroir, et il renvoie tout à l’envers.';
 }
 
 // Path: stories.circus.rooms.lastLaugh
@@ -2777,9 +2772,9 @@ class Translations$stories$circus$rooms$lastLaugh$fr with RoomText {
   @override
   String get name => 'Cercle du dernier rire';
 
-  /// fr: 'Le clown salue successivement trois chaises vides. Elles lui répondent en grinçant.'
+  /// fr: 'Au centre d’une petite piste, le clown salue tour à tour trois chaises vides. Elles lui répondent en grinçant.'
   @override
-  String get description => 'Le clown salue successivement trois chaises vides. Elles lui répondent en grinçant.';
+  String get description => 'Au centre d’une petite piste, le clown salue tour à tour trois chaises vides. Elles lui répondent en grinçant.';
 }
 
 // Path: stories.circus.rooms.photoTent
@@ -2790,13 +2785,13 @@ class Translations$stories$circus$rooms$photoTent$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Tente du photographe'
+  /// fr: 'Tente du photographe · l’été du cirque'
   @override
-  String get name => 'Tente du photographe';
+  String get name => 'Tente du photographe · l’été du cirque';
 
-  /// fr: 'Le photographe porte en permanence une boîte vide autour du cou. Sur son tabouret, une veste de clown attend son propriétaire.'
+  /// fr: 'C’est l’été où le cirque s’est arrêté au lac. Le photographe porte autour du cou une boîte vide. Sur son tabouret, une veste de clown attend son propriétaire.'
   @override
-  String get description => 'Le photographe porte en permanence une boîte vide autour du cou. Sur son tabouret, une veste de clown attend son propriétaire.';
+  String get description => 'C’est l’été où le cirque s’est arrêté au lac. Le photographe porte autour du cou une boîte vide. Sur son tabouret, une veste de clown attend son propriétaire.';
 }
 
 // Path: stories.circus.rooms.organ
@@ -2807,13 +2802,13 @@ class Translations$stories$circus$rooms$organ$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Orgue de parade'
+  /// fr: 'Orgue de parade · l’été du cirque'
   @override
-  String get name => 'Orgue de parade';
+  String get name => 'Orgue de parade · l’été du cirque';
 
-  /// fr: 'Les tuyaux de cuivre renvoient le reflet des guirlandes éteintes. Dans le soufflet, un chat a laissé des traces de pattes.'
+  /// fr: 'Les tuyaux de cuivre reflètent les guirlandes éteintes. Sur le soufflet, un chat a laissé des traces de pattes.'
   @override
-  String get description => 'Les tuyaux de cuivre renvoient le reflet des guirlandes éteintes. Dans le soufflet, un chat a laissé des traces de pattes.';
+  String get description => 'Les tuyaux de cuivre reflètent les guirlandes éteintes. Sur le soufflet, un chat a laissé des traces de pattes.';
 }
 
 // Path: stories.circus.rooms.tailor
@@ -2824,13 +2819,13 @@ class Translations$stories$circus$rooms$tailor$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Échoppe du tailleur'
+  /// fr: 'Échoppe du tailleur · l’été du cirque'
   @override
-  String get name => 'Échoppe du tailleur';
+  String get name => 'Échoppe du tailleur · l’été du cirque';
 
-  /// fr: 'Trois coupons pendent à la fenêtre. Un carré de doublure bleue sert de nappe à deux minuscules assiettes ébréchées.'
+  /// fr: 'Trois coupons de tissu pendent à la fenêtre. Au fond, la maquette du petit train du cirque.'
   @override
-  String get description => 'Trois coupons pendent à la fenêtre. Un carré de doublure bleue sert de nappe à deux minuscules assiettes ébréchées.';
+  String get description => 'Trois coupons de tissu pendent à la fenêtre. Au fond, la maquette du petit train du cirque.';
 }
 
 // Path: stories.circus.rooms.railway
@@ -2841,13 +2836,13 @@ class Translations$stories$circus$rooms$railway$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Petit train du terminus'
+  /// fr: 'Petit train du terminus · l’été du cirque'
   @override
-  String get name => 'Petit train du terminus';
+  String get name => 'Petit train du terminus · l’été du cirque';
 
-  /// fr: 'Chaque wagon transporte le décor d’un numéro. Le dernier est resté ouvert, comme si son occupant devait revenir à la hâte.'
+  /// fr: 'Chaque wagon transporte le décor d’un numéro. Le dernier est resté ouvert, comme si quelqu’un devait y revenir en vitesse.'
   @override
-  String get description => 'Chaque wagon transporte le décor d’un numéro. Le dernier est resté ouvert, comme si son occupant devait revenir à la hâte.';
+  String get description => 'Chaque wagon transporte le décor d’un numéro. Le dernier est resté ouvert, comme si quelqu’un devait y revenir en vitesse.';
 }
 
 // Path: stories.circus.discoveries.poster
@@ -2862,9 +2857,9 @@ class Translations$stories$circus$discoveries$poster$fr with DiscoveryText {
   @override
   String get name => 'Le programme délavé';
 
-  /// fr: 'Le prix des places est indiqué par des figures. Une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte exactement deux lunes et une étoile.'
+  /// fr: 'Sur le programme, les places se paient en figures : une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte deux lunes et une étoile.'
   @override
-  String get text => 'Le prix des places est indiqué par des figures. Une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte exactement deux lunes et une étoile.';
+  String get text => 'Sur le programme, les places se paient en figures : une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte deux lunes et une étoile.';
 }
 
 // Path: stories.circus.discoveries.coin
@@ -2879,9 +2874,9 @@ class Translations$stories$circus$discoveries$coin$fr with DiscoveryText {
   @override
   String get name => 'La monnaie trouée';
 
-  /// fr: 'Un vieux sou percé était caché sous la caisse. Les enfants y passaient un fil pour le faire danser.'
+  /// fr: 'Sous la caisse, un vieux sou percé. Les enfants y passaient un fil pour le faire danser.'
   @override
-  String get text => 'Un vieux sou percé était caché sous la caisse. Les enfants y passaient un fil pour le faire danser.';
+  String get text => 'Sous la caisse, un vieux sou percé. Les enfants y passaient un fil pour le faire danser.';
 }
 
 // Path: stories.circus.discoveries.till
@@ -2896,13 +2891,13 @@ class Translations$stories$circus$discoveries$till$fr with DiscoveryText {
   @override
   String get name => 'La caisse des artistes';
 
-  /// fr: 'Un ressort libère la porte de la piste. La marionnette murmure « Reste après la dernière ».'
+  /// fr: 'La caisse sonne et libère la porte de la piste. La marionnette murmure : « Reste après la dernière. »'
   @override
-  String get text => 'Un ressort libère la porte de la piste. La marionnette murmure « Reste après la dernière ».';
+  String get text => 'La caisse sonne et libère la porte de la piste. La marionnette murmure : « Reste après la dernière. »';
 
-  /// fr: 'Additionne les places dessinées sur le programme.'
+  /// fr: 'La caisse attend le prix de l’entrée des artistes, écrit sur le programme.'
   @override
-  String? get hint => 'Additionne les places dessinées sur le programme.';
+  String? get hint => 'La caisse attend le prix de l’entrée des artistes, écrit sur le programme.';
 }
 
 // Path: stories.circus.discoveries.puppet
@@ -2917,9 +2912,9 @@ class Translations$stories$circus$discoveries$puppet$fr with DiscoveryText {
   @override
   String get name => 'La marionnette du guichet';
 
-  /// fr: 'Quand tu te tais, la marionnette continue de remuer les lèvres. Tu tends l’oreille. C’est la voix d’un garçon qui répète « À moi, à moi » sans que personne lui donne la parole.'
+  /// fr: 'Quand tu te tais, la marionnette continue de remuer les lèvres. C’est la voix d’un garçon qui répète « À moi, à moi », sans que personne lui donne la parole.'
   @override
-  String get text => 'Quand tu te tais, la marionnette continue de remuer les lèvres. Tu tends l’oreille. C’est la voix d’un garçon qui répète « À moi, à moi » sans que personne lui donne la parole.';
+  String get text => 'Quand tu te tais, la marionnette continue de remuer les lèvres. C’est la voix d’un garçon qui répète « À moi, à moi », sans que personne lui donne la parole.';
 }
 
 // Path: stories.circus.discoveries.thread
@@ -2934,9 +2929,9 @@ class Translations$stories$circus$discoveries$thread$fr with DiscoveryText {
   @override
   String get name => 'Le fil de marionnette';
 
-  /// fr: 'Une longueur de fil bleu s’est dévidée sur le tapis. Elle est lestée à un seul bout.'
+  /// fr: 'Un fil bleu de marionnettiste s’est déroulé sur le tapis.'
   @override
-  String get text => 'Une longueur de fil bleu s’est dévidée sur le tapis. Elle est lestée à un seul bout.';
+  String get text => 'Un fil bleu de marionnettiste s’est déroulé sur le tapis.';
 }
 
 // Path: stories.circus.discoveries.diary
@@ -2951,10 +2946,10 @@ class Translations$stories$circus$discoveries$diary$fr with DiscoveryText {
   @override
   String get name => 'Le dos du miroir';
 
-  /// fr: '« Qu’on me laisse une photo où je fais la tête. Une seule. » Sur chaque cliché, le sourire de l’artiste a été ajouté au pinceau. Derrière les clichés, tu décroches un manchon de carton noir. Une fente le traverse juste au-dessus du fond.'
+  /// fr: 'Derrière le miroir, un mot du clown : « Qu’on me laisse une photo où je fais la tête. Une seule. » Sur toutes les photos de la roulotte, quelqu’un a repeint son sourire au pinceau. Tu décroches aussi un manchon de carton noir, percé d’une fente.'
   @override
   String get text =>
-      '« Qu’on me laisse une photo où je fais la tête. Une seule. » Sur chaque cliché, le sourire de l’artiste a été ajouté au pinceau. Derrière les clichés, tu décroches un manchon de carton noir. Une fente le traverse juste au-dessus du fond.';
+      'Derrière le miroir, un mot du clown : « Qu’on me laisse une photo où je fais la tête. Une seule. » Sur toutes les photos de la roulotte, quelqu’un a repeint son sourire au pinceau. Tu décroches aussi un manchon de carton noir, percé d’une fente.';
 }
 
 // Path: stories.circus.discoveries.photo
@@ -2969,13 +2964,13 @@ class Translations$stories$circus$discoveries$photo$fr with DiscoveryText {
   @override
   String get name => 'La boîte au sol';
 
-  /// fr: 'Le sou pendu à ton fil tombe dans la fente. Le double fond libère un portrait intact. Le clown y lit le journal en fronçant les sourcils.'
+  /// fr: 'Le sou glisse dans la fente et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »'
   @override
-  String get text => 'Le sou pendu à ton fil tombe dans la fente. Le double fond libère un portrait intact. Le clown y lit le journal en fronçant les sourcils.';
+  String get text => 'Le sou glisse dans la fente et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »';
 
-  /// fr: 'La fente est juste assez large pour ton sou.'
+  /// fr: 'La fente est juste assez large pour un sou, s’il pend au bout d’un fil.'
   @override
-  String? get hint => 'La fente est juste assez large pour ton sou.';
+  String? get hint => 'La fente est juste assez large pour un sou, s’il pend au bout d’un fil.';
 }
 
 // Path: stories.circus.discoveries.palette
@@ -2990,9 +2985,9 @@ class Translations$stories$circus$discoveries$palette$fr with DiscoveryText {
   @override
   String get name => 'Les boîtes de fard';
 
-  /// fr: 'Les couvercles nomment les trois maquillages. Lune porte une larme, Soleil une couronne et Pluie une spirale.'
+  /// fr: 'Trois boîtes de fard, une par maquillage : Lune porte une larme, Soleil une couronne, Pluie une spirale.'
   @override
-  String get text => 'Les couvercles nomment les trois maquillages. Lune porte une larme, Soleil une couronne et Pluie une spirale.';
+  String get text => 'Trois boîtes de fard, une par maquillage : Lune porte une larme, Soleil une couronne, Pluie une spirale.';
 }
 
 // Path: stories.circus.discoveries.frame
@@ -3007,9 +3002,9 @@ class Translations$stories$circus$discoveries$frame$fr with DiscoveryText {
   @override
   String get name => 'Le cadre doré';
 
-  /// fr: 'Un petit cadre doré, vide, accroché près de la glace. Au dos, Émile a écrit : « Pour la bonne. » Tu le décroches.'
+  /// fr: 'Près du miroir, un petit cadre doré, vide. Au dos, le clown a écrit : « Pour la bonne. »'
   @override
-  String get text => 'Un petit cadre doré, vide, accroché près de la glace. Au dos, Émile a écrit : « Pour la bonne. » Tu le décroches.';
+  String get text => 'Près du miroir, un petit cadre doré, vide. Au dos, le clown a écrit : « Pour la bonne. »';
 }
 
 // Path: stories.circus.discoveries.pendulum
@@ -3024,13 +3019,13 @@ class Translations$stories$circus$discoveries$pendulum$fr with DiscoveryText {
   @override
   String get name => 'Le petit balancier';
 
-  /// fr: 'Le sou suspendu redresse le balancier du carrousel. Les tabourets se mettent à tourner.'
+  /// fr: 'Le sou suspendu remet le pendule en mouvement. Les tabourets se mettent à tourner.'
   @override
-  String get text => 'Le sou suspendu redresse le balancier du carrousel. Les tabourets se mettent à tourner.';
+  String get text => 'Le sou suspendu remet le pendule en mouvement. Les tabourets se mettent à tourner.';
 
-  /// fr: 'Le vieux sou a un trou du diamètre du fil de la roulotte.'
+  /// fr: 'Le pendule a perdu son poids. Un sou au bout d’un fil le remplacerait.'
   @override
-  String? get hint => 'Le vieux sou a un trou du diamètre du fil de la roulotte.';
+  String? get hint => 'Le pendule a perdu son poids. Un sou au bout d’un fil le remplacerait.';
 }
 
 // Path: stories.circus.discoveries.stools
@@ -3045,9 +3040,9 @@ class Translations$stories$circus$discoveries$stools$fr with DiscoveryText {
   @override
   String get name => 'Le refrain des places';
 
-  /// fr: 'Le tambour peint trois places de gauche à droite. « À la couronne la première révérence, à la spirale la deuxième, à la larme la dernière. »'
+  /// fr: 'Sur le tambour, le refrain du numéro : « À la couronne la première révérence, à la spirale la deuxième, à la larme la dernière. »'
   @override
-  String get text => 'Le tambour peint trois places de gauche à droite. « À la couronne la première révérence, à la spirale la deuxième, à la larme la dernière. »';
+  String get text => 'Sur le tambour, le refrain du numéro : « À la couronne la première révérence, à la spirale la deuxième, à la larme la dernière. »';
 }
 
 // Path: stories.circus.discoveries.rehearse
@@ -3062,13 +3057,13 @@ class Translations$stories$circus$discoveries$rehearse$fr with DiscoveryText {
   @override
   String get name => 'Répétition du carrousel';
 
-  /// fr: 'Les trois interprètes sont en place. Une trappe s’ouvre sur l’atelier des automates.'
+  /// fr: 'Les trois artistes sont à leur place. Une trappe s’ouvre sous la piste, vers l’atelier.'
   @override
-  String get text => 'Les trois interprètes sont en place. Une trappe s’ouvre sur l’atelier des automates.';
+  String get text => 'Les trois artistes sont à leur place. Une trappe s’ouvre sous la piste, vers l’atelier.';
 
-  /// fr: 'Rapproche le refrain du tambour et les noms sur les boîtes de fard.'
+  /// fr: 'Le refrain du tambour dit dans quel ordre saluer, les boîtes de fard qui porte quel dessin.'
   @override
-  String? get hint => 'Rapproche le refrain du tambour et les noms sur les boîtes de fard.';
+  String? get hint => 'Le refrain du tambour dit dans quel ordre saluer, les boîtes de fard qui porte quel dessin.';
 }
 
 // Path: stories.circus.discoveries.umbrella
@@ -3083,9 +3078,9 @@ class Translations$stories$circus$discoveries$umbrella$fr with DiscoveryText {
   @override
   String get name => 'Contre la caisse aux accessoires';
 
-  /// fr: 'Un parapluie jaune, à la taille d’un enfant, est replié contre la caisse. Ce n’est pas un accessoire de clown. Le manche est poli à force d’avoir été serré.'
+  /// fr: 'Contre la caisse aux accessoires, un parapluie jaune à la taille d’un enfant. Ce n’est pas un accessoire de clown. Le manche est poli à force d’avoir été serré.'
   @override
-  String get text => 'Un parapluie jaune, à la taille d’un enfant, est replié contre la caisse. Ce n’est pas un accessoire de clown. Le manche est poli à force d’avoir été serré.';
+  String get text => 'Contre la caisse aux accessoires, un parapluie jaune à la taille d’un enfant. Ce n’est pas un accessoire de clown. Le manche est poli à force d’avoir été serré.';
 }
 
 // Path: stories.circus.discoveries.strip
@@ -3100,9 +3095,9 @@ class Translations$stories$circus$discoveries$strip$fr with DiscoveryText {
   @override
   String get name => 'Le ruban perforé';
 
-  /// fr: 'Sous la manivelle, quatre trous sont marqués d’un dessin. Une larme, une larme, une spirale, une couronne. Le carton se lit depuis l’encoche à gauche.'
+  /// fr: 'Le carton perforé de la boîte à musique. Au lieu de notes, quatre dessins : une larme, une larme, une spirale, une couronne.'
   @override
-  String get text => 'Sous la manivelle, quatre trous sont marqués d’un dessin. Une larme, une larme, une spirale, une couronne. Le carton se lit depuis l’encoche à gauche.';
+  String get text => 'Le carton perforé de la boîte à musique. Au lieu de notes, quatre dessins : une larme, une larme, une spirale, une couronne.';
 }
 
 // Path: stories.circus.discoveries.box
@@ -3117,13 +3112,13 @@ class Translations$stories$circus$discoveries$box$fr with DiscoveryText {
   @override
   String get name => 'Remonter la boîte';
 
-  /// fr: 'Le petit orchestre joue sa berceuse. Dans la galerie des glaces, le reflet du grand clown quitte son cadre.'
+  /// fr: 'La boîte joue sa berceuse. Au fond de l’atelier, une porte s’ouvre sur la galerie des glaces.'
   @override
-  String get text => 'Le petit orchestre joue sa berceuse. Dans la galerie des glaces, le reflet du grand clown quitte son cadre.';
+  String get text => 'La boîte joue sa berceuse. Au fond de l’atelier, une porte s’ouvre sur la galerie des glaces.';
 
-  /// fr: 'Les couvercles des boîtes de fard disent quel artiste porte chaque dessin.'
+  /// fr: 'Les boîtes de fard de la roulotte disent quel artiste porte chaque dessin.'
   @override
-  String? get hint => 'Les couvercles des boîtes de fard disent quel artiste porte chaque dessin.';
+  String? get hint => 'Les boîtes de fard de la roulotte disent quel artiste porte chaque dessin.';
 }
 
 // Path: stories.circus.discoveries.nose
@@ -3138,9 +3133,9 @@ class Translations$stories$circus$discoveries$nose$fr with DiscoveryText {
   @override
   String get name => 'Le nez de liège';
 
-  /// fr: 'Un nez rouge porte des traces de dents. À l’intérieur, une étiquette indique le vrai nom du clown. Émile.'
+  /// fr: 'Un nez rouge en liège, marqué de traces de dents. À l’intérieur, une étiquette porte le vrai nom du clown : Émile.'
   @override
-  String get text => 'Un nez rouge porte des traces de dents. À l’intérieur, une étiquette indique le vrai nom du clown. Émile.';
+  String get text => 'Un nez rouge en liège, marqué de traces de dents. À l’intérieur, une étiquette porte le vrai nom du clown : Émile.';
 }
 
 // Path: stories.circus.discoveries.threshold
@@ -3151,18 +3146,18 @@ class Translations$stories$circus$discoveries$threshold$fr with DiscoveryText {
 
   // Translations
 
-  /// fr: 'Le wagon dessiné'
+  /// fr: 'La tente dessinée'
   @override
-  String get name => 'Le wagon dessiné';
+  String get name => 'La tente dessinée';
 
-  /// fr: 'Au bout du carton perforé, le dessin d’une tente a été repassé à l’encre bleue. L’encre sent encore la lessive du camp. Une toile au fond de l’atelier s’écarte sur la cour des forains.'
+  /// fr: 'Au bout du carton perforé, quelqu’un a dessiné une tente à l’encre bleue. Au fond de l’atelier, une toile se soulève sur la même tente. Dehors, c’est l’été où le cirque s’est arrêté au lac.'
   @override
   String get text =>
-      'Au bout du carton perforé, le dessin d’une tente a été repassé à l’encre bleue. L’encre sent encore la lessive du camp. Une toile au fond de l’atelier s’écarte sur la cour des forains.';
+      'Au bout du carton perforé, quelqu’un a dessiné une tente à l’encre bleue. Au fond de l’atelier, une toile se soulève sur la même tente. Dehors, c’est l’été où le cirque s’est arrêté au lac.';
 
-  /// fr: 'Lis les marques du ruban perforé.'
+  /// fr: 'Regarde le carton perforé jusqu’au bout.'
   @override
-  String? get hint => 'Lis les marques du ruban perforé.';
+  String? get hint => 'Regarde le carton perforé jusqu’au bout.';
 }
 
 // Path: stories.circus.discoveries.glass
@@ -3177,9 +3172,9 @@ class Translations$stories$circus$discoveries$glass$fr with DiscoveryText {
   @override
   String get name => 'Les trois reflets';
 
-  /// fr: 'Dans le dernier miroir, de gauche à droite, tu lis Soleil, Lune, Pluie. De l’autre côté du verre, ils seront dans l’ordre inverse.'
+  /// fr: 'Dans le vrai miroir, de gauche à droite : Soleil, Lune, Pluie. Ce sont les reflets, donc dans l’ordre inverse.'
   @override
-  String get text => 'Dans le dernier miroir, de gauche à droite, tu lis Soleil, Lune, Pluie. De l’autre côté du verre, ils seront dans l’ordre inverse.';
+  String get text => 'Dans le vrai miroir, de gauche à droite : Soleil, Lune, Pluie. Ce sont les reflets, donc dans l’ordre inverse.';
 }
 
 // Path: stories.circus.discoveries.name
@@ -3194,13 +3189,13 @@ class Translations$stories$circus$discoveries$name$fr with DiscoveryText {
   @override
   String get name => 'Appeler Émile';
 
-  /// fr: 'Quand tu prononces le nom inscrit dans le nez, une voix d’homme te répond « Je termine mon numéro ». Le chapiteau s’ouvre.'
+  /// fr: 'Tu prononces le nom écrit dans le nez. Derrière les miroirs, une voix d’homme répond : « Je termine mon numéro. » Un passage s’ouvre vers une petite piste.'
   @override
-  String get text => 'Quand tu prononces le nom inscrit dans le nez, une voix d’homme te répond « Je termine mon numéro ». Le chapiteau s’ouvre.';
+  String get text => 'Tu prononces le nom écrit dans le nez. Derrière les miroirs, une voix d’homme répond : « Je termine mon numéro. » Un passage s’ouvre vers une petite piste.';
 
-  /// fr: 'Émile conservait son premier accessoire dans son atelier.'
+  /// fr: 'Personne ne connaît le vrai nom du clown. Il le gardait sur lui, dans un accessoire.'
   @override
-  String? get hint => 'Émile conservait son premier accessoire dans son atelier.';
+  String? get hint => 'Personne ne connaît le vrai nom du clown. Il le gardait sur lui, dans un accessoire.';
 }
 
 // Path: stories.circus.discoveries.final
@@ -3215,13 +3210,13 @@ class Translations$stories$circus$discoveries$final$fr with DiscoveryText {
   @override
   String get name => 'Tourner la piste';
 
-  /// fr: 'Les masques tournent dans le bon sens. Derrière le dernier, quelqu’un cesse enfin de rire.'
+  /// fr: 'Les trois masques reprennent leur vraie place. Derrière le dernier, quelqu’un cesse enfin de rire.'
   @override
-  String get text => 'Les masques tournent dans le bon sens. Derrière le dernier, quelqu’un cesse enfin de rire.';
+  String get text => 'Les trois masques reprennent leur vraie place. Derrière le dernier, quelqu’un cesse enfin de rire.';
 
-  /// fr: 'Le miroir de la galerie inverse les places.'
+  /// fr: 'Le vrai miroir de la galerie montre les artistes à l’envers.'
   @override
-  String? get hint => 'Le miroir de la galerie inverse les places.';
+  String? get hint => 'Le vrai miroir de la galerie montre les artistes à l’envers.';
 }
 
 // Path: stories.circus.discoveries.gift
@@ -3236,14 +3231,14 @@ class Translations$stories$circus$discoveries$gift$fr with DiscoveryText {
   @override
   String get name => 'Poser le portrait';
 
-  /// fr: 'Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’homme qui fronce les sourcils sous le verre. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.'
+  /// fr: 'Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.'
   @override
   String get text =>
-      'Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’homme qui fronce les sourcils sous le verre. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.';
+      'Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.';
 
-  /// fr: 'Émile salue des chaises vides. Il lui manque une photo de lui, dans un cadre fait pour elle.'
+  /// fr: 'Émile salue des chaises vides. Il attend une photo de lui, dans le cadre fait pour elle.'
   @override
-  String? get hint => 'Émile salue des chaises vides. Il lui manque une photo de lui, dans un cadre fait pour elle.';
+  String? get hint => 'Émile salue des chaises vides. Il attend une photo de lui, dans le cadre fait pour elle.';
 }
 
 // Path: stories.circus.discoveries.photographer
@@ -3258,10 +3253,10 @@ class Translations$stories$circus$discoveries$photographer$fr with DiscoveryText
   @override
   String get name => 'Interroger le photographe';
 
-  /// fr: 'Le directeur faisait repeindre les sourires après le tirage. Le photographe te confie le verre rond qu’il garde dans une peau de chamois. Émile avait emporté le reste dans sa roulotte. Son négatif, lui, a voyagé dans la caisse de l’orgue.'
+  /// fr: 'Le directeur faisait repeindre les sourires sur chaque tirage. Le photographe te confie une lentille de verre : Émile gardait le reste de la visionneuse dans sa roulotte. Son négatif, lui, a voyagé caché dans la caisse de l’orgue.'
   @override
   String get text =>
-      'Le directeur faisait repeindre les sourires après le tirage. Le photographe te confie le verre rond qu’il garde dans une peau de chamois. Émile avait emporté le reste dans sa roulotte. Son négatif, lui, a voyagé dans la caisse de l’orgue.';
+      'Le directeur faisait repeindre les sourires sur chaque tirage. Le photographe te confie une lentille de verre : Émile gardait le reste de la visionneuse dans sa roulotte. Son négatif, lui, a voyagé caché dans la caisse de l’orgue.';
 }
 
 // Path: stories.circus.discoveries.ticket
@@ -3276,10 +3271,9 @@ class Translations$stories$circus$discoveries$ticket$fr with DiscoveryText {
   @override
   String get name => 'Les bons de chargement';
 
-  /// fr: 'Le wagon bleu transportait le tissu. Le wagon jaune portait le bois. Le wagon rouge était réservé à la musique. Les roues du train s’arrêtent devant les wagons dans l’ordre inverse du départ.'
+  /// fr: 'Les bons de chargement : le wagon bleu pour les costumes, le jaune pour les gradins en bois, le rouge pour l’orgue.'
   @override
-  String get text =>
-      'Le wagon bleu transportait le tissu. Le wagon jaune portait le bois. Le wagon rouge était réservé à la musique. Les roues du train s’arrêtent devant les wagons dans l’ordre inverse du départ.';
+  String get text => 'Les bons de chargement : le wagon bleu pour les costumes, le jaune pour les gradins en bois, le rouge pour l’orgue.';
 }
 
 // Path: stories.circus.discoveries.pipes
@@ -3294,10 +3288,9 @@ class Translations$stories$circus$discoveries$pipes$fr with DiscoveryText {
   @override
   String get name => 'Les bagues de cuivre';
 
-  /// fr: 'Le long tuyau chante grave, le court chante aigu. Le tuyau du milieu porte une bague en forme de lune. La mélodie d’ouverture descend par les trois tuyaux puis remonte d’un seul degré.'
+  /// fr: 'Sur le pupitre de l’orgue, la partition du départ du convoi, annotée par Émile : « Pour le petit. »'
   @override
-  String get text =>
-      'Le long tuyau chante grave, le court chante aigu. Le tuyau du milieu porte une bague en forme de lune. La mélodie d’ouverture descend par les trois tuyaux puis remonte d’un seul degré.';
+  String get text => 'Sur le pupitre de l’orgue, la partition du départ du convoi, annotée par Émile : « Pour le petit. »';
 }
 
 // Path: stories.circus.discoveries.song
@@ -3312,14 +3305,13 @@ class Translations$stories$circus$discoveries$song$fr with DiscoveryText {
   @override
   String get name => 'Jouer le départ du convoi';
 
-  /// fr: 'Le soufflet se replie et libère une boîte à charnières. Dans la fiche du tailleur pliée en quatre, tu trouves une bande de négatif. Les silhouettes sont petites comme des fourmis.'
+  /// fr: 'Tu joues l’air du départ. Le soufflet se replie et libère une boîte à charnières, cachée dans la caisse. Dedans, une bande de négatif aux silhouettes minuscules.'
   @override
-  String get text =>
-      'Le soufflet se replie et libère une boîte à charnières. Dans la fiche du tailleur pliée en quatre, tu trouves une bande de négatif. Les silhouettes sont petites comme des fourmis.';
+  String get text => 'Tu joues l’air du départ. Le soufflet se replie et libère une boîte à charnières, cachée dans la caisse. Dedans, une bande de négatif aux silhouettes minuscules.';
 
-  /// fr: 'Le registre des tuyaux et le sens de la mélodie se lisent sur les bagues.'
+  /// fr: 'La partition du départ est sur le pupitre.'
   @override
-  String? get hint => 'Le registre des tuyaux et le sens de la mélodie se lisent sur les bagues.';
+  String? get hint => 'La partition du départ est sur le pupitre.';
 }
 
 // Path: stories.circus.discoveries.silks
@@ -3334,10 +3326,9 @@ class Translations$stories$circus$discoveries$silks$fr with DiscoveryText {
   @override
   String get name => 'Les coupons du départ';
 
-  /// fr: 'Le tailleur note les départs du convoi dans l’ordre du chargement. Ce matin-là, la caisse de l’orgue est partie d’abord, puis les portants des costumes, puis les gradins en bois.'
+  /// fr: 'Le carnet du tailleur note l’ordre de chargement, ce matin-là : l’orgue d’abord, puis les costumes, puis les gradins.'
   @override
-  String get text =>
-      'Le tailleur note les départs du convoi dans l’ordre du chargement. Ce matin-là, la caisse de l’orgue est partie d’abord, puis les portants des costumes, puis les gradins en bois.';
+  String get text => 'Le carnet du tailleur note l’ordre de chargement, ce matin-là : l’orgue d’abord, puis les costumes, puis les gradins.';
 }
 
 // Path: stories.circus.discoveries.wagons
@@ -3352,13 +3343,13 @@ class Translations$stories$circus$discoveries$wagons$fr with DiscoveryText {
   @override
   String get name => 'Reformer le convoi';
 
-  /// fr: 'Les fanions montent en haut de la toile. La maquette du petit train se met en route au fond de l’échoppe.'
+  /// fr: 'Le petit train repart dans le bon ordre. Les fanions montent, et la maquette se met en route vers le terminus.'
   @override
-  String get text => 'Les fanions montent en haut de la toile. La maquette du petit train se met en route au fond de l’échoppe.';
+  String get text => 'Le petit train repart dans le bon ordre. Les fanions montent, et la maquette se met en route vers le terminus.';
 
-  /// fr: 'Associe chaque chargement à la couleur de son bon, puis inverse le départ pour trouver l’arrivée.'
+  /// fr: 'Le carnet du tailleur donne l’ordre de chargement, les bons la couleur de chaque wagon.'
   @override
-  String? get hint => 'Associe chaque chargement à la couleur de son bon, puis inverse le départ pour trouver l’arrivée.';
+  String? get hint => 'Le carnet du tailleur donne l’ordre de chargement, les bons la couleur de chaque wagon.';
 }
 
 // Path: stories.circus.discoveries.tailor
@@ -3373,9 +3364,9 @@ class Translations$stories$circus$discoveries$tailor$fr with DiscoveryText {
   @override
   String get name => 'Parler au tailleur';
 
-  /// fr: '« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule le mètre autour de ses doigts.'
+  /// fr: '« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule son mètre autour de ses doigts.'
   @override
-  String get text => '« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule le mètre autour de ses doigts.';
+  String get text => '« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule son mètre autour de ses doigts.';
 }
 
 // Path: stories.circus.discoveries.convoy
@@ -3390,10 +3381,10 @@ class Translations$stories$circus$discoveries$convoy$fr with DiscoveryText {
   @override
   String get name => 'Le chargement du dernier matin';
 
-  /// fr: 'Le tailleur cesse d’enrouler son mètre. « Un enfant dans la caisse de l’orgue… C’est pour ça qu’Émile ne voulait personne. » Il regarde la maquette du train. « Et c’est pour ça que le wagon rouge est parti ouvert. »'
+  /// fr: 'Le tailleur cesse d’enrouler son mètre. « Un enfant dans la caisse de l’orgue… C’est pour ça qu’Émile ne voulait personne. » Il regarde la maquette. « Et c’est pour ça que le wagon rouge est parti ouvert. »'
   @override
   String get text =>
-      'Le tailleur cesse d’enrouler son mètre. « Un enfant dans la caisse de l’orgue… C’est pour ça qu’Émile ne voulait personne. » Il regarde la maquette du train. « Et c’est pour ça que le wagon rouge est parti ouvert. »';
+      'Le tailleur cesse d’enrouler son mètre. « Un enfant dans la caisse de l’orgue… C’est pour ça qu’Émile ne voulait personne. » Il regarde la maquette. « Et c’est pour ça que le wagon rouge est parti ouvert. »';
 
   /// fr: 'Avant d’interroger le tailleur sur le départ, il faut avoir ouvert la caisse de l’orgue et lu les bons de chargement.'
   @override
@@ -3412,14 +3403,14 @@ class Translations$stories$circus$discoveries$restore$fr with DiscoveryText {
   @override
   String get name => 'Choisir une vue sur le négatif';
 
-  /// fr: 'Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne ne lui a repeint son sourire.'
+  /// fr: 'Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne n’a repeint son sourire.'
   @override
   String get text =>
-      'Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne ne lui a repeint son sourire.';
+      'Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne n’a repeint son sourire.';
 
-  /// fr: 'La lampe de tirage fonctionne. Il te manque de quoi regarder la bande de près. Le photographe et Émile se partageaient le matériel.'
+  /// fr: 'Il faut regarder le négatif de près. Le photographe et Émile se partageaient la visionneuse.'
   @override
-  String? get hint => 'La lampe de tirage fonctionne. Il te manque de quoi regarder la bande de près. Le photographe et Émile se partageaient le matériel.';
+  String? get hint => 'Il faut regarder le négatif de près. Le photographe et Émile se partageaient la visionneuse.';
 }
 
 // Path: stories.circus.discoveries.horse
@@ -3434,9 +3425,9 @@ class Translations$stories$circus$discoveries$horse$fr with DiscoveryText {
   @override
   String get name => 'Le cheval plié';
 
-  /// fr: 'Un cheval de papier est tombé du train. Le garçon qui le ramasse ressemble à Adrian, mais il rit avec la bouche pleine de sucre.'
+  /// fr: 'Un cheval en papier est tombé du train. Le garçon qui le ramasse ressemble à Adrian, mais il rit, la bouche pleine de sucre.'
   @override
-  String get text => 'Un cheval de papier est tombé du train. Le garçon qui le ramasse ressemble à Adrian, mais il rit avec la bouche pleine de sucre.';
+  String get text => 'Un cheval en papier est tombé du train. Le garçon qui le ramasse ressemble à Adrian, mais il rit, la bouche pleine de sucre.';
 }
 
 // Path: stories.circus.discoveries.wagon
@@ -3451,9 +3442,9 @@ class Translations$stories$circus$discoveries$wagon$fr with DiscoveryText {
   @override
   String get name => 'Le wagon ouvert';
 
-  /// fr: 'Dans le dernier wagon, une couverture d’enfant, encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter.'
+  /// fr: 'Dans le dernier wagon, une couverture d’enfant encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter.'
   @override
-  String get text => 'Dans le dernier wagon, une couverture d’enfant, encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter.';
+  String get text => 'Dans le dernier wagon, une couverture d’enfant encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter.';
 }
 
 // Path: stories.circus.witnesses.final
@@ -3493,9 +3484,9 @@ class Translations$stories$circus$witnesses$photographer$fr with WitnessText {
   @override
   String get aside => 'Sur la planche entière, il y a une seconde entre deux sourires. C’est celle-là que je cherche.';
 
-  /// fr: 'Tiens le verre par le bord, Michael. Émile gardait le carton dans sa roulotte, mais il me confiait la lentille. J’ai caché son négatif dans la caisse de l’orgue.'
+  /// fr: 'Tiens le verre par le bord, Michael. Émile gardait le carton de la visionneuse, moi la lentille. Son négatif est caché dans la caisse de l’orgue.'
   @override
-  String get greeting => 'Tiens le verre par le bord, Michael. Émile gardait le carton dans sa roulotte, mais il me confiait la lentille. J’ai caché son négatif dans la caisse de l’orgue.';
+  String get greeting => 'Tiens le verre par le bord, Michael. Émile gardait le carton de la visionneuse, moi la lentille. Son négatif est caché dans la caisse de l’orgue.';
 }
 
 // Path: stories.circus.witnesses.tailor
@@ -3514,9 +3505,9 @@ class Translations$stories$circus$witnesses$tailor$fr with WitnessText {
   @override
   String get aside => 'J’ai recousu le costume d’Émile tant de fois que je pourrais le faire dans le noir.';
 
-  /// fr: 'L’orgue d’abord. Ensuite les costumes. Si tu mets les gradins tout au fond, le timon se lève et personne ne part.'
+  /// fr: 'L’orgue d’abord, ensuite les costumes. Si tu mets les gradins au fond, le timon se soulève et personne ne part.'
   @override
-  String get greeting => 'L’orgue d’abord. Ensuite les costumes. Si tu mets les gradins tout au fond, le timon se lève et personne ne part.';
+  String get greeting => 'L’orgue d’abord, ensuite les costumes. Si tu mets les gradins au fond, le timon se soulève et personne ne part.';
 }
 
 // Path: stories.circus.puzzles.till
@@ -3527,9 +3518,9 @@ class Translations$stories$circus$puzzles$till$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Affiche le prix d’une entrée des artistes.'
+  /// fr: 'Compose le prix d’une entrée des artistes.'
   @override
-  String get prompt => 'Affiche le prix d’une entrée des artistes.';
+  String get prompt => 'Compose le prix d’une entrée des artistes.';
 
   @override
   List<String> get labels => [
@@ -3559,9 +3550,9 @@ class Translations$stories$circus$puzzles$rehearse$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Tourne les trois masques vers la gauche ou échange ceux des deux premières places. Dispose les interprètes dans l’ordre du tambour.'
+  /// fr: 'Fais tourner les trois tabourets vers la gauche, ou échange les deux premiers, pour placer les artistes dans l’ordre du refrain.'
   @override
-  String get prompt => 'Tourne les trois masques vers la gauche ou échange ceux des deux premières places. Dispose les interprètes dans l’ordre du tambour.';
+  String get prompt => 'Fais tourner les trois tabourets vers la gauche, ou échange les deux premiers, pour placer les artistes dans l’ordre du refrain.';
 
   @override
   List<String> get labels => [
@@ -3578,9 +3569,9 @@ class Translations$stories$circus$puzzles$box$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Perce le carton : une note par colonne, sur la ligne de l’artiste.'
+  /// fr: 'Perce le carton : une note par colonne, sur la ligne de l’artiste qui porte le dessin.'
   @override
-  String get prompt => 'Perce le carton : une note par colonne, sur la ligne de l’artiste.';
+  String get prompt => 'Perce le carton : une note par colonne, sur la ligne de l’artiste qui porte le dessin.';
 
   @override
   List<String> get labels => [
@@ -3598,9 +3589,9 @@ class Translations$stories$circus$puzzles$final$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Émile veut la disposition réelle des artistes que tu as vus dans la glace.'
+  /// fr: 'Émile veut les artistes dans leur ordre réel, pas dans celui du miroir.'
   @override
-  String get prompt => 'Émile veut la disposition réelle des artistes que tu as vus dans la glace.';
+  String get prompt => 'Émile veut les artistes dans leur ordre réel, pas dans celui du miroir.';
 
   @override
   List<String> get labels => [
@@ -3669,27 +3660,7 @@ class Translations$stories$circus$puzzles$convoy$fr with PuzzleText {
   List<String>? get replies => [
     '« Émile, seul. Il a refusé qu’on l’aide. Il a mis un temps fou à refermer la caisse. »',
     '« Le loquet ne tenait plus de l’intérieur. Quelqu’un l’avait coincé avec un cheval en papier. »',
-    '« Il comptait la recette, pas les enfants. Six places vendues, cinq gamins dans les gradins. »',
-  ];
-}
-
-// Path: stories.circus.puzzles.song
-class Translations$stories$circus$puzzles$song$fr with PuzzleText {
-  Translations$stories$circus$puzzles$song$fr.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// fr: 'Perce le rouleau de l’orgue : un tuyau par temps, en commençant par le plus aigu.'
-  @override
-  String get prompt => 'Perce le rouleau de l’orgue : un tuyau par temps, en commençant par le plus aigu.';
-
-  @override
-  List<String> get labels => [
-    'Long',
-    'Moyen',
-    'Court',
+    '« Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins. »',
   ];
 }
 
@@ -3701,9 +3672,9 @@ class Translations$stories$circus$puzzles$wagons$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Le convoi est revenu dans le désordre. Avec la voie de garage, forme au terminus le train dans l’ordre d’arrivée.'
+  /// fr: 'Un convoi arrive au terminus dans l’ordre inverse de son départ. Avec la voie de garage, forme au terminus le train dans son ordre d’arrivée.'
   @override
-  String get prompt => 'Le convoi est revenu dans le désordre. Avec la voie de garage, forme au terminus le train dans l’ordre d’arrivée.';
+  String get prompt => 'Un convoi arrive au terminus dans l’ordre inverse de son départ. Avec la voie de garage, forme au terminus le train dans son ordre d’arrivée.';
 
   @override
   List<String> get labels => [
@@ -3758,9 +3729,9 @@ class Translations$stories$dawn$rooms$ashes$fr with RoomText {
   @override
   String get name => 'Cercle des cendres';
 
-  /// fr: 'L’odeur de laine mouillée vient du chapeau de Freddy. Les poches de ton manteau ont été retournées.'
+  /// fr: 'Le feu est mort. Le chapeau de Freddy sent la laine mouillée. Les poches de ton manteau ont été retournées.'
   @override
-  String get description => 'L’odeur de laine mouillée vient du chapeau de Freddy. Les poches de ton manteau ont été retournées.';
+  String get description => 'Le feu est mort. Le chapeau de Freddy sent la laine mouillée. Les poches de ton manteau ont été retournées.';
 }
 
 // Path: stories.dawn.rooms.costumes
@@ -3775,9 +3746,9 @@ class Translations$stories$dawn$rooms$costumes$fr with RoomText {
   @override
   String get name => 'Tente des costumes';
 
-  /// fr: 'Les accessoires de Billy sont là. Au plafond, trois petites lampes de poursuite éclairent le même fil.'
+  /// fr: 'Une tente de théâtre a poussé entre les pins, pleine des accessoires de Billy. Au plafond, trois petites lampes de poursuite.'
   @override
-  String get description => 'Les accessoires de Billy sont là. Au plafond, trois petites lampes de poursuite éclairent le même fil.';
+  String get description => 'Une tente de théâtre a poussé entre les pins, pleine des accessoires de Billy. Au plafond, trois petites lampes de poursuite.';
 }
 
 // Path: stories.dawn.rooms.trail
@@ -3792,9 +3763,9 @@ class Translations$stories$dawn$rooms$trail$fr with RoomText {
   @override
   String get name => 'Sentier des gardes';
 
-  /// fr: 'Derrière toi la tente se dégonfle. Même si tu fermes les yeux, tu sais maintenant lire les arbres.'
+  /// fr: 'Derrière toi, la tente se dégonfle. Les arbres portent les balises de la mère de Jason.'
   @override
-  String get description => 'Derrière toi la tente se dégonfle. Même si tu fermes les yeux, tu sais maintenant lire les arbres.';
+  String get description => 'Derrière toi, la tente se dégonfle. Les arbres portent les balises de la mère de Jason.';
 }
 
 // Path: stories.dawn.rooms.mirrors
@@ -3809,9 +3780,9 @@ class Translations$stories$dawn$rooms$mirrors$fr with RoomText {
   @override
   String get name => 'Roulotte des miroirs';
 
-  /// fr: 'Sur les marches, la pièce de Michael tourne encore. Trois masques protègent la petite porte du fond.'
+  /// fr: 'La roulotte du cirque de Michael s’est arrêtée au bout de l’allée. Sur les marches, sa pièce tourne encore. Trois masques gardent la petite porte du fond.'
   @override
-  String get description => 'Sur les marches, la pièce de Michael tourne encore. Trois masques protègent la petite porte du fond.';
+  String get description => 'La roulotte du cirque de Michael s’est arrêtée au bout de l’allée. Sur les marches, sa pièce tourne encore. Trois masques gardent la petite porte du fond.';
 }
 
 // Path: stories.dawn.rooms.rescue
@@ -3826,9 +3797,10 @@ class Translations$stories$dawn$rooms$rescue$fr with RoomText {
   @override
   String get name => 'Poste des secours';
 
-  /// fr: 'L’antenne porte le numéro six. Adrian parle par chaque haut-parleur de la cabine. Derrière sa voix, tu entends le jour naître.'
+  /// fr: 'Un poste de secours, comme on en trouve au bord des routes. L’antenne porte le numéro six. Adrian parle dans chaque haut-parleur. Derrière sa voix, tu entends le jour se lever.'
   @override
-  String get description => 'L’antenne porte le numéro six. Adrian parle par chaque haut-parleur de la cabine. Derrière sa voix, tu entends le jour naître.';
+  String get description =>
+      'Un poste de secours, comme on en trouve au bord des routes. L’antenne porte le numéro six. Adrian parle dans chaque haut-parleur. Derrière sa voix, tu entends le jour se lever.';
 }
 
 // Path: stories.dawn.rooms.road
@@ -3843,9 +3815,9 @@ class Translations$stories$dawn$rooms$road$fr with RoomText {
   @override
   String get name => 'Route du matin';
 
-  /// fr: 'Le premier car descend vers la vallée.'
+  /// fr: 'La route du matin. Le premier car descend vers la vallée.'
   @override
-  String get description => 'Le premier car descend vers la vallée.';
+  String get description => 'La route du matin. Le premier car descend vers la vallée.';
 }
 
 // Path: stories.dawn.discoveries.lamp
@@ -3860,9 +3832,9 @@ class Translations$stories$dawn$discoveries$lamp$fr with DiscoveryText {
   @override
   String get name => 'La torche de Freddy';
 
-  /// fr: 'La torche est vide, mais son interrupteur a gardé le fil rouge noué par Rose.'
+  /// fr: 'La torche de Freddy, tombée dans l’herbe. Elle n’a plus de pile.'
   @override
-  String get text => 'La torche est vide, mais son interrupteur a gardé le fil rouge noué par Rose.';
+  String get text => 'La torche de Freddy, tombée dans l’herbe. Elle n’a plus de pile.';
 }
 
 // Path: stories.dawn.discoveries.cell
@@ -3877,9 +3849,9 @@ class Translations$stories$dawn$discoveries$cell$fr with DiscoveryText {
   @override
   String get name => 'Le poste de poche';
 
-  /// fr: 'Tu récupères la pile de secours sous le couvercle du récepteur.'
+  /// fr: 'Sous le couvercle du récepteur, une pile de secours.'
   @override
-  String get text => 'Tu récupères la pile de secours sous le couvercle du récepteur.';
+  String get text => 'Sous le couvercle du récepteur, une pile de secours.';
 }
 
 // Path: stories.dawn.discoveries.page
@@ -3894,13 +3866,13 @@ class Translations$stories$dawn$discoveries$page$fr with DiscoveryText {
   @override
   String get name => 'Lire la dernière page';
 
-  /// fr: 'Au dos du papier éclairé en transparence, Freddy a laissé les marques du théâtre. « Le centre seul révèle le chemin. » Une ligne de craie mène à la tente.'
+  /// fr: 'Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.'
   @override
-  String get text => 'Au dos du papier éclairé en transparence, Freddy a laissé les marques du théâtre. « Le centre seul révèle le chemin. » Une ligne de craie mène à la tente.';
+  String get text => 'Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.';
 
-  /// fr: 'Comme chez Rose, assemble la torche et la pile.'
+  /// fr: 'La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire.'
   @override
-  String? get hint => 'Comme chez Rose, assemble la torche et la pile.';
+  String? get hint => 'La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire.';
 }
 
 // Path: stories.dawn.discoveries.embers
@@ -3915,9 +3887,9 @@ class Translations$stories$dawn$discoveries$embers$fr with DiscoveryText {
   @override
   String get name => 'Écouter les braises';
 
-  /// fr: 'Quelque chose répète la phrase d’Adrian entre deux craquements. À chaque répétition, un mot manque.'
+  /// fr: 'Entre deux craquements, les braises répètent la phrase d’Adrian. À chaque fois, il manque un mot.'
   @override
-  String get text => 'Quelque chose répète la phrase d’Adrian entre deux craquements. À chaque répétition, un mot manque.';
+  String get text => 'Entre deux craquements, les braises répètent la phrase d’Adrian. À chaque fois, il manque un mot.';
 }
 
 // Path: stories.dawn.discoveries.play
@@ -3932,13 +3904,13 @@ class Translations$stories$dawn$discoveries$play$fr with DiscoveryText {
   @override
   String get name => 'Donner la lumière';
 
-  /// fr: 'Les fils ne projettent plus qu’une seule ombre. Elle pointe vers le sentier de Jason.'
+  /// fr: 'Il ne reste qu’une ombre sur la toile. Elle pointe vers le sentier de Jason.'
   @override
-  String get text => 'Les fils ne projettent plus qu’une seule ombre. Elle pointe vers le sentier de Jason.';
+  String get text => 'Il ne reste qu’une ombre sur la toile. Elle pointe vers le sentier de Jason.';
 
-  /// fr: 'La page de Freddy demande une seule lampe allumée au centre.'
+  /// fr: 'La dernière page du cahier dit quelle lampe laisser allumée.'
   @override
-  String? get hint => 'La page de Freddy demande une seule lampe allumée au centre.';
+  String? get hint => 'La dernière page du cahier dit quelle lampe laisser allumée.';
 }
 
 // Path: stories.dawn.discoveries.map
@@ -3953,9 +3925,9 @@ class Translations$stories$dawn$discoveries$map$fr with DiscoveryText {
   @override
   String get name => 'La doublure du manteau';
 
-  /// fr: 'Jason a cousu un itinéraire au revers. D’abord l’aulne A, ensuite le bouleau B. Le cèdre C est tombé dans la nuit.'
+  /// fr: 'Au revers d’un manteau, Jason a brodé un itinéraire : d’abord l’aulne, A, puis le bouleau, B. Le cèdre, C, est tombé dans la nuit.'
   @override
-  String get text => 'Jason a cousu un itinéraire au revers. D’abord l’aulne A, ensuite le bouleau B. Le cèdre C est tombé dans la nuit.';
+  String get text => 'Au revers d’un manteau, Jason a brodé un itinéraire : d’abord l’aulne, A, puis le bouleau, B. Le cèdre, C, est tombé dans la nuit.';
 }
 
 // Path: stories.dawn.discoveries.cross
@@ -3970,13 +3942,13 @@ class Translations$stories$dawn$discoveries$cross$fr with DiscoveryText {
   @override
   String get name => 'Suivre les balises';
 
-  /// fr: 'Tu sors du cercle des arbres. Au bout de l’allée se tient la vieille roulotte du camp.'
+  /// fr: 'Tu sors du cercle des arbres. Au bout de l’allée attend une roulotte.'
   @override
-  String get text => 'Tu sors du cercle des arbres. Au bout de l’allée se tient la vieille roulotte du camp.';
+  String get text => 'Tu sors du cercle des arbres. Au bout de l’allée attend une roulotte.';
 
-  /// fr: 'Jason a cousu le trajet dans le manteau de la tente.'
+  /// fr: 'L’itinéraire est brodé dans un manteau de la tente.'
   @override
-  String? get hint => 'Jason a cousu le trajet dans le manteau de la tente.';
+  String? get hint => 'L’itinéraire est brodé dans un manteau de la tente.';
 }
 
 // Path: stories.dawn.discoveries.reflection
@@ -3991,9 +3963,9 @@ class Translations$stories$dawn$discoveries$reflection$fr with DiscoveryText {
   @override
   String get name => 'Les masques dans la vitre';
 
-  /// fr: 'La vitre renvoie, dans l’ordre, la Lune, la Pluie, le Soleil. Michael trace de la buée sur le verre, du côté où tu ne peux pas mettre la main.'
+  /// fr: 'Dans la vitre de la roulotte, les masques se reflètent dans l’ordre Lune, Pluie, Soleil. Le reflet inverse tout, comme sous le chapiteau.'
   @override
-  String get text => 'La vitre renvoie, dans l’ordre, la Lune, la Pluie, le Soleil. Michael trace de la buée sur le verre, du côté où tu ne peux pas mettre la main.';
+  String get text => 'Dans la vitre de la roulotte, les masques se reflètent dans l’ordre Lune, Pluie, Soleil. Le reflet inverse tout, comme sous le chapiteau.';
 }
 
 // Path: stories.dawn.discoveries.wheel
@@ -4008,13 +3980,13 @@ class Translations$stories$dawn$discoveries$wheel$fr with DiscoveryText {
   @override
   String get name => 'Retourner les trois masques';
 
-  /// fr: 'La porte livre un passage vers une cabine de garde. La pièce s’abat enfin sur sa face lisse.'
+  /// fr: 'La petite porte s’ouvre sur un chemin vers la route. Sur les marches, la pièce de Michael tombe enfin, côté pile.'
   @override
-  String get text => 'La porte livre un passage vers une cabine de garde. La pièce s’abat enfin sur sa face lisse.';
+  String get text => 'La petite porte s’ouvre sur un chemin vers la route. Sur les marches, la pièce de Michael tombe enfin, côté pile.';
 
-  /// fr: 'Recompose l’ordre réel, lu dans le sens inverse du miroir.'
+  /// fr: 'Les masques de la vitre sont à l’envers.'
   @override
-  String? get hint => 'Recompose l’ordre réel, lu dans le sens inverse du miroir.';
+  String? get hint => 'Les masques de la vitre sont à l’envers.';
 }
 
 // Path: stories.dawn.discoveries.label
@@ -4029,9 +4001,10 @@ class Translations$stories$dawn$discoveries$label$fr with DiscoveryText {
   @override
   String get name => 'Les appels de l’aube';
 
-  /// fr: 'Sur la fiche, l’opératrice a écrit : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez ce qui passe devant la vitre. »'
+  /// fr: 'Une consigne est punaisée au mur : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez-leur ce qu’ils voient par la fenêtre. »'
   @override
-  String get text => 'Sur la fiche, l’opératrice a écrit : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez ce qui passe devant la vitre. »';
+  String get text =>
+      'Une consigne est punaisée au mur : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez-leur ce qu’ils voient par la fenêtre. »';
 }
 
 // Path: stories.dawn.discoveries.radio
@@ -4046,13 +4019,13 @@ class Translations$stories$dawn$discoveries$radio$fr with DiscoveryText {
   @override
   String get name => 'Appeler le poste de garde';
 
-  /// fr: '« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est derrière toi. »'
+  /// fr: '« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est juste derrière toi. »'
   @override
-  String get text => '« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est derrière toi. »';
+  String get text => '« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est juste derrière toi. »';
 
-  /// fr: 'Lis la consigne accrochée au mur. Une seule ligne peut te répondre en direct.'
+  /// fr: 'Lis la consigne au mur. Une seule ligne répond en direct.'
   @override
-  String? get hint => 'Lis la consigne accrochée au mur. Une seule ligne peut te répondre en direct.';
+  String? get hint => 'Lis la consigne au mur. Une seule ligne répond en direct.';
 }
 
 // Path: stories.dawn.discoveries.exit
@@ -4067,13 +4040,13 @@ class Translations$stories$dawn$discoveries$exit$fr with DiscoveryText {
   @override
   String get name => 'Décrocher le casque';
 
-  /// fr: 'Tu décroches le casque. Entre la voix d’Adrian et celle de l’opératrice, tu peux enfin choisir celle que tu suivras.'
+  /// fr: 'Tu enlèves le casque. Entre la voix d’Adrian et celle de l’opératrice, tu choisis celle que tu suis.'
   @override
-  String get text => 'Tu décroches le casque. Entre la voix d’Adrian et celle de l’opératrice, tu peux enfin choisir celle que tu suivras.';
+  String get text => 'Tu enlèves le casque. Entre la voix d’Adrian et celle de l’opératrice, tu choisis celle que tu suis.';
 
-  /// fr: 'Trouve la ligne de garde avant de décrocher le casque.'
+  /// fr: 'Trouve d’abord la ligne qui répond en direct.'
   @override
-  String? get hint => 'Trouve la ligne de garde avant de décrocher le casque.';
+  String? get hint => 'Trouve d’abord la ligne qui répond en direct.';
 }
 
 // Path: stories.dawn.discoveries.driver
@@ -4088,9 +4061,9 @@ class Translations$stories$dawn$discoveries$driver$fr with DiscoveryText {
   @override
   String get name => 'Parler au chauffeur';
 
-  /// fr: 'Le chauffeur garde le pied sur le frein. « Monte. Tu veux que je laisse la lumière allumée ? »'
+  /// fr: 'Le chauffeur garde le pied sur le frein et t’ouvre la porte.'
   @override
-  String get text => 'Le chauffeur garde le pied sur le frein. « Monte. Tu veux que je laisse la lumière allumée ? »';
+  String get text => 'Le chauffeur garde le pied sur le frein et t’ouvre la porte.';
 }
 
 // Path: stories.dawn.discoveries.bus
@@ -4105,13 +4078,13 @@ class Translations$stories$dawn$discoveries$bus$fr with DiscoveryText {
   @override
   String get name => 'Monter dans le car';
 
-  /// fr: 'La porte se referme. Tu as quitté Bluestock.'
+  /// fr: 'La porte se referme derrière toi. Le car quitte Bluestock.'
   @override
-  String get text => 'La porte se referme. Tu as quitté Bluestock.';
+  String get text => 'La porte se referme derrière toi. Le car quitte Bluestock.';
 
-  /// fr: 'Le chauffeur attend près de l’arrêt.'
+  /// fr: 'Le chauffeur attend à l’arrêt.'
   @override
-  String? get hint => 'Le chauffeur attend près de l’arrêt.';
+  String? get hint => 'Le chauffeur attend à l’arrêt.';
 }
 
 // Path: stories.dawn.witnesses.driver
@@ -4130,9 +4103,9 @@ class Translations$stories$dawn$witnesses$driver$fr with WitnessText {
   @override
   String get aside => 'Le lac est derrière nous. Tu peux te mettre près de la fenêtre.';
 
-  /// fr: 'Monte. Le prochain passage est dans une heure. Tu veux que je laisse la lumière allumée ?'
+  /// fr: 'Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?'
   @override
-  String get greeting => 'Monte. Le prochain passage est dans une heure. Tu veux que je laisse la lumière allumée ?';
+  String get greeting => 'Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?';
 }
 
 // Path: stories.dawn.puzzles.play
@@ -4143,9 +4116,9 @@ class Translations$stories$dawn$puzzles$play$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Rétablis le dernier éclairage de la Lune. Chaque touche inverse aussi ses voisines.'
+  /// fr: 'Rétablis l’éclairage du salut. Chaque touche inverse sa lampe et les lampes voisines.'
   @override
-  String get prompt => 'Rétablis le dernier éclairage de la Lune. Chaque touche inverse aussi ses voisines.';
+  String get prompt => 'Rétablis l’éclairage du salut. Chaque touche inverse sa lampe et les lampes voisines.';
 
   @override
   List<String> get labels => [
@@ -4163,9 +4136,9 @@ class Translations$stories$dawn$puzzles$cross$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Passe par les deux arbres du manteau et rejoins la sortie.'
+  /// fr: 'Passe par les deux arbres du manteau, dans l’ordre, et rejoins la sortie.'
   @override
-  String get prompt => 'Passe par les deux arbres du manteau et rejoins la sortie.';
+  String get prompt => 'Passe par les deux arbres du manteau, dans l’ordre, et rejoins la sortie.';
 
   @override
   List<String> get labels => [
@@ -4184,9 +4157,9 @@ class Translations$stories$dawn$puzzles$wheel$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Fais pivoter les masques pour ouvrir le passage de Michael.'
+  /// fr: 'Remets les masques dans leur ordre réel pour ouvrir la porte.'
   @override
-  String get prompt => 'Fais pivoter les masques pour ouvrir le passage de Michael.';
+  String get prompt => 'Remets les masques dans leur ordre réel pour ouvrir la porte.';
 
   @override
   List<String> get labels => [
@@ -4203,9 +4176,9 @@ class Translations$stories$dawn$puzzles$radio$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Deux lignes rejouent les essais de minuit. Interroge les postes, puis laisse ouverte la ligne qui voit la route ce matin.'
+  /// fr: 'Deux lignes rejouent les essais de minuit. Interroge les postes, puis garde la ligne qui voit la route ce matin.'
   @override
-  String get prompt => 'Deux lignes rejouent les essais de minuit. Interroge les postes, puis laisse ouverte la ligne qui voit la route ce matin.';
+  String get prompt => 'Deux lignes rejouent les essais de minuit. Interroge les postes, puis garde la ligne qui voit la route ce matin.';
 
   @override
   List<String> get labels => [
@@ -4239,9 +4212,9 @@ class Translations$stories$forest$rooms$trailhead$fr with RoomText {
   @override
   String get name => 'Départ du sentier';
 
-  /// fr: 'À hauteur d’enfant, le panneau porte une éraflure en forme de poisson. Plus bas, la pluie a lavé la craie.'
+  /// fr: 'Le panneau des balises penche vers la rivière. La pluie a lavé la craie des flèches.'
   @override
-  String get description => 'À hauteur d’enfant, le panneau porte une éraflure en forme de poisson. Plus bas, la pluie a lavé la craie.';
+  String get description => 'Le panneau des balises penche vers la rivière. La pluie a lavé la craie des flèches.';
 }
 
 // Path: stories.forest.rooms.cabin
@@ -4256,9 +4229,9 @@ class Translations$stories$forest$rooms$cabin$fr with RoomText {
   @override
   String get name => 'Cabane de garde';
 
-  /// fr: 'Le poêle est froid. Un pull encore humide pend à un crochet juste au-dessus du registre.'
+  /// fr: 'Le poêle est froid. Un pull encore humide pend à un crochet, au-dessus du registre.'
   @override
-  String get description => 'Le poêle est froid. Un pull encore humide pend à un crochet juste au-dessus du registre.';
+  String get description => 'Le poêle est froid. Un pull encore humide pend à un crochet, au-dessus du registre.';
 }
 
 // Path: stories.forest.rooms.ford
@@ -4273,9 +4246,9 @@ class Translations$stories$forest$rooms$ford$fr with RoomText {
   @override
   String get name => 'Gué des aulnes';
 
-  /// fr: 'Une passerelle pend au-dessus de l’eau. Les pierres dessinent un deuxième passage, juste sous la surface.'
+  /// fr: 'La passerelle pend, cassée, au-dessus de l’eau. Sous la surface, des pierres dessinent un passage.'
   @override
-  String get description => 'Une passerelle pend au-dessus de l’eau. Les pierres dessinent un deuxième passage, juste sous la surface.';
+  String get description => 'La passerelle pend, cassée, au-dessus de l’eau. Sous la surface, des pierres dessinent un passage.';
 }
 
 // Path: stories.forest.rooms.grove
@@ -4290,9 +4263,9 @@ class Translations$stories$forest$rooms$grove$fr with RoomText {
   @override
   String get name => 'Cercle des bouleaux';
 
-  /// fr: 'Les arbres portent des marques à trois hauteurs. Le soir, toutes les ombres sauf une pointent vers l’eau.'
+  /// fr: 'Les bouleaux portent des entailles à trois hauteurs. Au-dessus des branches, on aperçoit le toit de la vigie.'
   @override
-  String get description => 'Les arbres portent des marques à trois hauteurs. Le soir, toutes les ombres sauf une pointent vers l’eau.';
+  String get description => 'Les bouleaux portent des entailles à trois hauteurs. Au-dessus des branches, on aperçoit le toit de la vigie.';
 }
 
 // Path: stories.forest.rooms.lookout
@@ -4307,9 +4280,9 @@ class Translations$stories$forest$rooms$lookout$fr with RoomText {
   @override
   String get name => 'Vigie des gardes';
 
-  /// fr: 'Une lunette est braquée sur la clairière. Dans son verre, la nuit ressemble à une flaque d’encre.'
+  /// fr: 'Une lunette est braquée sur la clairière de l’if, en contrebas. Une échelle de corde y descend.'
   @override
-  String get description => 'Une lunette est braquée sur la clairière. Dans son verre, la nuit ressemble à une flaque d’encre.';
+  String get description => 'Une lunette est braquée sur la clairière de l’if, en contrebas. Une échelle de corde y descend.';
 }
 
 // Path: stories.forest.rooms.hollowYew
@@ -4324,9 +4297,9 @@ class Translations$stories$forest$rooms$hollowYew$fr with RoomText {
   @override
   String get name => 'If creux';
 
-  /// fr: 'L’arbre a poussé autour d’une cloche de garde. Entre les racines, des fragments de sentier se rejoignent.'
+  /// fr: 'Un if immense a poussé autour d’une cloche de garde. Autour de lui, la clairière où se tient l’Ombre.'
   @override
-  String get description => 'L’arbre a poussé autour d’une cloche de garde. Entre les racines, des fragments de sentier se rejoignent.';
+  String get description => 'Un if immense a poussé autour d’une cloche de garde. Autour de lui, la clairière où se tient l’Ombre.';
 }
 
 // Path: stories.forest.rooms.quay
@@ -4337,13 +4310,13 @@ class Translations$stories$forest$rooms$quay$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Quai des hautes eaux'
+  /// fr: 'Quai des hautes eaux · la crue'
   @override
-  String get name => 'Quai des hautes eaux';
+  String get name => 'Quai des hautes eaux · la crue';
 
-  /// fr: 'Une barque frotte le quai. La passeuse garde une main sur la corde et l’autre sur un petit gilet de sauvetage soigneusement plié.'
+  /// fr: 'C’est la nuit de la crue. Une barque frotte contre le quai. La passeuse tient la corde d’une main, et de l’autre un petit gilet de sauvetage plié.'
   @override
-  String get description => 'Une barque frotte le quai. La passeuse garde une main sur la corde et l’autre sur un petit gilet de sauvetage soigneusement plié.';
+  String get description => 'C’est la nuit de la crue. Une barque frotte contre le quai. La passeuse tient la corde d’une main, et de l’autre un petit gilet de sauvetage plié.';
 }
 
 // Path: stories.forest.rooms.windStation
@@ -4354,13 +4327,13 @@ class Translations$stories$forest$rooms$windStation$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Station des vents'
+  /// fr: 'Station des vents · la crue'
   @override
-  String get name => 'Station des vents';
+  String get name => 'Station des vents · la crue';
 
-  /// fr: 'Les pétales noirs de l’anémomètre tournent malgré le calme du sous-bois. Dans le pluviomètre, de la poussière de craie a remplacé l’eau.'
+  /// fr: 'L’anémomètre tourne dans le vent de la crue. Contre le mur, la grande jauge de niveau que ta mère relevait chaque jour.'
   @override
-  String get description => 'Les pétales noirs de l’anémomètre tournent malgré le calme du sous-bois. Dans le pluviomètre, de la poussière de craie a remplacé l’eau.';
+  String get description => 'L’anémomètre tourne dans le vent de la crue. Contre le mur, la grande jauge de niveau que ta mère relevait chaque jour.';
 }
 
 // Path: stories.forest.rooms.nursery
@@ -4371,13 +4344,13 @@ class Translations$stories$forest$rooms$nursery$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Pépinière de la garde'
+  /// fr: 'Pépinière de la garde · la crue'
   @override
-  String get name => 'Pépinière de la garde';
+  String get name => 'Pépinière de la garde · la crue';
 
-  /// fr: 'Sous les vitres cassées, trois pépinières d’arbres attendent leurs plaques. Dans un coin, les pousses composent la silhouette d’un enfant.'
+  /// fr: 'Sous les vitres, trois rangées de semis attendent leurs plaques. Au-dessus de chaque rangée, une girouette.'
   @override
-  String get description => 'Sous les vitres cassées, trois pépinières d’arbres attendent leurs plaques. Dans un coin, les pousses composent la silhouette d’un enfant.';
+  String get description => 'Sous les vitres, trois rangées de semis attendent leurs plaques. Au-dessus de chaque rangée, une girouette.';
 }
 
 // Path: stories.forest.rooms.refuge
@@ -4388,13 +4361,13 @@ class Translations$stories$forest$rooms$refuge$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Refuge de la crue'
+  /// fr: 'Refuge des gardes · la crue'
   @override
-  String get name => 'Refuge de la crue';
+  String get name => 'Refuge des gardes · la crue';
 
-  /// fr: 'La ligne d’eau sur la porte atteint la poitrine d’un enfant. Derrière une vitre brisée, la dernière carte du bassin est encore lisible.'
+  /// fr: 'Le refuge où les gardes attendaient que l’eau baisse. Derrière une vitre, la dernière carte du bassin.'
   @override
-  String get description => 'La ligne d’eau sur la porte atteint la poitrine d’un enfant. Derrière une vitre brisée, la dernière carte du bassin est encore lisible.';
+  String get description => 'Le refuge où les gardes attendaient que l’eau baisse. Derrière une vitre, la dernière carte du bassin.';
 }
 
 // Path: stories.forest.discoveries.sign
@@ -4409,9 +4382,9 @@ class Translations$stories$forest$discoveries$sign$fr with DiscoveryText {
   @override
   String get name => 'Le panneau des balises';
 
-  /// fr: 'La garde forestière dessinait des signes pour son fils. A désigne l’aulne au bord de l’eau, B le bouleau qui marque le milieu, C le cèdre au-delà de la rivière.'
+  /// fr: 'Les initiales des balises que ta mère dessinait pour toi : A pour l’aulne au bord de l’eau, B pour le bouleau du milieu, C pour le cèdre de l’autre rive.'
   @override
-  String get text => 'La garde forestière dessinait des signes pour son fils. A désigne l’aulne au bord de l’eau, B le bouleau qui marque le milieu, C le cèdre au-delà de la rivière.';
+  String get text => 'Les initiales des balises que ta mère dessinait pour toi : A pour l’aulne au bord de l’eau, B pour le bouleau du milieu, C pour le cèdre de l’autre rive.';
 }
 
 // Path: stories.forest.discoveries.ribbon
@@ -4426,9 +4399,9 @@ class Translations$stories$forest$discoveries$ribbon$fr with DiscoveryText {
   @override
   String get name => 'Le ruban de balise';
 
-  /// fr: 'Un ruban de toile rouge, cousu à la main. Autrefois tu le reconnaissais même de très loin.'
+  /// fr: 'Un ruban de balise rouge, cousu à la main. Enfant, tu le reconnaissais de très loin.'
   @override
-  String get text => 'Un ruban de toile rouge, cousu à la main. Autrefois tu le reconnaissais même de très loin.';
+  String get text => 'Un ruban de balise rouge, cousu à la main. Enfant, tu le reconnaissais de très loin.';
 }
 
 // Path: stories.forest.discoveries.boots
@@ -4443,9 +4416,9 @@ class Translations$stories$forest$discoveries$boots$fr with DiscoveryText {
   @override
   String get name => 'La paire de chaussures';
 
-  /// fr: 'Les semelles sont neuves. Dans l’une des chaussures, une myrtille pressée a dessiné une petite rose bleue.'
+  /// fr: 'Les chaussures de ta mère, rangées l’une contre l’autre. Les semelles sont sèches, comme si personne ne les avait jamais portées.'
   @override
-  String get text => 'Les semelles sont neuves. Dans l’une des chaussures, une myrtille pressée a dessiné une petite rose bleue.';
+  String get text => 'Les chaussures de ta mère, rangées l’une contre l’autre. Les semelles sont sèches, comme si personne ne les avait jamais portées.';
 }
 
 // Path: stories.forest.discoveries.clapper
@@ -4460,10 +4433,9 @@ class Translations$stories$forest$discoveries$clapper$fr with DiscoveryText {
   @override
   String get name => 'Le battant sur la souche';
 
-  /// fr: 'Un battant de cloche en laiton pend à une ficelle, sur la souche. Ta mère le retirait pour que sa cloche ne sonne pas quand elle marchait. Elle ne le remettait que pour appeler.'
+  /// fr: 'Sur la souche, un battant de cloche en laiton. Ta mère l’enlevait pour marcher sans bruit, et ne le remettait que pour appeler.'
   @override
-  String get text =>
-      'Un battant de cloche en laiton pend à une ficelle, sur la souche. Ta mère le retirait pour que sa cloche ne sonne pas quand elle marchait. Elle ne le remettait que pour appeler.';
+  String get text => 'Sur la souche, un battant de cloche en laiton. Ta mère l’enlevait pour marcher sans bruit, et ne le remettait que pour appeler.';
 }
 
 // Path: stories.forest.discoveries.fish
@@ -4496,9 +4468,9 @@ class Translations$stories$forest$discoveries$compass$fr with DiscoveryText {
   @override
   String get name => 'Le boîtier fendu';
 
-  /// fr: 'Une boussole fonctionne encore. Son boîtier s’ouvre dès que tu la retournes.'
+  /// fr: 'Une boussole au boîtier fendu. Elle marche encore, mais le couvercle s’ouvre dès que tu la retournes.'
   @override
-  String get text => 'Une boussole fonctionne encore. Son boîtier s’ouvre dès que tu la retournes.';
+  String get text => 'Une boussole au boîtier fendu. Elle marche encore, mais le couvercle s’ouvre dès que tu la retournes.';
 }
 
 // Path: stories.forest.discoveries.ledger
@@ -4513,9 +4485,9 @@ class Translations$stories$forest$discoveries$ledger$fr with DiscoveryText {
   @override
   String get name => 'Le registre des crues';
 
-  /// fr: '« Quand la passerelle est noyée, gagner l’aval. Suivre d’abord l’aulne, puis le cèdre. Le vieux bouleau pousse sur un îlot. » Un trait relie les rives praticables.'
+  /// fr: 'Le registre des crues, de la main de ta mère : « Passerelle noyée : passer par les pierres. D’abord l’aulne, puis le cèdre. Ne jamais toucher le bouleau de l’îlot. »'
   @override
-  String get text => '« Quand la passerelle est noyée, gagner l’aval. Suivre d’abord l’aulne, puis le cèdre. Le vieux bouleau pousse sur un îlot. » Un trait relie les rives praticables.';
+  String get text => 'Le registre des crues, de la main de ta mère : « Passerelle noyée : passer par les pierres. D’abord l’aulne, puis le cèdre. Ne jamais toucher le bouleau de l’îlot. »';
 }
 
 // Path: stories.forest.discoveries.drawer
@@ -4530,13 +4502,13 @@ class Translations$stories$forest$discoveries$drawer$fr with DiscoveryText {
   @override
   String get name => 'Le plan sous verre';
 
-  /// fr: 'Le nord revient en place. Dans la vitre de la boussole tu vois où le plan tient à l’envers. Un chemin se précise vers le gué.'
+  /// fr: 'La boussole tient fermée. Tu orientes le plan sous verre vers le nord, et le chemin du gué apparaît.'
   @override
-  String get text => 'Le nord revient en place. Dans la vitre de la boussole tu vois où le plan tient à l’envers. Un chemin se précise vers le gué.';
+  String get text => 'La boussole tient fermée. Tu orientes le plan sous verre vers le nord, et le chemin du gué apparaît.';
 
-  /// fr: 'Le ruban du panneau peut empêcher le boîtier de s’ouvrir.'
+  /// fr: 'Le plan ne sert à rien sans une boussole qui tienne fermée.'
   @override
-  String? get hint => 'Le ruban du panneau peut empêcher le boîtier de s’ouvrir.';
+  String? get hint => 'Le plan ne sert à rien sans une boussole qui tienne fermée.';
 }
 
 // Path: stories.forest.discoveries.keepsake
@@ -4551,9 +4523,9 @@ class Translations$stories$forest$discoveries$keepsake$fr with DiscoveryText {
   @override
   String get name => 'La poche du pull';
 
-  /// fr: 'Dans la poche, un plan colorié donne au trajet le nom de « chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours de son absence.'
+  /// fr: 'Dans la poche du pull, un plan colorié intitulé « le chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours où elle partait.'
   @override
-  String get text => 'Dans la poche, un plan colorié donne au trajet le nom de « chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours de son absence.';
+  String get text => 'Dans la poche du pull, un plan colorié intitulé « le chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours où elle partait.';
 }
 
 // Path: stories.forest.discoveries.cross
@@ -4568,13 +4540,13 @@ class Translations$stories$forest$discoveries$cross$fr with DiscoveryText {
   @override
   String get name => 'Traverser les pierres';
 
-  /// fr: 'Tu rejoins la rive sèche. L’Ombre, restée sur l’îlot, agite le bras de ta mère.'
+  /// fr: 'Tu passes de pierre en pierre jusqu’à la rive. Derrière toi, sur l’îlot, l’Ombre agite un bras qui ressemble à celui de ta mère.'
   @override
-  String get text => 'Tu rejoins la rive sèche. L’Ombre, restée sur l’îlot, agite le bras de ta mère.';
+  String get text => 'Tu passes de pierre en pierre jusqu’à la rive. Derrière toi, sur l’îlot, l’Ombre agite un bras qui ressemble à celui de ta mère.';
 
-  /// fr: 'Le registre nomme les arbres sûrs. Le panneau traduit leurs initiales.'
+  /// fr: 'Le registre nomme les arbres à suivre, le panneau du départ leurs initiales.'
   @override
-  String? get hint => 'Le registre nomme les arbres sûrs. Le panneau traduit leurs initiales.';
+  String? get hint => 'Le registre nomme les arbres à suivre, le panneau du départ leurs initiales.';
 }
 
 // Path: stories.forest.discoveries.whistle
@@ -4589,9 +4561,9 @@ class Translations$stories$forest$discoveries$whistle$fr with DiscoveryText {
   @override
   String get name => 'Le sifflet de la garde';
 
-  /// fr: 'Le son d’essai vient de l’autre rive avant même que tu souffles. Tu rempoches le sifflet.'
+  /// fr: 'Le sifflet de ta mère, tombé entre deux pierres. Quand tu souffles dedans, le son revient de l’autre rive avant que tu aies fini.'
   @override
-  String get text => 'Le son d’essai vient de l’autre rive avant même que tu souffles. Tu rempoches le sifflet.';
+  String get text => 'Le sifflet de ta mère, tombé entre deux pierres. Quand tu souffles dedans, le son revient de l’autre rive avant que tu aies fini.';
 }
 
 // Path: stories.forest.discoveries.bark
@@ -4606,9 +4578,10 @@ class Translations$stories$forest$discoveries$bark$fr with DiscoveryText {
   @override
   String get name => 'Lire les entailles';
 
-  /// fr: 'Enfant, tu traçais toujours le trait le plus bas. Sur le premier arbre, il est à l’est. Sur le deuxième au nord. Sur le troisième à l’ouest. Les marques hautes sont fraîches.'
+  /// fr: 'Enfant, tu faisais toujours l’entaille la plus basse. Sur le premier arbre, elle regarde l’est, sur le deuxième le nord, sur le troisième l’ouest. Les entailles du haut sont fraîches.'
   @override
-  String get text => 'Enfant, tu traçais toujours le trait le plus bas. Sur le premier arbre, il est à l’est. Sur le deuxième au nord. Sur le troisième à l’ouest. Les marques hautes sont fraîches.';
+  String get text =>
+      'Enfant, tu faisais toujours l’entaille la plus basse. Sur le premier arbre, elle regarde l’est, sur le deuxième le nord, sur le troisième l’ouest. Les entailles du haut sont fraîches.';
 }
 
 // Path: stories.forest.discoveries.call
@@ -4627,9 +4600,9 @@ class Translations$stories$forest$discoveries$call$fr with DiscoveryText {
   @override
   String get text => 'Ton sifflet couvre la fausse voix. Un vol de geais s’élève au-dessus de la vigie.';
 
-  /// fr: 'Le sifflet de garde a roulé près du gué.'
+  /// fr: 'La voix imite ta mère. Il faudrait un son plus fort que le sien.'
   @override
-  String? get hint => 'Le sifflet de garde a roulé près du gué.';
+  String? get hint => 'La voix imite ta mère. Il faudrait un son plus fort que le sien.';
 }
 
 // Path: stories.forest.discoveries.bearings
@@ -4644,13 +4617,13 @@ class Translations$stories$forest$discoveries$bearings$fr with DiscoveryText {
   @override
   String get name => 'Orienter les jalons';
 
-  /// fr: 'Les trois flèches alignées montrent une échelle dans les branches.'
+  /// fr: 'Les trois jalons s’alignent sur tes entailles d’enfant. Ils montrent l’échelle de la vigie, dans les branches.'
   @override
-  String get text => 'Les trois flèches alignées montrent une échelle dans les branches.';
+  String get text => 'Les trois jalons s’alignent sur tes entailles d’enfant. Ils montrent l’échelle de la vigie, dans les branches.';
 
-  /// fr: 'La hauteur des entailles te dit à quelles marques te fier.'
+  /// fr: 'Fie-toi aux entailles du bas, celles que tu faisais enfant.'
   @override
-  String? get hint => 'La hauteur des entailles te dit à quelles marques te fier.';
+  String? get hint => 'Fie-toi aux entailles du bas, celles que tu faisais enfant.';
 }
 
 // Path: stories.forest.discoveries.threshold
@@ -4665,14 +4638,13 @@ class Translations$stories$forest$discoveries$threshold$fr with DiscoveryText {
   @override
   String get name => 'Le son de la vieille bouée';
 
-  /// fr: 'La réponse au sifflet vient de plus loin que la vigie. Tu reconnais la cloche du bac de ton enfance, au-delà d’un rideau de branches. Le quai reste à sec quelques heures chaque année.'
+  /// fr: 'Au loin, la cloche du bac de ton enfance répond à ton sifflet. Tu écartes un rideau de branches : la rivière est haute, il pleut à verse. C’est la nuit de la crue.'
   @override
-  String get text =>
-      'La réponse au sifflet vient de plus loin que la vigie. Tu reconnais la cloche du bac de ton enfance, au-delà d’un rideau de branches. Le quai reste à sec quelques heures chaque année.';
+  String get text => 'Au loin, la cloche du bac de ton enfance répond à ton sifflet. Tu écartes un rideau de branches : la rivière est haute, il pleut à verse. C’est la nuit de la crue.';
 
-  /// fr: 'Couvre la fausse voix avec le sifflet de la garde.'
+  /// fr: 'La fausse voix couvre tout. Fais-la taire d’abord.'
   @override
-  String? get hint => 'Couvre la fausse voix avec le sifflet de la garde.';
+  String? get hint => 'La fausse voix couvre tout. Fais-la taire d’abord.';
 }
 
 // Path: stories.forest.discoveries.scope
@@ -4687,9 +4659,9 @@ class Translations$stories$forest$discoveries$scope$fr with DiscoveryText {
   @override
   String get name => 'La lunette';
 
-  /// fr: 'Dans la clairière, l’Ombre se tient au pied du bouleau. Le sentier de retour passe au cèdre, puis à l’aulne. Le bouleau doit rester à ta gauche, hors du chemin.'
+  /// fr: 'Dans la lunette, l’Ombre se tient au pied du bouleau, au milieu de la clairière. Pour revenir, il faut passer par le cèdre, puis par l’aulne, en laissant le bouleau à l’écart.'
   @override
-  String get text => 'Dans la clairière, l’Ombre se tient au pied du bouleau. Le sentier de retour passe au cèdre, puis à l’aulne. Le bouleau doit rester à ta gauche, hors du chemin.';
+  String get text => 'Dans la lunette, l’Ombre se tient au pied du bouleau, au milieu de la clairière. Pour revenir, il faut passer par le cèdre, puis par l’aulne, en laissant le bouleau à l’écart.';
 }
 
 // Path: stories.forest.discoveries.tally
@@ -4704,10 +4676,10 @@ class Translations$stories$forest$discoveries$tally$fr with DiscoveryText {
   @override
   String get name => 'Les coches du chambranle';
 
-  /// fr: 'Deux tailles s’arrêtent au même jour, la tienne et celle d’un garçon nommé Adrian. La seconde marque est plus basse d’une main. L’écriture de ta mère tremble sur le deuxième prénom.'
+  /// fr: 'Sur le chambranle, des tailles d’enfant. Deux s’arrêtent le même jour : la tienne, et celle d’un garçon nommé Adrian, plus petit d’une main. L’écriture de ta mère tremble sur son prénom.'
   @override
   String get text =>
-      'Deux tailles s’arrêtent au même jour, la tienne et celle d’un garçon nommé Adrian. La seconde marque est plus basse d’une main. L’écriture de ta mère tremble sur le deuxième prénom.';
+      'Sur le chambranle, des tailles d’enfant. Deux s’arrêtent le même jour : la tienne, et celle d’un garçon nommé Adrian, plus petit d’une main. L’écriture de ta mère tremble sur son prénom.';
 }
 
 // Path: stories.forest.discoveries.final
@@ -4722,13 +4694,13 @@ class Translations$stories$forest$discoveries$final$fr with DiscoveryText {
   @override
   String get name => 'Rejoindre la voix';
 
-  /// fr: 'Tu passes derrière l’Ombre sans froisser une feuille. La voix qui t’appelle est maintenant toute proche.'
+  /// fr: 'Tu contournes l’Ombre sans froisser une feuille. La voix qui t’appelle est toute proche.'
   @override
-  String get text => 'Tu passes derrière l’Ombre sans froisser une feuille. La voix qui t’appelle est maintenant toute proche.';
+  String get text => 'Tu contournes l’Ombre sans froisser une feuille. La voix qui t’appelle est toute proche.';
 
-  /// fr: 'Regarde le trajet depuis la vigie, puis prends ta boussole.'
+  /// fr: 'Le chemin vu dans la lunette, et la boussole pour s’y tenir.'
   @override
-  String? get hint => 'Regarde le trajet depuis la vigie, puis prends ta boussole.';
+  String? get hint => 'Le chemin vu dans la lunette, et la boussole pour s’y tenir.';
 }
 
 // Path: stories.forest.discoveries.lure
@@ -4743,14 +4715,14 @@ class Translations$stories$forest$discoveries$lure$fr with DiscoveryText {
   @override
   String get name => 'Faire sonner la cloche';
 
-  /// fr: 'Le battant pend de nouveau dans la cloche de l’if. Tu tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du sentier.'
+  /// fr: 'Tu remets le battant dans la cloche de l’if et tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du chemin.'
   @override
   String get text =>
-      'Le battant pend de nouveau dans la cloche de l’if. Tu tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du sentier.';
+      'Tu remets le battant dans la cloche de l’if et tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du chemin.';
 
-  /// fr: 'La cloche de l’if n’a plus de battant. Il en pendait un au départ du sentier, et il faudrait de quoi l’attacher.'
+  /// fr: 'La cloche de l’if n’a plus de battant. Il en restait un sur une souche, au départ du sentier, mais il faudrait de quoi l’accrocher.'
   @override
-  String? get hint => 'La cloche de l’if n’a plus de battant. Il en pendait un au départ du sentier, et il faudrait de quoi l’attacher.';
+  String? get hint => 'La cloche de l’if n’a plus de battant. Il en restait un sur une souche, au départ du sentier, mais il faudrait de quoi l’accrocher.';
 }
 
 // Path: stories.forest.discoveries.ferry
@@ -4765,10 +4737,9 @@ class Translations$stories$forest$discoveries$ferry$fr with DiscoveryText {
   @override
   String get name => 'Interroger la passeuse';
 
-  /// fr: 'La passeuse a ramené les deux enfants. L’Ombre est restée dans la barque et la garde l’a éloignée en faisant sonner la cloche depuis la rive. Une inscription de niveau survit sous la peinture du quai.'
+  /// fr: 'La passeuse a ramené deux enfants. L’Ombre était dans sa barque : ta mère l’a attirée sur la rive en faisant sonner sa cloche.'
   @override
-  String get text =>
-      'La passeuse a ramené les deux enfants. L’Ombre est restée dans la barque et la garde l’a éloignée en faisant sonner la cloche depuis la rive. Une inscription de niveau survit sous la peinture du quai.';
+  String get text => 'La passeuse a ramené deux enfants. L’Ombre était dans sa barque : ta mère l’a attirée sur la rive en faisant sonner sa cloche.';
 }
 
 // Path: stories.forest.discoveries.passenger
@@ -4783,9 +4754,9 @@ class Translations$stories$forest$discoveries$passenger$fr with DiscoveryText {
   @override
   String get name => 'Le second enfant';
 
-  /// fr: 'La passeuse lâche la corde. « Adrian. C’était donc lui. » Elle regarde la place vide à l’avant. « Je l’ai laissé sur le quai en croyant que quelqu’un viendrait. »'
+  /// fr: 'La passeuse lâche la corde. « Adrian. C’était donc lui. » Elle regarde la place vide à l’avant. « Je l’ai laissé sur le quai en croyant que quelqu’un viendrait le chercher. »'
   @override
-  String get text => 'La passeuse lâche la corde. « Adrian. C’était donc lui. » Elle regarde la place vide à l’avant. « Je l’ai laissé sur le quai en croyant que quelqu’un viendrait. »';
+  String get text => 'La passeuse lâche la corde. « Adrian. C’était donc lui. » Elle regarde la place vide à l’avant. « Je l’ai laissé sur le quai en croyant que quelqu’un viendrait le chercher. »';
 
   /// fr: 'La passeuse ne connaît pas le nom du second enfant. Les tailles notées à la vigie pourraient le lui rendre.'
   @override
@@ -4804,9 +4775,9 @@ class Translations$stories$forest$discoveries$depth$fr with DiscoveryText {
   @override
   String get name => 'Les repères de niveau';
 
-  /// fr: 'Pour suivre les hauteurs d’eau, la garde transvasait du sable entre deux récipients étalons. A en contient sept mesures et B cinq. Au trait du jour, il en faut deux dans A.'
+  /// fr: 'Sur un poteau du quai, ta mère a peint la cote de la nuit : un trait à hauteur de poitrine d’enfant.'
   @override
-  String get text => 'Pour suivre les hauteurs d’eau, la garde transvasait du sable entre deux récipients étalons. A en contient sept mesures et B cinq. Au trait du jour, il en faut deux dans A.';
+  String get text => 'Sur un poteau du quai, ta mère a peint la cote de la nuit : un trait à hauteur de poitrine d’enfant.';
 }
 
 // Path: stories.forest.discoveries.vest
@@ -4821,10 +4792,10 @@ class Translations$stories$forest$discoveries$vest$fr with DiscoveryText {
   @override
   String get name => 'Le gilet du poteau';
 
-  /// fr: 'Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. À l’intérieur du col, un prénom a été écrit au feutre puis passé à l’eau de Javel. On ne lit plus que la fin : « …rian ».'
+  /// fr: 'Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. Dans le col, un prénom a été écrit au feutre, puis effacé à l’eau de Javel. On ne lit plus que la fin : « …rian ».'
   @override
   String get text =>
-      'Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. À l’intérieur du col, un prénom a été écrit au feutre puis passé à l’eau de Javel. On ne lit plus que la fin : « …rian ».';
+      'Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. Dans le col, un prénom a été écrit au feutre, puis effacé à l’eau de Javel. On ne lit plus que la fin : « …rian ».';
 }
 
 // Path: stories.forest.discoveries.level
@@ -4839,13 +4810,13 @@ class Translations$stories$forest$discoveries$level$fr with DiscoveryText {
   @override
   String get name => 'Reconstituer la cote';
 
-  /// fr: 'Le niveau fait sortir un ancien flotteur de la rainure. Sur le bois, trois couleurs de balise ont survécu à la crue.'
+  /// fr: 'Tu montes la jauge jusqu’à la cote peinte sur le quai. Dans sa rainure, un vieux flotteur se libère. Sur le bois, trois couleurs de balise ont survécu à l’eau.'
   @override
-  String get text => 'Le niveau fait sortir un ancien flotteur de la rainure. Sur le bois, trois couleurs de balise ont survécu à la crue.';
+  String get text => 'Tu montes la jauge jusqu’à la cote peinte sur le quai. Dans sa rainure, un vieux flotteur se libère. Sur le bois, trois couleurs de balise ont survécu à l’eau.';
 
-  /// fr: 'Les repères sur le quai indiquent les capacités et la cote du jour.'
+  /// fr: 'La jauge attend la cote de la nuit. Elle est peinte quelque part sur le quai.'
   @override
-  String? get hint => 'Les repères sur le quai indiquent les capacités et la cote du jour.';
+  String? get hint => 'La jauge attend la cote de la nuit. Elle est peinte quelque part sur le quai.';
 }
 
 // Path: stories.forest.discoveries.wind
@@ -4860,10 +4831,9 @@ class Translations$stories$forest$discoveries$wind$fr with DiscoveryText {
   @override
   String get name => 'Le carnet des vents';
 
-  /// fr: 'Les arbres à écorce blanche aiment le nord, les arbres aux feuilles rondes l’ouest. Ceux qui gardent leurs aiguilles préfèrent l’est. La garde a classé ses semis dans ce même ordre.'
+  /// fr: 'Le carnet de ta mère : chaque girouette de la pépinière se tourne vers le vent que préfère son arbre. Le bouleau aime le nord, l’aulne l’ouest, le cèdre l’est.'
   @override
-  String get text =>
-      'Les arbres à écorce blanche aiment le nord, les arbres aux feuilles rondes l’ouest. Ceux qui gardent leurs aiguilles préfèrent l’est. La garde a classé ses semis dans ce même ordre.';
+  String get text => 'Le carnet de ta mère : chaque girouette de la pépinière se tourne vers le vent que préfère son arbre. Le bouleau aime le nord, l’aulne l’ouest, le cèdre l’est.';
 }
 
 // Path: stories.forest.discoveries.seed
@@ -4878,9 +4848,9 @@ class Translations$stories$forest$discoveries$seed$fr with DiscoveryText {
   @override
   String get name => 'Les plaques de semis';
 
-  /// fr: 'Aulne porte des feuilles rondes, cèdre garde ses aiguilles et bouleau a l’écorce blanche. Les pots sont rangés aulne, bouleau, cèdre, de gauche à droite.'
+  /// fr: 'Les plaques des trois rangées de semis : aulne, bouleau, cèdre.'
   @override
-  String get text => 'Aulne porte des feuilles rondes, cèdre garde ses aiguilles et bouleau a l’écorce blanche. Les pots sont rangés aulne, bouleau, cèdre, de gauche à droite.';
+  String get text => 'Les plaques des trois rangées de semis : aulne, bouleau, cèdre.';
 }
 
 // Path: stories.forest.discoveries.seedling
@@ -4895,9 +4865,9 @@ class Translations$stories$forest$discoveries$seedling$fr with DiscoveryText {
   @override
   String get name => 'La silhouette en pousses';
 
-  /// fr: 'Quelqu’un a repiqué les pousses en forme d’enfant, les bras le long du corps. À la place du cœur, un fil rouge est noué à un tuteur. La terre a été tassée par de petites mains.'
+  /// fr: 'Quelqu’un a repiqué des pousses en forme d’enfant, les bras le long du corps. À la place du cœur, un fil rouge noué à un tuteur. La terre a été tassée par de petites mains.'
   @override
-  String get text => 'Quelqu’un a repiqué les pousses en forme d’enfant, les bras le long du corps. À la place du cœur, un fil rouge est noué à un tuteur. La terre a été tassée par de petites mains.';
+  String get text => 'Quelqu’un a repiqué des pousses en forme d’enfant, les bras le long du corps. À la place du cœur, un fil rouge noué à un tuteur. La terre a été tassée par de petites mains.';
 }
 
 // Path: stories.forest.discoveries.plant
@@ -4912,13 +4882,13 @@ class Translations$stories$forest$discoveries$plant$fr with DiscoveryText {
   @override
   String get name => 'Replacer les girouettes';
 
-  /// fr: 'Chaque girouette tourne vers sa fenêtre. Une allée hors d’eau se dessine derrière la pépinière et conduit à l’ancien refuge.'
+  /// fr: 'Tu tournes chaque girouette vers le vent de son arbre. Derrière la pépinière, une allée restée hors de l’eau mène au refuge.'
   @override
-  String get text => 'Chaque girouette tourne vers sa fenêtre. Une allée hors d’eau se dessine derrière la pépinière et conduit à l’ancien refuge.';
+  String get text => 'Tu tournes chaque girouette vers le vent de son arbre. Derrière la pépinière, une allée restée hors de l’eau mène au refuge.';
 
-  /// fr: 'Les feuilles et les écorces permettent de croiser le carnet et les étiquettes.'
+  /// fr: 'Le carnet de la station des vents dit où regarde chaque girouette.'
   @override
-  String? get hint => 'Les feuilles et les écorces permettent de croiser le carnet et les étiquettes.';
+  String? get hint => 'Le carnet de la station des vents dit où regarde chaque girouette.';
 }
 
 // Path: stories.forest.discoveries.restore
@@ -4933,14 +4903,14 @@ class Translations$stories$forest$discoveries$restore$fr with DiscoveryText {
   @override
   String get name => 'Poser le flotteur contre la vitre';
 
-  /// fr: 'Le bas du flotteur épouse la marque de crue. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon derrière la vitre. Ta mère a contourné le bassin par l’If creux. Au bout du trait, elle a dessiné sa petite cloche.'
+  /// fr: 'Le bas du flotteur se pose sur la ligne d’eau. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon sur la carte : ta mère a contourné le bassin par l’if creux. Au bout du trait, elle a dessiné sa petite cloche.'
   @override
   String get text =>
-      'Le bas du flotteur épouse la marque de crue. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon derrière la vitre. Ta mère a contourné le bassin par l’If creux. Au bout du trait, elle a dessiné sa petite cloche.';
+      'Le bas du flotteur se pose sur la ligne d’eau. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon sur la carte : ta mère a contourné le bassin par l’if creux. Au bout du trait, elle a dessiné sa petite cloche.';
 
-  /// fr: 'Le niveau de la station des vents libère le flotteur.'
+  /// fr: 'Le flotteur de la station des vents porte la même vague que la carte.'
   @override
-  String? get hint => 'Le niveau de la station des vents libère le flotteur.';
+  String? get hint => 'Le flotteur de la station des vents porte la même vague que la carte.';
 }
 
 // Path: stories.forest.discoveries.heights
@@ -4955,9 +4925,9 @@ class Translations$stories$forest$discoveries$heights$fr with DiscoveryText {
   @override
   String get name => 'Les tailles sur la porte';
 
-  /// fr: 'Quand tu as enfin dépassé le premier trait, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas », a-t-elle écrit.'
+  /// fr: 'Quand tu as enfin dépassé le premier trait de la porte, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas. »'
   @override
-  String get text => 'Quand tu as enfin dépassé le premier trait, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas », a-t-elle écrit.';
+  String get text => 'Quand tu as enfin dépassé le premier trait de la porte, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas. »';
 }
 
 // Path: stories.forest.discoveries.strap
@@ -4972,9 +4942,9 @@ class Translations$stories$forest$discoveries$strap$fr with DiscoveryText {
   @override
   String get name => 'La lanière au clou';
 
-  /// fr: 'Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur exacte d’un battant de cloche. Le cuir est usé à l’endroit où une main tirait.'
+  /// fr: 'Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur d’un battant de cloche. Le cuir est usé là où une main tirait.'
   @override
-  String get text => 'Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur exacte d’un battant de cloche. Le cuir est usé à l’endroit où une main tirait.';
+  String get text => 'Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur d’un battant de cloche. Le cuir est usé là où une main tirait.';
 }
 
 // Path: stories.forest.witnesses.final
@@ -5014,10 +4984,9 @@ class Translations$stories$forest$witnesses$ferry$fr with WitnessText {
   @override
   String get aside => 'Depuis la crue, je laisse toujours une place vide à l’avant.';
 
-  /// fr: 'Les deux enfants sont remontés dans ma barque. Cette chose y était encore. C’est la cloche de la garde qui l’a attirée sur la rive. Regarde sous la vieille peinture du quai.'
+  /// fr: 'Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive.'
   @override
-  String get greeting =>
-      'Les deux enfants sont remontés dans ma barque. Cette chose y était encore. C’est la cloche de la garde qui l’a attirée sur la rive. Regarde sous la vieille peinture du quai.';
+  String get greeting => 'Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive.';
 }
 
 // Path: stories.forest.puzzles.cross
@@ -5028,9 +4997,9 @@ class Translations$stories$forest$puzzles$cross$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Traverse en passant par les deux balises du registre dans le bon ordre. Évite la troisième.'
+  /// fr: 'Traverse en passant par les deux arbres du registre, dans l’ordre. Ne passe pas par le troisième.'
   @override
-  String get prompt => 'Traverse en passant par les deux balises du registre dans le bon ordre. Évite la troisième.';
+  String get prompt => 'Traverse en passant par les deux arbres du registre, dans l’ordre. Ne passe pas par le troisième.';
 
   @override
   List<String> get labels => [
@@ -5049,9 +5018,9 @@ class Translations$stories$forest$puzzles$bearings$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Pointe chaque jalon vers l’entaille que tu traçais enfant sur son arbre. Une même corde les relie : quand l’un tourne d’un quart, ses voisins reculent d’autant.'
+  /// fr: 'Tourne chaque jalon vers l’entaille que tu faisais enfant sur son arbre. Une corde les relie : quand l’un tourne d’un quart, ses voisins reculent d’autant.'
   @override
-  String get prompt => 'Pointe chaque jalon vers l’entaille que tu traçais enfant sur son arbre. Une même corde les relie : quand l’un tourne d’un quart, ses voisins reculent d’autant.';
+  String get prompt => 'Tourne chaque jalon vers l’entaille que tu faisais enfant sur son arbre. Une corde les relie : quand l’un tourne d’un quart, ses voisins reculent d’autant.';
 
   @override
   List<String> get labels => [
@@ -5069,9 +5038,9 @@ class Translations$stories$forest$puzzles$final$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Rentre en suivant l’ordre aperçu dans la lunette, sans toucher la balise de l’Ombre.'
+  /// fr: 'Rentre par le chemin vu dans la lunette, sans passer par l’arbre de l’Ombre.'
   @override
-  String get prompt => 'Rentre en suivant l’ordre aperçu dans la lunette, sans toucher la balise de l’Ombre.';
+  String get prompt => 'Rentre par le chemin vu dans la lunette, sans passer par l’arbre de l’Ombre.';
 
   @override
   List<String> get labels => [
@@ -5090,9 +5059,9 @@ class Translations$stories$forest$puzzles$ferry$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'La passeuse a fait le voyage pendant la crue. Découvre qui a attiré l’Ombre loin des enfants.'
+  /// fr: 'La passeuse a fait la traversée pendant la crue. Découvre qui a éloigné l’Ombre des enfants.'
   @override
-  String get prompt => 'La passeuse a fait le voyage pendant la crue. Découvre qui a attiré l’Ombre loin des enfants.';
+  String get prompt => 'La passeuse a fait la traversée pendant la crue. Découvre qui a éloigné l’Ombre des enfants.';
 
   @override
   List<String> get labels => [
@@ -5146,49 +5115,6 @@ class Translations$stories$forest$puzzles$passenger$fr with PuzzleText {
   ];
 }
 
-// Path: stories.forest.puzzles.level
-class Translations$stories$forest$puzzles$level$fr with PuzzleText {
-  Translations$stories$forest$puzzles$level$fr.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// fr: 'Place exactement deux mesures dans A, comme sur le quai.'
-  @override
-  String get prompt => 'Place exactement deux mesures dans A, comme sur le quai.';
-
-  @override
-  List<String> get labels => [
-    'Remplir A',
-    'Remplir B',
-    'Vider A',
-    'Vider B',
-    'A vers B',
-    'B vers A',
-  ];
-}
-
-// Path: stories.forest.puzzles.plant
-class Translations$stories$forest$puzzles$plant$fr with PuzzleText {
-  Translations$stories$forest$puzzles$plant$fr.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// fr: 'Oriente chaque girouette selon l’espèce de son pot. Une tringle rouillée les relie : quand l’une avance d’un quart de tour, ses voisines reculent d’autant.'
-  @override
-  String get prompt => 'Oriente chaque girouette selon l’espèce de son pot. Une tringle rouillée les relie : quand l’une avance d’un quart de tour, ses voisines reculent d’autant.';
-
-  @override
-  List<String> get labels => [
-    'Aulne',
-    'Bouleau',
-    'Cèdre',
-  ];
-}
-
 // Path: stories.noir.rooms.alley
 class Translations$stories$noir$rooms$alley$fr with RoomText {
   Translations$stories$noir$rooms$alley$fr.internal(this._root);
@@ -5201,9 +5127,9 @@ class Translations$stories$noir$rooms$alley$fr with RoomText {
   @override
   String get name => 'Ruelle des Ormes';
 
-  /// fr: 'La pluie efface peu à peu la silhouette tracée à la craie, là où Rose est tombée. Deux policiers attendent sous le réverbère.'
+  /// fr: 'La pluie efface peu à peu la silhouette tracée à la craie, là où Rose est tombée. Deux policiers attendent sous le réverbère, devant le 17, l’immeuble de Rose.'
   @override
-  String get description => 'La pluie efface peu à peu la silhouette tracée à la craie, là où Rose est tombée. Deux policiers attendent sous le réverbère.';
+  String get description => 'La pluie efface peu à peu la silhouette tracée à la craie, là où Rose est tombée. Deux policiers attendent sous le réverbère, devant le 17, l’immeuble de Rose.';
 }
 
 // Path: stories.noir.rooms.office
@@ -5218,9 +5144,9 @@ class Translations$stories$noir$rooms$office$fr with RoomText {
   @override
   String get name => 'Bureau du détective';
 
-  /// fr: 'L’eau du chapeau goutte sur le sous-main. À travers le plan mural, tu entends grincer les roues du tram.'
+  /// fr: 'L’eau du chapeau goutte sur le sous-main. Par la fenêtre, on entend grincer les roues du tram.'
   @override
-  String get description => 'L’eau du chapeau goutte sur le sous-main. À travers le plan mural, tu entends grincer les roues du tram.';
+  String get description => 'L’eau du chapeau goutte sur le sous-main. Par la fenêtre, on entend grincer les roues du tram.';
 }
 
 // Path: stories.noir.rooms.kitchen
@@ -5235,9 +5161,9 @@ class Translations$stories$noir$rooms$kitchen$fr with RoomText {
   @override
   String get name => 'Cuisine de Rose';
 
-  /// fr: 'Le couvert est mis pour deux. Une tartine a brûlé sur une seule face. Derrière toi, le tram silencieux repasse à la fenêtre.'
+  /// fr: 'Le couvert est mis pour deux. Une tartine a brûlé d’un seul côté. Une porte mène à la chambre.'
   @override
-  String get description => 'Le couvert est mis pour deux. Une tartine a brûlé sur une seule face. Derrière toi, le tram silencieux repasse à la fenêtre.';
+  String get description => 'Le couvert est mis pour deux. Une tartine a brûlé d’un seul côté. Une porte mène à la chambre.';
 }
 
 // Path: stories.noir.rooms.bedroom
@@ -5252,9 +5178,9 @@ class Translations$stories$noir$rooms$bedroom$fr with RoomText {
   @override
   String get name => 'Chambre de Rose';
 
-  /// fr: 'Des bandes de papier blanc sèchent sur un fil. Un pot de violettes occupe la place de l’oreiller.'
+  /// fr: 'Des épreuves sèchent sur un fil. Au fond, une porte de service donne sur le palier de l’immeuble.'
   @override
-  String get description => 'Des bandes de papier blanc sèchent sur un fil. Un pot de violettes occupe la place de l’oreiller.';
+  String get description => 'Des épreuves sèchent sur un fil. Au fond, une porte de service donne sur le palier de l’immeuble.';
 }
 
 // Path: stories.noir.rooms.landing
@@ -5265,13 +5191,13 @@ class Translations$stories$noir$rooms$landing$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Palier d’en face'
+  /// fr: 'Palier du 17'
   @override
-  String get name => 'Palier d’en face';
+  String get name => 'Palier du 17';
 
-  /// fr: 'Un éclair blanchit les marches. Les plombs sautent. À chaque grondement, une nouvelle photo glisse sous la porte.'
+  /// fr: 'En face de la porte de service de Rose, celle de son voisin. Un éclair blanchit les marches, et les plombs sautent.'
   @override
-  String get description => 'Un éclair blanchit les marches. Les plombs sautent. À chaque grondement, une nouvelle photo glisse sous la porte.';
+  String get description => 'En face de la porte de service de Rose, celle de son voisin. Un éclair blanchit les marches, et les plombs sautent.';
 }
 
 // Path: stories.noir.rooms.bathroom
@@ -5282,13 +5208,13 @@ class Translations$stories$noir$rooms$bathroom$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Salle d’eau'
+  /// fr: 'Salle d’eau du voisin'
   @override
-  String get name => 'Salle d’eau';
+  String get name => 'Salle d’eau du voisin';
 
-  /// fr: 'Le robinet goutte dans la baignoire. Au-dessus, un uniforme de police sèche sur un cintre. Ses boutons ont laissé cinq entailles dans le plâtre.'
+  /// fr: 'Le robinet goutte dans la baignoire. Au-dessus, un uniforme de police sèche sur un cintre.'
   @override
-  String get description => 'Le robinet goutte dans la baignoire. Au-dessus, un uniforme de police sèche sur un cintre. Ses boutons ont laissé cinq entailles dans le plâtre.';
+  String get description => 'Le robinet goutte dans la baignoire. Au-dessus, un uniforme de police sèche sur un cintre.';
 }
 
 // Path: stories.noir.rooms.depot
@@ -5303,9 +5229,10 @@ class Translations$stories$noir$rooms$depot$fr with RoomText {
   @override
   String get name => 'Dépôt · la veille';
 
-  /// fr: 'Le tram repose sur ses cales. Rose, bien vivante, inscrit des heures dans un carnet. Un garçon attend dans la dernière voiture.'
+  /// fr: 'Il fait encore jour. Le dernier tram attend sur ses cales. Au fond du dépôt, Rose a installé son atelier et sa chambre noire. Elle est bien vivante, et note des heures dans un carnet.'
   @override
-  String get description => 'Le tram repose sur ses cales. Rose, bien vivante, inscrit des heures dans un carnet. Un garçon attend dans la dernière voiture.';
+  String get description =>
+      'Il fait encore jour. Le dernier tram attend sur ses cales. Au fond du dépôt, Rose a installé son atelier et sa chambre noire. Elle est bien vivante, et note des heures dans un carnet.';
 }
 
 // Path: stories.noir.rooms.darkroom
@@ -5320,9 +5247,9 @@ class Translations$stories$noir$rooms$darkroom$fr with RoomText {
   @override
   String get name => 'Chambre noire · la veille';
 
-  /// fr: 'Les bacs portent des traits en relief pour travailler dans l’obscurité. Une épreuve à moitié développée affleure dans le dernier bain.'
+  /// fr: 'Les bacs ont des repères en relief, pour travailler dans le noir. Une épreuve à moitié développée flotte dans le dernier bain.'
   @override
-  String get description => 'Les bacs portent des traits en relief pour travailler dans l’obscurité. Une épreuve à moitié développée affleure dans le dernier bain.';
+  String get description => 'Les bacs ont des repères en relief, pour travailler dans le noir. Une épreuve à moitié développée flotte dans le dernier bain.';
 }
 
 // Path: stories.noir.rooms.junction
@@ -5337,9 +5264,9 @@ class Translations$stories$noir$rooms$junction$fr with RoomText {
   @override
   String get name => 'Aiguillage · la veille';
 
-  /// fr: 'Le dernier tram est prêt à partir. Les leviers actionnent de petites cloches dont chaque timbre annonce une manœuvre.'
+  /// fr: 'Le dernier tram attend le signal, en travers du passage qui mène à l’atelier de Rose. Chaque levier fait sonner une petite cloche.'
   @override
-  String get description => 'Le dernier tram est prêt à partir. Les leviers actionnent de petites cloches dont chaque timbre annonce une manœuvre.';
+  String get description => 'Le dernier tram attend le signal, en travers du passage qui mène à l’atelier de Rose. Chaque levier fait sonner une petite cloche.';
 }
 
 // Path: stories.noir.rooms.studio
@@ -5354,9 +5281,9 @@ class Translations$stories$noir$rooms$studio$fr with RoomText {
   @override
   String get name => 'Atelier de Rose · la veille';
 
-  /// fr: 'Tu te tiens derrière la chambre photographique, à la place du photographe. Dans son viseur, la pluie n’est jamais tombée.'
+  /// fr: 'Tu te tiens derrière la chambre photographique, à la place du photographe. Devant l’objectif, un fond peint et une chaise d’enfant.'
   @override
-  String get description => 'Tu te tiens derrière la chambre photographique, à la place du photographe. Dans son viseur, la pluie n’est jamais tombée.';
+  String get description => 'Tu te tiens derrière la chambre photographique, à la place du photographe. Devant l’objectif, un fond peint et une chaise d’enfant.';
 }
 
 // Path: stories.noir.discoveries.blanc
@@ -5371,9 +5298,9 @@ class Translations$stories$noir$discoveries$blanc$fr with DiscoveryText {
   @override
   String get name => 'Parler à Blanc';
 
-  /// fr: '« Rose gardait chaque minute de sa vie en photo. Un peu triste, non ? » Blanc range le portrait qu’il disait n’avoir jamais vu. Dans ton carnet, tu écris son nom au crayon.'
+  /// fr: '« Rose photographiait jusqu’aux minutes qui ne valent rien. » Blanc glisse un petit portrait dans sa poche, comme si tu n’avais rien vu.'
   @override
-  String get text => '« Rose gardait chaque minute de sa vie en photo. Un peu triste, non ? » Blanc range le portrait qu’il disait n’avoir jamais vu. Dans ton carnet, tu écris son nom au crayon.';
+  String get text => '« Rose photographiait jusqu’aux minutes qui ne valent rien. » Blanc glisse un petit portrait dans sa poche, comme si tu n’avais rien vu.';
 }
 
 // Path: stories.noir.discoveries.lieutenant
@@ -5388,9 +5315,9 @@ class Translations$stories$noir$discoveries$lieutenant$fr with DiscoveryText {
   @override
   String get name => 'Parler au lieutenant';
 
-  /// fr: 'Le lieutenant tient la porte du 17. Un tram vient de dérailler, dit un gamin en courant. « Il me faut une adresse confirmée par le central. Ma radio est noyée. »'
+  /// fr: 'Le lieutenant garde la porte du 17. « Un tram a déraillé quelque part sur la ligne et ma radio a pris l’eau. Trouve-moi l’arrêt exact par le central, et j’y vais. »'
   @override
-  String get text => 'Le lieutenant tient la porte du 17. Un tram vient de dérailler, dit un gamin en courant. « Il me faut une adresse confirmée par le central. Ma radio est noyée. »';
+  String get text => 'Le lieutenant garde la porte du 17. « Un tram a déraillé quelque part sur la ligne et ma radio a pris l’eau. Trouve-moi l’arrêt exact par le central, et j’y vais. »';
 }
 
 // Path: stories.noir.discoveries.ticket
@@ -5405,9 +5332,9 @@ class Translations$stories$noir$discoveries$ticket$fr with DiscoveryText {
   @override
   String get name => 'Le billet mouillé';
 
-  /// fr: 'Sur le ticket de Rose, le composteur a percé trois dessins. Un orme, un pont, une cloche. Au verso, son écriture fine indique « le dernier arrêt avant le dépôt ».'
+  /// fr: 'Le composteur a percé trois dessins : un orme, un pont, une cloche. Au dos, de l’écriture fine de Rose : « le dernier arrêt avant le dépôt ».'
   @override
-  String get text => 'Sur le ticket de Rose, le composteur a percé trois dessins. Un orme, un pont, une cloche. Au verso, son écriture fine indique « le dernier arrêt avant le dépôt ».';
+  String get text => 'Le composteur a percé trois dessins : un orme, un pont, une cloche. Au dos, de l’écriture fine de Rose : « le dernier arrêt avant le dépôt ».';
 }
 
 // Path: stories.noir.discoveries.show
@@ -5422,13 +5349,13 @@ class Translations$stories$noir$discoveries$show$fr with DiscoveryText {
   @override
   String get name => 'Présenter la preuve';
 
-  /// fr: 'Blanc pâlit devant le numéro de l’insigne. Au bord de son parapluie, une goutte s’arrête en pleine chute.'
+  /// fr: 'Devant l’insigne, Blanc pâlit. Au bord de son parapluie, une goutte s’arrête en pleine chute.'
   @override
-  String get text => 'Blanc pâlit devant le numéro de l’insigne. Au bord de son parapluie, une goutte s’arrête en pleine chute.';
+  String get text => 'Devant l’insigne, Blanc pâlit. Au bord de son parapluie, une goutte s’arrête en pleine chute.';
 
-  /// fr: 'Il faut son insigne et la chronologie des clichés.'
+  /// fr: 'Il te faut l’insigne de Blanc et l’ordre réel des trois négatifs.'
   @override
-  String? get hint => 'Il faut son insigne et la chronologie des clichés.';
+  String? get hint => 'Il te faut l’insigne de Blanc et l’ordre réel des trois négatifs.';
 }
 
 // Path: stories.noir.discoveries.alibi
@@ -5443,13 +5370,13 @@ class Translations$stories$noir$discoveries$alibi$fr with DiscoveryText {
   @override
   String get name => 'Confronter la version de Blanc';
 
-  /// fr: 'Blanc cesse de sourire. « Vous ne prouverez jamais qui tenait l’appareil. » Il glisse le portrait dans sa poche intérieure, contre la doublure où l’insigne n’est plus.'
+  /// fr: 'Blanc cesse de sourire. « Vous ne prouverez jamais qui tenait l’appareil. » Sa main cherche, sur sa poitrine, un insigne qui n’y est plus.'
   @override
-  String get text => 'Blanc cesse de sourire. « Vous ne prouverez jamais qui tenait l’appareil. » Il glisse le portrait dans sa poche intérieure, contre la doublure où l’insigne n’est plus.';
+  String get text => 'Blanc cesse de sourire. « Vous ne prouverez jamais qui tenait l’appareil. » Sa main cherche, sur sa poitrine, un insigne qui n’y est plus.';
 
-  /// fr: 'Avant de contredire Blanc, il faut lire les horloges des négatifs.'
+  /// fr: 'Avant de contredire Blanc, lis les horloges sur les négatifs du palier.'
   @override
-  String? get hint => 'Avant de contredire Blanc, il faut lire les horloges des négatifs.';
+  String? get hint => 'Avant de contredire Blanc, lis les horloges sur les négatifs du palier.';
 }
 
 // Path: stories.noir.discoveries.map
@@ -5464,9 +5391,9 @@ class Translations$stories$noir$discoveries$map$fr with DiscoveryText {
   @override
   String get name => 'Consulter le plan';
 
-  /// fr: 'La ligne fait la boucle Ormes → Pont → Cloches → Dépôt. Au Pont se trouve le théâtre. Aux Cloches, la halle. Le central identifie les arrêts par leur bâtiment.'
+  /// fr: 'La ligne fait Ormes, Pont, Cloches, puis Dépôt. Au Pont se trouve le théâtre, aux Cloches la halle.'
   @override
-  String get text => 'La ligne fait la boucle Ormes → Pont → Cloches → Dépôt. Au Pont se trouve le théâtre. Aux Cloches, la halle. Le central identifie les arrêts par leur bâtiment.';
+  String get text => 'La ligne fait Ormes, Pont, Cloches, puis Dépôt. Au Pont se trouve le théâtre, aux Cloches la halle.';
 }
 
 // Path: stories.noir.discoveries.phone
@@ -5481,13 +5408,13 @@ class Translations$stories$noir$discoveries$phone$fr with DiscoveryText {
   @override
   String get name => 'Appeler le central';
 
-  /// fr: '« Halle des Cloches, c’est reçu. » Par la fenêtre, tu vois le lieutenant partir aider les voyageurs. La porte du 17 reste entrouverte.'
+  /// fr: '« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.'
   @override
-  String get text => '« Halle des Cloches, c’est reçu. » Par la fenêtre, tu vois le lieutenant partir aider les voyageurs. La porte du 17 reste entrouverte.';
+  String get text => '« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.';
 
-  /// fr: 'Écoute le lieutenant puis rapproche le billet du plan.'
+  /// fr: 'Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur.'
   @override
-  String? get hint => 'Écoute le lieutenant puis rapproche le billet du plan.';
+  String? get hint => 'Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur.';
 }
 
 // Path: stories.noir.discoveries.torch
@@ -5502,9 +5429,9 @@ class Translations$stories$noir$discoveries$torch$fr with DiscoveryText {
   @override
   String get name => 'La torche vide';
 
-  /// fr: 'Dans ton tiroir, une torche qui cliquette à vide. Rose l’avait rapportée après une promenade sur le lac.'
+  /// fr: 'Dans ton tiroir, une torche. Elle cliquette, mais la pile est morte.'
   @override
-  String get text => 'Dans ton tiroir, une torche qui cliquette à vide. Rose l’avait rapportée après une promenade sur le lac.';
+  String get text => 'Dans ton tiroir, une torche. Elle cliquette, mais la pile est morte.';
 }
 
 // Path: stories.noir.discoveries.clip
@@ -5519,10 +5446,9 @@ class Translations$stories$noir$discoveries$clip$fr with DiscoveryText {
   @override
   String get name => 'Le trombone';
 
-  /// fr: 'Un trombone rouge pince le coin d’une photo de classe glissée dans le cadre, au-dessus du classeur. Quelqu’un a découpé le visage de l’enfant tout à droite. Tu gardes le trombone.'
+  /// fr: 'Une photo de classe tient dans le cadre au-dessus du classeur, pincée par un trombone rouge. Le visage de l’enfant tout à droite a été découpé. Tu gardes le trombone.'
   @override
-  String get text =>
-      'Un trombone rouge pince le coin d’une photo de classe glissée dans le cadre, au-dessus du classeur. Quelqu’un a découpé le visage de l’enfant tout à droite. Tu gardes le trombone.';
+  String get text => 'Une photo de classe tient dans le cadre au-dessus du classeur, pincée par un trombone rouge. Le visage de l’enfant tout à droite a été découpé. Tu gardes le trombone.';
 }
 
 // Path: stories.noir.discoveries.class
@@ -5537,14 +5463,14 @@ class Translations$stories$noir$discoveries$class$fr with DiscoveryText {
   @override
   String get name => 'Le cadre au-dessus du classeur';
 
-  /// fr: 'Sans son trombone, la photo glisse hors du cadre. Cinq enfants sourient autour d’un trou net, découpé au ras du col. Au dos, six prénoms au crayon. Le dernier a été gommé jusqu’à percer le papier.'
+  /// fr: 'Sans le trombone, la photo glisse du cadre. Quatre enfants sourient autour d’un trou découpé au ras du col. Au dos, cinq prénoms au crayon. Le dernier a été gommé jusqu’à percer le papier.'
   @override
   String get text =>
-      'Sans son trombone, la photo glisse hors du cadre. Cinq enfants sourient autour d’un trou net, découpé au ras du col. Au dos, six prénoms au crayon. Le dernier a été gommé jusqu’à percer le papier.';
+      'Sans le trombone, la photo glisse du cadre. Quatre enfants sourient autour d’un trou découpé au ras du col. Au dos, cinq prénoms au crayon. Le dernier a été gommé jusqu’à percer le papier.';
 
-  /// fr: 'La photo est coincée dans le cadre par un trombone.'
+  /// fr: 'Un trombone retient la photo dans le cadre.'
   @override
-  String? get hint => 'La photo est coincée dans le cadre par un trombone.';
+  String? get hint => 'Un trombone retient la photo dans le cadre.';
 }
 
 // Path: stories.noir.discoveries.umbrella
@@ -5559,10 +5485,9 @@ class Translations$stories$noir$discoveries$umbrella$fr with DiscoveryText {
   @override
   String get name => 'Le porte-parapluies';
 
-  /// fr: 'Entre tes parapluies noirs, un petit parapluie jaune d’enfant. Il est sec, alors qu’il pleut depuis ce matin. Sur le manche, une étiquette cousue porte un A. Tu ne te rappelles pas l’avoir rangé là.'
+  /// fr: 'Parmi tes parapluies noirs, un petit parapluie jaune d’enfant, parfaitement sec. Sur le manche, une étiquette cousue porte un A. Tu ne te souviens pas de l’avoir rangé là.'
   @override
-  String get text =>
-      'Entre tes parapluies noirs, un petit parapluie jaune d’enfant. Il est sec, alors qu’il pleut depuis ce matin. Sur le manche, une étiquette cousue porte un A. Tu ne te rappelles pas l’avoir rangé là.';
+  String get text => 'Parmi tes parapluies noirs, un petit parapluie jaune d’enfant, parfaitement sec. Sur le manche, une étiquette cousue porte un A. Tu ne te souviens pas de l’avoir rangé là.';
 }
 
 // Path: stories.noir.discoveries.cell
@@ -5577,9 +5502,9 @@ class Translations$stories$noir$discoveries$cell$fr with DiscoveryText {
   @override
   String get name => 'La pile du minuteur';
 
-  /// fr: 'Le minuteur s’est arrêté à 18 h 12. Sa pile tient dans le creux de ta main.'
+  /// fr: 'Le minuteur s’est arrêté à 18 h 12. Tu en retires la pile.'
   @override
-  String get text => 'Le minuteur s’est arrêté à 18 h 12. Sa pile tient dans le creux de ta main.';
+  String get text => 'Le minuteur s’est arrêté à 18 h 12. Tu en retires la pile.';
 }
 
 // Path: stories.noir.discoveries.key
@@ -5594,9 +5519,9 @@ class Translations$stories$noir$discoveries$key$fr with DiscoveryText {
   @override
   String get name => 'Ouvrir le tiroir';
 
-  /// fr: 'Une petite clé de laiton repose dans une enveloppe adressée à « la personne qui recommence ».'
+  /// fr: 'Dans le tiroir, une petite clé de laiton, glissée dans une enveloppe. Rose y a écrit : « Pour celui qui recommence ».'
   @override
-  String get text => 'Une petite clé de laiton repose dans une enveloppe adressée à « la personne qui recommence ».';
+  String get text => 'Dans le tiroir, une petite clé de laiton, glissée dans une enveloppe. Rose y a écrit : « Pour celui qui recommence ».';
 }
 
 // Path: stories.noir.discoveries.letter
@@ -5611,9 +5536,9 @@ class Translations$stories$noir$discoveries$letter$fr with DiscoveryText {
   @override
   String get name => 'Le dos du calendrier';
 
-  /// fr: '« S’il fait encore jour, ferme les volets. La lumière blanche mange mon écriture. R. »'
+  /// fr: 'Au dos du calendrier, un mot de Rose : « Fermer les volets avant de lire. Le jour efface mon encre. »'
   @override
-  String get text => '« S’il fait encore jour, ferme les volets. La lumière blanche mange mon écriture. R. »';
+  String get text => 'Au dos du calendrier, un mot de Rose : « Fermer les volets avant de lire. Le jour efface mon encre. »';
 }
 
 // Path: stories.noir.discoveries.crockery
@@ -5628,10 +5553,10 @@ class Translations$stories$noir$discoveries$crockery$fr with DiscoveryText {
   @override
   String get name => 'Le buffet';
 
-  /// fr: 'Derrière la vitre du buffet, de la vaisselle d’enfant. Un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau.'
+  /// fr: 'Derrière la vitre du buffet, de la vaisselle d’enfant : un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau.'
   @override
   String get text =>
-      'Derrière la vitre du buffet, de la vaisselle d’enfant. Un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau.';
+      'Derrière la vitre du buffet, de la vaisselle d’enfant : un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau.';
 }
 
 // Path: stories.noir.discoveries.door
@@ -5646,13 +5571,13 @@ class Translations$stories$noir$discoveries$door$fr with DiscoveryText {
   @override
   String get name => 'La porte intérieure';
 
-  /// fr: 'La clé tourne. Une odeur de révélateur traverse le chambranle.'
+  /// fr: 'La clé tourne. Une odeur de révélateur passe sous la porte.'
   @override
-  String get text => 'La clé tourne. Une odeur de révélateur traverse le chambranle.';
+  String get text => 'La clé tourne. Une odeur de révélateur passe sous la porte.';
 
-  /// fr: 'Rose laissait une enveloppe dans sa cuisine.'
+  /// fr: 'Rose ne fermait pas sa chambre sans laisser la clé quelque part dans la cuisine.'
   @override
-  String? get hint => 'Rose laissait une enveloppe dans sa cuisine.';
+  String? get hint => 'Rose ne fermait pas sa chambre sans laisser la clé quelque part dans la cuisine.';
 }
 
 // Path: stories.noir.discoveries.uv
@@ -5667,9 +5592,9 @@ class Translations$stories$noir$discoveries$uv$fr with DiscoveryText {
   @override
   String get name => 'La lampe violette';
 
-  /// fr: 'La petite lampe ultraviolette s’allume encore. Sur ta manche, une poussière de craie devient mauve.'
+  /// fr: 'Une petite lampe à ultraviolets, de celles qui servent à vérifier les tirages. Elle s’allume encore.'
   @override
-  String get text => 'La petite lampe ultraviolette s’allume encore. Sur ta manche, une poussière de craie devient mauve.';
+  String get text => 'Une petite lampe à ultraviolets, de celles qui servent à vérifier les tirages. Elle s’allume encore.';
 }
 
 // Path: stories.noir.discoveries.shutters
@@ -5684,9 +5609,9 @@ class Translations$stories$noir$discoveries$shutters$fr with DiscoveryText {
   @override
   String get name => 'Fermer les volets';
 
-  /// fr: 'Les lames du volet se rejoignent. Le carré de jour quitte le parquet. Sur la feuille, quatre points pâles dessinent le début d’une empreinte.'
+  /// fr: 'Tu fermes les volets. Dans la pénombre, quatre points pâles apparaissent sur une feuille posée au sol.'
   @override
-  String get text => 'Les lames du volet se rejoignent. Le carré de jour quitte le parquet. Sur la feuille, quatre points pâles dessinent le début d’une empreinte.';
+  String get text => 'Tu fermes les volets. Dans la pénombre, quatre points pâles apparaissent sur une feuille posée au sol.';
 }
 
 // Path: stories.noir.discoveries.foot
@@ -5701,13 +5626,13 @@ class Translations$stories$noir$discoveries$foot$fr with DiscoveryText {
   @override
   String get name => 'Éclairer le papier';
 
-  /// fr: 'Une empreinte fluorescente traverse la feuille et se prolonge sur le parquet. Tu la suis jusqu’au palier d’en face.'
+  /// fr: 'Sous la lampe, une empreinte de chaussure s’allume sur la feuille, puis une autre sur le parquet. Elles mènent à la porte de service, et de l’autre côté du palier.'
   @override
-  String get text => 'Une empreinte fluorescente traverse la feuille et se prolonge sur le parquet. Tu la suis jusqu’au palier d’en face.';
+  String get text => 'Sous la lampe, une empreinte de chaussure s’allume sur la feuille, puis une autre sur le parquet. Elles mènent à la porte de service, et de l’autre côté du palier.';
 
-  /// fr: 'Le jour efface l’encre de Rose. Relis son calendrier.'
+  /// fr: 'Le jour efface l’encre de Rose. Relis le mot du calendrier.'
   @override
-  String? get hint => 'Le jour efface l’encre de Rose. Relis son calendrier.';
+  String? get hint => 'Le jour efface l’encre de Rose. Relis le mot du calendrier.';
 }
 
 // Path: stories.noir.discoveries.keepsake
@@ -5722,9 +5647,9 @@ class Translations$stories$noir$discoveries$keepsake$fr with DiscoveryText {
   @override
   String get name => 'Le petit portrait';
 
-  /// fr: 'Sous la lumière violette, Rose a ajouté un sixième enfant sur la photo de classe. Sous les six visages, un seul mot reste lisible. « Ensemble. »'
+  /// fr: 'Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».'
   @override
-  String get text => 'Sous la lumière violette, Rose a ajouté un sixième enfant sur la photo de classe. Sous les six visages, un seul mot reste lisible. « Ensemble. »';
+  String get text => 'Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».';
 }
 
 // Path: stories.noir.discoveries.breaker
@@ -5739,13 +5664,13 @@ class Translations$stories$noir$discoveries$breaker$fr with DiscoveryText {
   @override
   String get name => 'Le disjoncteur';
 
-  /// fr: 'Le faisceau de la torche monte jusqu’aux étiquettes. Le courant revient. Les clichés sont suspendus dans l’ordre inverse de leur prise de vue.'
+  /// fr: 'Le faisceau de la torche atteint le tableau. Tu relèves le disjoncteur et la lumière revient sur le palier.'
   @override
-  String get text => 'Le faisceau de la torche monte jusqu’aux étiquettes. Le courant revient. Les clichés sont suspendus dans l’ordre inverse de leur prise de vue.';
+  String get text => 'Le faisceau de la torche atteint le tableau. Tu relèves le disjoncteur et la lumière revient sur le palier.';
 
-  /// fr: 'Le tableau est trop haut pour ta lanterne. Dans le sac, assemble la torche du bureau avec la pile du minuteur.'
+  /// fr: 'Le tableau est trop haut pour ta lanterne. Il faudrait une vraie torche, avec une pile qui marche.'
   @override
-  String? get hint => 'Le tableau est trop haut pour ta lanterne. Dans le sac, assemble la torche du bureau avec la pile du minuteur.';
+  String? get hint => 'Le tableau est trop haut pour ta lanterne. Il faudrait une vraie torche, avec une pile qui marche.';
 }
 
 // Path: stories.noir.discoveries.negatives
@@ -5760,13 +5685,14 @@ class Translations$stories$noir$discoveries$negatives$fr with DiscoveryText {
   @override
   String get name => 'La planche de négatifs';
 
-  /// fr: 'Sur les horloges au fond des photos, le sifflet marque 18 h 11, le parapluie à terre 18 h 12, le flash 18 h 13. Le photographe était arrivé avant l’appel.'
+  /// fr: 'Trois négatifs sèchent, pincés à un fil. On y voit Rose dans la ruelle et, au fond de chaque image, une horloge : le coup de sifflet à 18 h 11, le parapluie à terre à 18 h 12, le flash à 18 h 13.'
   @override
-  String get text => 'Sur les horloges au fond des photos, le sifflet marque 18 h 11, le parapluie à terre 18 h 12, le flash 18 h 13. Le photographe était arrivé avant l’appel.';
+  String get text =>
+      'Trois négatifs sèchent, pincés à un fil. On y voit Rose dans la ruelle et, au fond de chaque image, une horloge : le coup de sifflet à 18 h 11, le parapluie à terre à 18 h 12, le flash à 18 h 13.';
 
-  /// fr: 'Même avec la lanterne, il fait trop sombre pour lire les horloges. Il faudrait rétablir le courant.'
+  /// fr: 'Il fait trop sombre pour distinguer les horloges.'
   @override
-  String? get hint => 'Même avec la lanterne, il fait trop sombre pour lire les horloges. Il faudrait rétablir le courant.';
+  String? get hint => 'Il fait trop sombre pour distinguer les horloges.';
 }
 
 // Path: stories.noir.discoveries.latch
@@ -5781,13 +5707,13 @@ class Translations$stories$noir$discoveries$latch$fr with DiscoveryText {
   @override
   String get name => 'L’anneau de la porte';
 
-  /// fr: 'La poignée manque. Le trombone s’accroche à l’anneau de la tirette. La porte de la salle d’eau coulisse.'
+  /// fr: 'La poignée de la porte d’en face a été arrachée. Tu passes le trombone dans l’anneau de la tirette, et la porte coulisse.'
   @override
-  String get text => 'La poignée manque. Le trombone s’accroche à l’anneau de la tirette. La porte de la salle d’eau coulisse.';
+  String get text => 'La poignée de la porte d’en face a été arrachée. Tu passes le trombone dans l’anneau de la tirette, et la porte coulisse.';
 
-  /// fr: 'Il manque une prise à cette tirette. Tu as vu de quoi faire dans le bureau.'
+  /// fr: 'Il manque une prise à cette tirette. Quelque chose de fin et de crochu ferait l’affaire.'
   @override
-  String? get hint => 'Il manque une prise à cette tirette. Tu as vu de quoi faire dans le bureau.';
+  String? get hint => 'Il manque une prise à cette tirette. Quelque chose de fin et de crochu ferait l’affaire.';
 }
 
 // Path: stories.noir.discoveries.threshold
@@ -5802,14 +5728,14 @@ class Translations$stories$noir$discoveries$threshold$fr with DiscoveryText {
   @override
   String get name => 'Entrer dans le négatif';
 
-  /// fr: 'Quand tu passes la main derrière le troisième cliché, tu sens un courant d’air. Au-delà du papier, le tram freine encore normalement. En traversant son cadre, tu rejoins la veille du drame. Les lieux du présent restent accessibles depuis « Lieux ».'
+  /// fr: 'Derrière le troisième négatif, tu sens un courant d’air. De l’autre côté du papier, il fait encore jour et un tram freine. Tu passes la main, puis l’épaule : c’est la veille du drame.'
   @override
   String get text =>
-      'Quand tu passes la main derrière le troisième cliché, tu sens un courant d’air. Au-delà du papier, le tram freine encore normalement. En traversant son cadre, tu rejoins la veille du drame. Les lieux du présent restent accessibles depuis « Lieux ».';
+      'Derrière le troisième négatif, tu sens un courant d’air. De l’autre côté du papier, il fait encore jour et un tram freine. Tu passes la main, puis l’épaule : c’est la veille du drame.';
 
-  /// fr: 'Il faut d’abord lire les trois négatifs.'
+  /// fr: 'Regarde d’abord les trois négatifs.'
   @override
-  String? get hint => 'Il faut d’abord lire les trois négatifs.';
+  String? get hint => 'Regarde d’abord les trois négatifs.';
 }
 
 // Path: stories.noir.discoveries.frames
@@ -5824,14 +5750,13 @@ class Translations$stories$noir$discoveries$frames$fr with DiscoveryText {
   @override
   String get name => 'Les cadres du palier';
 
-  /// fr: 'Sous le verre, Blanc a épinglé des visages découpés dans des photos de groupe. Chacun porte une étiquette et une date. Le plus petit n’en a pas. Son col marin a exactement la découpe du trou de ta photo de classe.'
+  /// fr: 'Sous le verre, des visages découpés dans des photos de groupe, chacun avec une date. Le plus petit n’en a pas. Son col marin a la forme exacte du trou de ta photo de classe.'
   @override
-  String get text =>
-      'Sous le verre, Blanc a épinglé des visages découpés dans des photos de groupe. Chacun porte une étiquette et une date. Le plus petit n’en a pas. Son col marin a exactement la découpe du trou de ta photo de classe.';
+  String get text => 'Sous le verre, des visages découpés dans des photos de groupe, chacun avec une date. Le plus petit n’en a pas. Son col marin a la forme exacte du trou de ta photo de classe.';
 
-  /// fr: 'Il fait trop noir pour distinguer ce qu’il y a sous le verre.'
+  /// fr: 'Il fait trop noir pour voir ce qu’il y a sous le verre.'
   @override
-  String? get hint => 'Il fait trop noir pour distinguer ce qu’il y a sous le verre.';
+  String? get hint => 'Il fait trop noir pour voir ce qu’il y a sous le verre.';
 }
 
 // Path: stories.noir.discoveries.badge
@@ -5846,9 +5771,9 @@ class Translations$stories$noir$discoveries$badge$fr with DiscoveryText {
   @override
   String get name => 'La poche de poitrine';
 
-  /// fr: 'L’insigne porte le nom de Blanc et le matricule brodé dans la doublure de son manteau. Tu peux retourner dans la ruelle.'
+  /// fr: 'Dans la poche de poitrine, un insigne au nom de l’officier Blanc. L’empreinte menait chez lui.'
   @override
-  String get text => 'L’insigne porte le nom de Blanc et le matricule brodé dans la doublure de son manteau. Tu peux retourner dans la ruelle.';
+  String get text => 'Dans la poche de poitrine, un insigne au nom de l’officier Blanc. L’empreinte menait chez lui.';
 }
 
 // Path: stories.noir.discoveries.mirror
@@ -5863,9 +5788,9 @@ class Translations$stories$noir$discoveries$mirror$fr with DiscoveryText {
   @override
   String get name => 'Le miroir fendu';
 
-  /// fr: 'Quelqu’un a gravé derrière le tain « Ici le troisième éclair prend la place du premier ». Tu essaies de te rappeler combien de fois le tonnerre a grondé.'
+  /// fr: 'Coincé dans le cadre du miroir, un horaire de tram. Blanc a entouré 18 h 11 et écrit à côté : « avant le sifflet ».'
   @override
-  String get text => 'Quelqu’un a gravé derrière le tain « Ici le troisième éclair prend la place du premier ». Tu essaies de te rappeler combien de fois le tonnerre a grondé.';
+  String get text => 'Coincé dans le cadre du miroir, un horaire de tram. Blanc a entouré 18 h 11 et écrit à côté : « avant le sifflet ».';
 }
 
 // Path: stories.noir.discoveries.rose
@@ -5880,10 +5805,10 @@ class Translations$stories$noir$discoveries$rose$fr with DiscoveryText {
   @override
   String get name => 'Interroger Rose';
 
-  /// fr: 'Rose a écrit deux billets du même numéro. Un seul est monté dans la caisse. L’autre garde la mémoire du garçon qu’on essayait de faire disparaître. Elle te confie le passage de la chambre noire.'
+  /// fr: 'Rose te montre deux souches du même numéro. Le receveur n’a compté qu’un enfant, mais ils étaient deux. Elle a gardé la seconde souche pour qu’on ne puisse pas effacer le petit, et t’ouvre sa chambre noire.'
   @override
   String get text =>
-      'Rose a écrit deux billets du même numéro. Un seul est monté dans la caisse. L’autre garde la mémoire du garçon qu’on essayait de faire disparaître. Elle te confie le passage de la chambre noire.';
+      'Rose te montre deux souches du même numéro. Le receveur n’a compté qu’un enfant, mais ils étaient deux. Elle a gardé la seconde souche pour qu’on ne puisse pas effacer le petit, et t’ouvre sa chambre noire.';
 }
 
 // Path: stories.noir.discoveries.clock
@@ -5898,10 +5823,9 @@ class Translations$stories$noir$discoveries$clock$fr with DiscoveryText {
   @override
   String get name => 'La pendule du dépôt';
 
-  /// fr: 'Une affiche annonce le départ à 18 h 10. Rose a tracé une flèche depuis le mot départ jusqu’au numéro du quai. Les aiguilles du dépôt ont toujours deux minutes d’avance sur le bureau du central.'
+  /// fr: 'L’affiche du dernier départ indique 18 h 10. Rose a noté en marge : « Après le dernier arrêt, le tram doit rentrer au dépôt. Sinon, il bloque le passage vers l’atelier. »'
   @override
-  String get text =>
-      'Une affiche annonce le départ à 18 h 10. Rose a tracé une flèche depuis le mot départ jusqu’au numéro du quai. Les aiguilles du dépôt ont toujours deux minutes d’avance sur le bureau du central.';
+  String get text => 'L’affiche du dernier départ indique 18 h 10. Rose a noté en marge : « Après le dernier arrêt, le tram doit rentrer au dépôt. Sinon, il bloque le passage vers l’atelier. »';
 }
 
 // Path: stories.noir.discoveries.spool
@@ -5918,7 +5842,7 @@ class Translations$stories$noir$discoveries$spool$fr with DiscoveryText {
 
   /// fr: 'Une bobine de fil rouge a roulé sous le marchepied de la dernière voiture. Le fil a été coupé net, au couteau. Sur l’étiquette, une écriture d’écolier : « À rendre à A. »'
   @override
-  String get text => 'Une bobine de fil rouge a roulé sous le marchepied de la dernière voiture. Le fil a été coupé net, au couteau. Sur l’étiquette, une écriture d’écolier : « À rendre à A. »';
+  String get text => 'Une bobine de fil rouge a roulé sous le marchepied de la dernière voiture. Le fil a été coupé net, au couteau. Sur l’étiquette, une écriture d’écolier : « À rendre à A. »';
 }
 
 // Path: stories.noir.discoveries.jar
@@ -5933,10 +5857,9 @@ class Translations$stories$noir$discoveries$jar$fr with DiscoveryText {
   @override
   String get name => 'Les mesures émaillées';
 
-  /// fr: 'Rose a laissé deux mesures, A de cinq unités et B de trois. Il faut exactement quatre unités dans A pour libérer le film sans noyer le petit bord où figure le quai. Le reste peut retourner au réservoir.'
+  /// fr: 'Deux mesures émaillées, A et B, sont posées près des bacs. Sur l’étiquette du bain, Rose a écrit la dose : quatre unités dans A.'
   @override
-  String get text =>
-      'Rose a laissé deux mesures, A de cinq unités et B de trois. Il faut exactement quatre unités dans A pour libérer le film sans noyer le petit bord où figure le quai. Le reste peut retourner au réservoir.';
+  String get text => 'Deux mesures émaillées, A et B, sont posées près des bacs. Sur l’étiquette du bain, Rose a écrit la dose : quatre unités dans A.';
 }
 
 // Path: stories.noir.discoveries.bath
@@ -5951,13 +5874,13 @@ class Translations$stories$noir$discoveries$bath$fr with DiscoveryText {
   @override
   String get name => 'Préparer le bain';
 
-  /// fr: 'Dans le bain juste dosé, une deuxième rangée de fenêtres sort de l’ombre. Tu emportes une plaque de contact gondolée.'
+  /// fr: 'Le bain est juste. Sur l’épreuve, une deuxième rangée de fenêtres apparaît. Tu emportes la plaque de contact qui a servi au tirage.'
   @override
-  String get text => 'Dans le bain juste dosé, une deuxième rangée de fenêtres sort de l’ombre. Tu emportes une plaque de contact gondolée.';
+  String get text => 'Le bain est juste. Sur l’épreuve, une deuxième rangée de fenêtres apparaît. Tu emportes la plaque de contact qui a servi au tirage.';
 
-  /// fr: 'Les mesures émaillées donnent les contenances et la dose.'
+  /// fr: 'Les mesures émaillées et la dose sont près des bacs.'
   @override
-  String? get hint => 'Les mesures émaillées donnent les contenances et la dose.';
+  String? get hint => 'Les mesures émaillées et la dose sont près des bacs.';
 }
 
 // Path: stories.noir.discoveries.caption
@@ -5972,9 +5895,9 @@ class Translations$stories$noir$discoveries$caption$fr with DiscoveryText {
   @override
   String get name => 'Légende du tirage';
 
-  /// fr: '« La plaque est numérotée à l’envers du photographe, dans le sens du spectateur. Les cases 1 à 8 se lisent de gauche à droite. La neuvième laisse passer la lumière. »'
+  /// fr: 'Une épreuve ratée est épinglée au mur : le dernier tram, et à la vitre arrière, une petite main. Dessous, Rose a écrit « À refaire avec la plaque ».'
   @override
-  String get text => '« La plaque est numérotée à l’envers du photographe, dans le sens du spectateur. Les cases 1 à 8 se lisent de gauche à droite. La neuvième laisse passer la lumière. »';
+  String get text => 'Une épreuve ratée est épinglée au mur : le dernier tram, et à la vitre arrière, une petite main. Dessous, Rose a écrit « À refaire avec la plaque ».';
 }
 
 // Path: stories.noir.discoveries.signals
@@ -5989,10 +5912,10 @@ class Translations$stories$noir$discoveries$signals$fr with DiscoveryText {
   @override
   String get name => 'Le code des cloches';
 
-  /// fr: 'Chaque quai a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. Près du levier, la dernière bande de papier porte un long, un bref, puis deux coups rapprochés.'
+  /// fr: 'Chaque arrêt a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. Sur la dernière bande du jour : un long, un bref, puis deux rapprochés.'
   @override
   String get text =>
-      'Chaque quai a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. Près du levier, la dernière bande de papier porte un long, un bref, puis deux coups rapprochés.';
+      'Chaque arrêt a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. Sur la dernière bande du jour : un long, un bref, puis deux rapprochés.';
 }
 
 // Path: stories.noir.discoveries.dispatch
@@ -6007,13 +5930,13 @@ class Translations$stories$noir$discoveries$dispatch$fr with DiscoveryText {
   @override
   String get name => 'Corriger la feuille de marche';
 
-  /// fr: 'Le dernier tram suit tes aiguilles et rentre au dépôt. Sur la feuille de marche, l’encre fait apparaître un arrêt qui n’existait plus. Le studio de Rose se tient juste en face.'
+  /// fr: 'Le dernier tram suit tes aiguilles, dessert ses trois arrêts et rentre au dépôt. Le passage vers l’atelier est libre.'
   @override
-  String get text => 'Le dernier tram suit tes aiguilles et rentre au dépôt. Sur la feuille de marche, l’encre fait apparaître un arrêt qui n’existait plus. Le studio de Rose se tient juste en face.';
+  String get text => 'Le dernier tram suit tes aiguilles, dessert ses trois arrêts et rentre au dépôt. Le passage vers l’atelier est libre.';
 
-  /// fr: 'Lis le code des cloches, puis la bande de l’aiguillage : elle donne l’ordre des quais.'
+  /// fr: 'La bande des cloches donne l’ordre des arrêts, et l’affiche du dépôt dit où le tram doit finir.'
   @override
-  String? get hint => 'Lis le code des cloches, puis la bande de l’aiguillage : elle donne l’ordre des quais.';
+  String? get hint => 'La bande des cloches donne l’ordre des arrêts, et l’affiche du dépôt dit où le tram doit finir.';
 }
 
 // Path: stories.noir.discoveries.camera
@@ -6028,14 +5951,13 @@ class Translations$stories$noir$discoveries$camera$fr with DiscoveryText {
   @override
   String get name => 'La chambre photographique';
 
-  /// fr: 'Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué au crayon gras la place d’un enfant, à droite. Le garçon y tient exactement. Le tirage peut maintenant le rendre.'
+  /// fr: 'Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué une place, à droite. Le petit visage y tient exactement.'
   @override
-  String get text =>
-      'Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué au crayon gras la place d’un enfant, à droite. Le garçon y tient exactement. Le tirage peut maintenant le rendre.';
+  String get text => 'Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué une place, à droite. Le petit visage y tient exactement.';
 
-  /// fr: 'Le dépoli attend le portrait d’un enfant. Ton bureau garde une photo trouée, et Blanc collectionnait les visages.'
+  /// fr: 'Le dépoli attend le portrait d’un enfant. La photo trouée de ton bureau pourrait servir, si tu retrouves le visage qui lui manque.'
   @override
-  String? get hint => 'Le dépoli attend le portrait d’un enfant. Ton bureau garde une photo trouée, et Blanc collectionnait les visages.';
+  String? get hint => 'Le dépoli attend le portrait d’un enfant. La photo trouée de ton bureau pourrait servir, si tu retrouves le visage qui lui manque.';
 }
 
 // Path: stories.noir.discoveries.restore
@@ -6050,14 +5972,14 @@ class Translations$stories$noir$discoveries$restore$fr with DiscoveryText {
   @override
   String get name => 'Recomposer le tirage';
 
-  /// fr: 'Quand le tirage se reforme, le garçon descend du tram. Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette. Tu as sauvé un témoin que Blanc avait effacé. Il reste à le confronter dans la ruelle.'
+  /// fr: 'L’image se recompose. Le petit garçon descend du tram et Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette : Blanc ne pourra plus dire qu’il n’y avait personne.'
   @override
   String get text =>
-      'Quand le tirage se reforme, le garçon descend du tram. Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette. Tu as sauvé un témoin que Blanc avait effacé. Il reste à le confronter dans la ruelle.';
+      'L’image se recompose. Le petit garçon descend du tram et Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette : Blanc ne pourra plus dire qu’il n’y avait personne.';
 
-  /// fr: 'Prépare le bain de la chambre noire pour obtenir la plaque, puis cadre le garçon dans la chambre photographique.'
+  /// fr: 'Il faut la plaque de la chambre noire, et le garçon cadré dans la chambre photographique.'
   @override
-  String? get hint => 'Prépare le bain de la chambre noire pour obtenir la plaque, puis cadre le garçon dans la chambre photographique.';
+  String? get hint => 'Il faut la plaque de la chambre noire, et le garçon cadré dans la chambre photographique.';
 }
 
 // Path: stories.noir.discoveries.chair
@@ -6072,9 +5994,9 @@ class Translations$stories$noir$discoveries$chair$fr with DiscoveryText {
   @override
   String get name => 'La chaise minuscule';
 
-  /// fr: 'Sur le dossier de la chaise, tu lis « Pour Adrian, quand il pourra enfin rester assis assez longtemps ». Le coussin est encore creusé.'
+  /// fr: 'Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé.'
   @override
-  String get text => 'Sur le dossier de la chaise, tu lis « Pour Adrian, quand il pourra enfin rester assis assez longtemps ». Le coussin est encore creusé.';
+  String get text => 'Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé.';
 }
 
 // Path: stories.noir.witnesses.blanc
@@ -6091,11 +6013,11 @@ class Translations$stories$noir$witnesses$blanc$fr with WitnessText {
 
   /// fr: 'Le papier boit toute cette pluie. Vous avez de quoi écrire ?'
   @override
-  String get aside => 'Le papier boit toute cette pluie. Vous avez de quoi écrire ?';
+  String get aside => 'Le papier boit toute cette pluie. Vous avez de quoi écrire ?';
 
-  /// fr: 'Rose photographiait même les minutes qui ne valaient rien. Ce portrait ? Vous devez confondre, Freddy.'
+  /// fr: 'Rose photographiait tout, même ce qui ne la regardait pas. Ce portrait ? Vous devez confondre, Freddy.'
   @override
-  String get greeting => 'Rose photographiait même les minutes qui ne valaient rien. Ce portrait ? Vous devez confondre, Freddy.';
+  String get greeting => 'Rose photographiait tout, même ce qui ne la regardait pas. Ce portrait ? Vous devez confondre, Freddy.';
 }
 
 // Path: stories.noir.witnesses.lieutenant
@@ -6114,9 +6036,9 @@ class Translations$stories$noir$witnesses$lieutenant$fr with WitnessText {
   @override
   String get aside => 'Le central me doit toujours une radio qui marche sous la pluie.';
 
-  /// fr: 'Un tram a déraillé, mais je ne sais pas à quel arrêt. Ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que tu as une adresse, je quitte le 17.'
+  /// fr: 'Un tram a déraillé, je ne sais pas à quel arrêt, et ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que j’ai l’adresse, je laisse le 17.'
   @override
-  String get greeting => 'Un tram a déraillé, mais je ne sais pas à quel arrêt. Ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que tu as une adresse, je quitte le 17.';
+  String get greeting => 'Un tram a déraillé, je ne sais pas à quel arrêt, et ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que j’ai l’adresse, je laisse le 17.';
 }
 
 // Path: stories.noir.witnesses.rose
@@ -6131,13 +6053,13 @@ class Translations$stories$noir$witnesses$rose$fr with WitnessText {
   @override
   String get name => 'Rose';
 
-  /// fr: 'Tiens le billet par les bords. Si tes doigts effacent le numéro, on va encore le perdre.'
+  /// fr: 'Tiens les souches par les bords. L’encre du numéro est encore fraîche.'
   @override
-  String get aside => 'Tiens le billet par les bords. Si tes doigts effacent le numéro, on va encore le perdre.';
+  String get aside => 'Tiens les souches par les bords. L’encre du numéro est encore fraîche.';
 
-  /// fr: 'J’ai imprimé deux billets du même numéro. Un seul est monté dans la caisse. Tant qu’il reste l’autre, personne ne peut effacer ce garçon. Viens voir la chambre noire.'
+  /// fr: 'Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit.'
   @override
-  String get greeting => 'J’ai imprimé deux billets du même numéro. Un seul est monté dans la caisse. Tant qu’il reste l’autre, personne ne peut effacer ce garçon. Viens voir la chambre noire.';
+  String get greeting => 'Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit.';
 }
 
 // Path: stories.noir.puzzles.show
@@ -6148,9 +6070,9 @@ class Translations$stories$noir$puzzles$show$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Remets les événements dans leur ordre réel. Les pendules sur les trois négatifs font foi.'
+  /// fr: 'Remets les trois moments dans l’ordre où ils se sont produits. Les horloges des négatifs font foi.'
   @override
-  String get prompt => 'Remets les événements dans leur ordre réel. Les pendules sur les trois négatifs font foi.';
+  String get prompt => 'Remets les trois moments dans l’ordre où ils se sont produits. Les horloges des négatifs font foi.';
 
   @override
   List<String> get labels => [
@@ -6168,9 +6090,9 @@ class Translations$stories$noir$puzzles$alibi$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Blanc accepte de répondre. Écoute sa version, puis dis ce qu’elle cache. Les horloges des négatifs font foi.'
+  /// fr: 'Blanc accepte de répondre. Écoute sa version, puis dis ce qu’elle cache.'
   @override
-  String get prompt => 'Blanc accepte de répondre. Écoute sa version, puis dis ce qu’elle cache. Les horloges des négatifs font foi.';
+  String get prompt => 'Blanc accepte de répondre. Écoute sa version, puis dis ce qu’elle cache.';
 
   @override
   List<String> get labels => [
@@ -6186,9 +6108,9 @@ class Translations$stories$noir$puzzles$alibi$fr with PuzzleText {
   ];
   @override
   List<String>? get replies => [
-    '« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »',
-    '« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »',
-    '« Une pièce à conviction. Vous savez comment ça marche, Freddy. Ou alors vous avez oublié. »',
+    '« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »',
+    '« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »',
+    '« Une pièce à conviction. Vous savez comment ça marche, Freddy. Ou alors vous avez oublié. »',
   ];
 }
 
@@ -6200,9 +6122,9 @@ class Translations$stories$noir$puzzles$phone$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Quel bâtiment borde le lieu du déraillement, au dernier arrêt avant le dépôt ?'
+  /// fr: 'Le central repère les arrêts par leur bâtiment. Lequel borde le dernier arrêt avant le dépôt ?'
   @override
-  String get prompt => 'Quel bâtiment borde le lieu du déraillement, au dernier arrêt avant le dépôt ?';
+  String get prompt => 'Le central repère les arrêts par leur bâtiment. Lequel borde le dernier arrêt avant le dépôt ?';
 
   @override
   List<String> get labels => [
@@ -6228,9 +6150,9 @@ class Translations$stories$noir$puzzles$rose$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Rose se souvient du dernier voyage. Écoute-la puis dis-lui ce qui manque au registre.'
+  /// fr: 'Rose se souvient du dernier voyage. Écoute-la, puis dis ce qui manque au registre.'
   @override
-  String get prompt => 'Rose se souvient du dernier voyage. Écoute-la puis dis-lui ce qui manque au registre.';
+  String get prompt => 'Rose se souvient du dernier voyage. Écoute-la, puis dis ce qui manque au registre.';
 
   @override
   List<String> get labels => [
@@ -6246,9 +6168,9 @@ class Translations$stories$noir$puzzles$rose$fr with PuzzleText {
   ];
   @override
   List<String>? get replies => [
-    '« Un garçon accompagné de son reflet. Le garçon tenait mon doigt. Le reflet, lui, tenait la barre. J’ai eu honte de compter deux fois la même tête. »',
-    '« Je me suis trompée en vendant le billet. J’ai pensé qu’il me fallait deux souches, au cas où l’enfant ne serait pas sur la photo. Une seule a rejoint la caisse. »',
-    '« C’était moi, pas Blanc. Il était resté sur le quai. Après le départ j’ai retrouvé dans ma manche la deuxième souche, déjà trouée. »',
+    '« Deux garçons. Le plus petit tenait mon doigt. Le receveur ne l’a même pas regardé. »',
+    '« Le receveur n’a poinçonné qu’un billet. J’ai demandé une seconde souche au même numéro, pour prouver que le petit était là. »',
+    '« Le receveur. Blanc était resté sur le quai, à compter les têtes avec lui. Il en a compté une de moins. »',
   ];
 }
 
@@ -6260,9 +6182,10 @@ class Translations$stories$noir$puzzles$bath$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Prépare quatre unités dans A. Une mesure se remplit entièrement. Un transvasement cesse dès que la source est vide ou que la destination est pleine.'
+  /// fr: 'Mets exactement quatre unités dans A, qui en contient cinq. B en contient trois. Une mesure se remplit entièrement, et un transvasement s’arrête dès que la source est vide ou la destination pleine.'
   @override
-  String get prompt => 'Prépare quatre unités dans A. Une mesure se remplit entièrement. Un transvasement cesse dès que la source est vide ou que la destination est pleine.';
+  String get prompt =>
+      'Mets exactement quatre unités dans A, qui en contient cinq. B en contient trois. Une mesure se remplit entièrement, et un transvasement s’arrête dès que la source est vide ou la destination pleine.';
 
   @override
   List<String> get labels => [
@@ -6283,9 +6206,9 @@ class Translations$stories$noir$puzzles$dispatch$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Bascule les aiguilles : le dernier tram doit desservir les trois quais dans l’ordre de la bande, puis rentrer au dépôt.'
+  /// fr: 'Bascule les aiguilles : le dernier tram doit desservir les trois arrêts dans l’ordre de la bande, puis rentrer au dépôt.'
   @override
-  String get prompt => 'Bascule les aiguilles : le dernier tram doit desservir les trois quais dans l’ordre de la bande, puis rentrer au dépôt.';
+  String get prompt => 'Bascule les aiguilles : le dernier tram doit desservir les trois arrêts dans l’ordre de la bande, puis rentrer au dépôt.';
 
   @override
   List<String> get labels => [
@@ -6310,9 +6233,9 @@ class Translations$stories$noir$puzzles$restore$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Fais coulisser les fragments voisins de la case vide. Reconstitue le dépôt comme sur la photo témoin. Les numéros du châssis vont de 1 à 8.'
+  /// fr: 'Fais glisser les fragments voisins de la case vide pour recomposer le dépôt. Les cases vont de 1 à 8, de gauche à droite et de haut en bas. La neuvième reste vide.'
   @override
-  String get prompt => 'Fais coulisser les fragments voisins de la case vide. Reconstitue le dépôt comme sur la photo témoin. Les numéros du châssis vont de 1 à 8.';
+  String get prompt => 'Fais glisser les fragments voisins de la case vide pour recomposer le dépôt. Les cases vont de 1 à 8, de gauche à droite et de haut en bas. La neuvième reste vide.';
 
   @override
   List<String> get labels => [
@@ -6340,9 +6263,9 @@ class Translations$stories$radio$rooms$pier$fr with RoomText {
   @override
   String get name => 'Ponton de la station';
 
-  /// fr: 'Un câble plonge dans le lac. Le reflet de la station porte une fenêtre de plus que la maison.'
+  /// fr: 'Un câble plonge dans le lac. Dans le reflet de l’eau, la station a une fenêtre de plus que dans la réalité.'
   @override
-  String get description => 'Un câble plonge dans le lac. Le reflet de la station porte une fenêtre de plus que la maison.';
+  String get description => 'Un câble plonge dans le lac. Dans le reflet de l’eau, la station a une fenêtre de plus que dans la réalité.';
 }
 
 // Path: stories.radio.rooms.booth
@@ -6357,9 +6280,9 @@ class Translations$stories$radio$rooms$booth$fr with RoomText {
   @override
   String get name => 'Cabine d’écoute';
 
-  /// fr: 'Le vumètre remue avant que tu parles. Le casque de permanence a des coussinets raccommodés au fil rouge.'
+  /// fr: 'Le vumètre bouge avant que tu parles. Au mur, le tableau d’appel des canaux.'
   @override
-  String get description => 'Le vumètre remue avant que tu parles. Le casque de permanence a des coussinets raccommodés au fil rouge.';
+  String get description => 'Le vumètre bouge avant que tu parles. Au mur, le tableau d’appel des canaux.';
 }
 
 // Path: stories.radio.rooms.archives
@@ -6374,9 +6297,9 @@ class Translations$stories$radio$rooms$archives$fr with RoomText {
   @override
   String get name => 'Archives sonores';
 
-  /// fr: 'Les boîtes de carton ondulent sous l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant.'
+  /// fr: 'Les boîtes de carton gondolent à l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant.'
   @override
-  String get description => 'Les boîtes de carton ondulent sous l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant.';
+  String get description => 'Les boîtes de carton gondolent à l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant.';
 }
 
 // Path: stories.radio.rooms.transmitters
@@ -6391,9 +6314,9 @@ class Translations$stories$radio$rooms$transmitters$fr with RoomText {
   @override
   String get name => 'Salle des émetteurs';
 
-  /// fr: 'Les aigrettes des vieux tubes luisent comme des insectes. Trois molettes sont reliées entre elles par un engrenage.'
+  /// fr: 'Les vieux tubes luisent comme des insectes. Trois molettes sont reliées par un engrenage.'
   @override
-  String get description => 'Les aigrettes des vieux tubes luisent comme des insectes. Trois molettes sont reliées entre elles par un engrenage.';
+  String get description => 'Les vieux tubes luisent comme des insectes. Trois molettes sont reliées par un engrenage.';
 }
 
 // Path: stories.radio.rooms.studio
@@ -6408,9 +6331,9 @@ class Translations$stories$radio$rooms$studio$fr with RoomText {
   @override
   String get name => 'Studio vitré';
 
-  /// fr: 'Deux microphones pendent devant une baie. Le premier prend ta voix, le second la rend un peu plus jeune.'
+  /// fr: 'Deux micros pendent devant la baie vitrée. Le premier prend ta voix, le second la rend un peu plus jeune.'
   @override
-  String get description => 'Deux microphones pendent devant une baie. Le premier prend ta voix, le second la rend un peu plus jeune.';
+  String get description => 'Deux micros pendent devant la baie vitrée. Le premier prend ta voix, le second la rend un peu plus jeune.';
 }
 
 // Path: stories.radio.rooms.mast
@@ -6438,13 +6361,13 @@ class Translations$stories$radio$rooms$cuttingRoom$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Studio de gravure'
+  /// fr: 'Studio de gravure · la première émission'
   @override
-  String get name => 'Studio de gravure';
+  String get name => 'Studio de gravure · la première émission';
 
-  /// fr: 'La cire d’un disque tourne sous le burin relevé. Une femme en blouse a gardé son casque autour du cou depuis la fermeture.'
+  /// fr: 'C’est le soir de la toute première émission. Un disque de cire tourne sous le burin relevé. Une technicienne en blouse garde son casque autour du cou.'
   @override
-  String get description => 'La cire d’un disque tourne sous le burin relevé. Une femme en blouse a gardé son casque autour du cou depuis la fermeture.';
+  String get description => 'C’est le soir de la toute première émission. Un disque de cire tourne sous le burin relevé. Une technicienne en blouse garde son casque autour du cou.';
 }
 
 // Path: stories.radio.rooms.switchboard
@@ -6455,13 +6378,13 @@ class Translations$stories$radio$rooms$switchboard$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Standard du lac'
+  /// fr: 'Standard du lac · la première émission'
   @override
-  String get name => 'Standard du lac';
+  String get name => 'Standard du lac · la première émission';
 
-  /// fr: 'Les cordons ont des fiches de trois diamètres. Sur chaque jack, un écouteur de contrôle pend comme un fruit noir.'
+  /// fr: 'Les cordons ont des fiches de trois tailles. À chaque prise pend un écouteur de contrôle.'
   @override
-  String get description => 'Les cordons ont des fiches de trois diamètres. Sur chaque jack, un écouteur de contrôle pend comme un fruit noir.';
+  String get description => 'Les cordons ont des fiches de trois tailles. À chaque prise pend un écouteur de contrôle.';
 }
 
 // Path: stories.radio.rooms.hydrophone
@@ -6472,13 +6395,13 @@ class Translations$stories$radio$rooms$hydrophone$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Cabine d’hydrophone'
+  /// fr: 'Cabine d’hydrophone · la première émission'
   @override
-  String get name => 'Cabine d’hydrophone';
+  String get name => 'Cabine d’hydrophone · la première émission';
 
-  /// fr: 'Derrière le hublot, les poissons ne remuent pas. L’aiguille de l’oscillographe saute quand on prononce leur nom.'
+  /// fr: 'Derrière le hublot, l’eau noire du lac. Un stylet trace sur du papier tout ce que le micro sous-marin entend.'
   @override
-  String get description => 'Derrière le hublot, les poissons ne remuent pas. L’aiguille de l’oscillographe saute quand on prononce leur nom.';
+  String get description => 'Derrière le hublot, l’eau noire du lac. Un stylet trace sur du papier tout ce que le micro sous-marin entend.';
 }
 
 // Path: stories.radio.rooms.messages
@@ -6489,14 +6412,13 @@ class Translations$stories$radio$rooms$messages$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Bureau des messages'
+  /// fr: 'Bureau des messages · la première émission'
   @override
-  String get name => 'Bureau des messages';
+  String get name => 'Bureau des messages · la première émission';
 
-  /// fr: 'Cinq cases de courrier portent des prénoms. La case d’Adrian n’a pas de fond. Les lettres tombent directement dans le studio. Un sélecteur de fréquences a été vissé sous les casiers.'
+  /// fr: 'Cinq cases de courrier portent des prénoms. Celle d’Adrian n’a pas de fond. Sous les casiers, un récepteur et son sélecteur de fréquences.'
   @override
-  String get description =>
-      'Cinq cases de courrier portent des prénoms. La case d’Adrian n’a pas de fond. Les lettres tombent directement dans le studio. Un sélecteur de fréquences a été vissé sous les casiers.';
+  String get description => 'Cinq cases de courrier portent des prénoms. Celle d’Adrian n’a pas de fond. Sous les casiers, un récepteur et son sélecteur de fréquences.';
 }
 
 // Path: stories.radio.discoveries.plate
@@ -6511,9 +6433,9 @@ class Translations$stories$radio$discoveries$plate$fr with DiscoveryText {
   @override
   String get name => 'La plaque des marées';
 
-  /// fr: 'La sirène du port émet sur le canal 4, la météo sur le 2, le studio sur le 6. À la fermeture on appelle la météo, le port, puis le studio.'
+  /// fr: 'La plaque des canaux : la météo sur le 2, le port sur le 4, le studio sur le 6. À la fermeture, on appelle la météo, puis le port, puis le studio.'
   @override
-  String get text => 'La sirène du port émet sur le canal 4, la météo sur le 2, le studio sur le 6. À la fermeture on appelle la météo, le port, puis le studio.';
+  String get text => 'La plaque des canaux : la météo sur le 2, le port sur le 4, le studio sur le 6. À la fermeture, on appelle la météo, puis le port, puis le studio.';
 }
 
 // Path: stories.radio.discoveries.spool
@@ -6528,9 +6450,9 @@ class Translations$stories$radio$discoveries$spool$fr with DiscoveryText {
   @override
   String get name => 'La bobine vide';
 
-  /// fr: 'Tu récupères une bobine en métal au fond d’une caisse étanche. Son moyeu est encore tiède.'
+  /// fr: 'Au fond d’une caisse étanche, une bobine vide en métal. Son moyeu est encore tiède.'
   @override
-  String get text => 'Tu récupères une bobine en métal au fond d’une caisse étanche. Son moyeu est encore tiède.';
+  String get text => 'Au fond d’une caisse étanche, une bobine vide en métal. Son moyeu est encore tiède.';
 }
 
 // Path: stories.radio.discoveries.buoy
@@ -6545,9 +6467,9 @@ class Translations$stories$radio$discoveries$buoy$fr with DiscoveryText {
   @override
   String get name => 'La bouée blanche';
 
-  /// fr: 'La bouée porte cinq encoches. Un ancien a écrit dessous « On n’a jamais rappelé les prénoms ».'
+  /// fr: 'La bouée porte cinq encoches. Dessous, quelqu’un a écrit : « On n’a jamais rappelé les prénoms. »'
   @override
-  String get text => 'La bouée porte cinq encoches. Un ancien a écrit dessous « On n’a jamais rappelé les prénoms ».';
+  String get text => 'La bouée porte cinq encoches. Dessous, quelqu’un a écrit : « On n’a jamais rappelé les prénoms. »';
 }
 
 // Path: stories.radio.discoveries.window
@@ -6562,10 +6484,9 @@ class Translations$stories$radio$discoveries$window$fr with DiscoveryText {
   @override
   String get name => 'La fenêtre de trop';
 
-  /// fr: 'Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y tient un micro sans fil et parle sans arrêt. Quand tu lèves les yeux vers la vraie façade, le mur est aveugle.'
+  /// fr: 'Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y parle sans arrêt dans un micro. Quand tu lèves les yeux vers la façade, le mur est aveugle.'
   @override
-  String get text =>
-      'Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y tient un micro sans fil et parle sans arrêt. Quand tu lèves les yeux vers la vraie façade, le mur est aveugle.';
+  String get text => 'Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y parle sans arrêt dans un micro. Quand tu lèves les yeux vers la façade, le mur est aveugle.';
 }
 
 // Path: stories.radio.discoveries.tape
@@ -6580,9 +6501,9 @@ class Translations$stories$radio$discoveries$tape$fr with DiscoveryText {
   @override
   String get name => 'L’amorce magnétique';
 
-  /// fr: 'Une bande magnétique se déroule sur le sol. Son extrémité porte un trait de crayon gras.'
+  /// fr: 'Une bande magnétique déroulée sur le sol. Son amorce porte un trait de crayon gras.'
   @override
-  String get text => 'Une bande magnétique se déroule sur le sol. Son extrémité porte un trait de crayon gras.';
+  String get text => 'Une bande magnétique déroulée sur le sol. Son amorce porte un trait de crayon gras.';
 }
 
 // Path: stories.radio.discoveries.headset
@@ -6597,9 +6518,9 @@ class Translations$stories$radio$discoveries$headset$fr with DiscoveryText {
   @override
   String get name => 'Le casque de permanence';
 
-  /// fr: 'Tu décroches le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net. Il n’a plus de fiche.'
+  /// fr: 'Le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net : il n’a plus de fiche.'
   @override
-  String get text => 'Tu décroches le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net. Il n’a plus de fiche.';
+  String get text => 'Le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net : il n’a plus de fiche.';
 }
 
 // Path: stories.radio.discoveries.switch
@@ -6614,14 +6535,13 @@ class Translations$stories$radio$discoveries$switch$fr with DiscoveryText {
   @override
   String get name => 'Le tableau d’appel';
 
-  /// fr: 'Les trois postes répondent. La dernière voix provient des archives et non du studio. Un cordon court était resté branché entre deux petites prises hors service. Tu le récupères.'
+  /// fr: 'Les trois postes répondent, mais la dernière voix vient des archives, pas du studio. Tu débranches le cordon court resté entre deux prises hors service.'
   @override
-  String get text =>
-      'Les trois postes répondent. La dernière voix provient des archives et non du studio. Un cordon court était resté branché entre deux petites prises hors service. Tu le récupères.';
+  String get text => 'Les trois postes répondent, mais la dernière voix vient des archives, pas du studio. Tu débranches le cordon court resté entre deux prises hors service.';
 
-  /// fr: 'Au ponton, la plaque donne les canaux et le tour d’appel.'
+  /// fr: 'La plaque du ponton donne les canaux et l’ordre d’appel.'
   @override
-  String? get hint => 'Au ponton, la plaque donne les canaux et le tour d’appel.';
+  String? get hint => 'La plaque du ponton donne les canaux et l’ordre d’appel.';
 }
 
 // Path: stories.radio.discoveries.deck
@@ -6636,13 +6556,13 @@ class Translations$stories$radio$discoveries$deck$fr with DiscoveryText {
   @override
   String get name => 'Écouter la bande';
 
-  /// fr: 'Une petite fille lit un inventaire. « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix quelqu’un joue lentement les trois notes d’un indicatif.'
+  /// fr: 'Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.'
   @override
-  String get text => 'Une petite fille lit un inventaire. « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix quelqu’un joue lentement les trois notes d’un indicatif.';
+  String get text => 'Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.';
 
-  /// fr: 'Assemble la bande et le moyeu de la bobine.'
+  /// fr: 'La bande ne se lit pas sans bobine.'
   @override
-  String? get hint => 'Assemble la bande et le moyeu de la bobine.';
+  String? get hint => 'La bande ne se lit pas sans bobine.';
 }
 
 // Path: stories.radio.discoveries.catalog
@@ -6657,9 +6577,9 @@ class Translations$stories$radio$discoveries$catalog$fr with DiscoveryText {
   @override
   String get name => 'Les fiches de prêt';
 
-  /// fr: 'Lac est rangé au casier 3, Pluie au 1, Vent au 7. Le meuble obéit à l’ordre de diffusion, jamais à l’ordre des casiers.'
+  /// fr: 'Les fiches de prêt : Lac au casier 3, Pluie au 1, Vent au 7.'
   @override
-  String get text => 'Lac est rangé au casier 3, Pluie au 1, Vent au 7. Le meuble obéit à l’ordre de diffusion, jamais à l’ordre des casiers.';
+  String get text => 'Les fiches de prêt : Lac au casier 3, Pluie au 1, Vent au 7.';
 }
 
 // Path: stories.radio.discoveries.cabinet
@@ -6674,13 +6594,13 @@ class Translations$stories$radio$discoveries$cabinet$fr with DiscoveryText {
   @override
   String get name => 'Le meuble de diffusion';
 
-  /// fr: 'Le casier central s’ouvre. L’ancien manuel de maintenance contient la fréquence de l’émetteur.'
+  /// fr: 'Tu ouvres les casiers dans l’ordre entendu sur la bande. Le casier central libère l’ancien manuel de maintenance.'
   @override
-  String get text => 'Le casier central s’ouvre. L’ancien manuel de maintenance contient la fréquence de l’émetteur.';
+  String get text => 'Tu ouvres les casiers dans l’ordre entendu sur la bande. Le casier central libère l’ancien manuel de maintenance.';
 
-  /// fr: 'La voix sur la bobine indique l’ordre. Le catalogue donne les numéros.'
+  /// fr: 'La bande donne l’ordre, les fiches de prêt les numéros de casier.'
   @override
-  String? get hint => 'La voix sur la bobine indique l’ordre. Le catalogue donne les numéros.';
+  String? get hint => 'La bande donne l’ordre, les fiches de prêt les numéros de casier.';
 }
 
 // Path: stories.radio.discoveries.voices
@@ -6695,9 +6615,9 @@ class Translations$stories$radio$discoveries$voices$fr with DiscoveryText {
   @override
   String get name => 'Le revers de la bande';
 
-  /// fr: 'En retournant la bobine, tu entends quatre enfants et un silence à la place du cinquième prénom. La fille qui enregistre ajoute « Adrian, tu peux parler aussi ».'
+  /// fr: 'Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »'
   @override
-  String get text => 'En retournant la bobine, tu entends quatre enfants et un silence à la place du cinquième prénom. La fille qui enregistre ajoute « Adrian, tu peux parler aussi ».';
+  String get text => 'Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »';
 }
 
 // Path: stories.radio.discoveries.threshold
@@ -6712,14 +6632,14 @@ class Translations$stories$radio$discoveries$threshold$fr with DiscoveryText {
   @override
   String get name => 'La fiche sans date';
 
-  /// fr: 'Coincée derrière le casier, une fiche de prêt porte le numéro de chacune des quatre pièces condamnées. Le premier studio y a gravé sa dernière émission sur cire. Tu peux encore y rejoindre la technicienne de garde.'
+  /// fr: 'Derrière le meuble, une porte condamnée porte une fiche sans date : « Première émission ». De l’autre côté, une voix d’enfant compte jusqu’à quatre. C’est le soir où Radio Bluestock a émis pour la première fois.'
   @override
   String get text =>
-      'Coincée derrière le casier, une fiche de prêt porte le numéro de chacune des quatre pièces condamnées. Le premier studio y a gravé sa dernière émission sur cire. Tu peux encore y rejoindre la technicienne de garde.';
+      'Derrière le meuble, une porte condamnée porte une fiche sans date : « Première émission ». De l’autre côté, une voix d’enfant compte jusqu’à quatre. C’est le soir où Radio Bluestock a émis pour la première fois.';
 
-  /// fr: 'Ouvre le meuble de diffusion des archives.'
+  /// fr: 'Ouvre d’abord le meuble de diffusion.'
   @override
-  String? get hint => 'Ouvre le meuble de diffusion des archives.';
+  String? get hint => 'Ouvre d’abord le meuble de diffusion.';
 }
 
 // Path: stories.radio.discoveries.manual
@@ -6734,10 +6654,10 @@ class Translations$stories$radio$discoveries$manual$fr with DiscoveryText {
   @override
   String get name => 'Le manuel de veille';
 
-  /// fr: 'Le réglage de veille est 2 · 0 · 3. Chaque molette avance d’un cran et entraîne celle à sa droite. La dernière tourne seule. Après 3 revient 0. Commencer par la gauche. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte.'
+  /// fr: 'Le manuel de veille donne le réglage de nuit : 2 · 0 · 3. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte.'
   @override
   String get text =>
-      'Le réglage de veille est 2 · 0 · 3. Chaque molette avance d’un cran et entraîne celle à sa droite. La dernière tourne seule. Après 3 revient 0. Commencer par la gauche. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte.';
+      'Le manuel de veille donne le réglage de nuit : 2 · 0 · 3. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte.';
 }
 
 // Path: stories.radio.discoveries.tune
@@ -6752,13 +6672,13 @@ class Translations$stories$radio$discoveries$tune$fr with DiscoveryText {
   @override
   String get name => 'Accorder la veille';
 
-  /// fr: 'Le ronflement des tubes se fond en une seule note. La vitre du studio s’éclaire.'
+  /// fr: 'Le ronflement des tubes se fond en une seule note. Derrière la vitre, le studio s’allume.'
   @override
-  String get text => 'Le ronflement des tubes se fond en une seule note. La vitre du studio s’éclaire.';
+  String get text => 'Le ronflement des tubes se fond en une seule note. Derrière la vitre, le studio s’allume.';
 
-  /// fr: 'Commence par fixer la première valeur, puis la deuxième, puis la dernière.'
+  /// fr: 'Le manuel de veille donne le réglage.'
   @override
-  String? get hint => 'Commence par fixer la première valeur, puis la deuxième, puis la dernière.';
+  String? get hint => 'Le manuel de veille donne le réglage.';
 }
 
 // Path: stories.radio.discoveries.weather
@@ -6773,9 +6693,9 @@ class Translations$stories$radio$discoveries$weather$fr with DiscoveryText {
   @override
   String get name => 'Le bulletin en attente';
 
-  /// fr: '« Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien note que le canal de nuit utilise seulement la valeur absolue de chaque mesure, dans cet ordre.'
+  /// fr: 'Le bulletin de nuit : « Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien a noté : « Pour le canal de nuit, oublier les signes. »'
   @override
-  String get text => '« Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien note que le canal de nuit utilise seulement la valeur absolue de chaque mesure, dans cet ordre.';
+  String get text => 'Le bulletin de nuit : « Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien a noté : « Pour le canal de nuit, oublier les signes. »';
 }
 
 // Path: stories.radio.discoveries.mic
@@ -6790,13 +6710,13 @@ class Translations$stories$radio$discoveries$mic$fr with DiscoveryText {
   @override
   String get name => 'Le micro de retour';
 
-  /// fr: 'Le voyant d’antenne passe au rouge. Dans le casque, tu entends la fille qui lisait l’inventaire. Quand elle reprend son souffle, le verrou du toit s’ouvre.'
+  /// fr: 'Le voyant d’antenne passe au rouge. Dans le casque, la fille de l’inventaire reprend sa lecture. En haut de l’escalier, la trappe du mât se déverrouille.'
   @override
-  String get text => 'Le voyant d’antenne passe au rouge. Dans le casque, tu entends la fille qui lisait l’inventaire. Quand elle reprend son souffle, le verrou du toit s’ouvre.';
+  String get text => 'Le voyant d’antenne passe au rouge. Dans le casque, la fille de l’inventaire reprend sa lecture. En haut de l’escalier, la trappe du mât se déverrouille.';
 
-  /// fr: 'Sous le lecteur de bandes, deux prises portent les mots « Retour des archives » et « Antenne ». L’une est plus large que l’autre.'
+  /// fr: 'Sous le lecteur, deux prises : « Retour des archives » et « Antenne ». L’une est plus large que l’autre, et la bande doit tourner.'
   @override
-  String? get hint => 'Sous le lecteur de bandes, deux prises portent les mots « Retour des archives » et « Antenne ». L’une est plus large que l’autre.';
+  String? get hint => 'Sous le lecteur, deux prises : « Retour des archives » et « Antenne ». L’une est plus large que l’autre, et la bande doit tourner.';
 }
 
 // Path: stories.radio.discoveries.chair
@@ -6811,10 +6731,10 @@ class Translations$stories$radio$discoveries$chair$fr with DiscoveryText {
   @override
   String get name => 'La chaise du second micro';
 
-  /// fr: 'Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, cinq prénoms gravés au compas. La sixième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années.'
+  /// fr: 'Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, quatre prénoms gravés au compas. La cinquième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années.'
   @override
   String get text =>
-      'Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, cinq prénoms gravés au compas. La sixième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années.';
+      'Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, quatre prénoms gravés au compas. La cinquième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années.';
 }
 
 // Path: stories.radio.discoveries.final
@@ -6829,9 +6749,9 @@ class Translations$stories$radio$discoveries$final$fr with DiscoveryText {
   @override
   String get name => 'Régler le canal de nuit';
 
-  /// fr: 'Un rectangle de ciel s’ouvre entre les haubans. Sur le canal que tu viens d’accorder, tu entends ta propre chaise grincer.'
+  /// fr: 'Un rectangle de ciel s’ouvre entre les haubans. Sur le canal de nuit, tu entends ta propre chaise grincer.'
   @override
-  String get text => 'Un rectangle de ciel s’ouvre entre les haubans. Sur le canal que tu viens d’accorder, tu entends ta propre chaise grincer.';
+  String get text => 'Un rectangle de ciel s’ouvre entre les haubans. Sur le canal de nuit, tu entends ta propre chaise grincer.';
 
   /// fr: 'Le bulletin du studio cache les trois valeurs de nuit.'
   @override
@@ -6850,10 +6770,10 @@ class Translations$stories$radio$discoveries$engineer$fr with DiscoveryText {
   @override
   String get name => 'Écouter la technicienne';
 
-  /// fr: 'Adrian attendait qu’on lui réserve une voie pour répondre. La voix qui revient dans les tubes est celle des quatre enfants, copiée assez souvent pour n’en faire qu’une. Une trace du premier enregistrement subsiste sous la cire.'
+  /// fr: 'Adrian attendait qu’on lui laisse le micro. La voix qui revient dans les tubes, ce sont les quatre autres, copiés tant de fois qu’ils n’en font plus qu’une. Sous la cire, il reste une trace du premier enregistrement.'
   @override
   String get text =>
-      'Adrian attendait qu’on lui réserve une voie pour répondre. La voix qui revient dans les tubes est celle des quatre enfants, copiée assez souvent pour n’en faire qu’une. Une trace du premier enregistrement subsiste sous la cire.';
+      'Adrian attendait qu’on lui laisse le micro. La voix qui revient dans les tubes, ce sont les quatre autres, copiés tant de fois qu’ils n’en font plus qu’une. Sous la cire, il reste une trace du premier enregistrement.';
 }
 
 // Path: stories.radio.discoveries.curfew
@@ -6868,14 +6788,14 @@ class Translations$stories$radio$discoveries$curfew$fr with DiscoveryText {
   @override
   String get name => 'L’heure de la fermeture';
 
-  /// fr: 'La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Lui, il retient l’aiguille depuis. »'
+  /// fr: 'La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Depuis, il retient l’aiguille. »'
   @override
   String get text =>
-      'La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Lui, il retient l’aiguille depuis. »';
+      'La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Depuis, il retient l’aiguille. »';
 
-  /// fr: 'La technicienne parle de la règle de fermeture. Au ponton, la plaque donne le tour d’appel.'
+  /// fr: 'La technicienne parle de la règle de fermeture. Au ponton, la plaque donne l’ordre d’appel.'
   @override
-  String? get hint => 'La technicienne parle de la règle de fermeture. Au ponton, la plaque donne le tour d’appel.';
+  String? get hint => 'La technicienne parle de la règle de fermeture. Au ponton, la plaque donne l’ordre d’appel.';
 }
 
 // Path: stories.radio.discoveries.wax
@@ -6890,9 +6810,9 @@ class Translations$stories$radio$discoveries$wax$fr with DiscoveryText {
   @override
   String get name => 'Le disque de cire';
 
-  /// fr: 'Un mot est gravé au dos de la cire. « Écoute les intervalles ». La spirale commence côté étiquette et finit au bord.'
+  /// fr: 'Au dos du disque de cire : « Écoute les intervalles, du centre vers le bord. »'
   @override
-  String get text => 'Un mot est gravé au dos de la cire. « Écoute les intervalles ». La spirale commence côté étiquette et finit au bord.';
+  String get text => 'Au dos du disque de cire : « Écoute les intervalles, du centre vers le bord. »';
 }
 
 // Path: stories.radio.discoveries.calls
@@ -6907,10 +6827,10 @@ class Translations$stories$radio$discoveries$calls$fr with DiscoveryText {
   @override
   String get name => 'Le cahier des lignes';
 
-  /// fr: 'La cabine sous le lac reçoit la petite fiche. Les archives prennent la grosse. Le standard reçoit la moyenne. La dernière conversation a transité par le standard, les archives puis le lac.'
+  /// fr: 'Le cahier des lignes : la cabine sous le lac prend la petite fiche, le standard la moyenne, les archives la grosse. La dernière conversation est passée par le standard, puis les archives, puis le lac.'
   @override
   String get text =>
-      'La cabine sous le lac reçoit la petite fiche. Les archives prennent la grosse. Le standard reçoit la moyenne. La dernière conversation a transité par le standard, les archives puis le lac.';
+      'Le cahier des lignes : la cabine sous le lac prend la petite fiche, le standard la moyenne, les archives la grosse. La dernière conversation est passée par le standard, puis les archives, puis le lac.';
 }
 
 // Path: stories.radio.discoveries.jack
@@ -6925,9 +6845,9 @@ class Translations$stories$radio$discoveries$jack$fr with DiscoveryText {
   @override
   String get name => 'Le cordon arraché';
 
-  /// fr: 'Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette : « Écoute du courrier ». Tu la dévisses.'
+  /// fr: 'Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette, « Écoute du courrier ». Tu la dévisses.'
   @override
-  String get text => 'Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette : « Écoute du courrier ». Tu la dévisses.';
+  String get text => 'Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette, « Écoute du courrier ». Tu la dévisses.';
 }
 
 // Path: stories.radio.discoveries.patch
@@ -6946,9 +6866,9 @@ class Translations$stories$radio$discoveries$patch$fr with DiscoveryText {
   @override
   String get text => 'Les écouteurs émettent trois déclics. Dans la cabine d’hydrophone, une ampoule s’allume sous l’eau.';
 
-  /// fr: 'Le cahier associe chaque ligne à une taille de fiche et donne le trajet de la conversation.'
+  /// fr: 'Le cahier des lignes donne la fiche de chaque ligne et le trajet de la conversation.'
   @override
-  String? get hint => 'Le cahier associe chaque ligne à une taille de fiche et donne le trajet de la conversation.';
+  String? get hint => 'Le cahier des lignes donne la fiche de chaque ligne et le trajet de la conversation.';
 }
 
 // Path: stories.radio.discoveries.pulse
@@ -6963,9 +6883,9 @@ class Translations$stories$radio$discoveries$pulse$fr with DiscoveryText {
   @override
   String get name => 'La trace des impulsions';
 
-  /// fr: 'Le stylet a marqué les secondes 1, 4, 6 et 10 sur le papier. Le message est la durée des trois intervalles successifs, lus dans le sens de lecture de la cire.'
+  /// fr: 'Sur le papier, le stylet a marqué quatre impulsions, aux secondes 1, 4, 6 et 10.'
   @override
-  String get text => 'Le stylet a marqué les secondes 1, 4, 6 et 10 sur le papier. Le message est la durée des trois intervalles successifs, lus dans le sens de lecture de la cire.';
+  String get text => 'Sur le papier, le stylet a marqué quatre impulsions, aux secondes 1, 4, 6 et 10.';
 }
 
 // Path: stories.radio.discoveries.pulsecode
@@ -6980,13 +6900,13 @@ class Translations$stories$radio$discoveries$pulsecode$fr with DiscoveryText {
   @override
   String get name => 'Régler les intervalles';
 
-  /// fr: 'Dans la profondeur du lac, une veilleuse répond. Les tiroirs du courrier s’ouvrent d’un coup dans la pièce voisine.'
+  /// fr: 'Au fond du lac, une veilleuse répond. Dans la pièce voisine, les tiroirs du courrier s’ouvrent d’un coup.'
   @override
-  String get text => 'Dans la profondeur du lac, une veilleuse répond. Les tiroirs du courrier s’ouvrent d’un coup dans la pièce voisine.';
+  String get text => 'Au fond du lac, une veilleuse répond. Dans la pièce voisine, les tiroirs du courrier s’ouvrent d’un coup.';
 
-  /// fr: 'Les marques donnent des instants. Le disque demande les écarts entre chaque paire de marques.'
+  /// fr: 'Le disque de cire dit quoi mesurer, le papier de l’hydrophone donne les impulsions.'
   @override
-  String? get hint => 'Les marques donnent des instants. Le disque demande les écarts entre chaque paire de marques.';
+  String? get hint => 'Le disque de cire dit quoi mesurer, le papier de l’hydrophone donne les impulsions.';
 }
 
 // Path: stories.radio.discoveries.envelope
@@ -7001,10 +6921,10 @@ class Translations$stories$radio$discoveries$envelope$fr with DiscoveryText {
   @override
   String get name => 'La lettre inachevée';
 
-  /// fr: '« Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » L’enveloppe est adressée aux quatre autres, poste restante. Au crayon, quatre signatures et leur indicatif de veille. Un bref, un long, un bref.'
+  /// fr: 'Une lettre inachevée : « Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » Elle est adressée aux quatre autres. Au crayon, leur indicatif de veille : un bref, un long, un bref.'
   @override
   String get text =>
-      '« Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » L’enveloppe est adressée aux quatre autres, poste restante. Au crayon, quatre signatures et leur indicatif de veille. Un bref, un long, un bref.';
+      'Une lettre inachevée : « Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » Elle est adressée aux quatre autres. Au crayon, leur indicatif de veille : un bref, un long, un bref.';
 }
 
 // Path: stories.radio.discoveries.letters
@@ -7019,10 +6939,9 @@ class Translations$stories$radio$discoveries$letters$fr with DiscoveryText {
   @override
   String get name => 'La case sans fond';
 
-  /// fr: 'Sous la case d’Adrian, sur le plancher du studio, des lettres jamais ouvertes s’entassent. Toutes sont de sa main et adressées à lui-même. Sur chaque enveloppe : « Raconte-moi ta journée. »'
+  /// fr: 'Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »'
   @override
-  String get text =>
-      'Sous la case d’Adrian, sur le plancher du studio, des lettres jamais ouvertes s’entassent. Toutes sont de sa main et adressées à lui-même. Sur chaque enveloppe : « Raconte-moi ta journée. »';
+  String get text => 'Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »';
 }
 
 // Path: stories.radio.discoveries.restore
@@ -7037,14 +6956,14 @@ class Translations$stories$radio$discoveries$restore$fr with DiscoveryText {
   @override
   String get name => 'Écouter les postes côtiers';
 
-  /// fr: 'Le souffle cesse. Quatre coups sur le bois du micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien entendu la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.'
+  /// fr: 'Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.'
   @override
   String get text =>
-      'Le souffle cesse. Quatre coups sur le bois du micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien entendu la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.';
+      'Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.';
 
-  /// fr: 'Lis le courrier resté dans le casier, puis branche sur le récepteur un casque qui fonctionne.'
+  /// fr: 'Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche.'
   @override
-  String? get hint => 'Lis le courrier resté dans le casier, puis branche sur le récepteur un casque qui fonctionne.';
+  String? get hint => 'Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche.';
 }
 
 // Path: stories.radio.witnesses.engineer
@@ -7063,9 +6982,9 @@ class Translations$stories$radio$witnesses$engineer$fr with WitnessText {
   @override
   String get aside => 'Pose ta paume sur la table. Tu sentiras la gravure avant de l’entendre.';
 
-  /// fr: 'Adrian attendait son tour pour répondre. J’ai gravé les voix des quatre enfants tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.'
+  /// fr: 'Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.'
   @override
-  String get greeting => 'Adrian attendait son tour pour répondre. J’ai gravé les voix des quatre enfants tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.';
+  String get greeting => 'Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.';
 }
 
 // Path: stories.radio.puzzles.switch
@@ -7076,9 +6995,9 @@ class Translations$stories$radio$puzzles$switch$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Effectue le tour de fermeture sur les canaux de la station.'
+  /// fr: 'Fais le tour d’appel de fermeture sur les canaux de la station.'
   @override
-  String get prompt => 'Effectue le tour de fermeture sur les canaux de la station.';
+  String get prompt => 'Fais le tour d’appel de fermeture sur les canaux de la station.';
 
   @override
   List<String> get labels => [
@@ -7086,39 +7005,6 @@ class Translations$stories$radio$puzzles$switch$fr with PuzzleText {
     '4',
     '6',
     '8',
-  ];
-}
-
-// Path: stories.radio.puzzles.cabinet
-class Translations$stories$radio$puzzles$cabinet$fr with PuzzleText {
-  Translations$stories$radio$puzzles$cabinet$fr.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// fr: 'Entre les trois casiers dans l’ordre entendu sur la bande.'
-  @override
-  String get prompt => 'Entre les trois casiers dans l’ordre entendu sur la bande.';
-
-  @override
-  List<String> get labels => [
-    'Premier',
-    'Deuxième',
-    'Dernier',
-  ];
-  @override
-  List<String>? get positions => [
-    '0',
-    '1',
-    '2',
-    '3',
-    '4',
-    '5',
-    '6',
-    '7',
-    '8',
-    '9',
   ];
 }
 
@@ -7130,9 +7016,9 @@ class Translations$stories$radio$puzzles$tune$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Rétablis le réglage de veille du manuel. Les molettes sont couplées.'
+  /// fr: 'Règle les molettes sur la valeur du manuel. Chaque molette avance d’un cran et entraîne celle de droite ; la dernière tourne seule. Après 3 revient 0.'
   @override
-  String get prompt => 'Rétablis le réglage de veille du manuel. Les molettes sont couplées.';
+  String get prompt => 'Règle les molettes sur la valeur du manuel. Chaque molette avance d’un cran et entraîne celle de droite ; la dernière tourne seule. Après 3 revient 0.';
 
   @override
   List<String> get labels => [
@@ -7157,9 +7043,9 @@ class Translations$stories$radio$puzzles$final$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Règle les trois molettes d’après le bulletin, comme sur l’émetteur de veille.'
+  /// fr: 'Règle les trois molettes d’après le bulletin de nuit. Elles sont couplées comme sur l’émetteur : chaque molette entraîne celle de droite, après 3 revient 0.'
   @override
-  String get prompt => 'Règle les trois molettes d’après le bulletin, comme sur l’émetteur de veille.';
+  String get prompt => 'Règle les trois molettes d’après le bulletin de nuit. Elles sont couplées comme sur l’émetteur : chaque molette entraîne celle de droite, après 3 revient 0.';
 
   @override
   List<String> get labels => [
@@ -7184,9 +7070,9 @@ class Translations$stories$radio$puzzles$engineer$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Écoute comment la sixième voix a été fabriquée.'
+  /// fr: 'Écoute comment la cinquième voix a été fabriquée.'
   @override
-  String get prompt => 'Écoute comment la sixième voix a été fabriquée.';
+  String get prompt => 'Écoute comment la cinquième voix a été fabriquée.';
 
   @override
   List<String> get labels => [
@@ -7275,9 +7161,9 @@ class Translations$stories$radio$puzzles$pulsecode$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Saisis les trois intervalles en secondes.'
+  /// fr: 'Saisis la durée, en secondes, des trois intervalles entre les impulsions, dans le sens de lecture de la cire.'
   @override
-  String get prompt => 'Saisis les trois intervalles en secondes.';
+  String get prompt => 'Saisis la durée, en secondes, des trois intervalles entre les impulsions, dans le sens de lecture de la cire.';
 
   @override
   List<String> get labels => [
@@ -7335,9 +7221,9 @@ class Translations$stories$stage$rooms$foyer$fr with RoomText {
   @override
   String get name => 'Foyer du théâtre';
 
-  /// fr: 'Les portes de sortie n’ont de poignées que du côté de la rue. Un bouquet en papier attend son destinataire.'
+  /// fr: 'Les portes de sortie n’ont de poignée que du côté de la rue. Sur un guéridon, un bouquet en papier attend quelqu’un.'
   @override
-  String get description => 'Les portes de sortie n’ont de poignées que du côté de la rue. Un bouquet en papier attend son destinataire.';
+  String get description => 'Les portes de sortie n’ont de poignée que du côté de la rue. Sur un guéridon, un bouquet en papier attend quelqu’un.';
 }
 
 // Path: stories.stage.rooms.dressingRoom
@@ -7352,9 +7238,9 @@ class Translations$stories$stage$rooms$dressingRoom$fr with RoomText {
   @override
   String get name => 'Loge de la doublure';
 
-  /// fr: 'L’ampoule du miroir chauffe encore. Le costume à ta taille a été repris plusieurs fois aux épaules.'
+  /// fr: 'L’ampoule du miroir est encore chaude. Ton costume de Lune a été repris plusieurs fois aux épaules.'
   @override
-  String get description => 'L’ampoule du miroir chauffe encore. Le costume à ta taille a été repris plusieurs fois aux épaules.';
+  String get description => 'L’ampoule du miroir est encore chaude. Ton costume de Lune a été repris plusieurs fois aux épaules.';
 }
 
 // Path: stories.stage.rooms.stage
@@ -7369,9 +7255,9 @@ class Translations$stories$stage$rooms$stage$fr with RoomText {
   @override
   String get name => 'Plateau des astres';
 
-  /// fr: 'Un disque de lune en contreplaqué pend sur une ville de carton. La poussière garde les marques de deux petits souliers.'
+  /// fr: 'Une lune en contreplaqué pend au-dessus d’une ville en carton. Dans la poussière, les traces de deux petits souliers.'
   @override
-  String get description => 'Un disque de lune en contreplaqué pend sur une ville de carton. La poussière garde les marques de deux petits souliers.';
+  String get description => 'Une lune en contreplaqué pend au-dessus d’une ville en carton. Dans la poussière, les traces de deux petits souliers.';
 }
 
 // Path: stories.stage.rooms.flyLoft
@@ -7386,9 +7272,9 @@ class Translations$stories$stage$rooms$flyLoft$fr with RoomText {
   @override
   String get name => 'Passerelle des cintres';
 
-  /// fr: 'Les leviers de poursuite sont reliés par trois fils de cuivre. Un souffle les fait chanter au-dessus du vide.'
+  /// fr: 'Trois lampes de poursuite pendent au-dessus du vide, reliées par des fils de cuivre. Un courant d’air les fait chanter.'
   @override
-  String get description => 'Les leviers de poursuite sont reliés par trois fils de cuivre. Un souffle les fait chanter au-dessus du vide.';
+  String get description => 'Trois lampes de poursuite pendent au-dessus du vide, reliées par des fils de cuivre. Un courant d’air les fait chanter.';
 }
 
 // Path: stories.stage.rooms.pit
@@ -7403,9 +7289,9 @@ class Translations$stories$stage$rooms$pit$fr with RoomText {
   @override
   String get name => 'Fosse des musiciens';
 
-  /// fr: 'Le piano est ouvert. Sur chaque touche repose un doigt de gant vide.'
+  /// fr: 'Le piano mécanique est ouvert. Sur chaque touche repose un doigt de gant vide.'
   @override
-  String get description => 'Le piano est ouvert. Sur chaque touche repose un doigt de gant vide.';
+  String get description => 'Le piano mécanique est ouvert. Sur chaque touche repose un doigt de gant vide.';
 }
 
 // Path: stories.stage.rooms.curtainCall
@@ -7416,13 +7302,13 @@ class Translations$stories$stage$rooms$curtainCall$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Dernier salut'
+  /// fr: 'Plateau · le dernier salut'
   @override
-  String get name => 'Dernier salut';
+  String get name => 'Plateau · le dernier salut';
 
-  /// fr: 'Au milieu de la scène, le Masque porte maintenant ton costume. Un faisceau blanc le traverse.'
+  /// fr: 'La salle s’est remplie de silhouettes immobiles. Au centre de la scène, le Masque porte ton costume.'
   @override
-  String get description => 'Au milieu de la scène, le Masque porte maintenant ton costume. Un faisceau blanc le traverse.';
+  String get description => 'La salle s’est remplie de silhouettes immobiles. Au centre de la scène, le Masque porte ton costume.';
 }
 
 // Path: stories.stage.rooms.modelShop
@@ -7433,13 +7319,14 @@ class Translations$stories$stage$rooms$modelShop$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Atelier des maquettes'
+  /// fr: 'Atelier des maquettes · la première'
   @override
-  String get name => 'Atelier des maquettes';
+  String get name => 'Atelier des maquettes · la première';
 
-  /// fr: 'Chaque façade tient dans la paume de ta main. Au dernier rang du théâtre miniature, une spectatrice minuscule s’est retournée.'
+  /// fr: 'Derrière la toile peinte, c’est le soir de la première. Chaque façade de la maquette tient dans ta paume. Au dernier rang du petit théâtre, une spectatrice minuscule s’est retournée.'
   @override
-  String get description => 'Chaque façade tient dans la paume de ta main. Au dernier rang du théâtre miniature, une spectatrice minuscule s’est retournée.';
+  String get description =>
+      'Derrière la toile peinte, c’est le soir de la première. Chaque façade de la maquette tient dans ta paume. Au dernier rang du petit théâtre, une spectatrice minuscule s’est retournée.';
 }
 
 // Path: stories.stage.rooms.seamstress
@@ -7450,13 +7337,13 @@ class Translations$stories$stage$rooms$seamstress$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Couturière des ombres'
+  /// fr: 'Atelier de couture · la première'
   @override
-  String get name => 'Couturière des ombres';
+  String get name => 'Atelier de couture · la première';
 
-  /// fr: 'Sous la table de coupe, un dé à coudre bascule d’un côté puis de l’autre. La couturière continue à travailler lorsque tu parles.'
+  /// fr: 'Sous la table de coupe, un dé à coudre bascule d’un côté puis de l’autre. La couturière continue de coudre pendant que tu lui parles.'
   @override
-  String get description => 'Sous la table de coupe, un dé à coudre bascule d’un côté puis de l’autre. La couturière continue à travailler lorsque tu parles.';
+  String get description => 'Sous la table de coupe, un dé à coudre bascule d’un côté puis de l’autre. La couturière continue de coudre pendant que tu lui parles.';
 }
 
 // Path: stories.stage.rooms.soundBooth
@@ -7467,13 +7354,13 @@ class Translations$stories$stage$rooms$soundBooth$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Cabine des bruits'
+  /// fr: 'Cabine des bruits · la première'
   @override
-  String get name => 'Cabine des bruits';
+  String get name => 'Cabine des bruits · la première';
 
-  /// fr: 'Un rideau matelassé coupe le son des coulisses. Une boîte à cailloux a été posée sous une plaque de tonnerre.'
+  /// fr: 'Un rideau matelassé étouffe les coulisses. Sous une plaque de tonnerre, une boîte de cailloux.'
   @override
-  String get description => 'Un rideau matelassé coupe le son des coulisses. Une boîte à cailloux a été posée sous une plaque de tonnerre.';
+  String get description => 'Un rideau matelassé étouffe les coulisses. Sous une plaque de tonnerre, une boîte de cailloux.';
 }
 
 // Path: stories.stage.rooms.rehearsal
@@ -7484,13 +7371,13 @@ class Translations$stories$stage$rooms$rehearsal$fr with RoomText {
 
   // Translations
 
-  /// fr: 'Studio de répétition'
+  /// fr: 'Studio de danse · la première'
   @override
-  String get name => 'Studio de répétition';
+  String get name => 'Studio de danse · la première';
 
-  /// fr: 'Une ligne blanche partage le parquet entre Lise et son reflet. Des chaussures d’enfant sont restées de ton côté.'
+  /// fr: 'Une ligne blanche partage le parquet devant le grand miroir. Des chaussures d’enfant sont restées de ton côté.'
   @override
-  String get description => 'Une ligne blanche partage le parquet entre Lise et son reflet. Des chaussures d’enfant sont restées de ton côté.';
+  String get description => 'Une ligne blanche partage le parquet devant le grand miroir. Des chaussures d’enfant sont restées de ton côté.';
 }
 
 // Path: stories.stage.discoveries.bill
@@ -7505,10 +7392,10 @@ class Translations$stories$stage$discoveries$bill$fr with DiscoveryText {
   @override
   String get name => 'Lire l’affiche';
 
-  /// fr: '« L’aube donne naissance à l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants à anneau qui la tenaient.'
+  /// fr: '« L’aube réveille l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants qui la tenaient.'
   @override
   String get text =>
-      '« L’aube donne naissance à l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants à anneau qui la tenaient.';
+      '« L’aube réveille l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants qui la tenaient.';
 }
 
 // Path: stories.stage.discoveries.bouquet
@@ -7523,9 +7410,9 @@ class Translations$stories$stage$discoveries$bouquet$fr with DiscoveryText {
   @override
   String get name => 'Le bouquet en papier';
 
-  /// fr: 'Sur le guéridon, un bouquet de fleurs de papier, plié avec soin. Le ruban attend une carte. Quelqu’un l’a détachée.'
+  /// fr: 'Un bouquet de fleurs en papier, plié avec soin. Le ruban attendait une carte, mais quelqu’un l’a détachée.'
   @override
-  String get text => 'Sur le guéridon, un bouquet de fleurs de papier, plié avec soin. Le ruban attend une carte. Quelqu’un l’a détachée.';
+  String get text => 'Un bouquet de fleurs en papier, plié avec soin. Le ruban attendait une carte, mais quelqu’un l’a détachée.';
 }
 
 // Path: stories.stage.discoveries.stub
@@ -7540,9 +7427,9 @@ class Translations$stories$stage$discoveries$stub$fr with DiscoveryText {
   @override
   String get name => 'La souche de billet';
 
-  /// fr: 'Au vestiaire on a découpé ton billet en deux. La moitié gauche porte un soleil et le mot « doublure ».'
+  /// fr: 'Au vestiaire, on t’a rendu la moitié de ton billet. Elle porte un soleil et le mot « doublure ».'
   @override
-  String get text => 'Au vestiaire on a découpé ton billet en deux. La moitié gauche porte un soleil et le mot « doublure ».';
+  String get text => 'Au vestiaire, on t’a rendu la moitié de ton billet. Elle porte un soleil et le mot « doublure ».';
 }
 
 // Path: stories.stage.discoveries.cloak
@@ -7557,9 +7444,9 @@ class Translations$stories$stage$discoveries$cloak$fr with DiscoveryText {
   @override
   String get name => 'Le manteau du crochet';
 
-  /// fr: 'Au dernier crochet du vestiaire pend un manteau d’enfant que personne n’a réclamé. Son jeton porte le numéro 6. Dans la poche, une bobine de fil rouge à moitié dévidée.'
+  /// fr: 'Au dernier crochet du vestiaire pend un manteau d’enfant que personne n’a réclamé. Son jeton porte le numéro 5. Dans la poche, une bobine de fil rouge à moitié dévidée.'
   @override
-  String get text => 'Au dernier crochet du vestiaire pend un manteau d’enfant que personne n’a réclamé. Son jeton porte le numéro 6. Dans la poche, une bobine de fil rouge à moitié dévidée.';
+  String get text => 'Au dernier crochet du vestiaire pend un manteau d’enfant que personne n’a réclamé. Son jeton porte le numéro 5. Dans la poche, une bobine de fil rouge à moitié dévidée.';
 }
 
 // Path: stories.stage.discoveries.voice
@@ -7574,10 +7461,9 @@ class Translations$stories$stage$discoveries$voice$fr with DiscoveryText {
   @override
   String get name => 'Parler à la guichetière';
 
-  /// fr: 'La guichetière garde la loge de Lise telle qu’elle l’a laissée. Elle parle d’elle au présent, comme d’une collègue partie en tournée, et se souvient des fleurs qu’elle cousait dans ses doublures.'
+  /// fr: 'La guichetière parle de Lise au présent, comme d’une collègue partie en tournée. Elle se souvient des fleurs en papier que Lise cousait dans ses doublures.'
   @override
-  String get text =>
-      'La guichetière garde la loge de Lise telle qu’elle l’a laissée. Elle parle d’elle au présent, comme d’une collègue partie en tournée, et se souvient des fleurs qu’elle cousait dans ses doublures.';
+  String get text => 'La guichetière parle de Lise au présent, comme d’une collègue partie en tournée. Elle se souvient des fleurs en papier que Lise cousait dans ses doublures.';
 }
 
 // Path: stories.stage.discoveries.testimony
@@ -7595,7 +7481,7 @@ class Translations$stories$stage$discoveries$testimony$fr with DiscoveryText {
   /// fr: 'La guichetière serre son carnet de recettes. « De la soie… Alors ce n’était pas elle. » Elle sort une petite carte de sous la caisse. « Elle allait avec le bouquet. Je n’ai jamais su à qui la donner. »'
   @override
   String get text =>
-      'La guichetière serre son carnet de recettes. « De la soie… Alors ce n’était pas elle. » Elle sort une petite carte de sous la caisse. « Elle allait avec le bouquet. Je n’ai jamais su à qui la donner. »';
+      'La guichetière serre son carnet de recettes. « De la soie… Alors ce n’était pas elle. » Elle sort une petite carte de sous la caisse. « Elle allait avec le bouquet. Je n’ai jamais su à qui la donner. »';
 
   /// fr: 'Avant de contredire la guichetière, il faut entendre la couturière et lire son nuancier.'
   @override
@@ -7614,13 +7500,13 @@ class Translations$stories$stage$discoveries$bell$fr with DiscoveryText {
   @override
   String get name => 'Le carillon des actes';
 
-  /// fr: 'Les trois gongs résonnent derrière le velours. Le régisseur ouvre le plateau.'
+  /// fr: 'Tu frappes les trois coups et annonces les entrées. Derrière le velours, le régisseur lève le rideau.'
   @override
-  String get text => 'Les trois gongs résonnent derrière le velours. Le régisseur ouvre le plateau.';
+  String get text => 'Tu frappes les trois coups et annonces les entrées. Derrière le velours, le régisseur lève le rideau.';
 
-  /// fr: 'Le machiniste a souligné les personnages sur l’affiche.'
+  /// fr: 'Le régisseur attend les trois personnages soulignés sur l’affiche du foyer.'
   @override
-  String? get hint => 'Le machiniste a souligné les personnages sur l’affiche.';
+  String? get hint => 'Le régisseur attend les trois personnages soulignés sur l’affiche du foyer.';
 }
 
 // Path: stories.stage.discoveries.moon
@@ -7635,9 +7521,9 @@ class Translations$stories$stage$discoveries$moon$fr with DiscoveryText {
   @override
   String get name => 'La poche du costume';
 
-  /// fr: 'Un demi-billet de lune glisse de la poche. La déchirure de son bord te semble familière.'
+  /// fr: 'Dans la poche du costume, l’autre moitié d’un billet. Elle porte une lune, et la déchirure a l’air de coller avec la tienne.'
   @override
-  String get text => 'Un demi-billet de lune glisse de la poche. La déchirure de son bord te semble familière.';
+  String get text => 'Dans la poche du costume, l’autre moitié d’un billet. Elle porte une lune, et la déchirure a l’air de coller avec la tienne.';
 }
 
 // Path: stories.stage.discoveries.chalk
@@ -7652,9 +7538,9 @@ class Translations$stories$stage$discoveries$chalk$fr with DiscoveryText {
   @override
   String get name => 'Le pot de fard';
 
-  /// fr: 'Le blanc de scène adhère au doigt. L’ancienne doublure s’en servait pour souligner ses marques.'
+  /// fr: 'Un pot de blanc de scène. Les comédiens s’en servent pour marquer leurs places au sol.'
   @override
-  String get text => 'Le blanc de scène adhère au doigt. L’ancienne doublure s’en servait pour souligner ses marques.';
+  String get text => 'Un pot de blanc de scène. Les comédiens s’en servent pour marquer leurs places au sol.';
 }
 
 // Path: stories.stage.discoveries.hem
@@ -7669,13 +7555,13 @@ class Translations$stories$stage$discoveries$hem$fr with DiscoveryText {
   @override
   String get name => 'Le revers brodé';
 
-  /// fr: 'Le dé d’acier remonte par l’accroc. Lise y avait rangé une minuscule fleur de papier. Derrière chaque pétale, quelqu’un lui a écrit « Reviens ».'
+  /// fr: 'L’aimant remonte le dé d’acier par l’accroc. Lise y avait caché une minuscule fleur de papier. Sur chaque pétale, quelqu’un a écrit « Reviens ».'
   @override
-  String get text => 'Le dé d’acier remonte par l’accroc. Lise y avait rangé une minuscule fleur de papier. Derrière chaque pétale, quelqu’un lui a écrit « Reviens ».';
+  String get text => 'L’aimant remonte le dé d’acier par l’accroc. Lise y avait caché une minuscule fleur de papier. Sur chaque pétale, quelqu’un a écrit « Reviens ».';
 
-  /// fr: 'Un dé d’acier roule entre le drap et la doublure. L’accroc laisse à peine passer le bout de ton doigt.'
+  /// fr: 'Un dé d’acier a glissé dans la doublure. L’accroc est trop étroit pour tes doigts.'
   @override
-  String? get hint => 'Un dé d’acier roule entre le drap et la doublure. L’accroc laisse à peine passer le bout de ton doigt.';
+  String? get hint => 'Un dé d’acier a glissé dans la doublure. L’accroc est trop étroit pour tes doigts.';
 }
 
 // Path: stories.stage.discoveries.mirror
@@ -7690,10 +7576,9 @@ class Translations$stories$stage$discoveries$mirror$fr with DiscoveryText {
   @override
   String get name => 'Les notes au miroir';
 
-  /// fr: '« Côté jardin, mon reflet lève la main droite. Côté cour, il lève la gauche. Seule au centre, je peux baisser les deux. » Un lacet de rechange pend au cadre du miroir, à côté du dessin des trois ronds. Celui du milieu est blanc.'
+  /// fr: 'Au miroir, une note de Lise : « Face à mon reflet, je lève la main droite quand il lève la gauche. Au centre, nous saluons ensemble. » Un lacet de rechange pend au cadre.'
   @override
-  String get text =>
-      '« Côté jardin, mon reflet lève la main droite. Côté cour, il lève la gauche. Seule au centre, je peux baisser les deux. » Un lacet de rechange pend au cadre du miroir, à côté du dessin des trois ronds. Celui du milieu est blanc.';
+  String get text => 'Au miroir, une note de Lise : « Face à mon reflet, je lève la main droite quand il lève la gauche. Au centre, nous saluons ensemble. » Un lacet de rechange pend au cadre.';
 }
 
 // Path: stories.stage.discoveries.lift
@@ -7708,13 +7593,13 @@ class Translations$stories$stage$discoveries$lift$fr with DiscoveryText {
   @override
   String get name => 'Le tourniquet de régie';
 
-  /// fr: 'Le billet reconstitué s’ajuste dans le tourniquet. Au-dessus du plateau, la passerelle se déplie.'
+  /// fr: 'Le machiniste examine le billet recollé, tamponné « doublure », et déroule pour toi l’échelle des cintres.'
   @override
-  String get text => 'Le billet reconstitué s’ajuste dans le tourniquet. Au-dessus du plateau, la passerelle se déplie.';
+  String get text => 'Le machiniste examine le billet recollé, tamponné « doublure », et déroule pour toi l’échelle des cintres.';
 
-  /// fr: 'La souche du foyer et celle de la loge appartiennent au même billet.'
+  /// fr: 'Le machiniste ne laisse monter que la troupe. Un billet de doublure en entier ferait l’affaire.'
   @override
-  String? get hint => 'La souche du foyer et celle de la loge appartiennent au même billet.';
+  String? get hint => 'Le machiniste ne laisse monter que la troupe. Un billet de doublure en entier ferait l’affaire.';
 }
 
 // Path: stories.stage.discoveries.marks
@@ -7729,13 +7614,13 @@ class Translations$stories$stage$discoveries$marks$fr with DiscoveryText {
   @override
   String get name => 'Les marques au sol';
 
-  /// fr: 'Sous le blanc, trois rangées de places apparaissent. La Lune entre par la rangée 2, l’Oiseau par la 5, le Roi par la 3.'
+  /// fr: 'Sous le blanc, d’anciennes marques réapparaissent au sol, avec un numéro de rangée pour chaque rôle : la Lune au 2, l’Oiseau au 5, le Roi au 3.'
   @override
-  String get text => 'Sous le blanc, trois rangées de places apparaissent. La Lune entre par la rangée 2, l’Oiseau par la 5, le Roi par la 3.';
+  String get text => 'Sous le blanc, d’anciennes marques réapparaissent au sol, avec un numéro de rangée pour chaque rôle : la Lune au 2, l’Oiseau au 5, le Roi au 3.';
 
-  /// fr: 'Les anciennes marques ne se voient que sous le fard.'
+  /// fr: 'Les marques des comédiens ne se voient plus. Il faudrait les repasser au blanc.'
   @override
-  String? get hint => 'Les anciennes marques ne se voient que sous le fard.';
+  String? get hint => 'Les marques des comédiens ne se voient plus. Il faudrait les repasser au blanc.';
 }
 
 // Path: stories.stage.discoveries.score
@@ -7750,13 +7635,13 @@ class Translations$stories$stage$discoveries$score$fr with DiscoveryText {
   @override
   String get name => 'Le pupitre fermé';
 
-  /// fr: 'Les chiffres cliquent. Dans le livret, les machinistes ont écrit « Avant le salut, laisse seulement le centre allumé ».'
+  /// fr: 'Le pupitre s’ouvre. Dans le livret de régie, une ligne est soulignée : « Au salut, seul le centre reste allumé. »'
   @override
-  String get text => 'Les chiffres cliquent. Dans le livret, les machinistes ont écrit « Avant le salut, laisse seulement le centre allumé ».';
+  String get text => 'Le pupitre s’ouvre. Dans le livret de régie, une ligne est soulignée : « Au salut, seul le centre reste allumé. »';
 
-  /// fr: 'Les numéros de rangée ont marqué le sol.'
+  /// fr: 'Le pupitre se règle sur les rangées marquées au sol.'
   @override
-  String? get hint => 'Les numéros de rangée ont marqué le sol.';
+  String? get hint => 'Le pupitre se règle sur les rangées marquées au sol.';
 }
 
 // Path: stories.stage.discoveries.threshold
@@ -7771,14 +7656,13 @@ class Translations$stories$stage$discoveries$threshold$fr with DiscoveryText {
   @override
   String get name => 'Le décor derrière la toile';
 
-  /// fr: 'En écartant la toile peinte tu découvres tout un petit théâtre à hauteur de tes genoux. Une femme travaille derrière le modèle. Sa blouse porte les mêmes reprises que ton costume.'
+  /// fr: 'Tu écartes la toile peinte du fond de scène. Derrière, une petite pièce éclairée, et le bruit d’une salle qui s’installe : c’est le soir de la première.'
   @override
-  String get text =>
-      'En écartant la toile peinte tu découvres tout un petit théâtre à hauteur de tes genoux. Une femme travaille derrière le modèle. Sa blouse porte les mêmes reprises que ton costume.';
+  String get text => 'Tu écartes la toile peinte du fond de scène. Derrière, une petite pièce éclairée, et le bruit d’une salle qui s’installe : c’est le soir de la première.';
 
-  /// fr: 'Fais ressortir les marques de la doublure.'
+  /// fr: 'Fais d’abord réapparaître les marques au sol.'
   @override
-  String? get hint => 'Fais ressortir les marques de la doublure.';
+  String? get hint => 'Fais d’abord réapparaître les marques au sol.';
 }
 
 // Path: stories.stage.discoveries.diagram
@@ -7793,9 +7677,9 @@ class Translations$stories$stage$discoveries$diagram$fr with DiscoveryText {
   @override
   String get name => 'Le schéma des lampes';
 
-  /// fr: 'Chaque touche inverse sa lampe et les lampes immédiatement voisines. Un point clair représente une lampe allumée. Le registre de fosse porte la consigne de répétition.'
+  /// fr: 'Au mur, le plan des trois lampes de poursuite et la consigne du jour, au crayon rouge : « Répétition dans le noir complet ».'
   @override
-  String get text => 'Chaque touche inverse sa lampe et les lampes immédiatement voisines. Un point clair représente une lampe allumée. Le registre de fosse porte la consigne de répétition.';
+  String get text => 'Au mur, le plan des trois lampes de poursuite et la consigne du jour, au crayon rouge : « Répétition dans le noir complet ».';
 }
 
 // Path: stories.stage.discoveries.practice
@@ -7810,13 +7694,13 @@ class Translations$stories$stage$discoveries$practice$fr with DiscoveryText {
   @override
   String get name => 'Répéter le noir';
 
-  /// fr: 'Le noir se fait. Dans la fosse, un escalier que la lumière cachait prend forme.'
+  /// fr: 'Le noir se fait. Dans l’obscurité, une lueur dessine l’escalier qui descend à la fosse.'
   @override
-  String get text => 'Le noir se fait. Dans la fosse, un escalier que la lumière cachait prend forme.';
+  String get text => 'Le noir se fait. Dans l’obscurité, une lueur dessine l’escalier qui descend à la fosse.';
 
-  /// fr: 'Le centre commande les trois lampes. Les bords en commandent deux.'
+  /// fr: 'Le plan des lampes est affiché au mur des cintres.'
   @override
-  String? get hint => 'Le centre commande les trois lampes. Les bords en commandent deux.';
+  String? get hint => 'Le plan des lampes est affiché au mur des cintres.';
 }
 
 // Path: stories.stage.discoveries.reed
@@ -7831,9 +7715,9 @@ class Translations$stories$stage$discoveries$reed$fr with DiscoveryText {
   @override
   String get name => 'La sourdine';
 
-  /// fr: 'Entre les cordes, une sourdine en feutre porte encore une petite étiquette « SALUT ».'
+  /// fr: 'Entre les cordes du piano, une sourdine en feutre. Une étiquette y est épinglée : « SALUT ».'
   @override
-  String get text => 'Entre les cordes, une sourdine en feutre porte encore une petite étiquette « SALUT ».';
+  String get text => 'Entre les cordes du piano, une sourdine en feutre. Une étiquette y est épinglée : « SALUT ».';
 }
 
 // Path: stories.stage.discoveries.piano
@@ -7848,13 +7732,13 @@ class Translations$stories$stage$discoveries$piano$fr with DiscoveryText {
   @override
   String get name => 'Le piano qui applaudit';
 
-  /// fr: 'La sourdine étouffe les applaudissements mécaniques. À présent tu entends distinctement le pas du Masque qui vient saluer.'
+  /// fr: 'La sourdine étouffe les applaudissements du piano. Dans le silence, tu entends des pas monter sur la scène pour saluer.'
   @override
-  String get text => 'La sourdine étouffe les applaudissements mécaniques. À présent tu entends distinctement le pas du Masque qui vient saluer.';
+  String get text => 'La sourdine étouffe les applaudissements du piano. Dans le silence, tu entends des pas monter sur la scène pour saluer.';
 
-  /// fr: 'Un morceau de feutre traîne entre les cordes.'
+  /// fr: 'Il faudrait de quoi étouffer les cordes.'
   @override
-  String? get hint => 'Un morceau de feutre traîne entre les cordes.';
+  String? get hint => 'Il faudrait de quoi étouffer les cordes.';
 }
 
 // Path: stories.stage.discoveries.lise
@@ -7869,9 +7753,10 @@ class Translations$stories$stage$discoveries$lise$fr with DiscoveryText {
   @override
   String get name => 'Le cahier de Lise';
 
-  /// fr: '« N’ayez pas honte d’applaudir quand vous avez peur. Moi aussi j’applaudis pour savoir si j’ai encore des mains. » La suite est de ta propre écriture.'
+  /// fr: 'Le cahier de Lise, ouvert sur le pupitre : « N’ayez pas honte d’applaudir quand vous avez peur. Moi aussi, j’applaudis pour savoir si j’ai encore des mains. » La suite est de ta propre écriture.'
   @override
-  String get text => '« N’ayez pas honte d’applaudir quand vous avez peur. Moi aussi j’applaudis pour savoir si j’ai encore des mains. » La suite est de ta propre écriture.';
+  String get text =>
+      'Le cahier de Lise, ouvert sur le pupitre : « N’ayez pas honte d’applaudir quand vous avez peur. Moi aussi, j’applaudis pour savoir si j’ai encore des mains. » La suite est de ta propre écriture.';
 }
 
 // Path: stories.stage.discoveries.bench
@@ -7886,10 +7771,10 @@ class Translations$stories$stage$discoveries$bench$fr with DiscoveryText {
   @override
   String get name => 'Le tabouret de l’accompagnateur';
 
-  /// fr: 'Sous le coussin, une feuille d’écolier. Quelqu’un a compté les marches de l’escalier de scène, treize, et dessiné un bonhomme qui tombe à la neuvième. En bas : « Je l’ai vu tomber. Personne ne me l’a demandé. »'
+  /// fr: 'Sous le coussin du tabouret, une feuille d’écolier. Quelqu’un a compté les marches de l’escalier de scène, treize, et dessiné un bonhomme qui tombe à la neuvième. En bas : « Je l’ai vu tomber. Personne ne me l’a demandé. »'
   @override
   String get text =>
-      'Sous le coussin, une feuille d’écolier. Quelqu’un a compté les marches de l’escalier de scène, treize, et dessiné un bonhomme qui tombe à la neuvième. En bas : « Je l’ai vu tomber. Personne ne me l’a demandé. »';
+      'Sous le coussin du tabouret, une feuille d’écolier. Quelqu’un a compté les marches de l’escalier de scène, treize, et dessiné un bonhomme qui tombe à la neuvième. En bas : « Je l’ai vu tomber. Personne ne me l’a demandé. »';
 }
 
 // Path: stories.stage.discoveries.final
@@ -7904,13 +7789,13 @@ class Translations$stories$stage$discoveries$final$fr with DiscoveryText {
   @override
   String get name => 'Prendre la poursuite';
 
-  /// fr: 'Une île de lumière se dessine au centre. Le Masque y avance et le reste du théâtre disparaît dans le noir.'
+  /// fr: 'Un seul rond de lumière reste au centre. Le Masque y avance, et le reste du théâtre disparaît dans le noir.'
   @override
-  String get text => 'Une île de lumière se dessine au centre. Le Masque y avance et le reste du théâtre disparaît dans le noir.';
+  String get text => 'Un seul rond de lumière reste au centre. Le Masque y avance, et le reste du théâtre disparaît dans le noir.';
 
-  /// fr: 'Sur le plateau, le livret enfermé dans le pupitre donne la conduite du salut.'
+  /// fr: 'Le livret enfermé dans le pupitre de la scène donne l’éclairage du salut.'
   @override
-  String? get hint => 'Sur le plateau, le livret enfermé dans le pupitre donne la conduite du salut.';
+  String? get hint => 'Le livret enfermé dans le pupitre de la scène donne l’éclairage du salut.';
 }
 
 // Path: stories.stage.discoveries.tribute
@@ -7925,10 +7810,9 @@ class Translations$stories$stage$discoveries$tribute$fr with DiscoveryText {
   @override
   String get name => 'Offrir le bouquet';
 
-  /// fr: 'Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il peut voler un rôle laissé dans l’ombre, pas une révérence qui a déjà reçu ses fleurs. Il recule jusque dans la poursuite.'
+  /// fr: 'Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il vole les rôles laissés dans l’ombre, pas un salut qui a déjà reçu ses fleurs.'
   @override
-  String get text =>
-      'Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il peut voler un rôle laissé dans l’ombre, pas une révérence qui a déjà reçu ses fleurs. Il recule jusque dans la poursuite.';
+  String get text => 'Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il vole les rôles laissés dans l’ombre, pas un salut qui a déjà reçu ses fleurs.';
 
   /// fr: 'Le Masque attend un salut. Au foyer, un bouquet n’a jamais trouvé sa destinataire.'
   @override
@@ -7947,10 +7831,10 @@ class Translations$stories$stage$discoveries$model$fr with DiscoveryText {
   @override
   String get name => 'Régler la rampe de la maquette';
 
-  /// fr: 'Les deux lampes des coulisses projettent chacune une ombre. Elles se rejoignent au milieu, sur la découpe d’une porte. Tu passes l’ongle dans la fente. Derrière, quelqu’un tire une aiguille.'
+  /// fr: 'Tu allumes les deux lampes des coulisses miniatures. Leurs ombres se rejoignent sur la découpe d’une porte minuscule. Tu y passes l’ongle : derrière, quelqu’un tire une aiguille.'
   @override
   String get text =>
-      'Les deux lampes des coulisses projettent chacune une ombre. Elles se rejoignent au milieu, sur la découpe d’une porte. Tu passes l’ongle dans la fente. Derrière, quelqu’un tire une aiguille.';
+      'Tu allumes les deux lampes des coulisses miniatures. Leurs ombres se rejoignent sur la découpe d’une porte minuscule. Tu y passes l’ongle : derrière, quelqu’un tire une aiguille.';
 }
 
 // Path: stories.stage.discoveries.cast
@@ -7965,10 +7849,9 @@ class Translations$stories$stage$discoveries$cast$fr with DiscoveryText {
   @override
   String get name => 'Le registre des emplois';
 
-  /// fr: 'La Lune porte de l’argent, l’Oiseau de l’or et le Roi du cuivre. La couturière posait leur doublure dans des étoffes différentes pour pouvoir reconnaître les manteaux dans le noir.'
+  /// fr: 'Le registre des costumes : la Lune en argent, l’Oiseau en or, le Roi en cuivre.'
   @override
-  String get text =>
-      'La Lune porte de l’argent, l’Oiseau de l’or et le Roi du cuivre. La couturière posait leur doublure dans des étoffes différentes pour pouvoir reconnaître les manteaux dans le noir.';
+  String get text => 'Le registre des costumes : la Lune en argent, l’Oiseau en or, le Roi en cuivre.';
 }
 
 // Path: stories.stage.discoveries.audience
@@ -7983,10 +7866,10 @@ class Translations$stories$stage$discoveries$audience$fr with DiscoveryText {
   @override
   String get name => 'La boîte des figurines';
 
-  /// fr: 'Dans la boîte du théâtre miniature, une figurine est rangée à part. Un garçon peint à la main, plus petit que les autres, les mains déjà jointes pour applaudir. Son socle porte une date : le soir de ta générale.'
+  /// fr: 'Dans la boîte des figurines, une seule est rangée à part : un garçon plus petit que les autres, les mains déjà jointes pour applaudir. Son socle porte une date, le soir de ta générale.'
   @override
   String get text =>
-      'Dans la boîte du théâtre miniature, une figurine est rangée à part. Un garçon peint à la main, plus petit que les autres, les mains déjà jointes pour applaudir. Son socle porte une date : le soir de ta générale.';
+      'Dans la boîte des figurines, une seule est rangée à part : un garçon plus petit que les autres, les mains déjà jointes pour applaudir. Son socle porte une date, le soir de ta générale.';
 }
 
 // Path: stories.stage.discoveries.seam
@@ -8001,10 +7884,10 @@ class Translations$stories$stage$discoveries$seam$fr with DiscoveryText {
   @override
   String get name => 'Écouter la couturière';
 
-  /// fr: 'La couturière a entendu Lise répéter depuis la loge, alors que le public voyait déjà la Lune sur scène. Le Masque avait volé son entrée. Une feuille de conduite se trouve à la cabine des bruits.'
+  /// fr: 'Le soir de la première, la couturière entendait Lise répéter dans sa loge alors que la salle voyait déjà la Lune sur scène. Quelqu’un d’autre avait pris son entrée. La feuille des bruitages est restée à la cabine.'
   @override
   String get text =>
-      'La couturière a entendu Lise répéter depuis la loge, alors que le public voyait déjà la Lune sur scène. Le Masque avait volé son entrée. Une feuille de conduite se trouve à la cabine des bruits.';
+      'Le soir de la première, la couturière entendait Lise répéter dans sa loge alors que la salle voyait déjà la Lune sur scène. Quelqu’un d’autre avait pris son entrée. La feuille des bruitages est restée à la cabine.';
 }
 
 // Path: stories.stage.discoveries.lining
@@ -8019,9 +7902,10 @@ class Translations$stories$stage$discoveries$lining$fr with DiscoveryText {
   @override
   String get name => 'Le nuancier cousu';
 
-  /// fr: 'Argent est doublé de lin, cuivre de soie, or de laine. Trois ourlets sont préparés de gauche à droite pour le Roi, l’Oiseau, la Lune.'
+  /// fr: 'Le nuancier de la couturière : l’argent est doublé de lin, le cuivre de soie, l’or de laine. Sur la table, trois ourlets attendent, de gauche à droite : le Roi, l’Oiseau, la Lune.'
   @override
-  String get text => 'Argent est doublé de lin, cuivre de soie, or de laine. Trois ourlets sont préparés de gauche à droite pour le Roi, l’Oiseau, la Lune.';
+  String get text =>
+      'Le nuancier de la couturière : l’argent est doublé de lin, le cuivre de soie, l’or de laine. Sur la table, trois ourlets attendent, de gauche à droite : le Roi, l’Oiseau, la Lune.';
 }
 
 // Path: stories.stage.discoveries.coat
@@ -8036,13 +7920,13 @@ class Translations$stories$stage$discoveries$coat$fr with DiscoveryText {
   @override
   String get name => 'Monter les doublures';
 
-  /// fr: 'Au revers du manteau tu retrouves le tracé des pas de Lise. Le lin rêche marque le salut et la soie glissante indique les déplacements.'
+  /// fr: 'Tu montes les trois doublures sur le manteau de répétition. À l’envers, une couture trace les pas de Lise.'
   @override
-  String get text => 'Au revers du manteau tu retrouves le tracé des pas de Lise. Le lin rêche marque le salut et la soie glissante indique les déplacements.';
+  String get text => 'Tu montes les trois doublures sur le manteau de répétition. À l’envers, une couture trace les pas de Lise.';
 
-  /// fr: 'Croise le registre des emplois et le nuancier de la couturière.'
+  /// fr: 'Le registre des costumes donne la couleur de chaque rôle, le nuancier la doublure de chaque couleur.'
   @override
-  String? get hint => 'Croise le registre des emplois et le nuancier de la couturière.';
+  String? get hint => 'Le registre des costumes donne la couleur de chaque rôle, le nuancier la doublure de chaque couleur.';
 }
 
 // Path: stories.stage.discoveries.foley
@@ -8057,10 +7941,10 @@ class Translations$stories$stage$discoveries$foley$fr with DiscoveryText {
   @override
   String get name => 'Les accessoires de l’orage';
 
-  /// fr: 'Le sable roule pour la pluie, une plaque souple vibre pour le tonnerre, des cailloux tombent pour les pas. La feuille de Lise raconte « on entend l’averse, quelqu’un s’approche, le ciel éclate, les pas s’éloignent ».'
+  /// fr: 'Du sable pour la pluie, une plaque souple pour le tonnerre, des cailloux pour les pas. La feuille de Lise dit : « l’averse, quelqu’un s’approche, le ciel éclate, les pas s’éloignent ».'
   @override
   String get text =>
-      'Le sable roule pour la pluie, une plaque souple vibre pour le tonnerre, des cailloux tombent pour les pas. La feuille de Lise raconte « on entend l’averse, quelqu’un s’approche, le ciel éclate, les pas s’éloignent ».';
+      'Du sable pour la pluie, une plaque souple pour le tonnerre, des cailloux pour les pas. La feuille de Lise dit : « l’averse, quelqu’un s’approche, le ciel éclate, les pas s’éloignent ».';
 }
 
 // Path: stories.stage.discoveries.cue
@@ -8075,13 +7959,13 @@ class Translations$stories$stage$discoveries$cue$fr with DiscoveryText {
   @override
   String get name => 'Jouer le bruitage';
 
-  /// fr: 'La scène invisible se déroule dans les enceintes. La porte du studio de danse s’entrouvre au son des derniers pas.'
+  /// fr: 'L’orage invisible passe dans les haut-parleurs. Aux derniers pas, la porte du studio de danse s’entrouvre.'
   @override
-  String get text => 'La scène invisible se déroule dans les enceintes. La porte du studio de danse s’entrouvre au son des derniers pas.';
+  String get text => 'L’orage invisible passe dans les haut-parleurs. Aux derniers pas, la porte du studio de danse s’entrouvre.';
 
-  /// fr: 'Fais correspondre chaque bruit de la feuille à son accessoire.'
+  /// fr: 'La feuille de Lise donne l’ordre des bruits.'
   @override
-  String? get hint => 'Fais correspondre chaque bruit de la feuille à son accessoire.';
+  String? get hint => 'La feuille de Lise donne l’ordre des bruits.';
 }
 
 // Path: stories.stage.discoveries.steps
@@ -8096,9 +7980,9 @@ class Translations$stories$stage$discoveries$steps$fr with DiscoveryText {
   @override
   String get name => 'La leçon au parquet';
 
-  /// fr: 'Lise s’est dessinée de face dans le miroir. Son reflet va à cour, salue, va à jardin, revient à jardin. La danseuse réelle échange les côtés, jamais le salut.'
+  /// fr: 'Sur le miroir, Lise a noté ce que fait son reflet pendant son entrée : cour, salut, jardin, jardin. Elle-même fait tout l’inverse, sauf le salut.'
   @override
-  String get text => 'Lise s’est dessinée de face dans le miroir. Son reflet va à cour, salue, va à jardin, revient à jardin. La danseuse réelle échange les côtés, jamais le salut.';
+  String get text => 'Sur le miroir, Lise a noté ce que fait son reflet pendant son entrée : cour, salut, jardin, jardin. Elle-même fait tout l’inverse, sauf le salut.';
 }
 
 // Path: stories.stage.discoveries.restore
@@ -8113,13 +7997,13 @@ class Translations$stories$stage$discoveries$restore$fr with DiscoveryText {
   @override
   String get name => 'Endosser le rôle de Lise';
 
-  /// fr: 'Tu danses enfin son entrée réelle. Le vieux théâtre cesse de la garder en doublure. Il reste un Masque sur scène, privé de tous les pas qu’il lui avait pris.'
+  /// fr: 'Tu danses enfin l’entrée de Lise, du bon côté. Le vieux théâtre cesse de la garder en réserve. Sur scène, le Masque vient de perdre tous les pas qu’il lui avait pris.'
   @override
-  String get text => 'Tu danses enfin son entrée réelle. Le vieux théâtre cesse de la garder en doublure. Il reste un Masque sur scène, privé de tous les pas qu’il lui avait pris.';
+  String get text => 'Tu danses enfin l’entrée de Lise, du bon côté. Le vieux théâtre cesse de la garder en réserve. Sur scène, le Masque vient de perdre tous les pas qu’il lui avait pris.';
 
-  /// fr: 'Retrouve le manteau de la couturière et lis la leçon au parquet.'
+  /// fr: 'Il te faut le manteau de répétition et l’entrée notée sur le miroir du studio.'
   @override
-  String? get hint => 'Retrouve le manteau de la couturière et lis la leçon au parquet.';
+  String? get hint => 'Il te faut le manteau de répétition et l’entrée notée sur le miroir du studio.';
 }
 
 // Path: stories.stage.witnesses.voice
@@ -8138,9 +8022,9 @@ class Translations$stories$stage$witnesses$voice$fr with WitnessText {
   @override
   String get aside => 'Je reconnaissais Lise à ses pas avant même que le rideau ne se lève.';
 
-  /// fr: 'Je garde sa loge comme elle l’a laissée. La Lune cousait des fleurs dans ses doublures. Si tu vois Lise, dis-lui que la recette a payé le chauffage.'
+  /// fr: 'Je garde sa loge comme elle l’a laissée. Si tu croises Lise, dis-lui que la recette a payé le chauffage.'
   @override
-  String get greeting => 'Je garde sa loge comme elle l’a laissée. La Lune cousait des fleurs dans ses doublures. Si tu vois Lise, dis-lui que la recette a payé le chauffage.';
+  String get greeting => 'Je garde sa loge comme elle l’a laissée. Si tu croises Lise, dis-lui que la recette a payé le chauffage.';
 }
 
 // Path: stories.stage.witnesses.final
@@ -8180,9 +8064,9 @@ class Translations$stories$stage$witnesses$seam$fr with WitnessText {
   @override
   String get aside => 'Elle faisait ses ourlets de la main gauche. Montre-moi une doublure, je te dirai si elle est d’elle.';
 
-  /// fr: 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune. Tiens, la cabine des bruits a gardé la feuille de conduite.'
+  /// fr: 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune.'
   @override
-  String get greeting => 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune. Tiens, la cabine des bruits a gardé la feuille de conduite.';
+  String get greeting => 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune.';
 }
 
 // Path: stories.stage.puzzles.bell
@@ -8193,9 +8077,9 @@ class Translations$stories$stage$puzzles$bell$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Annonce les trois rôles qui entrent après l’aube.'
+  /// fr: 'Annonce les trois personnages qui entrent après l’aube, dans l’ordre de l’affiche.'
   @override
-  String get prompt => 'Annonce les trois rôles qui entrent après l’aube.';
+  String get prompt => 'Annonce les trois personnages qui entrent après l’aube, dans l’ordre de l’affiche.';
 
   @override
   List<String> get labels => [
@@ -8214,9 +8098,9 @@ class Translations$stories$stage$puzzles$score$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Règle chaque rangée sur l’entrée de son interprète.'
+  /// fr: 'Règle chaque rangée sur la marque de son personnage.'
   @override
-  String get prompt => 'Règle chaque rangée sur l’entrée de son interprète.';
+  String get prompt => 'Règle chaque rangée sur la marque de son personnage.';
 
   @override
   List<String> get labels => [
@@ -8247,9 +8131,9 @@ class Translations$stories$stage$puzzles$practice$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Répétition. Éteins les trois lampes de poursuite.'
+  /// fr: 'Répétition : éteins les trois lampes. Chaque touche inverse sa lampe et les lampes voisines.'
   @override
-  String get prompt => 'Répétition. Éteins les trois lampes de poursuite.';
+  String get prompt => 'Répétition : éteins les trois lampes. Chaque touche inverse sa lampe et les lampes voisines.';
 
   @override
   List<String> get labels => [
@@ -8267,35 +8151,14 @@ class Translations$stories$stage$puzzles$final$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Le Masque vole les rôles laissés dans l’ombre. Reproduis l’éclairage du livret.'
+  /// fr: 'Le Masque vole les rôles laissés dans l’ombre. Reproduis l’éclairage du livret. Chaque touche inverse sa lampe et les lampes voisines.'
   @override
-  String get prompt => 'Le Masque vole les rôles laissés dans l’ombre. Reproduis l’éclairage du livret.';
+  String get prompt => 'Le Masque vole les rôles laissés dans l’ombre. Reproduis l’éclairage du livret. Chaque touche inverse sa lampe et les lampes voisines.';
 
   @override
   List<String> get labels => [
     'Jardin',
     'Centre',
-    'Cour',
-  ];
-}
-
-// Path: stories.stage.puzzles.model
-class Translations$stories$stage$puzzles$model$fr with PuzzleText {
-  Translations$stories$stage$puzzles$model$fr.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// fr: 'Trois tirettes commandent la rampe de la maquette. Une tirette inverse sa lampe et celles qui la touchent. Sur le socle, deux marques de brûlure, une à jardin, une à cour. Le milieu doit rester dans le noir.'
-  @override
-  String get prompt =>
-      'Trois tirettes commandent la rampe de la maquette. Une tirette inverse sa lampe et celles qui la touchent. Sur le socle, deux marques de brûlure, une à jardin, une à cour. Le milieu doit rester dans le noir.';
-
-  @override
-  List<String> get labels => [
-    'Jardin',
-    'Milieu',
     'Cour',
   ];
 }
@@ -8308,9 +8171,9 @@ class Translations$stories$stage$puzzles$seam$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'La couturière était là le soir où Lise a disparu. Quel détail de sa déposition dédouble le rôle ?'
+  /// fr: 'La couturière était là le soir où Lise a disparu. Quel détail de son récit prouve que deux personnes jouaient la Lune ?'
   @override
-  String get prompt => 'La couturière était là le soir où Lise a disparu. Quel détail de sa déposition dédouble le rôle ?';
+  String get prompt => 'La couturière était là le soir où Lise a disparu. Quel détail de son récit prouve que deux personnes jouaient la Lune ?';
 
   @override
   List<String> get labels => [
@@ -8340,9 +8203,9 @@ class Translations$stories$stage$puzzles$testimony$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'La guichetière a vu la Lune entrer ce soir-là. Compare son souvenir à la déposition de la couturière et à son nuancier.'
+  /// fr: 'La guichetière a vu la Lune entrer ce soir-là. Compare son souvenir au récit de la couturière et à son nuancier.'
   @override
-  String get prompt => 'La guichetière a vu la Lune entrer ce soir-là. Compare son souvenir à la déposition de la couturière et à son nuancier.';
+  String get prompt => 'La guichetière a vu la Lune entrer ce soir-là. Compare son souvenir au récit de la couturière et à son nuancier.';
 
   @override
   List<String> get labels => [
@@ -8372,9 +8235,9 @@ class Translations$stories$stage$puzzles$coat$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Choisis les trois doublures dans leur ordre sur la table.'
+  /// fr: 'Choisis les trois doublures dans l’ordre des ourlets sur la table.'
   @override
-  String get prompt => 'Choisis les trois doublures dans leur ordre sur la table.';
+  String get prompt => 'Choisis les trois doublures dans l’ordre des ourlets sur la table.';
 
   @override
   List<String> get labels => [
@@ -8394,7 +8257,7 @@ class Translations$stories$stage$puzzles$cue$fr with PuzzleText {
 
   /// fr: 'Reporte la feuille de Lise sur la conduite : un accessoire par temps.'
   @override
-  String get prompt => 'Reporte la feuille de Lise sur la conduite : un accessoire par temps.';
+  String get prompt => 'Reporte la feuille de Lise sur la conduite : un accessoire par temps.';
 
   @override
   List<String> get labels => [
@@ -8412,9 +8275,9 @@ class Translations$stories$stage$puzzles$restore$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Danse la phrase réelle en inversant les côtés du reflet.'
+  /// fr: 'Danse l’entrée de Lise. Le miroir montre les pas de son reflet : échange les côtés, garde le salut.'
   @override
-  String get prompt => 'Danse la phrase réelle en inversant les côtés du reflet.';
+  String get prompt => 'Danse l’entrée de Lise. Le miroir montre les pas de son reflet : échange les côtés, garde le salut.';
 
   @override
   List<String> get labels => [

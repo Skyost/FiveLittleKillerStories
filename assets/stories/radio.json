@@ -138,15 +138,7 @@
           "needs": [
             "catalog",
             "deck"
-          ],
-          "puzzle": {
-            "kind": "dials",
-            "answer": [
-              3,
-              7,
-              1
-            ]
-          }
+          ]
         },
         {
           "id": "voices",

@@ -2,190 +2,190 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Dernières braises",
-  "opening": "Adrian ne regarde personne quand il commence. « Parmi vous, qui sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. On ferme l’antenne à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.",
+  "opening": "Adrian ne regarde personne quand il commence. « Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. L’antenne ferme à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.",
   "ending": "L’enfant répond depuis le casque posé sur la table. « Merci de m’avoir prêté ta place. » Ta voix continue d’annoncer la météo à l’heure exacte où le lac monte au-dessus des vitres.\n\nAdrian se tait. Le feu s’éteint. Quand une branche éclate et que la lumière revient, quatre corps sont allongés sur la mousse. Adrian reste debout, le doigt sur le bouton d’émission. « C’est moi qui les ai fait taire. Je voulais qu’au moins une fois on m’écoute jusqu’au bout. » Il relâche le bouton. De la radio, sa voix continue et demande qui racontera la sixième histoire.",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
       "name": "Ponton de la station",
-      "description": "Un câble plonge dans le lac. Le reflet de la station porte une fenêtre de plus que la maison."
+      "description": "Un câble plonge dans le lac. Dans le reflet de l’eau, la station a une fenêtre de plus que dans la réalité."
     },
     "booth": {
       "name": "Cabine d’écoute",
-      "description": "Le vumètre remue avant que tu parles. Le casque de permanence a des coussinets raccommodés au fil rouge."
+      "description": "Le vumètre bouge avant que tu parles. Au mur, le tableau d’appel des canaux."
     },
     "archives": {
       "name": "Archives sonores",
-      "description": "Les boîtes de carton ondulent sous l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant."
+      "description": "Les boîtes de carton gondolent à l’humidité. Les étiquettes du bas ont été écrites à hauteur d’enfant."
     },
     "transmitters": {
       "name": "Salle des émetteurs",
-      "description": "Les aigrettes des vieux tubes luisent comme des insectes. Trois molettes sont reliées entre elles par un engrenage."
+      "description": "Les vieux tubes luisent comme des insectes. Trois molettes sont reliées par un engrenage."
     },
     "studio": {
       "name": "Studio vitré",
-      "description": "Deux microphones pendent devant une baie. Le premier prend ta voix, le second la rend un peu plus jeune."
+      "description": "Deux micros pendent devant la baie vitrée. Le premier prend ta voix, le second la rend un peu plus jeune."
     },
     "mast": {
       "name": "Mât du lac",
       "description": "Le mât traverse le brouillard. Un cinquième hauban vibre tout seul sous les étoiles."
     },
     "cuttingRoom": {
-      "name": "Studio de gravure",
-      "description": "La cire d’un disque tourne sous le burin relevé. Une femme en blouse a gardé son casque autour du cou depuis la fermeture."
+      "name": "Studio de gravure · la première émission",
+      "description": "C’est le soir de la toute première émission. Un disque de cire tourne sous le burin relevé. Une technicienne en blouse garde son casque autour du cou."
     },
     "switchboard": {
-      "name": "Standard du lac",
-      "description": "Les cordons ont des fiches de trois diamètres. Sur chaque jack, un écouteur de contrôle pend comme un fruit noir."
+      "name": "Standard du lac · la première émission",
+      "description": "Les cordons ont des fiches de trois tailles. À chaque prise pend un écouteur de contrôle."
     },
     "hydrophone": {
-      "name": "Cabine d’hydrophone",
-      "description": "Derrière le hublot, les poissons ne remuent pas. L’aiguille de l’oscillographe saute quand on prononce leur nom."
+      "name": "Cabine d’hydrophone · la première émission",
+      "description": "Derrière le hublot, l’eau noire du lac. Un stylet trace sur du papier tout ce que le micro sous-marin entend."
     },
     "messages": {
-      "name": "Bureau des messages",
-      "description": "Cinq cases de courrier portent des prénoms. La case d’Adrian n’a pas de fond. Les lettres tombent directement dans le studio. Un sélecteur de fréquences a été vissé sous les casiers."
+      "name": "Bureau des messages · la première émission",
+      "description": "Cinq cases de courrier portent des prénoms. Celle d’Adrian n’a pas de fond. Sous les casiers, un récepteur et son sélecteur de fréquences."
     }
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "plate": {
       "name": "La plaque des marées",
-      "text": "La sirène du port émet sur le canal 4, la météo sur le 2, le studio sur le 6. À la fermeture on appelle la météo, le port, puis le studio."
+      "text": "La plaque des canaux : la météo sur le 2, le port sur le 4, le studio sur le 6. À la fermeture, on appelle la météo, puis le port, puis le studio."
     },
     "spool": {
       "name": "La bobine vide",
-      "text": "Tu récupères une bobine en métal au fond d’une caisse étanche. Son moyeu est encore tiède."
+      "text": "Au fond d’une caisse étanche, une bobine vide en métal. Son moyeu est encore tiède."
     },
     "buoy": {
       "name": "La bouée blanche",
-      "text": "La bouée porte cinq encoches. Un ancien a écrit dessous « On n’a jamais rappelé les prénoms »."
+      "text": "La bouée porte cinq encoches. Dessous, quelqu’un a écrit : « On n’a jamais rappelé les prénoms. »"
     },
     "window": {
       "name": "La fenêtre de trop",
-      "text": "Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y tient un micro sans fil et parle sans arrêt. Quand tu lèves les yeux vers la vraie façade, le mur est aveugle."
+      "text": "Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y parle sans arrêt dans un micro. Quand tu lèves les yeux vers la façade, le mur est aveugle."
     },
     "tape": {
       "name": "L’amorce magnétique",
-      "text": "Une bande magnétique se déroule sur le sol. Son extrémité porte un trait de crayon gras."
+      "text": "Une bande magnétique déroulée sur le sol. Son amorce porte un trait de crayon gras."
     },
     "headset": {
       "name": "Le casque de permanence",
-      "text": "Tu décroches le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net. Il n’a plus de fiche."
+      "text": "Le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net : il n’a plus de fiche."
     },
     "switch": {
       "name": "Le tableau d’appel",
-      "text": "Les trois postes répondent. La dernière voix provient des archives et non du studio. Un cordon court était resté branché entre deux petites prises hors service. Tu le récupères.",
-      "hint": "Au ponton, la plaque donne les canaux et le tour d’appel."
+      "text": "Les trois postes répondent, mais la dernière voix vient des archives, pas du studio. Tu débranches le cordon court resté entre deux prises hors service.",
+      "hint": "La plaque du ponton donne les canaux et l’ordre d’appel."
     },
     "deck": {
       "name": "Écouter la bande",
-      "text": "Une petite fille lit un inventaire. « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix quelqu’un joue lentement les trois notes d’un indicatif.",
-      "hint": "Assemble la bande et le moyeu de la bobine."
+      "text": "Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.",
+      "hint": "La bande ne se lit pas sans bobine."
     },
     "catalog": {
       "name": "Les fiches de prêt",
-      "text": "Lac est rangé au casier 3, Pluie au 1, Vent au 7. Le meuble obéit à l’ordre de diffusion, jamais à l’ordre des casiers."
+      "text": "Les fiches de prêt : Lac au casier 3, Pluie au 1, Vent au 7."
     },
     "cabinet": {
       "name": "Le meuble de diffusion",
-      "text": "Le casier central s’ouvre. L’ancien manuel de maintenance contient la fréquence de l’émetteur.",
-      "hint": "La voix sur la bobine indique l’ordre. Le catalogue donne les numéros."
+      "text": "Tu ouvres les casiers dans l’ordre entendu sur la bande. Le casier central libère l’ancien manuel de maintenance.",
+      "hint": "La bande donne l’ordre, les fiches de prêt les numéros de casier."
     },
     "voices": {
       "name": "Le revers de la bande",
-      "text": "En retournant la bobine, tu entends quatre enfants et un silence à la place du cinquième prénom. La fille qui enregistre ajoute « Adrian, tu peux parler aussi »."
+      "text": "Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »"
     },
     "threshold": {
       "name": "La fiche sans date",
-      "text": "Coincée derrière le casier, une fiche de prêt porte le numéro de chacune des quatre pièces condamnées. Le premier studio y a gravé sa dernière émission sur cire. Tu peux encore y rejoindre la technicienne de garde.",
-      "hint": "Ouvre le meuble de diffusion des archives."
+      "text": "Derrière le meuble, une porte condamnée porte une fiche sans date : « Première émission ». De l’autre côté, une voix d’enfant compte jusqu’à quatre. C’est le soir où Radio Bluestock a émis pour la première fois.",
+      "hint": "Ouvre d’abord le meuble de diffusion."
     },
     "manual": {
       "name": "Le manuel de veille",
-      "text": "Le réglage de veille est 2 · 0 · 3. Chaque molette avance d’un cran et entraîne celle à sa droite. La dernière tourne seule. Après 3 revient 0. Commencer par la gauche. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte."
+      "text": "Le manuel de veille donne le réglage de nuit : 2 · 0 · 3. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte."
     },
     "tune": {
       "name": "Accorder la veille",
-      "text": "Le ronflement des tubes se fond en une seule note. La vitre du studio s’éclaire.",
-      "hint": "Commence par fixer la première valeur, puis la deuxième, puis la dernière."
+      "text": "Le ronflement des tubes se fond en une seule note. Derrière la vitre, le studio s’allume.",
+      "hint": "Le manuel de veille donne le réglage."
     },
     "weather": {
       "name": "Le bulletin en attente",
-      "text": "« Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien note que le canal de nuit utilise seulement la valeur absolue de chaque mesure, dans cet ordre."
+      "text": "Le bulletin de nuit : « Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien a noté : « Pour le canal de nuit, oublier les signes. »"
     },
     "mic": {
       "name": "Le micro de retour",
-      "text": "Le voyant d’antenne passe au rouge. Dans le casque, tu entends la fille qui lisait l’inventaire. Quand elle reprend son souffle, le verrou du toit s’ouvre.",
-      "hint": "Sous le lecteur de bandes, deux prises portent les mots « Retour des archives » et « Antenne ». L’une est plus large que l’autre."
+      "text": "Le voyant d’antenne passe au rouge. Dans le casque, la fille de l’inventaire reprend sa lecture. En haut de l’escalier, la trappe du mât se déverrouille.",
+      "hint": "Sous le lecteur, deux prises : « Retour des archives » et « Antenne ». L’une est plus large que l’autre, et la bande doit tourner."
     },
     "chair": {
       "name": "La chaise du second micro",
-      "text": "Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, cinq prénoms gravés au compas. La sixième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années."
+      "text": "Devant le micro qui rajeunit les voix, une chaise d’enfant. Sur le dossier, quatre prénoms gravés au compas. La cinquième place est restée lisse, mais le siège est usé, comme si quelqu’un y avait attendu des années."
     },
     "final": {
       "name": "Régler le canal de nuit",
-      "text": "Un rectangle de ciel s’ouvre entre les haubans. Sur le canal que tu viens d’accorder, tu entends ta propre chaise grincer.",
+      "text": "Un rectangle de ciel s’ouvre entre les haubans. Sur le canal de nuit, tu entends ta propre chaise grincer.",
       "hint": "Le bulletin du studio cache les trois valeurs de nuit."
     },
     "engineer": {
       "name": "Écouter la technicienne",
-      "text": "Adrian attendait qu’on lui réserve une voie pour répondre. La voix qui revient dans les tubes est celle des quatre enfants, copiée assez souvent pour n’en faire qu’une. Une trace du premier enregistrement subsiste sous la cire."
+      "text": "Adrian attendait qu’on lui laisse le micro. La voix qui revient dans les tubes, ce sont les quatre autres, copiés tant de fois qu’ils n’en font plus qu’une. Sous la cire, il reste une trace du premier enregistrement."
     },
     "curfew": {
       "name": "L’heure de la fermeture",
-      "text": "La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Lui, il retient l’aiguille depuis. »",
-      "hint": "La technicienne parle de la règle de fermeture. Au ponton, la plaque donne le tour d’appel."
+      "text": "La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Depuis, il retient l’aiguille. »",
+      "hint": "La technicienne parle de la règle de fermeture. Au ponton, la plaque donne l’ordre d’appel."
     },
     "wax": {
       "name": "Le disque de cire",
-      "text": "Un mot est gravé au dos de la cire. « Écoute les intervalles ». La spirale commence côté étiquette et finit au bord."
+      "text": "Au dos du disque de cire : « Écoute les intervalles, du centre vers le bord. »"
     },
     "calls": {
       "name": "Le cahier des lignes",
-      "text": "La cabine sous le lac reçoit la petite fiche. Les archives prennent la grosse. Le standard reçoit la moyenne. La dernière conversation a transité par le standard, les archives puis le lac."
+      "text": "Le cahier des lignes : la cabine sous le lac prend la petite fiche, le standard la moyenne, les archives la grosse. La dernière conversation est passée par le standard, puis les archives, puis le lac."
     },
     "jack": {
       "name": "Le cordon arraché",
-      "text": "Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette : « Écoute du courrier ». Tu la dévisses."
+      "text": "Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette, « Écoute du courrier ». Tu la dévisses."
     },
     "patch": {
       "name": "Établir la liaison",
       "text": "Les écouteurs émettent trois déclics. Dans la cabine d’hydrophone, une ampoule s’allume sous l’eau.",
-      "hint": "Le cahier associe chaque ligne à une taille de fiche et donne le trajet de la conversation."
+      "hint": "Le cahier des lignes donne la fiche de chaque ligne et le trajet de la conversation."
     },
     "pulse": {
       "name": "La trace des impulsions",
-      "text": "Le stylet a marqué les secondes 1, 4, 6 et 10 sur le papier. Le message est la durée des trois intervalles successifs, lus dans le sens de lecture de la cire."
+      "text": "Sur le papier, le stylet a marqué quatre impulsions, aux secondes 1, 4, 6 et 10."
     },
     "pulsecode": {
       "name": "Régler les intervalles",
-      "text": "Dans la profondeur du lac, une veilleuse répond. Les tiroirs du courrier s’ouvrent d’un coup dans la pièce voisine.",
-      "hint": "Les marques donnent des instants. Le disque demande les écarts entre chaque paire de marques."
+      "text": "Au fond du lac, une veilleuse répond. Dans la pièce voisine, les tiroirs du courrier s’ouvrent d’un coup.",
+      "hint": "Le disque de cire dit quoi mesurer, le papier de l’hydrophone donne les impulsions."
     },
     "envelope": {
       "name": "La lettre inachevée",
-      "text": "« Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » L’enveloppe est adressée aux quatre autres, poste restante. Au crayon, quatre signatures et leur indicatif de veille. Un bref, un long, un bref."
+      "text": "Une lettre inachevée : « Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » Elle est adressée aux quatre autres. Au crayon, leur indicatif de veille : un bref, un long, un bref."
     },
     "letters": {
       "name": "La case sans fond",
-      "text": "Sous la case d’Adrian, sur le plancher du studio, des lettres jamais ouvertes s’entassent. Toutes sont de sa main et adressées à lui-même. Sur chaque enveloppe : « Raconte-moi ta journée. »"
+      "text": "Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »"
     },
     "restore": {
       "name": "Écouter les postes côtiers",
-      "text": "Le souffle cesse. Quatre coups sur le bois du micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien entendu la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.",
-      "hint": "Lis le courrier resté dans le casier, puis branche sur le récepteur un casque qui fonctionne."
+      "text": "Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.",
+      "hint": "Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
     "engineer": {
       "name": "La technicienne",
       "aside": "Pose ta paume sur la table. Tu sentiras la gravure avant de l’entendre.",
-      "greeting": "Adrian attendait son tour pour répondre. J’ai gravé les voix des quatre enfants tant de fois qu’elles se confondent. La toute première prise est encore sous la cire."
+      "greeting": "Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "switch": {
-      "prompt": "Effectue le tour de fermeture sur les canaux de la station.",
+      "prompt": "Fais le tour d’appel de fermeture sur les canaux de la station.",
       "labels": [
         "2",
         "4",
@@ -193,28 +193,8 @@
         "8"
       ]
     },
-    "cabinet": {
-      "prompt": "Entre les trois casiers dans l’ordre entendu sur la bande.",
-      "labels": [
-        "Premier",
-        "Deuxième",
-        "Dernier"
-      ],
-      "positions": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9"
-      ]
-    },
     "tune": {
-      "prompt": "Rétablis le réglage de veille du manuel. Les molettes sont couplées.",
+      "prompt": "Règle les molettes sur la valeur du manuel. Chaque molette avance d’un cran et entraîne celle de droite ; la dernière tourne seule. Après 3 revient 0.",
       "labels": [
         "Porteuse",
         "Retour",
@@ -228,7 +208,7 @@
       ]
     },
     "final": {
-      "prompt": "Règle les trois molettes d’après le bulletin, comme sur l’émetteur de veille.",
+      "prompt": "Règle les trois molettes d’après le bulletin de nuit. Elles sont couplées comme sur l’émetteur : chaque molette entraîne celle de droite, après 3 revient 0.",
       "labels": [
         "Lac",
         "Vent",
@@ -242,7 +222,7 @@
       ]
     },
     "engineer": {
-      "prompt": "Écoute comment la sixième voix a été fabriquée.",
+      "prompt": "Écoute comment la cinquième voix a été fabriquée.",
       "labels": [
         "Qui était au micro ?",
         "Combien de prises ?",
@@ -292,7 +272,7 @@
       ]
     },
     "pulsecode": {
-      "prompt": "Saisis les trois intervalles en secondes.",
+      "prompt": "Saisis la durée, en secondes, des trois intervalles entre les impulsions, dans le sens de lecture de la cire.",
       "labels": [
         "I",
         "II",
@@ -335,15 +315,15 @@
     "watchHeadset": "Casque de veille"
   },
   "recipes(map,fallback)": {
-    "lakeReel": "Le trait de crayon passe entre les joues de la bobine. La voix peut être écoutée sur un magnétophone.",
+    "lakeReel": "Tu enroules l’amorce sur la bobine. La bande peut passer sur un lecteur.",
     "patchCord": "L’adaptateur s’emboîte sur une des fiches. Tu as maintenant une petite prise à un bout du cordon, une grosse à l’autre.",
     "watchHeadset": "Tu dénudes le cordon et serres la fiche dessus. Dans les coussinets, un souffle arrive déjà, comme une respiration retenue."
   },
   "objectives(map,fallback)": {
     "switch": "Effectuer le tour d’appel de fermeture.",
-    "deck": "Reconstituer la bande du lac.",
+    "deck": "Écouter la bande du lac.",
     "tune": "Accorder les trois molettes de veille.",
-    "engineer": "Comprendre d’où vient la sixième voix.",
+    "engineer": "Comprendre d’où vient la cinquième voix.",
     "curfew": "Comprendre pourquoi Adrian n’a jamais parlé à l’antenne.",
     "patch": "Rétablir la liaison avec le lac.",
     "pulsecode": "Mesurer les silences de la bande.",

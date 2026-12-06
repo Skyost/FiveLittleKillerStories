@@ -77,8 +77,8 @@
   "talks(map,interface=CampTalkText)": {
     "noir_photo": {
       "ask": "Do you still have your class photo?",
-      "reply": "“At my mum’s, above the sideboard.” Freddy counts on his fingers. “There are five of us on it. You weren’t in our class yet.”",
-      "note": "Freddy says his class photo shows five children. In his tale, it bore six first names."
+      "reply": "“At my mum’s, above the sideboard.” Freddy counts on his fingers. “There are four of us on it. You weren’t in our class yet.”",
+      "note": "Freddy says his class photo shows four children. In his tale, it bore five names."
     },
     "noir_crockery": {
       "ask": "Was Rose expecting a child for dinner?",
@@ -124,7 +124,7 @@
     },
     "stage_plaster": {
       "ask": "Do you remember Billy’s cast?",
-      "reply": "“We all signed it.” Freddy frowns. “Five signatures. I remember thinking there was room left for a sixth.”"
+      "reply": "“We all signed it.” Freddy frowns. “Three signatures, ours. I remember thinking there was room left for a fourth.”"
     },
     "stage_mask": {
       "ask": "Who was the Mask?",
@@ -140,9 +140,9 @@
       "reply": "“I never had a part.” Adrian smiles. “But I knew all the lines. Somebody has to listen.”"
     },
     "stage_coat": {
-      "ask": "Coat no. 6 in the cloakroom, was it yours?",
+      "ask": "Coat no. 5 in the cloakroom, was it yours?",
       "reply": "“I never had a coat my size.” Adrian tugs at his too-short sleeves. “You must be mixing things up.”",
-      "note": "Adrian denies leaving a coat in the cloakroom. Yet child’s coat no. 6 was hiding a spool of red thread."
+      "note": "Adrian denies leaving a coat in the cloakroom. Yet child’s coat no. 5 was hiding a spool of red thread."
     },
     "forest_mother": {
       "ask": "Did your mother really disappear during the flood?",
@@ -156,7 +156,7 @@
     },
     "forest_flood": {
       "ask": "Were you at the lake the year of the flood?",
-      "reply": "“We were all there. Five kids on the jetty, watching the water rise.” Freddy thinks. “Or six. I don’t remember.”"
+      "reply": "“We were all there. The four of us on the jetty, watching the water rise.” Freddy thinks. “Or five. I don’t remember.”"
     },
     "forest_fish": {
       "ask": "Who carved fish on the trees?",

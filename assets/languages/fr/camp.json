@@ -77,8 +77,8 @@
   "talks(map,interface=CampTalkText)": {
     "noir_photo": {
       "ask": "Ta photo de classe, tu l’as encore ?",
-      "reply": "« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est cinq dessus. Toi, tu n’étais pas encore dans notre classe. »",
-      "note": "Freddy dit que sa photo de classe montre cinq enfants. Dans son récit, elle portait six prénoms."
+      "reply": "« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est quatre dessus. Toi, tu n’étais pas encore dans notre classe. »",
+      "note": "Freddy dit que sa photo de classe montre quatre enfants. Dans son récit, elle portait cinq prénoms."
     },
     "noir_crockery": {
       "ask": "Rose attendait un enfant à dîner ?",
@@ -124,7 +124,7 @@
     },
     "stage_plaster": {
       "ask": "Tu te souviens du plâtre de Billy ?",
-      "reply": "« On l’a tous signé. » Freddy fronce les sourcils. « Cinq signatures. Je me rappelle avoir pensé qu’il restait la place d’une sixième. »"
+      "reply": "« On l’a tous signé. » Freddy fronce les sourcils. « Trois signatures, les nôtres. Je me rappelle avoir pensé qu’il restait la place d’une quatrième. »"
     },
     "stage_mask": {
       "ask": "Le Masque, c’était qui ?",
@@ -140,9 +140,9 @@
       "reply": "« Je n’ai jamais eu de rôle. » Adrian sourit. « Mais je connaissais tous les textes. Il faut bien que quelqu’un écoute. »"
     },
     "stage_coat": {
-      "ask": "Le manteau n° 6 du vestiaire, c’était le tien ?",
+      "ask": "Le manteau n° 5 du vestiaire, c’était le tien ?",
       "reply": "« Je n’ai jamais eu de manteau à ma taille. » Adrian tire sur ses manches trop courtes. « Tu dois confondre. »",
-      "note": "Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 6 cachait pourtant une bobine de fil rouge."
+      "note": "Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 5 cachait pourtant une bobine de fil rouge."
     },
     "forest_mother": {
       "ask": "Ta mère a vraiment disparu pendant la crue ?",
@@ -156,7 +156,7 @@
     },
     "forest_flood": {
       "ask": "Tu étais au lac, l’année de la crue ?",
-      "reply": "« On était tous là. Cinq gamins sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou six. Je ne sais plus. »"
+      "reply": "« On était tous là. Nous quatre sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou cinq. Je ne sais plus. »"
     },
     "forest_fish": {
       "ask": "Qui gravait des poissons sur les arbres ?",

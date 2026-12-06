@@ -2,190 +2,190 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Last embers",
-  "opening": "Adrian doesn’t look at anyone when he begins. “Which of you knows what your own voice sounds like when you’re asleep?” A crackle runs through the embers.\n\nThis time, nobody lends you their part. In Adrian’s story, you’re on the last night watch at Radio Bluestock, the lake station. The station goes off air at midnight, but the clock has read one minute to midnight for almost an hour. On the return line, a boy asks to tell one last story. His voice has your breathing.\n\nFind out who that boy is, and why nobody ever let him speak.",
+  "opening": "Adrian doesn’t look at anyone when he begins. “Which of you knows what your own voice sounds like when you’re asleep?” A crackle runs through the embers.\n\nThis time, nobody lends you their part. In Adrian’s story, you’re on the last watch at Radio Bluestock, the lake station. The station goes off air at midnight, but the clock has said one minute to midnight for almost an hour. On the return line, a boy is asking to tell one last story. His voice has your breathing.\n\nFind out who this boy is, and why nobody ever let him speak.",
   "ending": "The child answers from the headset lying on the table. “Thank you for lending me your place.” Your voice goes on announcing the weather at the very hour the lake rises above the windows.\n\nAdrian falls silent. The fire goes out. When a branch cracks and the light comes back, four bodies are lying on the moss. Adrian stays standing, his finger on the transmit button. “I’m the one who made them be quiet. I wanted, just once, for someone to listen to me all the way to the end.” He lets go of the button. From the radio, his voice carries on and asks who will tell the sixth story.",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
       "name": "Station pier",
-      "description": "A cable plunges into the lake. The station’s reflection has one more window than the house."
+      "description": "A cable plunges into the lake. In the water’s reflection, the station has one more window than it really does."
     },
     "booth": {
       "name": "Listening booth",
-      "description": "The VU meter twitches before you speak. The duty headset has ear pads mended with red thread."
+      "description": "The VU meter moves before you speak. On the wall, the channel call board."
     },
     "archives": {
       "name": "Sound archives",
-      "description": "The cardboard boxes are warped with damp. The labels at the bottom were written at a child’s height."
+      "description": "The cardboard boxes are warping in the damp. The labels on the bottom shelves were written at a child’s height."
     },
     "transmitters": {
       "name": "Transmitter room",
-      "description": "The glow of the old tubes shines like insects. Three knobs are linked together by a gear train."
+      "description": "The old valves glow like insects. Three knobs are linked by a gear train."
     },
     "studio": {
       "name": "Glass studio",
-      "description": "Two microphones hang in front of a bay window. The first picks up your voice, the second gives it back a little younger."
+      "description": "Two microphones hang in front of the glass. The first takes your voice, the second gives it back a little younger."
     },
     "mast": {
       "name": "Lake mast",
       "description": "The mast rises through the fog. A fifth guy wire hums on its own under the stars."
     },
     "cuttingRoom": {
-      "name": "Cutting room",
-      "description": "A wax disc turns under the raised stylus. A woman in a lab coat has kept her headphones around her neck since closing time."
+      "name": "Cutting room · the first broadcast",
+      "description": "It’s the night of the very first broadcast. A wax disc turns under the raised stylus. An engineer in a lab coat keeps her headphones round her neck."
     },
     "switchboard": {
-      "name": "Lake switchboard",
-      "description": "The cords have plugs of three sizes. On each jack, a test earpiece hangs like a black fruit."
+      "name": "Lake switchboard · the first broadcast",
+      "description": "The cords have plugs in three sizes. From every socket hangs a monitoring earpiece."
     },
     "hydrophone": {
-      "name": "Hydrophone booth",
-      "description": "Behind the porthole, the fish don’t move. The oscillograph needle jumps when someone says their name."
+      "name": "Hydrophone booth · the first broadcast",
+      "description": "Behind the porthole, the black water of the lake. A stylus traces on paper everything the underwater microphone hears."
     },
     "messages": {
-      "name": "Message office",
-      "description": "Five mail slots bear first names. Adrian’s slot has no bottom. The letters fall straight into the studio. A frequency selector has been screwed under the pigeonholes."
+      "name": "Message office · the first broadcast",
+      "description": "Five mail slots bear names. Adrian’s has no bottom. Under the pigeonholes, a receiver and its frequency selector."
     }
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "plate": {
       "name": "The tide plate",
-      "text": "The harbour siren broadcasts on channel 4, the weather on 2, the studio on 6. At closing time, you call the weather, the harbour, then the studio."
+      "text": "The channel plate: weather on 2, the harbour on 4, the studio on 6. At closing time, you call the weather, then the harbour, then the studio."
     },
     "spool": {
       "name": "The empty reel",
-      "text": "You recover a metal reel from the bottom of a waterproof case. Its hub is still warm."
+      "text": "At the bottom of a watertight crate, an empty metal reel. Its hub is still warm."
     },
     "buoy": {
       "name": "The white buoy",
-      "text": "The buoy has five notches. An old-timer has written underneath “The first names were never called back.”"
+      "text": "The buoy has five notches. Underneath, someone has written: “We never called the names back.”"
     },
     "window": {
       "name": "The extra window",
-      "text": "In the lake’s reflection, the extra window is lit. A boy holds a wireless microphone there and talks non-stop. When you look up at the real facade, the wall is blank."
+      "text": "In the lake’s reflection, the extra window is lit. A boy inside is talking non-stop into a microphone. When you look up at the building, the wall is blank."
     },
     "tape": {
       "name": "The magnetic leader",
-      "text": "A magnetic tape unwinds across the floor. Its end bears a grease-pencil line."
+      "text": "A magnetic tape unspooled across the floor. Its leader bears a grease-pencil mark."
     },
     "headset": {
       "name": "The duty headset",
-      "text": "You take down the duty headset. Its ear pads have been sewn back up with red thread, in big childish stitches. Its cord has been cut clean. It no longer has a plug."
+      "text": "The duty headset. Its ear pads have been mended with red thread, in a child’s big stitches. Its cord has been cut clean: there’s no plug left."
     },
     "switch": {
       "name": "The call board",
-      "text": "All three stations answer. The last voice comes from the archives, not the studio. A short cord had been left plugged between two small dead sockets. You take it.",
-      "hint": "At the pier, the plate gives the channels and the calling order."
+      "text": "All three posts answer, but the last voice comes from the archives, not the studio. You unplug the short cord left between two dead sockets.",
+      "hint": "The plate on the pier gives the channels and the calling order."
     },
     "deck": {
       "name": "Listen to the tape",
-      "text": "A little girl reads out an inventory. “The lake before the wind. The wind before the rain.” Behind her voice, someone slowly plays the three notes of a call sign.",
-      "hint": "Put the tape together with the reel’s hub."
+      "text": "A little girl reads out an inventory: “The lake before the wind. The wind before the rain.” Behind her voice, someone slowly plays the three notes of a call sign.",
+      "hint": "The tape can’t be played without a reel."
     },
     "catalog": {
       "name": "The loan cards",
-      "text": "Lake is filed in locker 3, Rain in 1, Wind in 7. The cabinet follows the broadcast order, never the locker order."
+      "text": "The loan cards: Lake in drawer 3, Rain in 1, Wind in 7."
     },
     "cabinet": {
       "name": "The broadcast cabinet",
-      "text": "The middle locker opens. The old maintenance manual contains the transmitter’s frequency.",
-      "hint": "The voice on the reel gives the order. The catalogue gives the numbers."
+      "text": "You open the drawers in the order heard on the tape. The middle drawer releases the old maintenance manual.",
+      "hint": "The tape gives the order, the loan cards the drawer numbers."
     },
     "voices": {
       "name": "The other side of the tape",
-      "text": "Turning the reel over, you hear four children and a silence in place of the fifth first name. The girl recording adds “Adrian, you can talk too.”"
+      "text": "On the other side of the tape, four children say their names, then a silence. The girl adds: “Adrian, you can speak too.”"
     },
     "threshold": {
       "name": "The undated card",
-      "text": "Wedged behind the locker, a loan card bears the number of each of the four sealed rooms. The first studio cut its last broadcast onto wax there. You can still reach the duty engineer there.",
-      "hint": "Open the broadcast cabinet in the archives."
+      "text": "Behind the cabinet, a sealed door bears an undated card: “First broadcast”. On the other side, a child’s voice counts to four. It’s the night Radio Bluestock went on air for the first time.",
+      "hint": "Open the broadcast cabinet first."
     },
     "manual": {
       "name": "The night-watch manual",
-      "text": "The watch setting is 2 · 0 · 3. Each knob advances one notch and turns the one to its right. The last one turns on its own. After 3 comes 0. Start from the left. On the page “Return from archives,” a drawing connects the two sockets on the desk. A brass adapter holds the page open."
+      "text": "The watch manual gives the night setting: 2 · 0 · 3. On the page “Return from the archives”, a drawing links the desk’s two sockets. A brass adapter is holding the page open."
     },
     "tune": {
       "name": "Tune the watch",
-      "text": "The hum of the tubes merges into a single note. The studio window lights up.",
-      "hint": "Start by fixing the first value, then the second, then the last."
+      "text": "The hum of the valves merges into a single note. Behind the glass, the studio lights up.",
+      "hint": "The watch manual gives the setting."
     },
     "weather": {
       "name": "The pending bulletin",
-      "text": "“Lake minus one, wind plus two, rain minus three.” In the margin, the engineer notes that the night channel uses only the absolute value of each reading, in that order."
+      "text": "The night bulletin: “Lake minus one, wind plus two, rain minus three.” In the margin, the engineer has noted: “For the night channel, ignore the signs.”"
     },
     "mic": {
       "name": "The return microphone",
-      "text": "The on-air light turns red. In the headset, you hear the girl who was reading the inventory. When she catches her breath, the roof bolt opens.",
-      "hint": "Under the tape deck, two sockets bear the words “Return from archives” and “On air.” One is wider than the other."
+      "text": "The on-air light turns red. In the headphones, the girl from the inventory goes on reading. At the top of the stairs, the hatch to the mast unlocks.",
+      "hint": "Under the tape deck, two sockets: “Return from the archives” and “On air”. One is wider than the other, and the tape has to be playing."
     },
     "chair": {
       "name": "The chair at the second mic",
-      "text": "In front of the microphone that makes voices younger, a child’s chair. On the back, five first names carved with a compass point. The sixth place has stayed smooth, but the seat is worn, as if someone had waited there for years."
+      "text": "In front of the microphone that makes voices younger, a child’s chair. On the back, four names scratched with a compass point. The fifth place is still smooth, but the seat is worn, as if someone had waited there for years."
     },
     "final": {
       "name": "Set the night channel",
-      "text": "A rectangle of sky opens between the guy wires. On the channel you’ve just tuned, you hear your own chair creak.",
+      "text": "A rectangle of sky opens between the guy wires. On the night channel, you hear your own chair creak.",
       "hint": "The studio bulletin hides the three night values."
     },
     "engineer": {
       "name": "Listen to the engineer",
-      "text": "Adrian was waiting for someone to keep a line open for him to answer. The voice that comes back through the tubes is the four children’s, copied often enough to become just one. A trace of the first recording survives under the wax."
+      "text": "Adrian was waiting for someone to hand him the microphone. The voice coming back through the valves is the other four, copied so many times they’ve become one. Under the wax, a trace of the first recording remains."
     },
     "curfew": {
       "name": "Closing time",
-      "text": "The engineer lays her hand on the wax. “Midnight. His turn fell at midnight.” She looks at the clock stopped at one minute to. “Nobody cut him off on purpose. The rule cut him off. He’s been holding the hand back ever since.”",
-      "hint": "The engineer talks about the closing rule. At the pier, the plate gives the calling order."
+      "text": "The engineer lays her hand on the wax. “Midnight. His turn fell at midnight.” She looks at the clock stopped at one minute to. “Nobody cut him off on purpose. The rule did. He’s been holding the hand back ever since.”",
+      "hint": "The engineer is talking about the closing rule. On the pier, the plate gives the calling order."
     },
     "wax": {
       "name": "The wax disc",
-      "text": "A word is carved on the back of the wax. “Listen to the intervals.” The spiral starts at the label and ends at the edge."
+      "text": "On the back of the wax disc: “Listen to the intervals, from the centre to the edge.”"
     },
     "calls": {
       "name": "The line logbook",
-      "text": "The booth under the lake takes the small plug. The archives take the big one. The switchboard takes the medium one. The last conversation went through the switchboard, the archives, then the lake."
+      "text": "The line book: the booth under the lake takes the small plug, the switchboard the medium one, the archives the large one. The last conversation went through the switchboard, then the archives, then the lake."
     },
     "jack": {
       "name": "The torn-out cord",
-      "text": "A torn-out cord hangs from the desk. Its medium plug has a label: “Mail monitor.” You unscrew it."
+      "text": "A torn-out cord hangs from the desk. Its medium plug carries a label, “Mail monitor”. You unscrew it."
     },
     "patch": {
       "name": "Make the connection",
       "text": "The earpieces give three clicks. In the hydrophone booth, a bulb lights up under the water.",
-      "hint": "The logbook matches each line to a plug size and gives the route of the conversation."
+      "hint": "The line book gives each line’s plug and the conversation’s route."
     },
     "pulse": {
       "name": "The pulse trace",
-      "text": "The stylus has marked seconds 1, 4, 6 and 10 on the paper. The message is the length of the three successive intervals, read in the direction the wax plays."
+      "text": "On the paper, the stylus has marked four pulses, at seconds 1, 4, 6 and 10."
     },
     "pulsecode": {
       "name": "Set the intervals",
-      "text": "In the depths of the lake, a pilot light answers. The mail drawers spring open all at once in the next room.",
-      "hint": "The marks give moments in time. The disc asks for the gaps between each pair of marks."
+      "text": "At the bottom of the lake, a night light answers. In the next room, the mail drawers spring open.",
+      "hint": "The wax disc says what to measure, the hydrophone paper gives the pulses."
     },
     "envelope": {
       "name": "The unfinished letter",
-      "text": "“If I can’t tell a story, I’ll be the one who listens. If nobody listens to me, where do I go?” The envelope is addressed to the other four, poste restante. In pencil, four signatures and their watch call sign. A short, a long, a short."
+      "text": "An unfinished letter: “If I can’t tell stories, I’ll be the one who listens. If nobody listens to me, where do I go?” It’s addressed to the other four. In pencil, their watch call sign: one short, one long, one short."
     },
     "letters": {
       "name": "The bottomless slot",
-      "text": "Under Adrian’s slot, on the studio floor, letters that were never opened pile up. All are in his hand and addressed to himself. On every envelope: “Tell me about your day.”"
+      "text": "Under Adrian’s slot, on the floor, unopened letters pile up. All are in his handwriting, addressed to himself: “Tell me about your day.”"
     },
     "restore": {
       "name": "Listen to the coastal stations",
-      "text": "The hiss stops. Four knocks on the wood of the microphone. You recognise them even before you hear Freddy laugh. Someone had heard the first broadcast after all. Adrian keeps the headset on until the very end.",
-      "hint": "Read the mail left in the pigeonhole, then plug a working headset into the receiver."
+      "text": "The hiss stops. Four knocks on the wood of a microphone. You recognise them before you even hear Freddy laugh. Someone did listen to the first broadcast. Adrian keeps the headphones on to the very end.",
+      "hint": "Read the letter left in the slot, then plug a working headset into the receiver."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
     "engineer": {
       "name": "The engineer",
       "aside": "Put your palm on the table. You’ll feel the groove before you hear it.",
-      "greeting": "Adrian was waiting his turn to answer. I cut the four children’s voices so many times they blur together. The very first take is still under the wax."
+      "greeting": "Adrian was waiting for his turn to speak. I’ve copied the other four’s voices so many times they’ve run together. The very first take is still under the wax."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "switch": {
-      "prompt": "Make the closing round on the station’s channels.",
+      "prompt": "Run the closing call round on the station’s channels.",
       "labels": [
         "2",
         "4",
@@ -193,28 +193,8 @@
         "8"
       ]
     },
-    "cabinet": {
-      "prompt": "Enter the three lockers in the order heard on the tape.",
-      "labels": [
-        "First",
-        "Second",
-        "Last"
-      ],
-      "positions": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9"
-      ]
-    },
     "tune": {
-      "prompt": "Restore the manual’s watch setting. The knobs are coupled.",
+      "prompt": "Set the knobs to the manual’s value. Each knob moves one notch and carries the one to its right; the last turns on its own. After 3 comes 0.",
       "labels": [
         "Carrier",
         "Return",
@@ -228,7 +208,7 @@
       ]
     },
     "final": {
-      "prompt": "Set the three knobs from the bulletin, as on the watch transmitter.",
+      "prompt": "Set the three knobs from the night bulletin. They’re linked as on the transmitter: each knob carries the one to its right, after 3 comes 0.",
       "labels": [
         "Lake",
         "Wind",
@@ -242,7 +222,7 @@
       ]
     },
     "engineer": {
-      "prompt": "Listen to how the sixth voice was made.",
+      "prompt": "Find out how the fifth voice was made.",
       "labels": [
         "Who was at the mic?",
         "How many takes?",
@@ -292,7 +272,7 @@
       ]
     },
     "pulsecode": {
-      "prompt": "Enter the three intervals in seconds.",
+      "prompt": "Enter the length, in seconds, of the three intervals between the pulses, in the direction the wax is read.",
       "labels": [
         "I",
         "II",
@@ -335,15 +315,15 @@
     "watchHeadset": "Watch headset"
   },
   "recipes(map,fallback)": {
-    "lakeReel": "The pencil line passes between the flanges of the reel. The voice can be played on a tape recorder.",
+    "lakeReel": "You wind the leader onto the reel. The tape can go on a deck now.",
     "patchCord": "The adapter snaps onto one of the plugs. You now have a small plug at one end of the cord and a big one at the other.",
     "watchHeadset": "You strip the cord and clamp the plug onto it. In the ear pads, a hiss is already coming through, like a held breath."
   },
   "objectives(map,fallback)": {
     "switch": "Make the closing call round.",
-    "deck": "Put the lake tape back together.",
+    "deck": "Listen to the lake tape.",
     "tune": "Tune the three watch knobs.",
-    "engineer": "Understand where the sixth voice comes from.",
+    "engineer": "Find out where the fifth voice comes from.",
     "curfew": "Understand why Adrian never spoke on air.",
     "patch": "Restore the link with the lake.",
     "pulsecode": "Measure the silences on the tape.",

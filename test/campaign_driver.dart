@@ -1,0 +1,168 @@
+/// Plays the whole campaign through the on-screen controls, from the title
+/// to the credits. Shared by the widget test and the on-device test.
+library;
+
+import 'package:five_little_killer_stories/adventure/confrontation.dart';
+import 'package:five_little_killer_stories/adventure/session.dart';
+import 'package:five_little_killer_stories/adventure/stage.dart';
+import 'package:five_little_killer_stories/adventure/story.dart';
+import 'package:five_little_killer_stories/ui/game_app.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+import 'walkthrough.dart';
+
+/// Drives every chapter, puzzle, confrontation and ending of [stories], with
+/// the tales of [stages] seen from the side.
+Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Map<String, Stage> stages}) async {
+  reduceMotion(tester);
+  useWindow(tester, const Size(1280, 900));
+  final s = Session(stories)..chase = false;
+  String? lastSave;
+  await tester.pumpWidget(
+    GameApp(
+      session: s,
+      stages: stages,
+      save: (s) async {
+        lastSave = s.encode();
+      },
+    ),
+  );
+  Future<void> tap(Finder found) async {
+    final Finder target = found.last;
+    expect(target, findsOneWidget);
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> button(String label) => tap(find.text(label).evaluate().isNotEmpty ? find.text(label) : find.byTooltip(label));
+  Future<void> bag() => button('Bag · ${s.bag.length}');
+  Future<void> observe(String id) async {
+    final Finder target = find.descendant(of: find.byType(Dialog), matching: find.byKey(ValueKey('nearby-$id')));
+    await button('Look around');
+    for (int step = 0; target.evaluate().isEmpty && step < s.place.actions.length; step++) {
+      final StageRoom room = stages[s.story.id]!.rooms[s.room];
+      final String? sprite = s.place.residents.where((r) => r.speaksFor(id)).firstOrNull?.sprite;
+      final double x = (sprite == null ? room.spots[id] : room.residents[sprite])!.x;
+      final Rect backdrop = tester.getRect(find.byKey(const ValueKey('side-backdrop')));
+      final double feet = (tester.getCenter(find.byKey(const ValueKey('side-player'))).dx - backdrop.left) / backdrop.width * room.width;
+      await button(x < feet ? 'Search further left' : 'Search further right');
+      await tester.pumpAndSettle();
+      await button('Look around');
+    }
+    await tap(target);
+    for (int tick = 0; tick < 90 && s.phase == Phase.explore && find.byType(Dialog).evaluate().isEmpty; tick++) {
+      await tester.pump(const Duration(milliseconds: 90));
+    }
+    await tester.pumpAndSettle();
+  }
+
+  await button('New game');
+  await button('Next');
+  await button('Next');
+  await button('Join the fire');
+  for (int chapter = 0; chapter < 6; chapter++) {
+    final Story story = stories[chapter];
+    if (chapter < 5) {
+      await button('Listen to ${story.who}');
+    }
+    await button(
+      chapter == 5
+          ? 'Stir the embers'
+          : chapter == 0
+          ? 'Take the hat'
+          : 'Step into the story',
+    );
+    final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/side/rooms/'));
+    if (chapter < 5) {
+      expect(sideRoom, findsOneWidget, reason: story.id);
+    }
+    for (final String id in walks[chapter].split(' ')) {
+      if (id.startsWith('&')) {
+        final Recipe recipe = walkthroughRecipe(story, id);
+        await bag();
+        await button('Combine');
+        await button(story.itemName(recipe.parts.first));
+        await button(story.itemName(recipe.parts.last));
+        await button('Back to the place');
+        expect(s.held, recipe.result);
+        continue;
+      }
+      final Discovery a = story.discoveries[id]!;
+      final int at = located(story, id);
+      if (s.room != at) {
+        await button('Places');
+        await tap(find.descendant(of: find.byType(Dialog), matching: find.text(story.rooms[at].name)));
+        expect(s.room, at);
+      }
+      if (a.tools.isNotEmpty && !a.tools.contains(s.held)) {
+        await bag();
+        await button(story.itemName(a.tools.firstWhere(s.bag.contains)));
+        await button('Back to the place');
+      }
+      await observe(id);
+      if (a.puzzle case final Puzzle p) {
+        for (final String char in controlScripts[story.id]![id]!.split('')) {
+          final int i = int.parse(char, radix: 36);
+          if (p.kind == PuzzleKind.mosaic) {
+            await tap(find.byKey(ValueKey('mosaic-$i')));
+          } else if (const [PuzzleKind.rails, PuzzleKind.vanes, PuzzleKind.roll, PuzzleKind.shunt].contains(p.kind)) {
+            await tap(find.byKey(ValueKey('control-$i')));
+          } else if (p.kind == PuzzleKind.path) {
+            await tap(find.byTooltip(p.labels[i]));
+          } else if (p.kind == PuzzleKind.interview && i >= p.labels.length) {
+            await button(p.positions[i - p.labels.length]);
+          } else {
+            await button(p.labels[i]);
+          }
+        }
+        // A device closes on its own once set right, after a short success beat.
+        await tester.pumpAndSettle();
+      }
+      expect(s.seen, contains(id), reason: '${story.id}/$id');
+      if (s.phase == Phase.fireside) {
+        await button('Ask Billy why he’s holding him back');
+        await button('Back to the cutting lathe');
+      } else if (!a.finish) {
+        await button('Continue');
+      }
+    }
+    if (chapter < 5) {
+      await button('Begin');
+      final c = Confrontation(chapter);
+      final List<int> moves = [
+        [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+        [2, 0, 0, 1, 2, 1, 2, 0, 0, 2, 0, 1, 2, 0],
+        woodWalk,
+        [1, 0, 2, 0, 2, 1, 2, 1, 0],
+        [2, 1, 0, 0, 2, 2],
+      ][chapter];
+      for (final move in moves) {
+        await button(c.controls[move]);
+        c.act(move);
+      }
+      await button('See how the tale ends');
+      await button(chapter == 4 ? 'Relight the fire' : 'Listen to ${stories[chapter + 1].who}');
+    }
+  }
+  expect(find.textContaining('I heard you, Adrian'), findsOneWidget, reason: 'every clue was found on the way');
+  await button('Tell the ending into the microphone');
+  expect(s.phase, Phase.trapped);
+  await button('Go back to the radio');
+  await button('Follow the headlights');
+  for (final id in ['driver', 'bus']) {
+    await observe(id);
+    if (id == 'driver') {
+      await button('Continue');
+    }
+  }
+  expect(s.phase, Phase.survived);
+  expect(find.textContaining('five reflections'), findsOneWidget);
+  expect(find.textContaining('a single first name'), findsOneWidget);
+  expect(Session.decode(stories, lastSave!).won, isTrue);
+  await button('Credits');
+  expect(find.textContaining('Skyost'), findsOneWidget);
+}

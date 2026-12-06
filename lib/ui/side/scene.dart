@@ -1,0 +1,606 @@
+part of '../game_app.dart';
+
+/// The room seen from the side: its backdrop, lights, weather, doors,
+/// objects, witnesses, the player and the prowler, with a camera that keeps
+/// the player in the middle of the screen except near the walls.
+class _SideScene extends StatelessWidget {
+  const _SideScene({
+    required this.s,
+    required this.room,
+    required this.x,
+    required this.facing,
+    required this.pose,
+    required this.hidden,
+    required this.speaking,
+    required this.visible,
+    required this.darkness,
+    required this.alert,
+    required this.numbered,
+    required this.prowler,
+    required this.steps,
+    required this.approach,
+    required this.enter,
+    required this.hide,
+    required this.walk,
+  });
+  final Session s;
+  final StageRoom room;
+  final double x;
+  final int facing;
+
+  /// Frame of the walk cycle, or -1 at rest.
+  final int pose;
+  final bool hidden;
+  final Resident? speaking;
+
+  /// Whether an object can be seen from where the player stands.
+  final bool Function(Discovery) visible;
+
+  /// Reach of the lantern and oil left, in a room still dark.
+  final ({double halo, double oil})? darkness;
+
+  /// Footsteps or a prowler: every hiding place shows itself.
+  final bool alert;
+
+  /// Objects in shortcut order, for the number keys.
+  final List<Discovery> numbered;
+
+  /// Sprite, position, facing and frame of the prowler, if it is in the
+  /// room, and whether some light falls on it.
+  final (String, double, int, int, bool)? prowler;
+
+  /// The door behind which footsteps approach.
+  final StageDoor? steps;
+  final ValueChanged<Discovery> approach;
+  final ValueChanged<int> enter;
+  final ValueChanged<StageSpot> hide;
+  final ValueChanged<double> walk;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final double scale = math.max(box.maxWidth / room.width, box.maxHeight / Stage.height);
+      final double view = box.maxWidth / scale;
+      final double camera = (x - view / 2).clamp(0, math.max(0, room.width - view)).toDouble();
+      final _Lens lens = _Lens(scale, camera, (box.maxHeight - Stage.height * scale) / 2);
+      final Place place = s.place;
+      // A latch and the opening behind it can share the same drawing.
+      // Once unlocked, a touch on that drawing should take the passage.
+      final Set<String> openLocks = {
+        for (final entry in room.doors.entries)
+          if (s.accessible(entry.key) && room.spots[s.story.rooms[entry.key].gate]?.x == entry.value.x) s.story.rooms[entry.key].gate,
+      };
+
+      return ColoredBox(
+        color: _backstage,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: (details) => walk(camera + details.localPosition.dx / scale),
+          child: Stack(
+            clipBehavior: Clip.hardEdge,
+            children: [
+              lens.place(0, 0, room.width.toDouble(), Stage.height.toDouble(), _Art(room.image(s.seen), fit: BoxFit.fill), key: const ValueKey('side-backdrop')),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: _SceneClock(
+                    builder: (tick) => CustomPaint(
+                      painter: _Lamps(
+                        room,
+                        lens,
+                        tick,
+                        off: {
+                          for (final light in room.lights)
+                            if (s.seen.contains(light.offAfter)) light,
+                        },
+                        trembling: steps != null || prowler != null,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: _SceneClock(
+                  builder: (tick) => Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (final Resident person in place.residents.where((r) => _present(s, r) && room.residents.containsKey(r.sprite)))
+                        ..._witness(lens, person, room.residents[person.sprite]!, tick),
+                      lens.figure(
+                        x,
+                        IgnorePointer(
+                          child: Opacity(
+                            opacity: hidden ? .45 : 1,
+                            child: ColorFiltered(
+                              colorFilter: hidden ? const ColorFilter.mode(Color(0xb0000000), BlendMode.srcATop) : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
+                              child: _Actor.side(s.story.id, facing, pose >= 0 ? pose : (tick % 37 == 0 ? 1 : (tick ~/ 5 % 3 == 0 ? 2 : 0))),
+                            ),
+                          ),
+                        ),
+                        key: const ValueKey('side-player'),
+                      ),
+                      if (prowler case (final String sprite, final double at, final int heading, final int frame, _))
+                        lens.figure(
+                          at,
+                          IgnorePointer(child: _ProwlerFigure(sprite, heading, frame)),
+                          key: const ValueKey('side-prowler'),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              if (darkness case (:final double halo, oil: _))
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: _SceneClock(
+                      builder: (tick) => CustomPaint(
+                        key: const ValueKey('side-darkness'),
+                        painter: _Darkness(room, lens, tick, x, halo),
+                      ),
+                    ),
+                  ),
+                ),
+              // Out of every light, the prowler is a shape one can barely make out.
+              if ((darkness, prowler) case (_?, (final String sprite, final double at, final int heading, final int frame, false)))
+                lens.figure(at, IgnorePointer(child: _ProwlerFigure(sprite, heading, frame, unseen: true)), key: const ValueKey('side-prowler-unseen')),
+              for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value),
+              for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
+              for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !openLocks.contains(a.id) && visible(a)))
+                _spot(lens, a, room.spots[a.id]!),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: _SceneClock(builder: (tick) => CustomPaint(painter: _SideWeather(room, lens, tick, steps))),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+
+  Widget _door(_Lens lens, int destination, StageDoor door) {
+    final bool open = s.accessible(destination);
+    final String name = s.story.rooms[destination].name;
+    final bool edge = door.kind == DoorKind.edge;
+    final int outward = room.outward(door);
+    final double left = switch (outward) {
+      -1 => 0,
+      1 => room.width - 22.0,
+      _ => door.x - 14,
+    };
+    final int direction = switch (door.kind) {
+      DoorKind.back || DoorKind.up => 2,
+      DoorKind.down => 0,
+      DoorKind.edge => outward < 0 ? 3 : 1,
+    };
+    return lens.place(
+      left,
+      edge ? 60 : 56,
+      edge ? 22 : 28,
+      Stage.floor - (edge ? 60 : 56),
+      Semantics(
+        button: true,
+        label: open ? strings.explore.passage(destination: name) : strings.explore.locked,
+        child: Tooltip(
+          message: open ? name : strings.explore.locked,
+          excludeFromSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => enter(destination),
+            child: s.markers && open
+                ? Align(
+                    alignment: edge ? Alignment.center : (door.kind == DoorKind.down ? const Alignment(0, .7) : Alignment.topCenter),
+                    child: FractionallySizedBox(
+                      widthFactor: edge ? .45 : .3,
+                      heightFactor: edge ? .16 : .14,
+                      child: CustomPaint(painter: _PassageMarker(direction)),
+                    ),
+                  )
+                : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// A hiding place: its hit area, and corner marks that appear when the
+  /// player comes near or when someone is coming.
+  Widget _refuge(_Lens lens, StageSpot refuge) {
+    final bool shown = s.markers && (alert || (refuge.x - x).abs() < 64) && !(hidden && (refuge.x - x).abs() < 2);
+    return lens.place(
+      refuge.x - refuge.extra / 2,
+      Stage.floor - 34,
+      refuge.extra.toDouble(),
+      36,
+      Semantics(
+        button: true,
+        label: strings.explore.hide,
+        child: GestureDetector(
+          behavior: HitTestBehavior.translucent,
+          onTap: () => hide(refuge),
+          child: shown ? _SceneClock(builder: (tick) => CustomPaint(painter: _HideMark(alert ? .55 + .45 * math.sin(tick * .35).abs() : .55))) : null,
+        ),
+      ),
+    );
+  }
+
+  Widget _spot(_Lens lens, Discovery a, StageSpot spot) {
+    final int index = numbered.indexOf(a);
+    final Rect hit = spot.hitBox;
+    return lens.place(
+      hit.left,
+      hit.top,
+      hit.width,
+      hit.height,
+      Semantics(
+        button: true,
+        label: a.name,
+        child: Tooltip(
+          message: a.name,
+          excludeFromSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => approach(a),
+            child: s.markers
+                ? Stack(
+                    children: [
+                      Positioned(
+                        left: (spot.x - 4.5 - hit.left) * lens.scale,
+                        top: (spot.y - 4.5 - hit.top) * lens.scale,
+                        width: 9 * lens.scale,
+                        height: 9 * lens.scale,
+                        child: _Hotspot(seen: s.seen.contains(a.id), number: index >= 0 && index < _digitKeys.length ? index + 1 : null),
+                      ),
+                    ],
+                  )
+                : null,
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _witness(_Lens lens, Resident person, StageSpot spot, int tick) {
+    final bool talking = speaking == person;
+    final bool attentive = talking || (x - spot.x).abs() < 48;
+    final Discovery action = _conversation(s, person);
+    return [
+      lens.figure(
+        spot.x,
+        Semantics(
+          button: true,
+          label: action.name,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => approach(action),
+            child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
+          ),
+        ),
+        key: ValueKey('side-witness-${person.sprite}'),
+      ),
+      if (talking || s.markers && !s.seen.contains(action.id)) lens.place(spot.x + 2, Stage.floor - 54, 9, 7, const _SpeechMark()),
+    ];
+  }
+}
+
+/// Converts room pixels to screen pixels for one frame of the camera.
+class _Lens {
+  const _Lens(this.scale, this.camera, this.top);
+
+  /// Screen pixels per room pixel.
+  final double scale;
+
+  /// Room pixel at the left edge of the screen.
+  final double camera;
+
+  /// Screen row of the top of the room, negative when it overflows.
+  final double top;
+
+  Offset at(double x, double y) => Offset((x - camera) * scale, top + y * scale);
+
+  Widget place(double x, double y, double width, double height, Widget child, {Key? key}) =>
+      Positioned(key: key, left: (x - camera) * scale, top: top + y * scale, width: width * scale, height: height * scale, child: child);
+
+  /// A 32 × 48 figure whose soles touch the floor at [x].
+  Widget figure(double x, Widget child, {Key? key}) => place(x - 16, Stage.floor - 45, 32, 48, child, key: key);
+}
+
+/// Pools of light around lamps and windows, trembling when someone comes.
+class _Lamps extends CustomPainter {
+  const _Lamps(this.room, this.lens, this.tick, {required this.trembling, this.off = const {}});
+  final Set<StageLight> off;
+  final StageRoom room;
+  final _Lens lens;
+  final int tick;
+  final bool trembling;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (int i, StageLight light) in room.lights.indexed) {
+      if (off.contains(light)) {
+        continue;
+      }
+      final double flicker = trembling ? (((tick + i * 3) * 7919) % 5 == 0 ? .25 : .85 + .15 * math.sin(tick * 1.7 + i)) : .92 + .08 * math.sin(tick * .4 + i * 2);
+      final Color tint = switch (light.tint) {
+        'cold' => _moonLight,
+        'red' => _safeLight,
+        _ => _lampLight,
+      };
+      final double strength = switch (light.tint) {
+        'cold' => .10,
+        'red' => .26,
+        _ => .22,
+      };
+      final Offset centre = lens.at(light.x, light.y);
+      final double radius = light.radius * lens.scale;
+      canvas.drawCircle(
+        centre,
+        radius,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = RadialGradient(
+            colors: [
+              tint.withValues(alpha: strength * flicker),
+              tint.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: centre, radius: radius)),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Lamps old) =>
+      room != old.room || lens.top != old.lens.top || !setEquals(off, old.off) || tick != old.tick || trembling != old.trembling || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
+}
+
+/// Rain outside, and the visual twin of approaching footsteps: dust shaken
+/// from the ceiling and a light flickering under the door.
+class _SideWeather extends CustomPainter {
+  const _SideWeather(this.room, this.lens, this.tick, this.steps);
+  final StageRoom room;
+  final _Lens lens;
+  final int tick;
+  final StageDoor? steps;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double u = lens.scale;
+    if (room.weather == 'rain' || room.weather == 'spray') {
+      final bool spray = room.weather == 'spray';
+      final Paint drop = Paint()
+        ..color = _rain
+        ..strokeWidth = math.max(1, u * .6);
+      for (int i = 0; i < (spray ? 34 : 70); i++) {
+        final double rx = (i * 97.3 + tick * (spray ? 4.6 : 2.1)) % (room.width + 20) - 10;
+        final double ry = (i * 41.7 + tick * (spray ? 8 : 11)) % (Stage.floor + 6);
+        final Offset start = lens.at(rx, ry);
+        canvas.drawLine(start, start + Offset((spray ? -4 : -1.2) * u, (spray ? 3 : 5) * u), drop);
+      }
+    }
+    if (room.weather == 'fog' || room.weather == 'spray') {
+      // Banks of mist drifting along the floor at two speeds.
+      for (int band = 0; band < 3; band++) {
+        final double y = Stage.floor - 34 + band * 13;
+        final double drift = (tick * (.35 + band * .2) + band * 90) % 160;
+        for (double bx = -160 + drift; bx < room.width + 160; bx += 160) {
+          final Rect bank = Rect.fromPoints(lens.at(bx, y), lens.at(bx + 120, y + 16));
+          canvas.drawOval(
+            bank,
+            Paint()
+              ..color = _mist.withValues(alpha: .09 - band * .02)
+              ..maskFilter = MaskFilter.blur(BlurStyle.normal, 5 * u),
+          );
+        }
+      }
+    }
+    if (room.weather == 'ash') {
+      // Ash drifting down from the dead fire, and a few sparks rising.
+      for (int i = 0; i < 40; i++) {
+        final double ax = (i * 61.9 + math.sin((tick + i * 7) * .08) * 12 + tick * .3) % room.width;
+        final double ay = (i * 37.3 + tick * .9) % Stage.floor;
+        canvas.drawRect(Rect.fromLTWH(lens.at(ax, ay).dx, lens.at(ax, ay).dy, u, u), Paint()..color = _mist.withValues(alpha: .55));
+      }
+      for (int i = 0; i < 6; i++) {
+        final double rise = (tick * 1.3 + i * 23) % 70;
+        final Offset ember = lens.at(220 + i * 4 + math.sin((tick + i * 11) * .2) * 6, Stage.floor - 6 - rise);
+        canvas.drawRect(Rect.fromLTWH(ember.dx, ember.dy, u, u), Paint()..color = _lampLight.withValues(alpha: 1 - rise / 70));
+      }
+    }
+    final StageDoor? door = steps;
+    if (door == null) {
+      return;
+    }
+    final double centre = room.threshold(door, 10);
+    final Paint dust = Paint()..color = _quiet.withValues(alpha: .7);
+    for (int i = 0; i < 9; i++) {
+      final double fall = (tick * 1.6 + i * 9) % 50;
+      final double dx = centre - 18 + (i * 13) % 36 + math.sin((tick + i) * .5);
+      canvas.drawRect(Rect.fromLTWH(lens.at(dx, 0).dx, lens.at(0, 32 + fall).dy, u, u), dust);
+    }
+    if (door.kind != DoorKind.edge) {
+      // Light under the door, cut by the shadow of feet that come and go.
+      final double feet = (tick % 8) / 8;
+      final Paint glow = Paint()..color = _lampLight.withValues(alpha: .75);
+      final Offset sill = lens.at(door.x - 9, Stage.floor - 2);
+      canvas.drawRect(Rect.fromLTWH(sill.dx, sill.dy, 18 * u, u), glow);
+      canvas.drawRect(Rect.fromLTWH(sill.dx + (2 + 10 * feet) * u, sill.dy, 4 * u, u), Paint()..color = _silhouette);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SideWeather old) => tick != old.tick || steps != old.steps || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
+}
+
+/// The dark of an unlit room, with holes for its lamps and the lantern.
+class _Darkness extends CustomPainter {
+  const _Darkness(this.room, this.lens, this.tick, this.x, this.halo);
+  final StageRoom room;
+  final _Lens lens;
+  final int tick;
+
+  /// Feet of the player.
+  final double x;
+
+  /// Reach of the lantern, or zero when it is out.
+  final double halo;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double u = lens.scale;
+    canvas.saveLayer(Offset.zero & size, Paint());
+    canvas.drawRect(Offset.zero & size, Paint()..color = _unlit);
+    // A solid oval softened by a blur: gradients under dstOut are not drawn
+    // alike by every renderer, a blurred mask is.
+    void hole(Offset centre, double radius, double strength) {
+      canvas.drawOval(
+        Rect.fromCenter(center: centre, width: radius * 1.15, height: radius * 1.15 / .6),
+        Paint()
+          ..blendMode = BlendMode.dstOut
+          ..color = Color.fromRGBO(0, 0, 0, strength)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * .22),
+      );
+    }
+
+    for (final (int i, StageLight light) in room.lights.indexed) {
+      hole(lens.at(light.x, light.y + 10), light.radius * 1.25 * u * (.97 + .03 * math.sin(tick * .5 + i)), .95);
+    }
+    if (halo > 0) {
+      hole(lens.at(x, Stage.floor - 26), halo * u, 1);
+    } else {
+      // Eyes get used to the dark: the player's own outline stays readable.
+      hole(lens.at(x, Stage.floor - 22), 16 * u, .55);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Darkness old) => tick != old.tick || x != old.x || halo != old.halo || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
+}
+
+/// Corner marks around a hiding place.
+class _HideMark extends CustomPainter {
+  const _HideMark(this.strength);
+  final double strength;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double arm = math.min(size.width, size.height) * .28;
+    final Paint pen = Paint()
+      ..color = _paper.withValues(alpha: .7 * strength)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.5, size.height / 26);
+    final double w = size.width;
+    final double h = size.height;
+    for (final (Offset corner, Offset dx, Offset dy) in [
+      (Offset.zero, Offset(arm, 0), Offset(0, arm)),
+      (Offset(w, 0), Offset(-arm, 0), Offset(0, arm)),
+      (Offset(0, h), Offset(arm, 0), Offset(0, -arm)),
+      (Offset(w, h), Offset(-arm, 0), Offset(0, -arm)),
+    ]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo((corner + dx).dx, (corner + dx).dy)
+          ..lineTo(corner.dx, corner.dy)
+          ..lineTo((corner + dy).dx, (corner + dy).dy),
+        pen,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HideMark old) => strength != old.strength;
+}
+
+/// The lantern in the corner of the screen: a switch and what is left in it.
+class _LanternGauge extends StatelessWidget {
+  const _LanternGauge({required this.oil, required this.lit, required this.toggle});
+  final double oil;
+  final bool lit;
+  final VoidCallback toggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final String label = lit ? strings.explore.lanternOff : strings.explore.lanternOn;
+    return Semantics(
+      button: true,
+      label: label,
+      value: strings.explore.lanternLeft(percent: (oil * 100).round()),
+      excludeSemantics: true,
+      child: Tooltip(
+        message: label,
+        child: InkWell(
+          key: const ValueKey('side-lantern'),
+          onTap: toggle,
+          customBorder: _bevel,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(6, 6, 8, 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(lit && oil > 0 ? Icons.flashlight_on : Icons.flashlight_off, color: lit && oil > 0 ? _lampLight : _quiet),
+                const SizedBox(width: 6),
+                SizedBox(
+                  width: 34,
+                  height: 8,
+                  child: CustomPaint(painter: _Gauge(oil)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Gauge extends CustomPainter {
+  const _Gauge(this.level);
+  final double level;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = _backstage);
+    canvas.drawRect(Rect.fromLTWH(1, 1, (size.width - 2) * level, size.height - 2), Paint()..color = level < .2 ? _safeLight : _lampLight);
+  }
+
+  @override
+  bool shouldRepaint(_Gauge old) => level != old.level;
+}
+
+/// The prowler as the tale's killer standing against the light: its own
+/// clothes, darkened, with a thin pale rim so that it still reads against a
+/// dark doorway. Out of every light, only that rim is left to guess at.
+class _ProwlerFigure extends StatelessWidget {
+  const _ProwlerFigure(this.sprite, this.heading, this.frame, {this.unseen = false});
+  final String sprite;
+  final int heading;
+  final int frame;
+
+  /// Whether the figure stands in the dark, beyond the lamps and the lantern.
+  final bool unseen;
+
+  static const Color _rim = Color(0x40d8d4cc);
+  static const Color _dimRim = Color(0x38b8bccb);
+
+  /// Darker by half and slightly cold, as a figure that has the lamp behind it.
+  static const ColorFilter _shade = ColorFilter.matrix([.52, 0, 0, 0, 2, 0, .52, 0, 0, 4, 0, 0, .58, 0, 9, 0, 0, 0, 1, 0]);
+
+  /// The voice on channel six has no body, as on its broadcast.
+  static const ColorFilter _ghost = ColorFilter.mode(Color(0xff3e5a68), BlendMode.srcATop);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      // One room pixel: the figure is 32 room pixels wide.
+      final double u = box.maxWidth / 32;
+      Widget cut(Color color) => ColorFiltered(colorFilter: ColorFilter.mode(color, BlendMode.srcATop), child: _Actor.side(sprite, heading, frame));
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final Offset step in const [Offset(-1, 0), Offset(1, 0), Offset(0, -1)]) Transform.translate(offset: step * u, child: cut(unseen ? _dimRim : _rim)),
+          if (unseen) cut(_unlit) else ColorFiltered(colorFilter: sprite == 'radio' ? _ghost : _shade, child: _Actor.side(sprite, heading, frame)),
+        ],
+      );
+    },
+  );
+}

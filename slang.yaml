@@ -1,0 +1,19 @@
+base_locale: fr
+fallback_strategy: base_locale
+input_directory: assets/languages
+input_file_pattern: .json
+output_directory: lib/i18n
+output_file_name: strings.g.dart
+translate_var: strings
+namespaces: true
+flat_map: false
+lazy: false
+timestamp: false
+interfaces:
+  # Every file in stories/ is a namespace of its own, so its root can't carry
+  # an `interface=` modifier. Slang 4 still accepts this path form, though it
+  # prefers modifiers; attribute matching doesn't reach the nested map types.
+  StoryText: stories.*
+format:
+  enabled: true
+  width: 200

@@ -1,0 +1,167 @@
+{
+  "title": "The Sixth Voice",
+  "who": "You",
+  "time": "Before dawn",
+  "opening": "Freddy, Billy, Jason and Michael are no longer breathing. Next to the receiver, Adrian holds the five pages of his notebook. On the last one, you read your name. The ink is still wet.\n\n“If you tell the story all the way to the end, I can go home with you.” The voice comes from the radio, not from the boy. Beyond the pines, the headlights of the first bus slide between the trunks.",
+  "ending": "You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
+  "memento": "",
+  "rooms(map,fallback,interface=RoomText)": {
+    "ashes": {
+      "name": "Circle of ashes",
+      "description": "The smell of wet wool comes from Freddy’s hat. The pockets of your coat have been turned inside out."
+    },
+    "costumes": {
+      "name": "Costume tent",
+      "description": "Billy’s props are here. On the ceiling, three little follow spots light the same wire."
+    },
+    "trail": {
+      "name": "Rangers’ trail",
+      "description": "Behind you, the tent deflates. Even with your eyes closed, you can read the trees now."
+    },
+    "mirrors": {
+      "name": "Caravan of mirrors",
+      "description": "On the steps, Michael’s coin is still spinning. Three masks guard the little door at the back."
+    },
+    "rescue": {
+      "name": "Rescue post",
+      "description": "The antenna bears the number six. Adrian speaks through every loudspeaker in the cabin. Behind his voice, you can hear the day breaking."
+    },
+    "road": {
+      "name": "Morning road",
+      "description": "The first bus heads down toward the valley."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "lamp": {
+      "name": "Freddy’s torch",
+      "text": "The torch is empty, but its switch still has the red thread Rose tied to it."
+    },
+    "cell": {
+      "name": "The pocket radio",
+      "text": "You take the spare battery from under the receiver’s lid."
+    },
+    "page": {
+      "name": "Read the last page",
+      "text": "On the back of the paper, held up to the light, Freddy left the theatre’s marks. “The centre alone reveals the way.” A chalk line leads to the tent.",
+      "hint": "As at Rose’s, put the torch and the battery together."
+    },
+    "embers": {
+      "name": "Listen to the embers",
+      "text": "Something repeats Adrian’s sentence between two crackles. With each repetition, a word goes missing."
+    },
+    "play": {
+      "name": "Give the light",
+      "text": "The wires now cast only one shadow. It points toward Jason’s trail.",
+      "hint": "Freddy’s page asks for a single lamp lit in the centre."
+    },
+    "map": {
+      "name": "The coat lining",
+      "text": "Jason has sewn a route into the lining. First the alder A, then the birch B. The cedar C fell in the night."
+    },
+    "cross": {
+      "name": "Follow the markers",
+      "text": "You leave the circle of trees. At the end of the path stands the camp’s old caravan.",
+      "hint": "Jason sewed the route into the coat in the tent."
+    },
+    "reflection": {
+      "name": "The masks in the window",
+      "text": "The window reflects, in order, the Moon, the Rain, the Sun. Michael draws in the condensation on the glass, on the side where you can’t put your hand."
+    },
+    "wheel": {
+      "name": "Turn the three masks",
+      "text": "The door opens onto a passage to a ranger’s cabin. The coin finally falls on its smooth side.",
+      "hint": "Rebuild the real order, read the other way round from the mirror."
+    },
+    "label": {
+      "name": "The dawn calls",
+      "text": "On the card, the operator has written: “The midnight tests are still running on two lines. Before sending anyone out on the road, ask what’s passing in front of the window.”"
+    },
+    "radio": {
+      "name": "Call the ranger post",
+      "text": "“I’ve got your reflection in my window,” says the operator. She turns on the post’s lamp. “Keep the line open. The road is behind you.”",
+      "hint": "Read the instructions pinned to the wall. Only one line can answer you live."
+    },
+    "exit": {
+      "name": "Take down the headset",
+      "text": "You take down the headset. Between Adrian’s voice and the operator’s, you can finally choose which one you’ll follow.",
+      "hint": "Find the ranger line before taking down the headset."
+    },
+    "driver": {
+      "name": "Talk to the driver",
+      "text": "The driver keeps his foot on the brake. “Get in. Want me to leave the light on?”"
+    },
+    "bus": {
+      "name": "Get on the bus",
+      "text": "The door closes. You’ve left Bluestock.",
+      "hint": "The driver is waiting by the stop."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "driver": {
+      "name": "The driver",
+      "aside": "The lake is behind us. You can sit by the window.",
+      "greeting": "Get in. The next one isn’t for an hour. Want me to leave the light on?"
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "play": {
+      "prompt": "Bring back the Moon’s last lighting. Each key also flips its neighbours.",
+      "labels": [
+        "Stage left",
+        "Centre",
+        "Stage right"
+      ]
+    },
+    "cross": {
+      "prompt": "Go past the two trees from the coat and reach the exit.",
+      "labels": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ]
+    },
+    "wheel": {
+      "prompt": "Turn the masks to open Michael’s passage.",
+      "labels": [
+        "Turn the turntable",
+        "Swap the first two"
+      ]
+    },
+    "radio": {
+      "prompt": "Two lines are replaying the midnight tests. Question the stations, then keep open the line that can see the road this morning.",
+      "labels": [
+        "Call the jetty",
+        "Call the lookout",
+        "Call the studios"
+      ],
+      "positions": [
+        "Keep the jetty",
+        "Keep the lookout",
+        "Keep the studios"
+      ],
+      "replies": [
+        "“Midnight on the dot. Quay test.” Something falls to the floor. When you call back, you hear it fall at the same point in the sentence.",
+        "“Hang on, I’ve got headlights in my eyes… There. The bus just took the bend under my window.”",
+        "“Night test, studio two. One, two…” A tape flaps against its reel, then the voice starts over from the first word."
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "emptyTorch": "Empty torch",
+    "battery": "Battery",
+    "litTorch": "Lit torch"
+  },
+  "recipes(map,fallback)": {
+    "litTorch": "The beam shines through the paper like Freddy’s lamp."
+  },
+  "objectives(map,fallback)": {
+    "page": "Decipher the page left by the ashes.",
+    "play": "Find the right lighting.",
+    "cross": "Cross the woods.",
+    "wheel": "Open Michael’s caravan.",
+    "radio": "Hear a voice from outside the camp.",
+    "exit": "Get the rescue headset.",
+    "bus": "Reach the bus on the morning road."
+  }
+}

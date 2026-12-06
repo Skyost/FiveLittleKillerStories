@@ -1,0 +1,11 @@
+{
+  "lake": "LAC DE BLUESTOCK",
+  "start": "Nouvelle partie",
+  "resume": "Reprendre la veillée",
+  "restartPrompt": "Recommencer la veillée ?",
+  "restartMessage": "Tu repartiras du premier récit. Ta progression et les souvenirs recueillis seront effacés.",
+  "restartAction": "Recommencer",
+  "cover": "FIVE LITTLE\nKILLER STORIES",
+  "checkpoint": "${time} · ${who}",
+  "tagline": "Il reste une place près du feu."
+}

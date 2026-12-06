@@ -1,0 +1,367 @@
+{
+  "title": "Screams from the Past",
+  "who": "Freddy",
+  "time": "Late afternoon",
+  "opening": "Freddy hands you his hat. A drop hangs from the brim, though it hasn’t rained at the lake for weeks. “Here. It’ll suit you better than me.”\n\nIn his story, you become Freddy, a detective in a city where it never stops raining. Rose, the neighbourhood photographer, has been killed in Elm Alley. Two policemen are guarding the scene: a lieutenant in a hurry to leave, and Officer Blanc, whom you’ve known forever. It’s up to you to work out what happened.\n\n“Rose always kept a tram ticket in her pocket. Even on the days she walked.” Under the brim of the felt hat, you spot the ticket stuck in the gutter.",
+  "ending": "Blanc pins his badge back on. “Now, look carefully at who’s taking the picture.” In the viewfinder, you see yourself, lying under the umbrella. The flash wipes out the street.\n\nAt the camp, Freddy takes his hat back. A trickle of water runs down his cheek. Adrian turns a spool of red thread between his fingers. “You forgot the sound it made,” he says. Freddy stops smiling.",
+  "memento": "Rose’s photo",
+  "rooms(map,fallback,interface=RoomText)": {
+    "alley": {
+      "name": "Elm Alley",
+      "description": "The rain is slowly washing away the chalk outline where Rose fell. Two policemen wait under the streetlamp."
+    },
+    "office": {
+      "name": "Detective’s office",
+      "description": "Water from the hat drips onto the desk blotter. Through the wall map, you hear the tram wheels squeal."
+    },
+    "kitchen": {
+      "name": "Rose’s kitchen",
+      "description": "The table is set for two. A slice of toast has burnt on one side only. Behind you, the silent tram goes past the window again."
+    },
+    "bedroom": {
+      "name": "Rose’s bedroom",
+      "description": "Strips of white paper are drying on a line. A pot of violets sits where the pillow should be."
+    },
+    "landing": {
+      "name": "Landing across the way",
+      "description": "Lightning bleaches the stairs. The fuses blow. With every rumble, another photo slides under the door."
+    },
+    "bathroom": {
+      "name": "Washroom",
+      "description": "The tap drips into the tub. Above it, a police uniform is drying on a hanger. Its buttons have left five nicks in the plaster."
+    },
+    "depot": {
+      "name": "Depot · the day before",
+      "description": "The tram rests on its chocks. Rose, very much alive, is writing times in a notebook. A boy waits in the last car."
+    },
+    "darkroom": {
+      "name": "Darkroom · the day before",
+      "description": "The trays have raised ridges for working in the dark. A half-developed print surfaces in the last bath."
+    },
+    "junction": {
+      "name": "Junction · the day before",
+      "description": "The last tram is ready to leave. The levers work little bells, each chime announcing a manoeuvre."
+    },
+    "studio": {
+      "name": "Rose’s studio · the day before",
+      "description": "You stand behind the view camera, in the photographer’s place. In its viewfinder, the rain has never fallen."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "blanc": {
+      "name": "Talk to Blanc",
+      "text": "“Rose kept every minute of her life in photos. A bit sad, isn’t it?” Blanc puts away the portrait he said he’d never seen. In your notebook, you pencil in his name."
+    },
+    "lieutenant": {
+      "name": "Talk to the lieutenant",
+      "text": "The lieutenant is holding the door of number 17. A tram has just derailed, a kid says as he runs past. “I need an address confirmed by dispatch. My radio’s drowned.”"
+    },
+    "ticket": {
+      "name": "The wet ticket",
+      "text": "On Rose’s ticket, the punch has pierced three shapes. An elm, a bridge, a bell. On the back, her fine handwriting says “the last stop before the depot.”"
+    },
+    "show": {
+      "name": "Present the evidence",
+      "text": "Blanc goes pale at the badge number. At the edge of his umbrella, a drop stops in mid-fall.",
+      "hint": "You need his badge and the order of the shots."
+    },
+    "alibi": {
+      "name": "Challenge Blanc’s version",
+      "text": "Blanc stops smiling. “You’ll never prove who was holding the camera.” He slips the portrait into his inside pocket, against the lining where the badge no longer is.",
+      "hint": "Before contradicting Blanc, you need to read the clocks on the negatives."
+    },
+    "map": {
+      "name": "Check the map",
+      "text": "The line loops Elms → Bridge → Bells → Depot. At Bridge is the theatre. At Bells, the market hall. Dispatch identifies stops by their building."
+    },
+    "phone": {
+      "name": "Call dispatch",
+      "text": "“Bells Market Hall, got it.” Through the window, you see the lieutenant leave to help the passengers. The door of number 17 stays ajar.",
+      "hint": "Listen to the lieutenant, then compare the ticket with the map."
+    },
+    "torch": {
+      "name": "The empty torch",
+      "text": "In your drawer, a torch that clicks with no battery. Rose brought it back after a walk on the lake."
+    },
+    "clip": {
+      "name": "The paper clip",
+      "text": "A red paper clip pinches the corner of a class photo slipped into the frame above the filing cabinet. Someone has cut out the face of the child on the far right. You keep the paper clip."
+    },
+    "class": {
+      "name": "The frame above the filing cabinet",
+      "text": "Without its paper clip, the photo slides out of the frame. Five children smile around a clean hole, cut right at the collar. On the back, six first names in pencil. The last has been rubbed out until the paper tore.",
+      "hint": "The photo is held in the frame by a paper clip."
+    },
+    "umbrella": {
+      "name": "The umbrella stand",
+      "text": "Among your black umbrellas, a small yellow child’s umbrella. It’s dry, though it’s been raining since this morning. On the handle, a sewn-in label bears an A. You don’t remember putting it there."
+    },
+    "cell": {
+      "name": "The timer battery",
+      "text": "The timer stopped at 6:12 p.m. Its battery fits in the palm of your hand."
+    },
+    "key": {
+      "name": "Open the drawer",
+      "text": "A small brass key lies in an envelope addressed to “the person starting over.”"
+    },
+    "letter": {
+      "name": "The back of the calendar",
+      "text": "“If it’s still light, close the shutters. White light eats my writing. R.”"
+    },
+    "crockery": {
+      "name": "The sideboard",
+      "text": "Behind the sideboard glass, a child’s crockery. A bowl, a short spoon, an egg cup shaped like a tram. None of it has been used in a long time. On the bowl, someone has scratched out a first name with the tip of a knife."
+    },
+    "door": {
+      "name": "The inner door",
+      "text": "The key turns. A smell of developer drifts through the door frame.",
+      "hint": "Rose left an envelope in her kitchen."
+    },
+    "uv": {
+      "name": "The violet lamp",
+      "text": "The little ultraviolet lamp still works. On your sleeve, a dusting of chalk turns mauve."
+    },
+    "shutters": {
+      "name": "Close the shutters",
+      "text": "The slats of the shutter meet. The square of daylight leaves the floorboards. On the sheet, four pale dots trace the start of a footprint."
+    },
+    "foot": {
+      "name": "Light up the paper",
+      "text": "A fluorescent footprint crosses the sheet and carries on across the floor. You follow it to the landing across the way.",
+      "hint": "Daylight erases Rose’s ink. Read her calendar again."
+    },
+    "keepsake": {
+      "name": "The little portrait",
+      "text": "Under the violet light, Rose has added a sixth child to the class photo. Beneath the six faces, only one word is still legible. “Together.”"
+    },
+    "breaker": {
+      "name": "The fuse box",
+      "text": "The torch beam reaches up to the labels. The power comes back. The prints are hung in the reverse order from the one they were taken in.",
+      "hint": "The board is too high for your lantern. In the bag, put the office torch together with the timer battery."
+    },
+    "negatives": {
+      "name": "The negative strip",
+      "text": "On the clocks in the background of the photos, the whistle reads 6:11, the dropped umbrella 6:12, the flash 6:13. The photographer had arrived before the call.",
+      "hint": "Even with the lantern, it’s too dark to read the clocks. You’d need to get the power back."
+    },
+    "latch": {
+      "name": "The door ring",
+      "text": "The handle is missing. The paper clip hooks onto the ring of the pull. The washroom door slides open.",
+      "hint": "This pull has nothing to grip. You saw something that would do in the office."
+    },
+    "threshold": {
+      "name": "Step into the negative",
+      "text": "When you slip your hand behind the third print, you feel a draught. Beyond the paper, the tram still brakes normally. By stepping through its frame, you reach the day before the crime. The places of the present stay reachable from “Places.”",
+      "hint": "You need to read the three negatives first."
+    },
+    "frames": {
+      "name": "The frames on the landing",
+      "text": "Under the glass, Blanc has pinned faces cut from group photos. Each has a label and a date. The smallest has none. Its sailor collar matches the cut-out hole in your class photo exactly.",
+      "hint": "It’s too dark to make out what’s under the glass."
+    },
+    "badge": {
+      "name": "The breast pocket",
+      "text": "The badge bears Blanc’s name and the number embroidered in the lining of his coat. You can go back to the alley."
+    },
+    "mirror": {
+      "name": "The cracked mirror",
+      "text": "Someone has scratched behind the silvering: “Here the third flash takes the place of the first.” You try to remember how many times the thunder rolled."
+    },
+    "rose": {
+      "name": "Question Rose",
+      "text": "Rose wrote two tickets with the same number. Only one went into the till. The other keeps the memory of the boy someone was trying to make disappear. She entrusts you with the way into the darkroom."
+    },
+    "clock": {
+      "name": "The depot clock",
+      "text": "A poster announces the departure at 6:10 p.m. Rose has drawn an arrow from the word departure to the platform number. The depot clocks always run two minutes ahead of the dispatch office."
+    },
+    "spool": {
+      "name": "Under the step",
+      "text": "A spool of red thread has rolled under the step of the last car. The thread has been cut clean, with a knife. On the label, a schoolchild’s handwriting: “Return to A.”"
+    },
+    "jar": {
+      "name": "The enamel measures",
+      "text": "Rose left two measures, A holding five units and B holding three. You need exactly four units in A to free the film without flooding the little edge where the platform shows. The rest can go back to the tank."
+    },
+    "bath": {
+      "name": "Prepare the bath",
+      "text": "In the correctly measured bath, a second row of windows emerges from the shadow. You take a warped contact plate with you.",
+      "hint": "The enamel measures give the capacities and the dose."
+    },
+    "caption": {
+      "name": "Print caption",
+      "text": "“The plate is numbered from behind the photographer, as the viewer sees it. Squares 1 to 8 read from left to right. The ninth lets the light through.”"
+    },
+    "signals": {
+      "name": "The bell code",
+      "text": "Each platform has its own ring: one short for Elms, two quick ones for Bridge, one long for Bells. Near the lever, the last paper strip shows a long, a short, then two quick ones."
+    },
+    "dispatch": {
+      "name": "Correct the running sheet",
+      "text": "The last tram follows your points and returns to the depot. On the running sheet, the ink reveals a stop that no longer existed. Rose’s studio stands right opposite.",
+      "hint": "Read the bell code, then the junction strip: it gives the order of the platforms."
+    },
+    "camera": {
+      "name": "The view camera",
+      "text": "You slide the class photo into the holder. On the ground glass, Rose had marked a child’s place in grease pencil, on the right. The boy fits it exactly. The print can now bring him back.",
+      "hint": "The ground glass is waiting for a child’s portrait. Your office has a photo with a hole in it, and Blanc collected faces."
+    },
+    "restore": {
+      "name": "Reassemble the print",
+      "text": "As the print comes back together, the boy steps off the tram. Rose takes him in her arms. In the present, the negative keeps his silhouette. You’ve saved a witness Blanc had erased. All that’s left is to confront him in the alley.",
+      "hint": "Prepare the darkroom bath to get the plate, then frame the boy in the view camera."
+    },
+    "chair": {
+      "name": "The tiny chair",
+      "text": "On the back of the chair, you read “For Adrian, when he can finally sit still long enough.” The cushion is still dented."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "blanc": {
+      "name": "Blanc",
+      "aside": "The paper drinks up all this rain. Got something to write with?",
+      "greeting": "Rose photographed even the minutes that weren’t worth anything. This portrait? You must be mistaken, Freddy."
+    },
+    "lieutenant": {
+      "name": "The lieutenant",
+      "aside": "Dispatch still owes me a radio that works in the rain.",
+      "greeting": "A tram has derailed, but I don’t know at which stop. My radio got wet. Call dispatch from your office. As soon as you have an address, I’ll leave number 17."
+    },
+    "rose": {
+      "name": "Rose",
+      "aside": "Hold the ticket by the edges. If your fingers rub out the number, we’ll lose it again.",
+      "greeting": "I printed two tickets with the same number. Only one went into the till. As long as the other one remains, nobody can erase that boy. Come and see the darkroom."
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "show": {
+      "prompt": "Put the events back in their real order. The clocks on the three negatives are the proof.",
+      "labels": [
+        "The flash",
+        "The umbrella falling",
+        "The whistle"
+      ]
+    },
+    "alibi": {
+      "prompt": "Blanc agrees to answer. Listen to his version, then say what it hides. The clocks on the negatives are the proof.",
+      "labels": [
+        "When did you arrive?",
+        "Who took these photos?",
+        "Why keep this portrait?"
+      ],
+      "positions": [
+        "Blanc arrived after the crime.",
+        "Rose took the last photo herself.",
+        "Someone was standing in front of Rose when the flash went off."
+      ],
+      "replies": [
+        "“At the whistle, like everyone else. Rose was already on the ground when I came round the corner.”",
+        "“Rose, of course. She’d press the shutter at the drop of a hat. She must have photographed her own fall.”",
+        "“A piece of evidence. You know how it works, Freddy. Or maybe you’ve forgotten.”"
+      ]
+    },
+    "phone": {
+      "prompt": "Which building stands by the derailment, at the last stop before the depot?",
+      "labels": [
+        "Theatre",
+        "Market hall",
+        "Depot",
+        "Town hall"
+      ],
+      "replies": [
+        "“At Bridge? The tram is already past the theatre. Got another building, Freddy?”",
+        "“Bells? I’ll put you through to the line chief.”",
+        "“The depot’s still waiting for the tram. Read me what’s on the back of the ticket again.”",
+        "“The town hall is on the other line. Which way did Rose’s tram go?”"
+      ]
+    },
+    "rose": {
+      "prompt": "Rose remembers the last ride. Listen to her, then tell her what’s missing from the register.",
+      "labels": [
+        "Who was in the car?",
+        "Why two tickets?",
+        "Who held the punch?"
+      ],
+      "positions": [
+        "The driver’s name",
+        "The morning’s takings",
+        "The second passenger’s fare"
+      ],
+      "replies": [
+        "“A boy, with his reflection. The boy held my finger. The reflection held the rail. I was ashamed of counting the same head twice.”",
+        "“I made a mistake selling the ticket. I thought I needed two stubs, in case the child wasn’t in the photo. Only one went into the till.”",
+        "“It was me, not Blanc. He’d stayed on the platform. After we left, I found the second stub in my sleeve, already punched.”"
+      ]
+    },
+    "bath": {
+      "prompt": "Prepare four units in A. A measure fills up completely. Pouring stops as soon as the source is empty or the destination is full.",
+      "labels": [
+        "Fill A",
+        "Fill B",
+        "Empty A",
+        "Empty B",
+        "A into B",
+        "B into A"
+      ]
+    },
+    "dispatch": {
+      "prompt": "Throw the points: the last tram must serve the three platforms in the order on the strip, then return to the depot.",
+      "labels": [
+        "Points 1",
+        "Points 2",
+        "Points 3",
+        "Points 4"
+      ],
+      "positions": [
+        "Elms",
+        "Bridge",
+        "Bells"
+      ]
+    },
+    "restore": {
+      "prompt": "Slide the fragments next to the empty square. Rebuild the depot as in the reference photo. The frame numbers go from 1 to 8.",
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "emptyTorch": "Empty torch",
+    "redPaperClip": "Red paper clip",
+    "battery": "Battery",
+    "bedroomKey": "Bedroom key",
+    "uvLamp": "UV lamp",
+    "blancBadge": "Blanc’s badge",
+    "contactPlate": "Contact plate",
+    "litTorch": "Lit torch",
+    "holedClassPhoto": "Class photo with a hole",
+    "cutOutFace": "Cut-out face",
+    "wholeClassPhoto": "Whole class photo"
+  },
+  "recipes(map,fallback)": {
+    "litTorch": "The light holds. The beam cuts a sharp circle on the wall.",
+    "wholeClassPhoto": "The little face is back in its place, on the far right. Six children now. The sixth has a side parting and is looking away, like the boy on the tram."
+  },
+  "objectives(map,fallback)": {
+    "phone": "Identify the right tram stop for the lieutenant.",
+    "door": "Open Rose’s bedroom.",
+    "foot": "Read the trail the daylight erases.",
+    "breaker": "Get the power back on the landing.",
+    "badge": "Identify the owner of the uniform.",
+    "threshold": "Reach the depot, the day before the crime.",
+    "bath": "Develop Rose’s plate.",
+    "dispatch": "Restore the last stop.",
+    "camera": "Frame the boy in the view camera.",
+    "restore": "Bring the boy back into the photograph.",
+    "alibi": "Catch Blanc out on his version.",
+    "show": "Confront Blanc with the evidence."
+  }
+}

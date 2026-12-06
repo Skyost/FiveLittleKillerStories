@@ -1,0 +1,4 @@
+{
+  "mementos": "${count} / 5 KEEPSAKES FOUND",
+  "clues": "${time} · ${found} / ${total} unsettling details"
+}

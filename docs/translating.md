@@ -1,0 +1,45 @@
+# Translating
+
+The game is written in French and fully translated into English. All of the text lives in `assets/languages/<locale>/` and is compiled into Dart by [Slang](https://pub.dev/packages/slang). French (`fr/`) is the reference: other languages must have exactly the same files and keys.
+
+## Where the text is
+
+Each file is a Slang namespace, and its name is the first part of the key in the code: `title.json` holds `strings.title.*`.
+
+| File | Contains |
+| --- | --- |
+| `common.json`, `menu.json`, `settings.json`, `credits.json`, `errors.json` | Shared labels, menus, settings, credits and error messages |
+| `title.json`, `prologue.json`, `guide.json` | The title screen, the prologue of a new game and “How to play” |
+| `camp.json`, `broadcast.json`, `endings.json` | The campfire, the questions to friends, the radio interruption and the endings |
+| `explore.json`, `bag.json`, `journal.json`, `travel.json`, `chapters.json` | Exploration, the bag, the notebook, travelling and “Tales heard” |
+| `device.json`, `rails.json`, `direction.json`, `juggling.json` | Mechanism panels and their accessible descriptions |
+| `encounter.json`, `duel.json`, `response.json` | Confrontations: rules, controls and feedback |
+| `stories/<tale>.json` | One tale: title, opening, ending, rooms, discoveries, witnesses, puzzles, items, recipes and objectives |
+
+The tale files share the `StoryText` interface declared in `slang.yaml`, so the rules can read any tale the same way (`taleTexts()` in `lib/adventure/story.dart`).
+
+## Adding a language
+
+1. Copy the `assets/languages/fr/` folder to `assets/languages/<locale>/` (for example `de/`) and translate every value.
+2. Run `dart run slang` to regenerate `lib/i18n/`.
+3. Add the language’s own name to `languageNames` in `lib/platform/language.dart`. It appears in the settings, written in that language.
+4. For iOS and macOS, add the locale to `CFBundleLocalizations` in `ios/Runner/Info.plist` and `macos/Runner/Info.plist`.
+5. Run `flutter test test/localization_test.dart`, then play a tale in the new language in a small landscape window.
+
+## Rules for translators
+
+- **Keep every key and every `${parameter}`.** Parameters can move within the sentence.
+- **Keep list lengths.** Puzzle `labels`, `positions` and `replies`, the camp `asides` and `names` are matched by index with the rules.
+- **Translate the values of `items` and `recipes`, never their keys.** Those keys are item keys stored in saves, such as `"litTorch": "Lit torch"`.
+- **Keep the leading line breaks** of the ending fragments under `endings` (`reflections`, `understood`, `farewell`): they are appended to other texts.
+- **Keep the puzzles solvable.** Some clues spell out a rule that the player applies to the controls: the forest sign’s initials (A for the alder, B for the birch, C for the cedar), the order of words in a bulletin, the names on the greasepaint tins. If a translation changes an initial or a name, change the matching clue and control labels together.
+- **Keyboard hints** such as `guide.walkKeys` describe the default layout of the language’s keyboards (“A D” in English, “Q D” in French). Both layouts work in game.
+- Use the typographic conventions of the language: curly quotes and apostrophes in English, guillemets and non-breaking spaces in French.
+
+## How languages are chosen
+
+At first launch, the game uses the first of the device’s preferred languages that it speaks, and English otherwise (`deviceLanguage()` in `lib/platform/language.dart`). The settings offer “Same as device” and every language by its own name. The choice is stored apart from the campaign, under `<save key>.language`, so starting a new game keeps it.
+
+Switching language reloads the tales and hands them to the running session (`Session.retell`). Saves only store keys, so a game started in one language resumes in another.
+
+`test/localization_test.dart` checks that every translation has the keys, list lengths and parameters of the French reference, and that a save carries over from one language to the other.

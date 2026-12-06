@@ -1,0 +1,11 @@
+{
+  "lake": "BLUESTOCK LAKE",
+  "start": "New game",
+  "resume": "Return to the fire",
+  "restartPrompt": "Start the vigil over?",
+  "restartMessage": "You’ll start again from the first tale. Your progress and the keepsakes you found will be erased.",
+  "restartAction": "Start over",
+  "cover": "FIVE LITTLE\nKILLER STORIES",
+  "checkpoint": "${time} · ${who}",
+  "tagline": "There’s still a seat by the fire."
+}

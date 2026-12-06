@@ -1,0 +1,15 @@
+{
+  "pink": "pink",
+  "rising": "rises",
+  "amber": "amber",
+  "fromLeft": "from the left",
+  "fromRight": "from the right",
+  "fromCenter": "from the centre",
+  "toLeft": "the left",
+  "toCenter": "the centre",
+  "toRight": "the right",
+  "turquoise": "turquoise",
+  "falling": "comes down",
+  "apex": "goes over the top",
+  "flight": "Thrown ${origin}, the ${ball} ball ${motion} toward ${destination}."
+}

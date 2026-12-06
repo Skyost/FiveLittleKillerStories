@@ -1,0 +1,13 @@
+{
+  "combine": "Combiner",
+  "emptyHand": "MAIN LIBRE",
+  "title": "Sac de terrain",
+  "returnToPlace": "Retour au lieu",
+  "chooseFirst": "Choisis le premier objet.",
+  "equipped": "Tu tiens maintenant cet objet.",
+  "holding": "EN MAIN · ${item}",
+  "choosePartner": "Choisis la pièce à assembler avec « ${item} ».",
+  "empty": "Le sac est vide. Examine les objets qui t’entourent.",
+  "cannotCombine": "Ces deux objets ne s’assemblent pas.",
+  "equipFirst": "Prends « ${item} » en main dans le sac."
+}

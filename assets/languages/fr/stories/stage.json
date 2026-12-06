@@ -1,0 +1,362 @@
+{
+  "title": "The Mask of Darkness",
+  "who": "Billy",
+  "time": "Crépuscule",
+  "opening": "Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\nDans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang.\n\nDécouvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.",
+  "ending": "Le masque te fait une révérence. De l’autre côté du rideau, une salle comble se lève. Tu veux descendre saluer. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette.\n\nBilly reste debout au bord du feu. « Vous étiez où, vous, quand j’ai cassé ma jambe ? » Freddy se souvient du plâtre. Adrian se souvient du nombre de marches. Billy ne le lui avait jamais dit.",
+  "memento": "La fleur de papier",
+  "rooms(map,fallback,interface=RoomText)": {
+    "foyer": {
+      "name": "Foyer du théâtre",
+      "description": "Les portes de sortie n’ont de poignées que du côté de la rue. Un bouquet en papier attend son destinataire."
+    },
+    "dressingRoom": {
+      "name": "Loge de la doublure",
+      "description": "L’ampoule du miroir chauffe encore. Le costume à ta taille a été repris plusieurs fois aux épaules."
+    },
+    "stage": {
+      "name": "Plateau des astres",
+      "description": "Un disque de lune en contreplaqué pend sur une ville de carton. La poussière garde les marques de deux petits souliers."
+    },
+    "flyLoft": {
+      "name": "Passerelle des cintres",
+      "description": "Les leviers de poursuite sont reliés par trois fils de cuivre. Un souffle les fait chanter au-dessus du vide."
+    },
+    "pit": {
+      "name": "Fosse des musiciens",
+      "description": "Le piano est ouvert. Sur chaque touche repose un doigt de gant vide."
+    },
+    "curtainCall": {
+      "name": "Dernier salut",
+      "description": "Au milieu de la scène, le Masque porte maintenant ton costume. Un faisceau blanc le traverse."
+    },
+    "modelShop": {
+      "name": "Atelier des maquettes",
+      "description": "Chaque façade tient dans la paume de ta main. Au dernier rang du théâtre miniature, une spectatrice minuscule s’est retournée."
+    },
+    "seamstress": {
+      "name": "Couturière des ombres",
+      "description": "Sous la table de coupe, un dé à coudre bascule d’un côté puis de l’autre. La couturière continue à travailler lorsque tu parles."
+    },
+    "soundBooth": {
+      "name": "Cabine des bruits",
+      "description": "Un rideau matelassé coupe le son des coulisses. Une boîte à cailloux a été posée sous une plaque de tonnerre."
+    },
+    "rehearsal": {
+      "name": "Studio de répétition",
+      "description": "Une ligne blanche partage le parquet entre Lise et son reflet. Des chaussures d’enfant sont restées de ton côté."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "bill": {
+      "name": "Lire l’affiche",
+      "text": "« L’aube donne naissance à l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants à anneau qui la tenaient."
+    },
+    "bouquet": {
+      "name": "Le bouquet en papier",
+      "text": "Sur le guéridon, un bouquet de fleurs de papier, plié avec soin. Le ruban attend une carte. Quelqu’un l’a détachée."
+    },
+    "stub": {
+      "name": "La souche de billet",
+      "text": "Au vestiaire on a découpé ton billet en deux. La moitié gauche porte un soleil et le mot « doublure »."
+    },
+    "cloak": {
+      "name": "Le manteau du crochet",
+      "text": "Au dernier crochet du vestiaire pend un manteau d’enfant que personne n’a réclamé. Son jeton porte le numéro 6. Dans la poche, une bobine de fil rouge à moitié dévidée."
+    },
+    "voice": {
+      "name": "Parler à la guichetière",
+      "text": "La guichetière garde la loge de Lise telle qu’elle l’a laissée. Elle parle d’elle au présent, comme d’une collègue partie en tournée, et se souvient des fleurs qu’elle cousait dans ses doublures."
+    },
+    "testimony": {
+      "name": "Confronter le souvenir de la guichetière",
+      "text": "La guichetière serre son carnet de recettes. « De la soie… Alors ce n’était pas elle. » Elle sort une petite carte de sous la caisse. « Elle allait avec le bouquet. Je n’ai jamais su à qui la donner. »",
+      "hint": "Avant de contredire la guichetière, il faut entendre la couturière et lire son nuancier."
+    },
+    "bell": {
+      "name": "Le carillon des actes",
+      "text": "Les trois gongs résonnent derrière le velours. Le régisseur ouvre le plateau.",
+      "hint": "Le machiniste a souligné les personnages sur l’affiche."
+    },
+    "moon": {
+      "name": "La poche du costume",
+      "text": "Un demi-billet de lune glisse de la poche. La déchirure de son bord te semble familière."
+    },
+    "chalk": {
+      "name": "Le pot de fard",
+      "text": "Le blanc de scène adhère au doigt. L’ancienne doublure s’en servait pour souligner ses marques."
+    },
+    "hem": {
+      "name": "Le revers brodé",
+      "text": "Le dé d’acier remonte par l’accroc. Lise y avait rangé une minuscule fleur de papier. Derrière chaque pétale, quelqu’un lui a écrit « Reviens ».",
+      "hint": "Un dé d’acier roule entre le drap et la doublure. L’accroc laisse à peine passer le bout de ton doigt."
+    },
+    "mirror": {
+      "name": "Les notes au miroir",
+      "text": "« Côté jardin, mon reflet lève la main droite. Côté cour, il lève la gauche. Seule au centre, je peux baisser les deux. » Un lacet de rechange pend au cadre du miroir, à côté du dessin des trois ronds. Celui du milieu est blanc."
+    },
+    "lift": {
+      "name": "Le tourniquet de régie",
+      "text": "Le billet reconstitué s’ajuste dans le tourniquet. Au-dessus du plateau, la passerelle se déplie.",
+      "hint": "La souche du foyer et celle de la loge appartiennent au même billet."
+    },
+    "marks": {
+      "name": "Les marques au sol",
+      "text": "Sous le blanc, trois rangées de places apparaissent. La Lune entre par la rangée 2, l’Oiseau par la 5, le Roi par la 3.",
+      "hint": "Les anciennes marques ne se voient que sous le fard."
+    },
+    "score": {
+      "name": "Le pupitre fermé",
+      "text": "Les chiffres cliquent. Dans le livret, les machinistes ont écrit « Avant le salut, laisse seulement le centre allumé ».",
+      "hint": "Les numéros de rangée ont marqué le sol."
+    },
+    "threshold": {
+      "name": "Le décor derrière la toile",
+      "text": "En écartant la toile peinte tu découvres tout un petit théâtre à hauteur de tes genoux. Une femme travaille derrière le modèle. Sa blouse porte les mêmes reprises que ton costume.",
+      "hint": "Fais ressortir les marques de la doublure."
+    },
+    "diagram": {
+      "name": "Le schéma des lampes",
+      "text": "Chaque touche inverse sa lampe et les lampes immédiatement voisines. Un point clair représente une lampe allumée. Le registre de fosse porte la consigne de répétition."
+    },
+    "practice": {
+      "name": "Répéter le noir",
+      "text": "Le noir se fait. Dans la fosse, un escalier que la lumière cachait prend forme.",
+      "hint": "Le centre commande les trois lampes. Les bords en commandent deux."
+    },
+    "reed": {
+      "name": "La sourdine",
+      "text": "Entre les cordes, une sourdine en feutre porte encore une petite étiquette « SALUT »."
+    },
+    "piano": {
+      "name": "Le piano qui applaudit",
+      "text": "La sourdine étouffe les applaudissements mécaniques. À présent tu entends distinctement le pas du Masque qui vient saluer.",
+      "hint": "Un morceau de feutre traîne entre les cordes."
+    },
+    "lise": {
+      "name": "Le cahier de Lise",
+      "text": "« N’ayez pas honte d’applaudir quand vous avez peur. Moi aussi j’applaudis pour savoir si j’ai encore des mains. » La suite est de ta propre écriture."
+    },
+    "bench": {
+      "name": "Le tabouret de l’accompagnateur",
+      "text": "Sous le coussin, une feuille d’écolier. Quelqu’un a compté les marches de l’escalier de scène, treize, et dessiné un bonhomme qui tombe à la neuvième. En bas : « Je l’ai vu tomber. Personne ne me l’a demandé. »"
+    },
+    "final": {
+      "name": "Prendre la poursuite",
+      "text": "Une île de lumière se dessine au centre. Le Masque y avance et le reste du théâtre disparaît dans le noir.",
+      "hint": "Sur le plateau, le livret enfermé dans le pupitre donne la conduite du salut."
+    },
+    "tribute": {
+      "name": "Offrir le bouquet",
+      "text": "Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il peut voler un rôle laissé dans l’ombre, pas une révérence qui a déjà reçu ses fleurs. Il recule jusque dans la poursuite.",
+      "hint": "Le Masque attend un salut. Au foyer, un bouquet n’a jamais trouvé sa destinataire."
+    },
+    "model": {
+      "name": "Régler la rampe de la maquette",
+      "text": "Les deux lampes des coulisses projettent chacune une ombre. Elles se rejoignent au milieu, sur la découpe d’une porte. Tu passes l’ongle dans la fente. Derrière, quelqu’un tire une aiguille."
+    },
+    "cast": {
+      "name": "Le registre des emplois",
+      "text": "La Lune porte de l’argent, l’Oiseau de l’or et le Roi du cuivre. La couturière posait leur doublure dans des étoffes différentes pour pouvoir reconnaître les manteaux dans le noir."
+    },
+    "audience": {
+      "name": "La boîte des figurines",
+      "text": "Dans la boîte du théâtre miniature, une figurine est rangée à part. Un garçon peint à la main, plus petit que les autres, les mains déjà jointes pour applaudir. Son socle porte une date : le soir de ta générale."
+    },
+    "seam": {
+      "name": "Écouter la couturière",
+      "text": "La couturière a entendu Lise répéter depuis la loge, alors que le public voyait déjà la Lune sur scène. Le Masque avait volé son entrée. Une feuille de conduite se trouve à la cabine des bruits."
+    },
+    "lining": {
+      "name": "Le nuancier cousu",
+      "text": "Argent est doublé de lin, cuivre de soie, or de laine. Trois ourlets sont préparés de gauche à droite pour le Roi, l’Oiseau, la Lune."
+    },
+    "coat": {
+      "name": "Monter les doublures",
+      "text": "Au revers du manteau tu retrouves le tracé des pas de Lise. Le lin rêche marque le salut et la soie glissante indique les déplacements.",
+      "hint": "Croise le registre des emplois et le nuancier de la couturière."
+    },
+    "foley": {
+      "name": "Les accessoires de l’orage",
+      "text": "Le sable roule pour la pluie, une plaque souple vibre pour le tonnerre, des cailloux tombent pour les pas. La feuille de Lise raconte « on entend l’averse, quelqu’un s’approche, le ciel éclate, les pas s’éloignent »."
+    },
+    "cue": {
+      "name": "Jouer le bruitage",
+      "text": "La scène invisible se déroule dans les enceintes. La porte du studio de danse s’entrouvre au son des derniers pas.",
+      "hint": "Fais correspondre chaque bruit de la feuille à son accessoire."
+    },
+    "steps": {
+      "name": "La leçon au parquet",
+      "text": "Lise s’est dessinée de face dans le miroir. Son reflet va à cour, salue, va à jardin, revient à jardin. La danseuse réelle échange les côtés, jamais le salut."
+    },
+    "restore": {
+      "name": "Endosser le rôle de Lise",
+      "text": "Tu danses enfin son entrée réelle. Le vieux théâtre cesse de la garder en doublure. Il reste un Masque sur scène, privé de tous les pas qu’il lui avait pris.",
+      "hint": "Retrouve le manteau de la couturière et lis la leçon au parquet."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "voice": {
+      "name": "La guichetière",
+      "aside": "Je reconnaissais Lise à ses pas avant même que le rideau ne se lève.",
+      "greeting": "Je garde sa loge comme elle l’a laissée. La Lune cousait des fleurs dans ses doublures. Si tu vois Lise, dis-lui que la recette a payé le chauffage."
+    },
+    "final": {
+      "name": "Le Masque",
+      "aside": "Regarde bien quelle main je lève.",
+      "greeting": "À ton tour, Billy. Si je vais à jardin, de quel côté s’ouvre ton reflet ?"
+    },
+    "seam": {
+      "name": "La couturière",
+      "aside": "Elle faisait ses ourlets de la main gauche. Montre-moi une doublure, je te dirai si elle est d’elle.",
+      "greeting": "J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune. Tiens, la cabine des bruits a gardé la feuille de conduite."
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "bell": {
+      "prompt": "Annonce les trois rôles qui entrent après l’aube.",
+      "labels": [
+        "Nuit",
+        "Roi",
+        "Oiseau",
+        "Lune"
+      ]
+    },
+    "score": {
+      "prompt": "Règle chaque rangée sur l’entrée de son interprète.",
+      "labels": [
+        "Roi",
+        "Lune",
+        "Oiseau"
+      ],
+      "positions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "practice": {
+      "prompt": "Répétition. Éteins les trois lampes de poursuite.",
+      "labels": [
+        "Jardin",
+        "Centre",
+        "Cour"
+      ]
+    },
+    "final": {
+      "prompt": "Le Masque vole les rôles laissés dans l’ombre. Reproduis l’éclairage du livret.",
+      "labels": [
+        "Jardin",
+        "Centre",
+        "Cour"
+      ]
+    },
+    "model": {
+      "prompt": "Trois tirettes commandent la rampe de la maquette. Une tirette inverse sa lampe et celles qui la touchent. Sur le socle, deux marques de brûlure, une à jardin, une à cour. Le milieu doit rester dans le noir.",
+      "labels": [
+        "Jardin",
+        "Milieu",
+        "Cour"
+      ]
+    },
+    "seam": {
+      "prompt": "La couturière était là le soir où Lise a disparu. Quel détail de sa déposition dédouble le rôle ?",
+      "labels": [
+        "Où se trouvait Lise ?",
+        "À qui était le manteau ?",
+        "Qu’entendait le public ?"
+      ],
+      "positions": [
+        "Lise parlait en loge pendant son entrée",
+        "Les fauteuils étaient numérotés",
+        "Une manche était trop courte"
+      ],
+      "replies": [
+        "« Dans la loge. Elle m’a demandé si je pouvais refaire la manche. Elle parlait tout bas. Nous avons entendu les premiers applaudissements derrière le mur. »",
+        "« Il n’y avait qu’un manteau de lune, mais j’avais cousu deux doublures. Je faisais toujours une réserve. Une nuit toute la réserve a disparu. »",
+        "« Le souffle de l’orage, puis des pas. La première spectatrice a crié “La Lune !” avant que j’aie coupé le dernier fil. »"
+      ]
+    },
+    "testimony": {
+      "prompt": "La guichetière a vu la Lune entrer ce soir-là. Compare son souvenir à la déposition de la couturière et à son nuancier.",
+      "labels": [
+        "Qu’avez-vous vu entrer ?",
+        "Que portait la Lune ?",
+        "Qui a salué à la fin ?"
+      ],
+      "positions": [
+        "Lise est entrée en retard.",
+        "Quelqu’un d’autre portait le manteau de la Lune.",
+        "La guichetière a confondu la Lune et l’Oiseau."
+      ],
+      "replies": [
+        "« La Lune, sur ses marques, à la seconde près. Lise n’a jamais raté une entrée. »",
+        "« Son manteau d’argent. Quand elle a tourné, j’ai vu luire la doublure. De la soie, toute lisse. »",
+        "« Personne. La salle a applaudi un cercle de lumière vide. »"
+      ]
+    },
+    "coat": {
+      "prompt": "Choisis les trois doublures dans leur ordre sur la table.",
+      "labels": [
+        "Lin",
+        "Laine",
+        "Soie"
+      ]
+    },
+    "cue": {
+      "prompt": "Reporte la feuille de Lise sur la conduite : un accessoire par temps.",
+      "labels": [
+        "Plaque",
+        "Sable",
+        "Cailloux"
+      ]
+    },
+    "restore": {
+      "prompt": "Danse la phrase réelle en inversant les côtés du reflet.",
+      "labels": [
+        "Jardin",
+        "Salut",
+        "Cour"
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "sunHalfTicket": "Demi-billet soleil",
+    "moonHalfTicket": "Demi-billet lune",
+    "stageWhite": "Blanc de scène",
+    "mute": "Sourdine",
+    "rehearsalCoat": "Manteau de répétition",
+    "wholeTicket": "Billet entier",
+    "posterMagnet": "Aimant d’affiche",
+    "bootLace": "Lacet de bottine",
+    "magnetOnLace": "Aimant au lacet",
+    "bouquetWithoutCard": "Bouquet sans carte",
+    "bouquetCard": "Carte du bouquet",
+    "liseBouquet": "Bouquet de Lise"
+  },
+  "recipes(map,fallback)": {
+    "wholeTicket": "Les fibres déchirées coïncident. Le nom de la régisseuse traverse la jointure.",
+    "magnetOnLace": "Tu noues le lacet dans l’anneau de l’aimant. Il descend au bout du cordon sans se mettre de travers.",
+    "liseBouquet": "Tu glisses la carte sous le ruban. « Pour Lise, qui n’a jamais eu son salut. » Cinq signatures de la troupe, et une sixième, effacée à la gomme."
+  },
+  "objectives(map,fallback)": {
+    "bell": "Annoncer les trois entrées du spectacle.",
+    "lift": "Atteindre les cintres avec le billet de la doublure.",
+    "practice": "Faire le noir sur scène.",
+    "piano": "Faire taire les applaudissements.",
+    "model": "Trouver la porte cachée dans la maquette.",
+    "coat": "Retrouver les doublures du manteau.",
+    "testimony": "Confronter la guichetière à la déposition de la couturière.",
+    "cue": "Rejouer les bruits de la disparition.",
+    "restore": "Rendre son entrée à Lise.",
+    "tribute": "Offrir à Lise le salut qu’on lui a volé.",
+    "final": "Donner sa lumière au Masque."
+  }
+}

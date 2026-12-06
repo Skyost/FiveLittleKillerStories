@@ -1,0 +1,80 @@
+# Developing Five Little Killer Stories
+
+## From script to screen
+
+| To change… | Start here |
+| --- | --- |
+| Access conditions, items received, recipes or a puzzle’s answer | `assets/stories/<tale>.json` |
+| A line of dialogue, a clue or an item’s displayed name | The matching file in `assets/languages/<locale>/` (tales are in `stories/`), then `dart run slang` |
+| Movement, camera, lighting or hiding places | `lib/ui/side/`. The lantern and prowler rules live in `lib/adventure/prowler.dart`, the light and door rules in `lib/adventure/stage.dart` |
+| The bag, the notebook, travelling and dialogues | `lib/ui/investigation/` |
+| The guide, credits, settings, licences and tale selection | `lib/ui/menus/` |
+| A mechanism | Its rules in `lib/adventure/mechanism.dart`, with a `PuzzleKind` type, its panel in `lib/ui/puzzles/devices.dart` and its controls in `lib/ui/puzzles/controls.dart` |
+| A confrontation | Its rules and data in `Duel` and `Confrontation` (`lib/adventure/confrontation.dart`), its presentation in `lib/ui/duel/`. The full rules are shown on the arena before the first move |
+| The campfire and its seated characters, the prologue of a new game and the tale openings | `lib/ui/camp/`. The prologue texts are under `prologue` in the translations. Each opening says who the player is, what happened and what they are looking for |
+| Reading a save, the language preference or native sound | `lib/platform/campaign_store.dart`, `lib/platform/language.dart` and `lib/platform/soundscape.dart` |
+
+`main.dart` picks the language, loads the tales and the six stage files, opens the save, then builds `GameApp`. The `Session` phase decides whether the player is back at the fire, exploring a room, facing the storyteller or choosing an ending. The camera works in pixels along the floor. When the player reaches an object or a door, the scene hands `Session` the matching cell of `world.targets` or `world.passages`. Those cells are still used to check interactions and to resume a game.
+
+### Translating the game
+
+See [Translating](translating.md). Any new text goes into the matching file of every language under `assets/languages/`, followed by `dart run slang`.
+
+### Adding an item to combine
+
+1. Give a discovery an `item` key, an English camelCase identifier such as `litTorch`. In `recipes`, list the keys of the two parts and of the result. A result can be part of another recipe.
+2. Add its captions under `items` and the assembly sentence under `recipes`, in the chapter’s translations. The keys of items already published appear in saves.
+3. Draw its icon under the same key in `tool/draw_items.py`, then run `python tool/draw_items.py`: the bag shows `assets/items/<key>.png`. On the discovery that uses it, `tool` asks for one specific item and `tools` accepts several solutions.
+4. Update the route in `test/walkthrough.dart`. Cover an assembly attempted in the other order, resuming after an intermediate step and, for an optional recipe, finishing the chapter without it.
+
+The bag is rebuilt from the discoveries and the history of assemblies. The loader applies the recipes in the order in which they succeeded. That is how a loaded viewer comes back without the negative it consumed reappearing.
+
+### Adding an unsettling detail and a question at the fire
+
+1. Mark the discovery with `"clue": true`. No other discovery may require it. It stays optional and counts in “Tales heard”. The player keeps it until a new game, under the key `<tale>.<discovery>`.
+2. In `talks`, at the root of the tale, add a question asked at the following fire. `camper` is the friend’s seat in `camp.names`, from 0 for Freddy to 4 for Adrian. `clue` optionally names the detail that makes the question appear.
+3. Write the question and the answer in `camp.talks`, under the key `<tale>_<question>`. An optional `note` sums up the contradiction; it joins the notebook once the question has been asked.
+4. A witness can have several conversations in a row: `followUp` accepts a list. Once the usual conversation is over, the first follow-up whose conditions are met and which has not happened yet replaces it.
+5. Place the detail in the set: for the film noir, add it to `assets/side/stages/noir.json`; for the other tales, call `spot(room, '<discovery>', x, y, zone)` in the room’s function, then regenerate.
+
+At the cutting lathe, the engineer’s answer interrupts the broadcast. The `fireside` phase keeps the room and the position. Freddy’s or Billy’s answer can still be read in the notebook. When all fifteen details are found, `Session.understood` adds `endings.understood` to Adrian’s call and `endings.farewell` to the bus ending. After changing `walks`, add the script of each new interview to `controlScripts`: the digits of the questions heard, then the index of the deduction plus the number of questions.
+
+### Tuning a tale’s hunt
+
+The monster doesn’t prowl from the start. In `assets/stories/<tale>.json`, the `hunt` object gives the discovery that alerts it (`from`), the one after which it gives up (`until`) and the places it may enter (`rooms`). It never enters a room where a witness is present, nor the confrontation room. The sentences that announce the start and the end of the hunt are under `explore.huntStart` and `explore.huntEnd` in the translations. The first one also names the places concerned: the notebook repeats it under “Someone’s looking for you” for as long as the hunt lasts. These states are derived from discoveries, so no save changes. The sixth tale has no hunt.
+
+The monster keeps its storyteller’s costume, darkened like a silhouette against the light. Out of any light, only its outline shows.
+
+## Changing a set
+
+Room backdrops are drawn by `tool/draw_side_rooms.py`. Furniture, doors, lamps and far silhouettes are shared pieces in `tool/side/props.py`, drawn in grey and recoloured with each tale’s ramp. For Freddy’s tale, the interactive positions are written by hand in `assets/side/stages/noir.json`. For the five other tales, each room’s function in `tool/side/<tale>.py` places the set, the doors, the witnesses and the objects at once. `ROOMS` maps those functions to the place IDs. The generator writes the backdrops and their positions in the order of the script.
+
+From the project root, with Python and Pillow, these commands rebuild the film noir and the circus respectively.
+
+```sh
+python tool/draw_side_rooms.py
+python tool/draw_side_rooms.py circus
+```
+
+`--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Rebuild the circus next if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
+
+The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head takes up a third: hands and crotch are around 15 px, the belt around 17 px, the shoulders around 26 px. Furniture is measured against that body:
+
+| Element | Height above the floor |
+| --- | --- |
+| Table, desk, dressing table | 16 px (top at `FLOOR - 16`) |
+| Counter, workbench, music stand, console | 18 to 20 px |
+| Chair | seat at 10 px, back at 22 px (`chair`) |
+| Mannequin | shoulders at 31 px (`mannequin`) |
+| Clothes rack | rail at 42 px, clothes from 24 to 32 px |
+| Door | 46 px |
+
+An object resting on furniture moves down with it, and so does its interactive position. Nothing may float: a lamp hangs from a cord, a wire hangs from hooks or posts, a device rests on a stand or an arm.
+
+## Checking a change
+
+`flutter analyze` and `flutter test` cover the rules, the saves, the translations and the campaign played through the interface. The tests play in English: `test/flutter_test_config.dart` sets the language for the whole suite, so interface tests find buttons by their English caption, and only the tests about switching language use French. `test/prowler_test.dart` checks the lantern and the prowler without widgets, and `test/support.dart` sets up the window and the reduced animations of the interface tests. `test/side_view_test.dart` checks, among other things, the doors, the hitboxes, the reading of a dark scene and the continuity of footsteps. For a visual change, also look at the place in a small landscape window and in a tall window, in both languages.
+
+To check sound and real disk writes, run `flutter test integration_test/device_test.dart -d linux` on an isolated virtual display. The test uses its own save key. The full native playthrough runs with `flutter test integration_test/campaign_test.dart -d linux`. On the Web, serve `build/web` over HTTP and play in a headless browser.
+
+Version 1 saves accept an optional `sideX` abscissa, in backdrop pixels. Older checkpoints use the cell and the last discovery made there. Entering through a door records the position of the opposite threshold.

@@ -1,0 +1,14 @@
+{
+  "rooms": [
+    {"width": 448, "backdrop": "circus-boxOffice", "spawn": 224, "weather": "clear", "doors": {"1": {"x": 54}, "2": {"x": 400}}, "spots": {"poster": [120, 40], "till": [194, 52, 160, 56, 228, 90], "coin": [179, 96], "puppet": [236, 62, 228, 66, 244, 94]}, "hides": [[278, 0, 40]], "lights": [[194, 64, 40]]},
+    {"width": 320, "backdrop": "circus-caravan", "spawn": 290, "doors": {"0": {"x": 292}}, "spots": {"photo": [63, 80, 52, 90, 74, 112], "diary": [169, 44], "palette": [214, 82], "thread": [262, 100, 237, 109, 288, 115], "frame": [253, 36, 242, 40, 264, 62]}, "hides": [[114, 0, 40]], "lights": [[169, 66, 40]]},
+    {"width": 448, "backdrop": "circus-ring", "spawn": 40, "doors": {"0": {"x": 28}, "3": {"x": 414, "kind": "down"}}, "spots": {"stools": [150, 84, 109, 88, 191, 112], "pendulum": [231, 44], "rehearse": [302, 30, 276, 36, 328, 82], "umbrella": [352, 80, 342, 86, 360, 111]}, "hides": [[370, 0, 32]], "lights": [[224, 40, 70, "cold"]]},
+    {"width": 384, "backdrop": "circus-workshop", "spawn": 40, "dark": true, "doors": {"2": {"x": 30, "kind": "up"}, "4": {"x": 136}, "6": {"x": 360}}, "spots": {"nose": [73, 34], "box": [204, 70], "strip": [264, 98, 244, 110, 284, 116], "threshold": [338, 40]}, "hides": [[306, 0, 34]], "lights": [[204, 70, 36]]},
+    {"width": 384, "backdrop": "circus-mirrors", "spawn": 40, "dark": true, "doors": {"3": {"x": 28}, "5": {"x": 356}}, "spots": {"name": [133, 34, 120, 38, 146, 98], "glass": [273, 34, 260, 38, 286, 98]}, "hides": [[201, 0, 40]], "lights": [[273, 60, 36, "cold"]]},
+    {"width": 384, "backdrop": "circus-lastLaugh", "spawn": 40, "doors": {"4": {"x": 28}}, "spots": {"gift": [136, 86, 126, 90, 146, 111]}, "residents": {"clown": [226, 0, 3]}, "lights": [[210, 50, 70, "cold"]]},
+    {"width": 384, "backdrop": "circus-photoTent", "spawn": 40, "doors": {"3": {"x": 28}, "7": {"x": 196}, "8": {"x": 356}}, "spots": {"ticket": [254, 68]}, "residents": {"photographer": [92, 0, 1]}, "hides": [[307, 0, 36]], "lights": [[200, 40, 60]]},
+    {"width": 320, "backdrop": "circus-organ", "spawn": 40, "doors": {"6": {"x": 28}}, "spots": {"pipes": [160, 26, 110, 34, 214, 98], "song": [236, 68, 210, 78, 261, 100]}, "hides": [[285, 0, 32]], "lights": [[160, 60, 50]]},
+    {"width": 384, "backdrop": "circus-tailor", "spawn": 40, "doors": {"6": {"x": 28}, "9": {"x": 380, "kind": "edge"}}, "spots": {"silks": [146, 28, 130, 36, 164, 60], "wagons": [245, 74]}, "residents": {"tailor": [96, 0, 1]}, "hides": [[330, 0, 40]], "lights": [[245, 66, 40]]},
+    {"width": 448, "backdrop": "circus-railway", "spawn": 30, "weather": "clear", "doors": {"8": {"x": 4, "kind": "edge"}}, "spots": {"restore": [196, 52, 119, 62, 250, 105], "horse": [380, 96], "wagon": [340, 60, 330, 70, 352, 98]}}
+  ]
+}

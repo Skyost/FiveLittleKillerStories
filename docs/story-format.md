@@ -1,0 +1,125 @@
+# Story format
+
+Each of the six chapters is described by two JSON files and a translation table:
+
+| File | Describes |
+| --- | --- |
+| `assets/stories/<tale>.json` | The rules: rooms, what can be examined, what it requires and gives, puzzles, recipes, the hunt |
+| `assets/side/stages/<tale>.json` | The picture: where each door, object, witness, hiding place and lamp sits in the side-view backdrop |
+| `assets/languages/<locale>/stories/<tale>.json` | Every word shown to the player |
+
+The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campaign order. **Place IDs, discovery IDs, item keys and the order of rooms are stored in players’ saves.** Never rename or reorder them; add new ones instead. Item keys are English camelCase identifiers, such as `litTorch`.
+
+## Tale file
+
+```json
+{
+  "id": "noir",
+  "hunt": { "from": "badge", "until": "restore", "rooms": ["office", "kitchen"] },
+  "rooms": [ … ],
+  "recipes": [ { "parts": ["Torche vide", "Pile"], "result": "Torche allumée" } ],
+  "milestones": [ { "id": "phone" }, { "id": "door" } ],
+  "talks": [ { "id": "crockery", "camper": 0, "clue": "crockery" } ]
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `hunt` | Optional. The discovery that wakes the monster (`from`), the one after which it stops (`until`) and the rooms it may enter. Absent from `dawn` |
+| `rooms` | The places, in the order used by saves and by the travel menu |
+| `recipes` | Two item keys and the item they make |
+| `milestones` | The discoveries shown as objectives, in story order. Their captions are under `objectives` in the translation |
+| `talks` | Questions asked at the next fire. `camper` is the friend’s seat (0 Freddy to 4 Adrian); `clue` optionally names the discovery that unlocks the question |
+
+### Room
+
+```json
+{
+  "id": "office",
+  "gate": "",
+  "surface": "wood",
+  "actions": [ … ],
+  "residents": [ … ],
+  "world": { "rows": [ … ], "spawn": 231, "targets": { "map": 69 }, "passages": { "0": [247, 248] } }
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `gate` | The discovery that opens the way to this room, or `""` |
+| `surface` | Floor material for footsteps: `wood` (default), `stone`, `earth` or `metal` |
+| `actions` | The discoveries made here |
+| `residents` | The witnesses present |
+| `world` | The original top-down grid. `#` is an obstacle and `.` open ground; `spawn`, `targets` (discovery → cell) and `passages` (room index → threshold cells) are cell indices. It still identifies targets and doorways in saves |
+
+### Discovery
+
+| Key | Meaning |
+| --- | --- |
+| `id` | Stable save key |
+| `needs` | Discoveries required first. The translation’s `hint` explains what is missing |
+| `tool` / `tools` | An item key, or several accepted ones, to hold in hand |
+| `item` | The item key received |
+| `puzzle` | A mechanism to solve, see below |
+| `clue` | An optional unsettling detail, kept between tales |
+| `secret` | The tale’s personal keepsake |
+| `finish` | Success ends the chapter |
+| `escape` | The player reaches the safe ending (dawn only) |
+
+### Puzzle
+
+| Key | Meaning |
+| --- | --- |
+| `kind` | One of the `PuzzleKind` values in `lib/adventure/story.dart`: `sequence`, `interview`, `measure`, `dials`, `coupled`, `lights`, `carousel`, `mosaic`, `path`, `rails`, `vanes`, `roll`, `shunt`, `contact`, `receiver` |
+| `answer` | The configuration, order or choice that solves it |
+| `start` | The initial configuration, when it matters |
+| `grid` | Rows of a trail, a track plan or a punched roll |
+| `image` | The picture of a `mosaic`, in `assets/puzzles/` |
+
+The labels, positions, replies and prompt are in the translation, under `puzzles`. Their lists must keep the same length in every language, since `answer` refers to them by index.
+
+### Resident
+
+| Key | Meaning |
+| --- | --- |
+| `sprite` | The costume, from `assets/side/actors/` |
+| `action` | The discovery opened by talking to them |
+| `followUp` | Later conversations, in order, once their conditions are met |
+| `leaves` | The discovery after which the witness has left |
+| `poseOffset` | Shifts the idle animation so witnesses don’t blink in sync |
+
+## Stage file
+
+```json
+{
+  "rooms": [
+    {
+      "width": 416,
+      "backdrop": "stage-foyer",
+      "spawn": 60,
+      "doors": { "1": { "x": 28 }, "2": { "x": 388, "kind": "edge" } },
+      "spots": { "stub": [142, 80], "bill": [228, 40, 210, 40, 246, 82] },
+      "residents": { "usher": [166, 0, 3] },
+      "hides": [[86, 0, 40]],
+      "lights": [[298, 48, 52], [388, 70, 30, "cold", "breaker"]]
+    }
+  ]
+}
+```
+
+Rooms are listed in the same order as in the tale file. Positions are pixels from the left of the backdrop; rows are pixels from its top, and the floor is row 112.
+
+| Key | Meaning |
+| --- | --- |
+| `width`, `backdrop` | Size and image (`assets/side/rooms/<backdrop>.png`) |
+| `backdropsAfter` | Alternate images keyed by the discovery that changes the room |
+| `spawn` | Where the player appears without using a door |
+| `weather` | `rain`, `fog`, `spray`, `ash`, or `clear` (or nothing) |
+| `dark`, `litBy` | Whether only lamps and the lantern show the room, and the discovery that brings the light back |
+| `doors` | Keyed by the index of the room they lead to. `kind` is `back` (default), `edge`, `up` or `down` |
+| `spots` | Keyed by discovery: `[x, markerRow]`, optionally followed by the left, top, right and bottom of the painted object |
+| `residents` | Keyed by sprite: `[x, row, facing]`, facing 1 for right and 3 for left |
+| `hides` | `[x, row, width]` of each hiding place |
+| `lights` | `[x, y, radius, tint, offAfter]`: tint `warm`, `cold` or `red`, and the discovery that turns the light off |
+
+For five of the six tales, the stage file is written by the private room generators; see the [development guide](development.md#changing-a-set). Freddy’s `noir.json` is maintained by hand.

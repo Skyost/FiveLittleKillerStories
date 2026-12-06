@@ -1,0 +1,22 @@
+{
+  "stageRight": "Cour",
+  "holdFrequency": "Tenir",
+  "stageLeft": "Jardin",
+  "bow": "Saluer",
+  "ring": "Sonner",
+  "left": "Gauche",
+  "middle": "Milieu",
+  "right": "Droite",
+  "advance": "Avancer",
+  "freeze": "Se figer",
+  "radioTitle": "Le brouillage",
+  "stageTitle": "Le pas du Masque",
+  "circusTitle": "Les balles d’Émile",
+  "noirTitle": "Les flashes de Blanc",
+  "forestTitle": "La marche de l’Ombre",
+  "stageRules": "Le Masque danse dans le miroir. Réponds à sa phrase geste par geste, en inversant jardin et cour. Garde le salut au centre.",
+  "noirRules": "Rejoins le septième porche. Blanc arme, vise, puis déclenche deux fois. Avance entre ses clichés. Quand le flash est prêt, reste immobile pour te fondre dans la photo.",
+  "radioRules": "Le signal sur le cadran suit les flèches du ruban. Corrige d’un cran dans la direction annoncée, ou maintiens le réglage pour un trait horizontal. Après 3 revient 0. Réussis six transmissions.",
+  "forestRules": "Gagne la sortie après avoir pris la cloche. Tous les deux pas, l’Ombre se rapproche d’une case par le plus court chemin. La cloche permet de détourner son attention pendant quatre déplacements.",
+  "circusRules": "Trois cercles sont tracés dans la sciure. Suis la traînée de la balle qui redescend et place-toi dans le cercle où elle va tomber. Tu as tout le temps de choisir. Enchaîne neuf prises pour terminer le numéro."
+}

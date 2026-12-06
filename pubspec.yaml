@@ -1,0 +1,50 @@
+name: five_little_killer_stories
+description: A pixel-art horror adventure in five tales told around a campfire at Bluestock Lake.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  audioplayers: ^6.8.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.12.0
+  shared_preferences: ^2.5.6
+  slang: ^4.19.3
+  slang_flutter: ^4.19.0
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/camp/
+    - assets/figures/
+    - assets/portraits/
+    - assets/side/rooms/
+    - assets/side/actors/
+    - assets/side/stages/
+    - assets/puzzles/
+    - assets/items/
+    - assets/audio/
+    - assets/stories/
+    - assets/fonts/barlowcondensed-OFL.txt
+    - assets/fonts/spectral-OFL.txt
+  fonts:
+    - family: Barlow Condensed
+      fonts:
+        - asset: assets/fonts/BarlowCondensed-Bold.ttf
+          weight: 700
+    - family: Spectral
+      fonts:
+        - asset: assets/fonts/Spectral-Regular.ttf

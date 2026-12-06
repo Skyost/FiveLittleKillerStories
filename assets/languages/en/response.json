@@ -1,0 +1,22 @@
+{
+  "haveBell": "You’re carrying the bell.",
+  "bellSouth": "The bell is to the south.",
+  "reflected": "The reflection follows your move.",
+  "cameraWinds": "Blanc winds his camera.",
+  "needBell": "You have to bring back the bell.",
+  "echoSteps": "The echo lasts ${steps} more steps.",
+  "brambles": "Brambles block the way.",
+  "aligned": "Your silhouettes overlap.",
+  "nextPorch": "You pass under the next porch.",
+  "intoShadow": "You step into the shadow of the hood.",
+  "circusComplete": "Émile takes off his hat. The ring is yours.",
+  "juggled": "You throw the ball back up. Another one is already coming down.",
+  "transmitted": "One of Adrian’s syllables vanishes into the static.",
+  "escapedFlash": "The shutter snaps. Your silhouette stays invisible.",
+  "bellEcho": "The bell’s echo goes off the other way.",
+  "maskCaught": "The Mask takes your place. Stage left answers stage right, and stage right answers stage left.",
+  "shadowCaught": "The Shadow has caught up with your trail. Ring the bell to open up some distance.",
+  "droppedBall": "The ball bounces in the sawdust. Its trail shows which side it comes down on.",
+  "jammed": "The voice drowns out your call. The first arrow on the ribbon shows the next shift.",
+  "exposed": "The flash pins you to the paper. Next time, freeze when Blanc aims or doubles his shot."
+}

@@ -1,0 +1,209 @@
+{
+  "epilogue": "Épilogue",
+  "returnToFire": "Retour au feu",
+  "relight": "Rallumer le feu",
+  "morningRoad": "La route du matin",
+  "revisit": "Revoir les récits",
+  "sixthStory": "La sixième histoire",
+  "stirEmbers": "Raviver les braises",
+  "voiceOnLine": "La voix au bout du fil",
+  "enterStory": "Entrer dans l’histoire",
+  "toldBy": "Raconté par ${who}",
+  "taleEnding": "Fin du récit ${chapter}",
+  "keptMemento": "Souvenir gardé : ${memento}",
+  "missedMemento": "Un souvenir est resté dans ce récit.",
+  "sixthTime": "La sixième histoire · ${time}",
+  "listen": "Écouter ${who}",
+  "taleTime": "Récit ${chapter} · ${time}",
+  "byTheFire": "Autour du feu",
+  "speaking": "Prend la parole",
+  "yourSeat": "Ta place au feu",
+  "next": "Interlocuteur suivant",
+  "previous": "Interlocuteur précédent",
+  "join": "Rejoindre ${who}",
+  "speak": "Parler à ${who}",
+  "storyProgress": "${time} · récit ${chapter}",
+  "names": [
+    "Freddy",
+    "Billy",
+    "Jason",
+    "Michael",
+    "Adrian",
+    "Toi"
+  ],
+  "asides": [
+    [
+      "« Je te prête le chapeau. Ce soir, c’est toi le détective. Tu connais l’arrêt où Rose prenait le tram ? »",
+      "« On a une scène comme ça au théâtre. Deux rondins et tout le monde sait déjà où regarder. »",
+      "« Les gardes ne venaient jamais sur cette rive après le dernier bac. »",
+      "Michael fait sauter une pièce. Elle retombe toujours du côté du lac.",
+      "« Moi, je parlerai en dernier. Comme ça je pourrai vous écouter tous. »",
+      "Tu poses ton sac près du feu. La route du car passe derrière les pins."
+    ],
+    [
+      "Freddy essore le bord de son chapeau. « C’était sec dans ma poche. »",
+      "« Si je tombe, vous attendez la fin du numéro pour m’aider, d’accord ? »",
+      "Jason tourne la tête vers la rive. Il compte les secondes entre deux vagues.",
+      "« J’aime bien quand les comédiens ratent leur révérence. On voit la personne une seconde. »",
+      "Adrian dessine un rideau dans la terre du bout du pied.",
+      "Un premier moustique s’est posé sur ta manche."
+    ],
+    [
+      "« Ma photo se développe encore », souffle Freddy.",
+      "Billy passe un doigt sous son poignet, à l’endroit du plâtre de son enfance.",
+      "« Quand on se perd, on a le droit de revenir sur ses pas. Ma mère me l’a répété toute ma vie. »",
+      "Michael monte sa pièce en équilibre sur son genou.",
+      "« Je me souviens du bac. » Jason s’interrompt. « Tu ne venais pas encore ici. »",
+      "La nuit a coupé le lac en deux. Tu vois la rive mais plus son reflet."
+    ],
+    [
+      "Freddy regarde attentivement sous le banc. « C’est drôle, je croyais avoir entendu un train. »",
+      "Billy applaudit tout bas pour se réchauffer les mains.",
+      "« Demain je reviens à la pépinière. Il faut que je sache ce qui a poussé. »",
+      "« Promettez-moi une chose. Si ce n’est pas drôle, vous ne riez pas. »",
+      "Adrian garde ses mains dans ses manches. On entend tout de même une pièce tourner.",
+      "Les braises ont pris la forme des petites pierres du gué."
+    ],
+    [
+      "« Si on partait avant sa dernière histoire ? » Freddy a déjà mis son chapeau.",
+      "Billy regarde Adrian. « Tu faisais partie de la troupe, toi ? »",
+      "Jason tend l’oreille. Un poste de radio grésille derrière la ligne des arbres.",
+      "Michael a perdu sa pièce. Il ne cherche plus dans l’herbe.",
+      "« Ne compte pas les gens qui parlent. Compte ceux qui écoutent. »",
+      "Dans la vitre noire de ton téléphone, le feu se reflète deux fois."
+    ]
+  ],
+  "noted": "Noté dans le carnet.",
+  "talks(map,interface=CampTalkText)": {
+    "noir_photo": {
+      "ask": "Ta photo de classe, tu l’as encore ?",
+      "reply": "« Chez ma mère, au-dessus du buffet. » Freddy compte sur ses doigts. « On est cinq dessus. Toi, tu n’étais pas encore dans notre classe. »",
+      "note": "Freddy dit que sa photo de classe montre cinq enfants. Dans son récit, elle portait six prénoms."
+    },
+    "noir_crockery": {
+      "ask": "Rose attendait un enfant à dîner ?",
+      "reply": "« Rose vivait seule. » Freddy hésite. « Elle mettait quand même un couvert de plus. Pour le petit qui ne venait jamais. »",
+      "note": "Rose mettait un couvert « pour le petit qui ne venait jamais »."
+    },
+    "noir_versions": {
+      "ask": "Freddy raconte toujours cette histoire ?",
+      "reply": "« Chaque été. » Jason fronce les sourcils. « D’habitude, il n’y a pas de garçon dans le tram. Blanc tue Rose, Freddy l’arrête, et c’est tout. »",
+      "note": "Selon Jason, le garçon du tram n’apparaît dans aucune autre version de l’histoire de Freddy."
+    },
+    "noir_lake": {
+      "ask": "Qu’est-ce que tu regardes, sur le lac ?",
+      "reply": "« Les vagues. Ma mère disait que la septième rapporte toujours quelque chose. » Jason compte en silence et s’arrête à six."
+    },
+    "noir_rain": {
+      "ask": "Tu as eu peur ?",
+      "reply": "« Moi ? » Michael fait tourner sa pièce. « Les histoires de Freddy finissent toujours sous la pluie. C’est bien le seul à savoir faire pleuvoir quand il fait beau. »"
+    },
+    "noir_umbrella": {
+      "ask": "Quelqu’un avait un parapluie jaune, à l’école ?",
+      "reply": "« Adrian. » La pièce s’immobilise. « Il l’ouvrait en classe pour qu’on le laisse tranquille. Je croyais que personne d’autre ne s’en souvenait. »",
+      "note": "Michael se souvient du parapluie jaune d’Adrian, à l’école. Celui du bureau de Freddy était resté sec."
+    },
+    "noir_tram": {
+      "ask": "Tu as déjà pris ce tram ?",
+      "reply": "« Il n’y a plus de tram à Bluestock depuis longtemps. » Adrian sourit. « Mais j’aime bien l’idée qu’on m’attende dans la dernière voiture. »"
+    },
+    "noir_spool": {
+      "ask": "D’où vient ta bobine de fil rouge ?",
+      "reply": "Adrian referme la main. « Je l’ai trouvée dans l’herbe, ce soir. Elle était déjà coupée. »",
+      "note": "Adrian dit avoir trouvé sa bobine dans l’herbe. Au dépôt, le fil avait été coupé au couteau, et l’étiquette disait « À rendre à A. »"
+    },
+    "stage_stairs": {
+      "ask": "Comment tu t’es cassé la jambe ?",
+      "reply": "« Dans l’escalier de scène, à la générale. » Billy compte sur ses doigts. « Neuf marches. Ou treize. Je n’ai jamais su combien il y en avait. »",
+      "note": "Billy ne sait pas combien de marches comptait l’escalier où il est tombé. Adrian, lui, s’en souvient."
+    },
+    "stage_applause": {
+      "ask": "Qui a applaudi avant que tu commences ?",
+      "reply": "Billy hausse les épaules. « Un gamin, au dernier rang. Le seul spectateur de la générale. » Il regarde Adrian, puis détourne les yeux.",
+      "note": "Le seul spectateur de la générale de Billy était un gamin du dernier rang, qui applaudissait avant le début."
+    },
+    "stage_plaster": {
+      "ask": "Tu te souviens du plâtre de Billy ?",
+      "reply": "« On l’a tous signé. » Freddy fronce les sourcils. « Cinq signatures. Je me rappelle avoir pensé qu’il restait la place d’une sixième. »"
+    },
+    "stage_mask": {
+      "ask": "Le Masque, c’était qui ?",
+      "reply": "« Un acteur qui n’a jamais eu de rôle. » Michael rit trop fort. « Tous les théâtres en ont un. »"
+    },
+    "stage_fall": {
+      "ask": "Quelqu’un a vu Billy tomber ?",
+      "reply": "« Personne. On était tous en coulisse. » La pièce de Michael s’arrête sur son genou. « Enfin… presque tous. »",
+      "note": "Michael affirme que personne n’a vu Billy tomber, puis se reprend : presque personne."
+    },
+    "stage_role": {
+      "ask": "Tu jouais dans la troupe ?",
+      "reply": "« Je n’ai jamais eu de rôle. » Adrian sourit. « Mais je connaissais tous les textes. Il faut bien que quelqu’un écoute. »"
+    },
+    "stage_coat": {
+      "ask": "Le manteau n° 6 du vestiaire, c’était le tien ?",
+      "reply": "« Je n’ai jamais eu de manteau à ma taille. » Adrian tire sur ses manches trop courtes. « Tu dois confondre. »",
+      "note": "Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 6 cachait pourtant une bobine de fil rouge."
+    },
+    "forest_mother": {
+      "ask": "Ta mère a vraiment disparu pendant la crue ?",
+      "reply": "« Elle a ramené deux enfants avant que l’eau monte. » Jason tisonne. « Moi. Et un autre. On ne m’a jamais dit qui. »",
+      "note": "Jason dit ignorer qui était le second enfant de la barque. Son propre récit le nomme pourtant."
+    },
+    "forest_vest": {
+      "ask": "Le petit gilet du quai, il était à qui ?",
+      "reply": "« À moi. » Jason hésite. « Non. Le mien était orange. Celui-là était jaune, comme un parapluie. »",
+      "note": "Jason se souvient d’un second gilet, jaune « comme un parapluie »."
+    },
+    "forest_flood": {
+      "ask": "Tu étais au lac, l’année de la crue ?",
+      "reply": "« On était tous là. Cinq gamins sur le ponton, à regarder l’eau monter. » Freddy réfléchit. « Ou six. Je ne sais plus. »"
+    },
+    "forest_fish": {
+      "ask": "Qui gravait des poissons sur les arbres ?",
+      "reply": "« Personne de chez nous. » Billy sourit. « Enfin, Adrian en dessinait partout. Il disait que c’étaient les seuls à ne jamais parler. »",
+      "note": "Billy attribue les poissons gravés à Adrian. Les copeaux sous celui du sentier étaient frais."
+    },
+    "forest_boat": {
+      "ask": "Tu as déjà pris la barque de la passeuse ?",
+      "reply": "« Je n’aime pas l’eau. » Adrian regarde le lac. « Elle m’a gardé une fois. Après, plus personne. »"
+    },
+    "forest_seedling": {
+      "ask": "Les pousses en forme d’enfant, à la pépinière…",
+      "reply": "« C’est joli, non ? » Adrian ne cille pas. « Quelqu’un voulait qu’on se souvienne de lui. Les plantes, au moins, finissent par grandir. »",
+      "note": "Adrian connaît la silhouette en pousses de la pépinière, alors que ce n’est pas son histoire."
+    },
+    "circus_emile": {
+      "ask": "Émile a existé ?",
+      "reply": "« Il faisait la parade, l’été où le cirque s’est arrêté au lac. » Michael fait rouler sa pièce. « Il m’a appris ce tour. Il disait qu’on garde toujours une pièce pour celui qui n’a rien payé. »"
+    },
+    "circus_wagon": {
+      "ask": "Qui dormait dans le dernier wagon ?",
+      "reply": "Michael s’arrête de jouer avec sa pièce. « Personne. » Puis, plus bas : « Émile y cachait un gamin du camp. Un gamin que personne ne venait chercher. »",
+      "note": "Michael dit d’abord que personne ne dormait dans le dernier wagon, puis parle d’un gamin du camp que personne ne venait chercher."
+    },
+    "circus_smile": {
+      "ask": "Michael sourit sur toutes les photos ?",
+      "reply": "« Sur toutes celles du camp. » Freddy réfléchit. « Sauf une, où il regarde quelqu’un hors du cadre. »"
+    },
+    "circus_umbrella": {
+      "ask": "Encore un parapluie jaune, sous le chapiteau…",
+      "reply": "Freddy pâlit. « Dans l’histoire de Michael aussi ? » Il cherche Adrian du regard. « Moi, je ne l’avais pas mis dans la mienne. »",
+      "note": "Freddy assure ne pas avoir placé de parapluie jaune dans son récit. Il y en avait pourtant un dans son bureau."
+    },
+    "circus_circus": {
+      "ask": "Tu es allé voir le cirque d’Émile ?",
+      "reply": "« Une fois. J’ai pleuré pendant tout le numéro des clowns. » Billy sourit. « Le seul qui ne riait pas de moi, c’était un garçon assis à côté. »"
+    },
+    "circus_puppet": {
+      "ask": "La marionnette du guichet parlait toute seule.",
+      "reply": "« Comme le Masque. » Billy frissonne. « Celui qui ne parle jamais finit toujours par emprunter la voix de quelqu’un. »",
+      "note": "Pour Billy, la marionnette du guichet et le Masque empruntent tous deux la voix des autres."
+    },
+    "circus_laugh": {
+      "ask": "Pourquoi le clown riait encore, à la fin ?",
+      "reply": "« Parce que quelqu’un d’autre riait à sa place. » Jason fixe le feu. « Comme une voix à la radio. »"
+    }
+  },
+  "cluesFound": "Détails troublants relevés : ${found} sur ${total}",
+  "takeHat": "Prendre le chapeau"
+}

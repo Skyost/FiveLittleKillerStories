@@ -1,0 +1,14 @@
+{
+  "rooms": [
+    {"width": 416, "backdrop": "forest-trailhead", "spawn": 60, "weather": "fog", "doors": {"1": {"x": 412, "kind": "edge"}}, "spots": {"sign": [200, 60], "ribbon": [248, 40], "boots": [290, 92], "fish": [66, 70, 58, 76, 76, 98], "clapper": [319, 78, 308, 84, 330, 111]}, "hides": [[146, 0, 44]]},
+    {"width": 384, "backdrop": "forest-cabin", "spawn": 40, "doors": {"0": {"x": 28}, "2": {"x": 356}}, "spots": {"keepsake": [87, 48, 74, 54, 100, 78], "ledger": [88, 74], "compass": [145, 82], "drawer": [168, 98]}, "hides": [[300, 0, 40]], "lights": [[166, 72, 40]]},
+    {"width": 448, "backdrop": "forest-ford", "spawn": 30, "weather": "fog", "doors": {"1": {"x": 4, "kind": "edge"}, "3": {"x": 444, "kind": "edge"}}, "spots": {"cross": [262, 92], "whistle": [152, 68]}, "hides": [[78, 0, 36]]},
+    {"width": 448, "backdrop": "forest-grove", "spawn": 30, "weather": "fog", "doors": {"4": {"x": 258, "kind": "up"}, "2": {"x": 4, "kind": "edge"}, "6": {"x": 444, "kind": "edge"}}, "spots": {"bark": [108, 48], "call": [216, 74], "bearings": [338, 66], "threshold": [420, 64]}, "hides": [[156, 0, 44]]},
+    {"width": 352, "backdrop": "forest-lookout", "spawn": 60, "doors": {"3": {"x": 30, "kind": "down"}, "5": {"x": 324, "kind": "down"}}, "spots": {"tally": [86, 54, 70, 62, 100, 110], "scope": [240, 56, 224, 64, 260, 90]}, "hides": [[134, 0, 34]], "lights": [[236, 56, 46, "cold"]]},
+    {"width": 384, "backdrop": "forest-hollowYew", "spawn": 30, "weather": "clear", "dark": true, "doors": {"4": {"x": 4, "kind": "edge"}}, "spots": {"lure": [190, 50, 176, 54, 206, 86]}, "residents": {"shadow": [264, 0, 3]}, "lights": [[190, 60, 40]]},
+    {"width": 448, "backdrop": "forest-quay", "spawn": 30, "weather": "fog", "doors": {"7": {"x": 352}, "3": {"x": 4, "kind": "edge"}, "8": {"x": 444, "kind": "edge"}}, "spots": {"depth": [116, 34, 111, 39, 125, 109], "vest": [140, 68, 130, 72, 150, 98]}, "residents": {"ferry": [232, 0, 3]}, "hides": [[396, 0, 36]], "lights": [[280, 76, 40]]},
+    {"width": 320, "backdrop": "forest-windStation", "spawn": 40, "doors": {"6": {"x": 28}}, "spots": {"level": [104, 68, 82, 76, 130, 105], "wind": [251, 80]}, "hides": [[179, 0, 34]], "lights": [[252, 70, 40]]},
+    {"width": 384, "backdrop": "forest-nursery", "spawn": 40, "doors": {"6": {"x": 28}, "9": {"x": 356}}, "spots": {"seed": [104, 76, 80, 82, 130, 94], "plant": [266, 60, 232, 66, 301, 110], "seedling": [338, 68, 326, 74, 350, 111]}, "hides": [[186, 0, 44]]},
+    {"width": 352, "backdrop": "forest-refuge", "spawn": 40, "doors": {"8": {"x": 28}}, "spots": {"restore": [201, 34, 168, 38, 235, 81], "heights": [296, 56, 280, 64, 312, 110], "strap": [150, 58, 142, 62, 158, 86]}, "hides": [[92, 0, 40]], "lights": [[201, 56, 40, "cold"]]}
+  ]
+}

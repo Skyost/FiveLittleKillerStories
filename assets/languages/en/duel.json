@@ -1,0 +1,22 @@
+{
+  "stageRight": "Right",
+  "holdFrequency": "Hold",
+  "stageLeft": "Left",
+  "bow": "Bow",
+  "ring": "Ring",
+  "left": "Left",
+  "middle": "Middle",
+  "right": "Right",
+  "advance": "Advance",
+  "freeze": "Freeze",
+  "radioTitle": "The jamming",
+  "stageTitle": "The Mask’s step",
+  "circusTitle": "Émile’s balls",
+  "noirTitle": "Blanc’s flashes",
+  "forestTitle": "The Shadow’s walk",
+  "stageRules": "The Mask dances in the mirror. Answer its phrase move by move, swapping stage left and stage right. Keep the bow in the centre.",
+  "noirRules": "Reach the seventh porch. Blanc winds, aims, then shoots twice. Move between his shots. When the flash is ready, stand still to blend into the photo.",
+  "radioRules": "The signal on the dial follows the arrows on the ribbon. Correct by one notch in the direction shown, or hold the setting for a flat line. After 3 comes 0. Make six transmissions.",
+  "forestRules": "Reach the exit after picking up the bell. Every two steps, the Shadow moves one square closer by the shortest path. The bell draws its attention away for four moves.",
+  "circusRules": "Three circles are drawn in the sawdust. Follow the trail of the ball coming down and stand in the circle where it will land. You have all the time you need to choose. Make nine catches in a row to finish the act."
+}

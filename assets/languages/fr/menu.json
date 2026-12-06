@@ -1,0 +1,5 @@
+{
+  "replayStory": "Rejouer ce récit",
+  "replayPrompt": "Reprendre au début du récit ?",
+  "replaceCheckpoint": "Le point de reprise actuel sera remplacé. Les souvenirs recueillis et les récits ouverts restent dans ton carnet."
+}

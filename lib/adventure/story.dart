@@ -1,0 +1,427 @@
+import 'dart:convert';
+
+import 'package:five_little_killer_stories/adventure/world_map.dart';
+import 'package:five_little_killer_stories/i18n/strings.g.dart';
+import 'package:flutter/services.dart';
+
+/// Parsed JSON object from the bundled, versioned story catalogue.
+typedef RecordData = Map<String, dynamic>;
+
+List<String> _words(RecordData data, String key) => (data[key] as List<dynamic>? ?? []).cast<String>();
+List<int> _values(RecordData data, String key) => (data[key] as List<dynamic>? ?? []).cast<int>();
+List<RecordData> _objects(RecordData data, String key) => (data[key] as List<dynamic>).cast<RecordData>();
+
+/// The order in which the fire burns down.
+const chapterIds = ['noir', 'stage', 'forest', 'circus', 'radio', 'dawn'];
+
+/// The text of every tale in [translations], keyed by chapter ID. Each tale is
+/// its own file under `assets/languages/<locale>/stories/`.
+Map<String, StoryText> taleTexts([Translations? translations]) {
+  final Translations$stories$fr tales = (translations ?? strings).stories;
+  return {'noir': tales.noir, 'stage': tales.stage, 'forest': tales.forest, 'circus': tales.circus, 'radio': tales.radio, 'dawn': tales.dawn};
+}
+
+/// Loads all authored locations and their interaction rules.
+Future<List<Story>> loadStories() {
+  final Map<String, StoryText> text = taleTexts();
+  return Future.wait(chapterIds.map((id) async => Story(jsonDecode(await rootBundle.loadString('assets/stories/$id.json')) as RecordData, text[id]!)));
+}
+
+/// Device families. Their names are the `kind` values of the story catalogue.
+enum PuzzleKind {
+  /// Buttons pressed in order.
+  sequence,
+
+  /// Questions to a witness, then one deduction among [Puzzle.positions].
+  interview,
+
+  /// Two vessels filled, emptied and poured into each other.
+  measure,
+
+  /// Wheels turned to a stop among [Puzzle.positions].
+  dials,
+
+  /// Dials whose turn also moves the next one.
+  coupled,
+
+  /// Lamps that switch their neighbours too.
+  lights,
+
+  /// Three symbols rotated or swapped in their sockets.
+  carousel,
+
+  /// A sliding picture from assets/puzzles.
+  mosaic,
+
+  /// A walk through [Puzzle.grid] past landmarks in order.
+  path,
+
+  /// Points on a plan of [Puzzle.grid].
+  rails,
+
+  /// Linked compass vanes.
+  vanes,
+
+  /// A punched card, one row per label and one column per beat.
+  roll,
+
+  /// A siding that reorders wagons.
+  shunt,
+
+  /// A photographic proof chosen among several.
+  contact,
+
+  /// Radio presets and a call sign to answer.
+  receiver,
+}
+
+/// A single device, route, or sequence that must be solved in a scene.
+class Puzzle {
+  /// Reads the mechanism and its target configuration, with its captions.
+  Puzzle(RecordData data, PuzzleText text)
+    : kind = PuzzleKind.values.byName(data['kind'] as String),
+      prompt = text.prompt,
+      labels = text.labels,
+      answer = _values(data, 'answer'),
+      start = _values(data, 'start'),
+      positions = text.positions ?? const [],
+      grid = _words(data, 'grid'),
+      replies = text.replies ?? const [],
+      image = data['image'] as String? ?? '';
+
+  /// Spoken replies indexed by interview question or single-choice answer.
+  final List<String> replies;
+
+  /// Illustration in assets/puzzles used by a mosaic.
+  final String image;
+
+  /// Device family.
+  final PuzzleKind kind;
+
+  /// Instructions available before manipulating the device.
+  final String prompt;
+
+  /// Button or control captions.
+  final List<String> labels;
+
+  /// Required configuration or landmark order.
+  final List<int> answer;
+
+  /// Initial configuration: lamps, masks, vane headings, wagons on the
+  /// incoming line, or the starting direction of a `rails` route.
+  final List<int> start;
+
+  /// Display names for dial stops, `rails` stations or `shunt` wagons.
+  final List<String> positions;
+
+  /// Trail map or `rails` plan as rows of equal length.
+  final List<String> grid;
+}
+
+/// An inspectable object, person, or apparatus.
+class Discovery {
+  /// Reads one hotspot.
+  Discovery(RecordData data, DiscoveryText copy, PuzzleText? puzzleText)
+    : id = data['id'] as String,
+      name = copy.name,
+      text = copy.text,
+      needs = _words(data, 'needs'),
+      tools = [if (data['tool'] case final String tool) tool, ..._words(data, 'tools')],
+      item = data['item'] as String? ?? '',
+      hint = copy.hint ?? '',
+      puzzle = data['puzzle'] == null ? null : Puzzle(data['puzzle'] as RecordData, puzzleText!),
+      secret = data['secret'] == true,
+      clue = data['clue'] == true,
+      finish = data['finish'] == true,
+      escape = data['escape'] == true;
+
+  /// Stable save key.
+  final String id;
+
+  /// Caption of the target.
+  final String name;
+
+  /// Observation added to the journal.
+  final String text;
+
+  /// Discoveries required before interaction.
+  final List<String> needs;
+
+  /// Any one of these objects can be held to complete the interaction.
+  final List<String> tools;
+
+  /// Object received upon success.
+  final String item;
+
+  /// In-world explanation when the target is blocked.
+  final String hint;
+
+  /// Optional mechanical challenge.
+  final Puzzle? puzzle;
+
+  /// Whether this discovery preserves a personal memory.
+  final bool secret;
+
+  /// Whether this optional detail contradicts what a storyteller says about
+  /// the night. Clues are kept between tales, like memories.
+  final bool clue;
+
+  /// Whether the player physically reaches the safe ending.
+  final bool escape;
+
+  /// Whether success ends the current chapter.
+  final bool finish;
+
+  /// Terminal discoveries hand over to the next scene as soon as they succeed.
+  bool get opensFieldNote => !finish && !escape;
+}
+
+/// A person physically present in a room of the story.
+class Resident {
+  /// Reads the witness and the dialogue tied to their presence in the room.
+  Resident(RecordData data, WitnessText copy)
+    : sprite = data['sprite'] as String,
+      action = data['action'] as String,
+      name = copy.name,
+      poseOffset = data['poseOffset'] as int,
+      aside = copy.aside,
+      greeting = copy.greeting,
+      leaves = data['leaves'] as String? ?? '',
+      followUps = switch (data['followUp']) {
+        final String id => [id],
+        final List<dynamic> ids => ids.cast<String>(),
+        _ => const [],
+      };
+
+  /// Costume and original sprite sheet.
+  final String sprite;
+
+  /// Discovery reached by speaking to this witness.
+  final String action;
+
+  /// Name in the dialogue box.
+  final String name;
+
+  /// Offsets the idle animation so witnesses blink and speak on different beats.
+  final int poseOffset;
+
+  /// First exchange after a successful interaction.
+  final String greeting;
+
+  /// A line spoken when the player returns.
+  final String aside;
+
+  /// Discovery after which the witness has left.
+  final String leaves;
+
+  /// Later conversations, in order, once the witness can be confronted with
+  /// new evidence.
+  final List<String> followUps;
+
+  /// Whether talking to this witness opens the discovery [id].
+  bool speaksFor(String id) => action == id || followUps.contains(id);
+}
+
+/// An illustrated location.
+class Place {
+  /// Reads one explorable room.
+  Place(RecordData data, StoryText story)
+    : id = data['id'] as String,
+      name = story.rooms[data['id']]!.name,
+      description = story.rooms[data['id']]!.description,
+      gate = data['gate'] as String,
+      world = WorldMap(data['world'] as RecordData),
+      surface = data['surface'] as String? ?? 'wood',
+      residents = (data['residents'] as List<dynamic>? ?? []).cast<RecordData>().map((r) => Resident(r, story.witnesses[r['action']]!)).toList(),
+      actions = _objects(data, 'actions').map((a) => Discovery(a, story.discoveries[a['id']]!, story.puzzles[a['id']])).toList();
+
+  /// Stable key in the story catalogue.
+  final String id;
+
+  /// Material under the player’s feet.
+  final String surface;
+
+  /// Actors working or waiting here.
+  final List<Resident> residents;
+
+  /// Top-down collision and route data.
+  final WorldMap world;
+
+  /// Name on the travel map.
+  final String name;
+
+  /// First-person environmental description.
+  final String description;
+
+  /// Discovery that opens the route here.
+  final String gate;
+
+  /// All targets at this location.
+  final List<Discovery> actions;
+}
+
+/// Two ingredients and the object they produce.
+class Recipe {
+  /// Reads an inventory combination.
+  Recipe(RecordData data, this.text) : parts = _words(data, 'parts'), result = data['result'] as String;
+
+  /// Objects removed from the bag.
+  final List<String> parts;
+
+  /// Object added to the bag.
+  final String result;
+
+  /// Narration after assembly.
+  final String text;
+}
+
+/// A question the player can ask a friend at the fire after a tale.
+class CampTalk {
+  /// Reads one exchange about the tale [story].
+  CampTalk(this.story, RecordData data, CampTalkText text)
+    : id = data['id'] as String,
+      camper = data['camper'] as int,
+      clue = data['clue'] as String? ?? '',
+      ask = text.ask,
+      reply = text.reply,
+      note = text.note ?? '';
+
+  /// Tale the conversation looks back on.
+  final String story;
+
+  /// Stable key within the tale, kept in saves.
+  final String id;
+
+  /// Seat of the friend who answers, as in the camp roster.
+  final int camper;
+
+  /// Clue of the same tale needed before the question occurs to the player.
+  final String clue;
+
+  /// The player's question.
+  final String ask;
+
+  /// The friend's answer.
+  final String reply;
+
+  /// What the field notes keep when the answer does not match the tale.
+  final String note;
+
+  /// Save key unique across the campaign.
+  String get key => '$story.$id';
+
+  /// Save key of [clue], in the form of [Story.clueKey].
+  String get clueKey => '$story.$clue';
+}
+
+/// When and where a tale's killer prowls during the investigation. It wakes
+/// with one discovery, haunts only some rooms, and withdraws with another.
+class Hunt {
+  /// Reads the `hunt` object of a chapter.
+  Hunt(RecordData data, String story)
+    : from = data['from'] as String,
+      until = data['until'] as String,
+      rooms = _words(data, 'rooms').toSet(),
+      start = strings.explore.huntStart[story]!,
+      end = strings.explore.huntEnd[story]!;
+
+  /// Discovery that alerts the killer.
+  final String from;
+
+  /// Discovery after which the killer stops prowling.
+  final String until;
+
+  /// Places where the killer may come in.
+  final Set<String> rooms;
+
+  /// What the player senses when the hunt begins. It also tells where.
+  final String start;
+
+  /// What the player senses when it ends.
+  final String end;
+
+  /// Whether the killer prowls once [seen] has been discovered.
+  bool active(Set<String> seen) => seen.contains(from) && !seen.contains(until);
+}
+
+/// One of the five campfire tales or their shared finale.
+class Story {
+  /// Reads the chapter including milestones in narrative order.
+  Story(RecordData data, StoryText text)
+    : id = data['id'] as String,
+      title = text.title,
+      who = text.who,
+      time = text.time,
+      opening = text.opening,
+      ending = text.ending,
+      memento = text.memento,
+      rooms = _objects(data, 'rooms').map((r) => Place(r, text)).toList(),
+      recipes = _objects(data, 'recipes').map((r) => Recipe(r, text.recipes[r['result']]!)).toList(),
+      _items = text.items,
+      talks = [
+        for (final row in (data['talks'] as List<dynamic>? ?? []).cast<RecordData>()) CampTalk(data['id'] as String, row, strings.camp.talks['${data['id']}_${row['id']}']!),
+      ],
+      milestones = {for (final row in _objects(data, 'milestones')) row['id'] as String: text.objectives[row['id']]!},
+      hunt = data['hunt'] == null ? null : Hunt(data['hunt'] as RecordData, data['id'] as String);
+
+  final Map<String, String> _items;
+
+  /// Display name for the immutable item key used by recipes and existing saves.
+  String itemName(String id) => _items[id]!;
+
+  /// Art and audio prefix.
+  final String id;
+
+  /// Original story title.
+  final String title;
+
+  /// Person telling the story.
+  final String who;
+
+  /// Time around the campfire.
+  final String time;
+
+  /// Transition into the protagonist's life.
+  final String opening;
+
+  /// Narrative resolution.
+  final String ending;
+
+  /// Optional souvenir name.
+  final String memento;
+
+  /// Traversable locations.
+  final List<Place> rooms;
+
+  /// Available combinations.
+  final List<Recipe> recipes;
+
+  /// Questions about this tale at the following fire.
+  final List<CampTalk> talks;
+
+  /// Optional details that do not fit the storyteller's account.
+  late final List<Discovery> clues = [
+    for (final room in rooms)
+      for (final action in room.actions)
+        if (action.clue) action,
+  ];
+
+  /// Save key of one of [clues], unique across the campaign.
+  String clueKey(Discovery clue) => '$id.${clue.id}';
+
+  /// Main story beats and their objective captions.
+  final Map<String, String> milestones;
+
+  /// The killer's prowling, absent from the shared finale.
+  final Hunt? hunt;
+
+  /// Room whose last discovery ends the tale, where its duel or the
+  /// sixth camper's call takes place.
+  late final int finale = rooms.indexWhere((room) => room.actions.any((action) => action.finish));
+
+  /// Discoveries indexed by their stable local key.
+  late final Map<String, Discovery> discoveries = {
+    for (final room in rooms)
+      for (final action in room.actions) action.id: action,
+  };
+}

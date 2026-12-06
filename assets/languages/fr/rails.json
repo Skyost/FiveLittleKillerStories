@@ -1,0 +1,10 @@
+{
+  "departure": "Départ",
+  "arrival": " → arrivée",
+  "interrupted": " · interrompu",
+  "branchUp": "branche montante",
+  "branchDown": "branche descendante",
+  "plan": "Plan des voies. Trajet : ${trip}",
+  "station": "${code} · ${name}",
+  "switchTrack": "${label}, ${branch}, basculer"
+}

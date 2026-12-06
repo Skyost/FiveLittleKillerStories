@@ -1,0 +1,52 @@
+# Playing the game
+
+Six friends meet around a campfire at Bluestock Lake. One after another, five storytellers tell a killer story and lend you their part. You explore each tale room by room, in a cutaway view like a doll’s house, solve its mechanisms, face its monster, then come back to the fire. When it’s your turn, there are hardly any embers left.
+
+The game plays in landscape. On phones and tablets, the screen stays sideways. Progress is saved on the device as you go.
+
+## Controls
+
+| Action | Keyboard | Touch or mouse |
+| --- | --- | --- |
+| Walk | Hold ← → (or A D, Q D). At the fire, the four arrows, WASD or ZQSD | Touch the floor |
+| Examine, talk, use the object in hand | E near the target, or 1 to 5 to walk to a listed marker | Touch the character or object, or open the eye to pick a target nearby |
+| Go through a door | E, ↑, W or Z in front of a door marked with an amber chevron, or walk past an opening at the end of the room | Touch the door |
+| Travel to a place already visited | M | “Places” |
+| Hide | ↓, S or H near a wardrobe, armchair, curtain, bush or crates | The “Hide” button |
+| Lantern, in dark rooms | F or L | The lantern button |
+| Open the bag, hold or combine objects | I | The bag button, then “Combine” |
+| Read the notebook | J | The place name at the top left |
+| Act during a confrontation | 1 to 5, arrows and Space | The panel buttons |
+| Work a mechanism | Tab, then Enter or Space; arrows for a route | Touch its keys, dials, lamps, points, vanes or holes |
+
+At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
+
+## Mechanisms
+
+A mechanism gives way as soon as it is set right: there is nothing to confirm. Some react to every move: a set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like, and the notebook stays one tap away.
+
+## The hunt
+
+At a key moment of each tale, its monster starts looking for you, but only in the places where it makes sense and where no witness is present. A sentence announces it, and the notebook shows “Someone’s looking for you” and where, for as long as it lasts.
+
+Footsteps approach first behind the furthest door. The message “Footsteps approaching”, dust falling from the ceiling, light flickering under the door and lamps wavering are their visual equivalent. You have a few seconds to hide or leave the room. Hidden, you let the figure search and leave, as long as it didn’t see you hide; if it did, it pulls you out. Out in the open, it grabs you and you come to somewhere else, away from it, without losing anything. The edge of the screen turns red while it is there.
+
+The hunt ends with a later discovery of the same tale. The settings can turn it off.
+
+## Dark rooms
+
+Some rooms are pitch dark. You only see what the lamps and your lantern light up; everything else is just a shape in the “Look around” list. The lantern burns down as you walk in the dark and refills as soon as you stop under a lamp. Turned off, it no longer burns down and hides you from the monster: it then wanders the room at random instead of walking toward you, unless you pass very close to it or under a lamp. Some discoveries bring the light back.
+
+## Confrontations
+
+Each confrontation is played from the side, in the room where the tale ends: the alley against Blanc, the stage against the Mask, the ring against the clown, the mast against the voice. The forest keeps its grid board, over its clearing. Time only moves when you act. The full rules are shown before the first move, and a failed confrontation starts over on the spot.
+
+## Progress, keepsakes and clues
+
+The current objective is shown at the top left, and the number of objectives done appears after the first step. Amber diamonds mark what is left to examine; the settings can hide them.
+
+After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
+
+## Language
+
+The game speaks English and French. It starts in your device’s language when it speaks it, and in English otherwise. The settings let you switch at any time, even in the middle of a tale.

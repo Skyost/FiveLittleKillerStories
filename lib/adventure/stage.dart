@@ -1,0 +1,216 @@
+import 'dart:convert';
+
+import 'package:five_little_killer_stories/adventure/story.dart';
+import 'package:flutter/services.dart';
+
+/// Loads the six published room layouts. A missing layout is reported by the
+/// asset bundle at startup, before a player can enter that chapter.
+Future<Map<String, Stage>> loadStages([AssetBundle? bundle]) async {
+  final AssetBundle source = bundle ?? rootBundle;
+  final List<MapEntry<String, Stage>> entries = await Future.wait(
+    chapterIds.map((id) async {
+      final String raw = await source.loadString('assets/side/stages/$id.json');
+      return MapEntry(id, Stage(jsonDecode(raw) as RecordData));
+    }),
+  );
+  return Map.fromEntries(entries);
+}
+
+/// Where the rooms of one tale place their doors, objects and people when
+/// seen from the side. Positions are pixels along the room, from its left.
+class Stage {
+  /// Reads one room per location of the tale, in the same order.
+  Stage(RecordData data) : rooms = [for (final room in data['rooms'] as List<dynamic>) StageRoom(room as RecordData)];
+
+  /// Rows of every backdrop.
+  static const int height = 144;
+
+  /// Row on which every figure stands.
+  static const int floor = 112;
+
+  /// The staged rooms, indexed like the tale's locations.
+  final List<StageRoom> rooms;
+}
+
+/// How a figure leaves a room through a door.
+enum DoorKind {
+  /// A door in the back wall, entered by stepping in.
+  back,
+
+  /// An opening at the left or right end of the room, crossed by walking on.
+  edge,
+
+  /// A flight of stairs going up.
+  up,
+
+  /// A flight of stairs going down.
+  down,
+}
+
+/// One side-view room.
+class StageRoom {
+  /// Reads the backdrop size and every placement.
+  StageRoom(RecordData data)
+    : width = data['width'] as int,
+      backdrop = data['backdrop'] as String,
+      backdropsAfter = Map<String, String>.from(data['backdropsAfter'] as RecordData? ?? {}),
+      spawn = (data['spawn'] as num).toDouble(),
+      weather = data['weather'] as String? ?? '',
+      dark = data['dark'] as bool? ?? false,
+      litBy = data['litBy'] as String? ?? '',
+      doors = {
+        for (final MapEntry<String, dynamic> e in (data['doors'] as RecordData? ?? {}).entries)
+          int.parse(e.key): StageDoor((e.value as RecordData)['x'] as num, DoorKind.values.byName((e.value as RecordData)['kind'] as String? ?? 'back')),
+      },
+      spots = {for (final MapEntry<String, dynamic> e in (data['spots'] as RecordData? ?? {}).entries) e.key: StageSpot(e.value as List<dynamic>)},
+      residents = {for (final MapEntry<String, dynamic> e in (data['residents'] as RecordData? ?? {}).entries) e.key: StageSpot(e.value as List<dynamic>)},
+      hides = [for (final h in data['hides'] as List<dynamic>? ?? []) StageSpot(h as List<dynamic>)],
+      lights = [for (final l in data['lights'] as List<dynamic>? ?? []) StageLight(l as List<dynamic>)];
+
+  /// Pixels from the left wall to the right wall.
+  final int width;
+
+  /// Asset painted behind the figures.
+  final String backdrop;
+
+  /// Alternate sets keyed by the discovery that changes the room.
+  final Map<String, String> backdropsAfter;
+
+  /// The set visible at this point in the investigation.
+  String backdropFor(Set<String> seen) => backdropsAfter.entries.where((e) => seen.contains(e.key)).lastOrNull?.value ?? backdrop;
+
+  /// Bundled art for this room, including changes caused by discoveries.
+  String image([Set<String> seen = const {}]) => 'assets/side/rooms/${backdropFor(seen)}.png';
+
+  /// The way a figure walks to leave through [door]: -1 through an opening
+  /// in the left wall, 1 in the right wall, 0 through a back door or stairs.
+  int outward(StageDoor door) => door.kind != DoorKind.edge ? 0 : (door.x < width / 2 ? -1 : 1);
+
+  /// The middle of [door], or for an opening at an end of the room the point
+  /// [margin] pixels inside its wall, beyond it when negative.
+  double threshold(StageDoor door, double margin) => switch (outward(door)) {
+    -1 => margin,
+    1 => width - margin,
+    _ => door.x,
+  };
+
+  /// Where a figure stands just inside [door].
+  double inside(StageDoor door) => door.x - 18 * outward(door);
+
+  /// [x] kept clear of the walls, where a figure can stand.
+  double walkable(double x) => x.clamp(10, width - 10).toDouble();
+
+  /// Whether the room is still dark: lamps and the lantern are all there is.
+  bool isDark(Set<String> seen) => dark && (litBy.isEmpty || !seen.contains(litBy));
+
+  /// Lamps and windows still glowing after the discoveries [seen].
+  Iterable<StageLight> lightsOn(Set<String> seen) => lights.where((light) => !seen.contains(light.offAfter));
+
+  /// The glowing lamp that a figure standing at [x] is under, if any.
+  StageLight? lampOver(double x, Set<String> seen) => lightsOn(seen).where((light) => (light.x - x).abs() < light.radius * .7).firstOrNull;
+
+  /// Whether a lamp lights the point ([x], [y]). Glows are wider than tall.
+  bool glows(double x, double y, Set<String> seen) => lightsOn(seen).any((light) => Offset(x - light.x, (y - light.y) * .6).distance < light.radius * .9);
+
+  /// Where a figure appears when it arrives without using a door.
+  final double spawn;
+
+  /// What drifts over the room: `rain`, `fog`, `spray`, `ash`, or nothing
+  /// when empty or `clear`.
+  final String weather;
+
+  /// Whether only lamps and the player's lantern show what the room holds.
+  final bool dark;
+
+  /// The discovery that brings the light back, if any.
+  final String litBy;
+
+  /// Ways to the neighbouring locations, keyed by their index in the tale.
+  final Map<int, StageDoor> doors;
+
+  /// Objects to examine, keyed by the action they open.
+  final Map<String, StageSpot> spots;
+
+  /// Witnesses, keyed by their sprite.
+  final Map<String, StageSpot> residents;
+
+  /// Places where a figure can hide from the prowler.
+  final List<StageSpot> hides;
+
+  /// Lamps and windows that glow in the dark.
+  final List<StageLight> lights;
+}
+
+/// A door along the floor.
+class StageDoor {
+  /// Places the door at [x].
+  StageDoor(num x, this.kind) : x = x.toDouble();
+
+  /// Middle of the opening.
+  final double x;
+
+  /// How it is crossed.
+  final DoorKind kind;
+}
+
+/// A place along the floor, with the row of its marker and, for people and
+/// hiding places, a facing or a width.
+class StageSpot {
+  /// Reads a marker, a resident's facing or a refuge's width. Discoveries
+  /// may append the four bounds of a large or off-centre illustrated prop.
+  StageSpot(List<dynamic> data)
+    : x = (data[0] as num).toDouble(),
+      y = (data.length > 1 ? data[1] as num : Stage.floor - 40).toDouble(),
+      extra = data.length == 3 ? data[2] as int : 0,
+      _object = data.length == 6
+          ? Rect.fromLTRB(
+              (data[2] as num).toDouble(),
+              (data[3] as num).toDouble(),
+              (data[4] as num).toDouble(),
+              (data[5] as num).toDouble(),
+            )
+          : null;
+
+  final Rect? _object;
+
+  /// Touching either the marker or the painted object opens the discovery.
+  Rect get hitBox {
+    final Rect target = Rect.fromLTRB(x - 11, y - 9, x + 11, y + 23);
+    return _object == null ? target : target.expandToInclude(_object);
+  }
+
+  /// Position along the room.
+  final double x;
+
+  /// Row of the hotspot marker above the object.
+  final double y;
+
+  /// Facing of a resident at rest (1 right, 3 left), or the width of a hiding place.
+  final int extra;
+}
+
+/// A glow painted over the darkness.
+class StageLight {
+  /// Reads `[x, y, radius, colour]` where the colour is `warm`, `cold` or `red`.
+  StageLight(List<dynamic> data)
+    : x = (data[0] as num).toDouble(),
+      y = (data[1] as num).toDouble(),
+      radius = (data[2] as num).toDouble(),
+      tint = data.length > 3 ? data[3] as String : 'warm',
+      offAfter = data.length > 4 ? data[4] as String : '';
+
+  /// Discovery that extinguishes this light.
+  final String offAfter;
+
+  /// Centre of the glow.
+  final double x;
+
+  /// Centre of the glow.
+  final double y;
+
+  /// Reach in pixels.
+  final double radius;
+
+  /// `warm`, `cold` or `red`.
+  final String tint;
+}

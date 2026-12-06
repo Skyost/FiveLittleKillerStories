@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 and later draw their own splash screen: keep it on the campfire night. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/campfire_night</item>
+        <item name="android:windowSplashScreenBackground">@color/campfire_night</item>
+    </style>
+</resources>

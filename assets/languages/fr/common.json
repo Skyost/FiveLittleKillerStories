@@ -1,0 +1,18 @@
+{
+  "app": "Five Little Killer Stories",
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "settings": "Réglages",
+  "credits": "Générique",
+  "stories": "Récits entendus",
+  "titleScreen": "Écran titre",
+  "guide": "Comment jouer",
+  "locations": "Lieux",
+  "journal": "Carnet",
+  "back": "Retour",
+  "fieldNotes": "Carnet de terrain",
+  "countOf": "${done} sur ${total}",
+  "progress": "Progression du récit",
+  "menu": "Menu",
+  "proceed": "Continuer"
+}

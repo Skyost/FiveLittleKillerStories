@@ -1,0 +1,22 @@
+{
+  "haveBell": "Tu portes la cloche.",
+  "bellSouth": "La cloche est au sud.",
+  "reflected": "Le reflet suit ton geste.",
+  "cameraWinds": "Blanc remonte son appareil.",
+  "needBell": "Tu dois rapporter la cloche.",
+  "echoSteps": "L’écho dure encore ${steps} pas.",
+  "brambles": "Les ronces barrent le passage.",
+  "aligned": "Vos silhouettes se superposent.",
+  "nextPorch": "Tu passes sous le porche suivant.",
+  "intoShadow": "Tu entres dans l’ombre du capuchon.",
+  "circusComplete": "Émile retire son chapeau. La piste est à toi.",
+  "juggled": "Tu relances la balle. Une autre redescend déjà.",
+  "transmitted": "Une syllabe d’Adrian disparaît dans le souffle.",
+  "escapedFlash": "L’obturateur claque. Ta silhouette reste invisible.",
+  "bellEcho": "L’écho de la cloche part dans la direction opposée.",
+  "maskCaught": "Le Masque prend ta place. Jardin répond à cour et cour répond à jardin.",
+  "shadowCaught": "L’Ombre a rejoint ta trace. Fais sonner la cloche pour creuser la distance.",
+  "droppedBall": "La balle rebondit dans la sciure. Sa traînée indique de quel côté elle descend.",
+  "jammed": "La voix couvre ton appel. La première flèche du ruban annonce le prochain décalage.",
+  "exposed": "L’éclair te fixe sur le papier. Au prochain essai, fige-toi quand Blanc vise ou double son cliché."
+}

@@ -1,0 +1,10 @@
+{
+  "departure": "Departure",
+  "arrival": " → arrival",
+  "interrupted": " · interrupted",
+  "branchUp": "upper branch",
+  "branchDown": "lower branch",
+  "plan": "Track plan. Route: ${trip}",
+  "station": "${code} · ${name}",
+  "switchTrack": "${label}, ${branch}, switch"
+}

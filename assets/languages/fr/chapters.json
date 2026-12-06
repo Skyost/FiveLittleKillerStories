@@ -1,0 +1,4 @@
+{
+  "mementos": "${count} / 5 SOUVENIRS RETROUVÉS",
+  "clues": "${time} · ${found} / ${total} détails troublants"
+}

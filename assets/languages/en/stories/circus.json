@@ -1,0 +1,355 @@
+{
+  "title": "The Clown’s Smile",
+  "who": "Michael",
+  "time": "Dead of night",
+  "opening": "Michael rolls a coin across his knuckles. “A clown taught me that. What he did best was give change to someone who hadn’t paid anything.” The coin drops into the grass. You pick it up out of the sawdust.\n\nIn his story, you are Michael, hired as the little Auguste in a travelling circus. The troupe’s great clown smiles on every poster, and nobody has ever seen his real face. Tonight, the ring is deserted, the ringmaster’s caravan is empty, and someone is laughing inside the props trunk.\n\nFind out what that smile is hiding.",
+  "ending": "The last mask falls. The clown has your face, on a sad day. You give him back his real nose. The laughter goes on, even when the big top folds up over you like a music box.\n\nMichael’s coin has landed on its edge between two stones. Adrian picks it up before you can. In his palm, it casts no shadow.",
+  "memento": "The photo without a smile",
+  "rooms(map,fallback,interface=RoomText)": {
+    "boxOffice": {
+      "name": "Caravan box office",
+      "description": "Blue bulbs line the till. In the booth, a puppet moves its lips at the same time as you."
+    },
+    "caravan": {
+      "name": "Clown’s caravan",
+      "description": "Painted smiles are drying on the mirror. In his dressing room, the clown always made up with his back turned."
+    },
+    "ring": {
+      "name": "Ring of three stools",
+      "description": "The sawdust turns slowly with the ring. A pendulum draws circles above three stools."
+    },
+    "workshop": {
+      "name": "Automaton workshop",
+      "description": "A music box turns on a workbench. Its cylinder stops every time you breathe out."
+    },
+    "mirrors": {
+      "name": "Hall of mirrors",
+      "description": "Empty frames reflect footsteps. The only real mirror sends movements back the other way."
+    },
+    "lastLaugh": {
+      "name": "Circle of the last laugh",
+      "description": "The clown bows to three empty chairs, one after another. They answer him with a creak."
+    },
+    "photoTent": {
+      "name": "Photographer’s tent",
+      "description": "The photographer always wears an empty box around his neck. On his stool, a clown’s jacket waits for its owner."
+    },
+    "organ": {
+      "name": "Parade organ",
+      "description": "The brass pipes reflect the unlit garlands. In the bellows, a cat has left paw prints."
+    },
+    "tailor": {
+      "name": "Tailor’s stall",
+      "description": "Three remnants hang in the window. A square of blue lining serves as a tablecloth for two tiny chipped plates."
+    },
+    "railway": {
+      "name": "Terminus miniature train",
+      "description": "Each wagon carries the set of one act. The last one has been left open, as if its occupant meant to hurry back."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "poster": {
+      "name": "The faded programme",
+      "text": "Ticket prices are shown as symbols. A star is worth three sous, a moon two, a sun five. The artists’ entrance costs exactly two moons and a star."
+    },
+    "coin": {
+      "name": "The holed coin",
+      "text": "An old sou with a hole in it was hidden under the till. Children used to run a thread through it to make it dance."
+    },
+    "till": {
+      "name": "The artists’ till",
+      "text": "A spring releases the door to the ring. The puppet whispers “Stay after the last show.”",
+      "hint": "Add up the seats drawn on the programme."
+    },
+    "puppet": {
+      "name": "The box-office puppet",
+      "text": "When you fall silent, the puppet keeps moving its lips. You listen closely. It’s the voice of a boy repeating “My turn, my turn” without anyone ever letting him speak."
+    },
+    "thread": {
+      "name": "The puppet thread",
+      "text": "A length of blue thread has unwound across the rug. It’s weighted at one end only."
+    },
+    "diary": {
+      "name": "The back of the mirror",
+      "text": "“Let me have one photo where I’m sulking. Just one.” On every print, the artist’s smile has been added with a brush. Behind the prints, you unhook a black cardboard sleeve. A slit runs across it just above the bottom."
+    },
+    "photo": {
+      "name": "The box on the floor",
+      "text": "The sou hanging from your thread drops into the slit. The false bottom releases an untouched portrait. In it, the clown is reading the newspaper with a frown.",
+      "hint": "The slit is just wide enough for your sou."
+    },
+    "palette": {
+      "name": "The greasepaint tins",
+      "text": "The lids name the three make-ups. Moon has a tear, Sun a crown and Rain a spiral."
+    },
+    "frame": {
+      "name": "The gilt frame",
+      "text": "A small, empty gilt frame hangs by the mirror. On the back, Émile has written: “For the right one.” You take it down."
+    },
+    "pendulum": {
+      "name": "The little pendulum",
+      "text": "The hanging sou steadies the carousel’s pendulum. The stools start to turn.",
+      "hint": "The old sou has a hole the width of the thread from the caravan."
+    },
+    "stools": {
+      "name": "The seating refrain",
+      "text": "The drum shows three seats from left to right. “The crown takes the first bow, the spiral the second, the tear the last.”"
+    },
+    "rehearse": {
+      "name": "Carousel rehearsal",
+      "text": "The three performers are in place. A trapdoor opens onto the automaton workshop.",
+      "hint": "Compare the drum’s refrain with the names on the greasepaint tins."
+    },
+    "umbrella": {
+      "name": "Against the props trunk",
+      "text": "A yellow, child-sized umbrella is folded against the trunk. It’s not a clown’s prop. The handle is polished from being gripped so hard."
+    },
+    "strip": {
+      "name": "The punched strip",
+      "text": "Under the crank, four holes are marked with a drawing. A tear, a tear, a spiral, a crown. The card is read from the notch on the left."
+    },
+    "box": {
+      "name": "Wind the box",
+      "text": "The little orchestra plays its lullaby. In the hall of mirrors, the great clown’s reflection leaves its frame.",
+      "hint": "The lids of the greasepaint tins say which artist wears each drawing."
+    },
+    "nose": {
+      "name": "The cork nose",
+      "text": "A red nose bears tooth marks. Inside, a label gives the clown’s real name. Émile."
+    },
+    "threshold": {
+      "name": "The drawn wagon",
+      "text": "At the end of the punched card, the drawing of a tent has been gone over in blue ink. The ink still smells of the camp’s laundry soap. A canvas at the back of the workshop parts onto the showmen’s yard.",
+      "hint": "Read the marks on the punched strip."
+    },
+    "glass": {
+      "name": "The three reflections",
+      "text": "In the last mirror, from left to right, you read Sun, Moon, Rain. On the other side of the glass, they’ll be in the reverse order."
+    },
+    "name": {
+      "name": "Call Émile",
+      "text": "When you say the name written in the nose, a man’s voice answers “I’m finishing my act.” The big top opens.",
+      "hint": "Émile kept his first prop in his workshop."
+    },
+    "final": {
+      "name": "Turn the ring",
+      "text": "The masks turn the right way. Behind the last one, someone finally stops laughing.",
+      "hint": "The mirror in the hall reverses the places."
+    },
+    "gift": {
+      "name": "Set down the portrait",
+      "text": "You set the portrait on the first chair. Émile stops bowing. He looks for a long time at the frowning man under the glass. “That’s the right one,” he says. Then he picks up his balls again, without smiling.",
+      "hint": "Émile bows to empty chairs. He’s missing a photo of himself, in a frame made for it."
+    },
+    "photographer": {
+      "name": "Question the photographer",
+      "text": "The ringmaster had the smiles repainted after printing. The photographer entrusts you with the round lens he keeps in a chamois. Émile had taken the rest to his caravan. His negative, though, travelled in the organ crate."
+    },
+    "ticket": {
+      "name": "The loading slips",
+      "text": "The blue wagon carried the fabric. The yellow wagon carried the wood. The red wagon was kept for the music. The train’s wheels stop in front of the wagons in the reverse order of departure."
+    },
+    "pipes": {
+      "name": "The brass rings",
+      "text": "The long pipe sings low, the short one sings high. The middle pipe wears a moon-shaped ring. The opening melody goes down through the three pipes, then back up a single step."
+    },
+    "song": {
+      "name": "Play the convoy’s departure",
+      "text": "The bellows fold and release a hinged box. In the tailor’s slip, folded in four, you find a strip of negative. The figures are as small as ants.",
+      "hint": "The pipes’ register and the direction of the melody can be read on the rings."
+    },
+    "silks": {
+      "name": "The departure remnants",
+      "text": "The tailor records the convoy’s departures in loading order. That morning, the organ crate left first, then the costume racks, then the wooden bleachers."
+    },
+    "wagons": {
+      "name": "Rebuild the convoy",
+      "text": "The pennants rise to the top of the canvas. The model of the little train starts up at the back of the stall.",
+      "hint": "Match each load to the colour of its slip, then reverse the departure to find the arrival."
+    },
+    "tailor": {
+      "name": "Talk to the tailor",
+      "text": "“From heaviest to lightest. Load the bleachers before the organ, and you break the wheels.” The tailor winds his tape measure around his fingers."
+    },
+    "convoy": {
+      "name": "The last morning’s loading",
+      "text": "The tailor stops winding his tape measure. “A child in the organ crate… That’s why Émile didn’t want anyone helping.” He looks at the model train. “And that’s why the red wagon left open.”",
+      "hint": "Before asking the tailor about the departure, you need to have opened the organ crate and read the loading slips."
+    },
+    "restore": {
+      "name": "Choose a frame on the negative",
+      "text": "Under the magnifier, you recognise a child’s fingers in Émile’s hand. His other hand holds the caravan door. You make the print. On the drying paper, nobody has repainted his smile.",
+      "hint": "The printing lamp works. You’re missing something to look at the strip up close. The photographer and Émile shared their equipment."
+    },
+    "horse": {
+      "name": "The folded horse",
+      "text": "A paper horse has fallen off the train. The boy who picks it up looks like Adrian, but he’s laughing with a mouth full of sugar."
+    },
+    "wagon": {
+      "name": "The open wagon",
+      "text": "In the last wagon, a child’s blanket, still warm, and a half-used spool of red thread. Whoever slept there left without taking anything."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "final": {
+      "name": "Émile",
+      "aside": "Listen to the sound of the wood. The stool keeps the time.",
+      "greeting": "Michael, watch my hands closely. As long as a ball is in the air, they think I’m smiling."
+    },
+    "photographer": {
+      "name": "The photographer",
+      "aside": "On the full contact sheet, there’s one second between two smiles. That’s the one I’m looking for.",
+      "greeting": "Hold the glass by the edge, Michael. Émile kept the cardboard in his caravan, but he trusted me with the lens. I hid his negative in the organ crate."
+    },
+    "tailor": {
+      "name": "The tailor",
+      "aside": "I’ve mended Émile’s costume so many times I could do it in the dark.",
+      "greeting": "The organ first. Then the costumes. If you put the bleachers right at the back, the drawbar lifts and nobody goes anywhere."
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "till": {
+      "prompt": "Show the price of one artists’ entrance.",
+      "labels": [
+        "Tens",
+        "Units"
+      ],
+      "positions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "rehearse": {
+      "prompt": "Turn the three masks to the left, or swap the ones in the first two places. Arrange the performers in the drum’s order.",
+      "labels": [
+        "Turn the turntable",
+        "Swap the first two"
+      ]
+    },
+    "box": {
+      "prompt": "Punch the card: one note per column, on the artist’s line.",
+      "labels": [
+        "Rain",
+        "Moon",
+        "Sun"
+      ]
+    },
+    "final": {
+      "prompt": "Émile wants the real arrangement of the artists you saw in the mirror.",
+      "labels": [
+        "Turn the turntable",
+        "Swap the first two"
+      ]
+    },
+    "photographer": {
+      "prompt": "Tell apart what Émile did from what the publicity showed.",
+      "labels": [
+        "Why this empty box?",
+        "Who painted the posters?",
+        "What did Émile do when posing?"
+      ],
+      "positions": [
+        "The smile was added after the sitting",
+        "Émile painted his smile himself",
+        "The negative was taken during the fall"
+      ],
+      "replies": [
+        "“I kept the scraps of rejected prints in it. Émile took them back to make little paper horses. One morning he gave them all away to the children.”",
+        "“A painter paid by the ringmaster. He drew red crescents over the lips, even when the lips were closed. We lost faces that way.”",
+        "“He waited for permission to get up. It’s hard to keep still when you’re used to falling on purpose. He only laughed once it was over.”"
+      ]
+    },
+    "convoy": {
+      "prompt": "The tailor saw the convoy leave. Compare his account with the loading slips and what the photographer knows about Émile.",
+      "labels": [
+        "Who loaded the organ?",
+        "Why did the wagon stay open?",
+        "Did the ringmaster count the children?"
+      ],
+      "positions": [
+        "Émile hid a child in the organ crate.",
+        "The ringmaster locked Émile in the wagon.",
+        "A child stole the takings."
+      ],
+      "replies": [
+        "“Émile, alone. He wouldn’t let anyone help. He took forever to close the crate.”",
+        "“The latch wouldn’t hold from the inside any more. Someone had jammed it with a paper horse.”",
+        "“He counted the takings, not the children. Six seats sold, five kids in the bleachers.”"
+      ]
+    },
+    "song": {
+      "prompt": "Punch the organ roll: one pipe per beat, starting with the highest.",
+      "labels": [
+        "Long",
+        "Medium",
+        "Short"
+      ]
+    },
+    "wagons": {
+      "prompt": "The convoy came back out of order. Using the siding, make up the train at the terminus in order of arrival.",
+      "labels": [
+        "Shunt into siding",
+        "Send to the terminus",
+        "Pull out of the siding"
+      ],
+      "positions": [
+        "Blue",
+        "Yellow",
+        "Red"
+      ]
+    },
+    "restore": {
+      "prompt": "Three frames follow one another on the negative. The ringmaster wants the bow photo for his poster. Émile wanted to keep the one where a child comes through the door. Which one do you print for him?",
+      "labels": [
+        "Émile in front of the closed door",
+        "A hand in the gap",
+        "The bow on the step"
+      ],
+      "replies": [
+        "In this frame, the bolt is still drawn.",
+        "Two hands meet in the gap of the door.",
+        "That’s the bow the ringmaster had printed by the hundred."
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "holedSou": "Holed sou",
+    "blueThread": "Blue thread",
+    "corkNose": "Cork nose",
+    "emileNegative": "Émile’s negative",
+    "hangingSou": "Hanging sou",
+    "cardboardSleeve": "Cardboard sleeve",
+    "glassLens": "Glass lens",
+    "viewer": "Viewer",
+    "loadedViewer": "Loaded viewer",
+    "emptyFrame": "Empty frame",
+    "emilePrint": "Émile’s print",
+    "emilePortrait": "Émile’s portrait"
+  },
+  "recipes(map,fallback)": {
+    "hangingSou": "At the end of the blue thread, the sou becomes the counterweight of a tiny pendulum.",
+    "viewer": "The glass fits into the rim of the cardboard. Through the eyepiece, your thumb looks huge when you pass it in front of the slit.",
+    "loadedViewer": "The strip slides into the slit. Against the light, you make out Émile’s hands on three frames in a row.",
+    "emilePortrait": "The print slides into the frame as if it had been made to measure. Émile, frowning, is finally looking at the lens. It’s the right one."
+  },
+  "objectives(map,fallback)": {
+    "till": "Find the artists’ fare.",
+    "rehearse": "Place the artists for the rehearsal.",
+    "box": "Make the punched card play.",
+    "name": "Find the great clown’s name.",
+    "photographer": "Identify how the posters were retouched.",
+    "convoy": "Understand what was in the organ crate.",
+    "wagons": "Rebuild the convoy’s journey.",
+    "restore": "Print the photo Émile wanted to keep.",
+    "gift": "Give Émile back the photo he was asking for.",
+    "final": "Put the three reflections back in their places."
+  }
+}

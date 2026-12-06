@@ -1,0 +1,22 @@
+{
+  "kicker": "Prologue · ${page} sur ${total}",
+  "next": "Suite",
+  "skip": "Passer le prologue",
+  "join": "Rejoindre le feu",
+  "titles": [
+    "Le dernier car",
+    "La règle du feu",
+    "Comment se passe la veillée"
+  ],
+  "pages": [
+    "Le car te laisse au bout de la route forestière. Le suivant ne repassera qu’à l’aube.\n\nChaque été, Freddy, Billy, Jason et Michael se retrouvent ici, au bord du lac de Bluestock. Ils étaient dans la même classe, enfants. Adrian aussi, paraît-il. Tout le monde le connaît, sans trop savoir depuis quand.\n\nToi, tu as rejoint leur école plus tard. C’est la première fois qu’on t’invite.",
+    "Ici, la nuit se passe à se raconter des histoires de tueurs. Chacun la sienne, de la fin d’après-midi aux dernières braises.\n\nEt la règle veut que le nouveau ne se contente pas d’écouter. Quand un conteur prend la parole, il te prête son rôle. Dans son histoire, c’est toi qui fouilles les pièces, qui marches dans le noir et qui croises son monstre.\n\nCe sont des histoires d’horreur. Elles finissent rarement bien pour leur héros. Ce n’est pas grave : à la fin du récit, tu te retrouves au bord du feu."
+  ],
+  "steps": [
+    "Écoute un conteur, puis entre dans son récit.",
+    "Explore les lieux. Examine ce qui t’entoure, ramasse et combine des objets, résous les mécanismes qui barrent la route.",
+    "Quand des pas approchent, cache-toi. À la fin du récit, il faudra affronter son monstre.",
+    "Entre deux récits, parle aux autres autour du feu. Les détails troublants relevés dans les histoires t’ouvrent de nouvelles questions, et ton carnet garde ce qui ne colle pas."
+  ],
+  "farewell": "Le car repasse à l’aube. Il reste une place près du feu."
+}

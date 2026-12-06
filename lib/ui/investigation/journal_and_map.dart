@@ -1,0 +1,102 @@
+part of '../game_app.dart';
+
+Future<void> _travel(BuildContext context, Session s, Stage stage, {required bool Function() permitted}) async {
+  final int? target = await _sheet<int>(
+    context,
+    strings.common.locations,
+    Builder(
+      builder: (ctx) => Column(
+        children: [
+          if (!permitted()) Text(strings.travel.danger, style: _prose(17)),
+          for (int i = 0; i < s.story.rooms.length; i++)
+            if (s.accessible(i))
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(vertical: 4),
+                leading: SizedBox(
+                  width: 62,
+                  height: 43,
+                  child: _Art(stage.rooms[i].image(s.seen)),
+                ),
+                title: Text(s.story.rooms[i].name),
+                subtitle: s.room == i ? Text(strings.travel.youAreHere) : null,
+                trailing: Icon(i == s.room ? Icons.my_location : Icons.chevron_right, color: _ember),
+                enabled: permitted(),
+                onTap: permitted() ? () => Navigator.pop(ctx, i) : null,
+              ),
+          if (!s.story.rooms.indexed.every((entry) => s.accessible(entry.$1)))
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(strings.travel.unlockHint, style: const TextStyle(color: _quiet)),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (target != null && permitted()) {
+    s.travel(target);
+  }
+}
+
+Future<void> _notes(BuildContext context, Session s) => _sheet<void>(
+  context,
+  strings.common.fieldNotes,
+  Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(strings.journal.current, style: _label()),
+      const SizedBox(height: 6),
+      Text(s.objective, style: _prose(19)),
+      const SizedBox(height: 18),
+      if (s.hunting) ...[
+        Text(strings.journal.hunt, style: _label()),
+        const SizedBox(height: 6),
+        Text(s.story.hunt!.start, style: _prose(16)),
+        const SizedBox(height: 18),
+      ],
+      if (s.seen.isEmpty) Text(strings.journal.empty),
+      for (final id in s.seen.toList().reversed)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(s.story.discoveries[id]!.name),
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Text(s.story.discoveries[id]!.text, style: _prose(16)),
+            ),
+          ],
+        ),
+      if (s.clues.isNotEmpty || s.remarks.isNotEmpty) ...[
+        const Divider(),
+        Text(strings.journal.remarks, style: _label()),
+        for (final story in s.stories)
+          for (final clue in story.clues)
+            if (s.clues.contains(story.clueKey(clue)))
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                leading: const Icon(Icons.help_outline),
+                title: Text(clue.name),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Text(clue.text, style: _prose(16)),
+                  ),
+                ],
+              ),
+        for (final talk in s.remarks)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.forum_outlined),
+            title: Text(_campers[talk.camper]),
+            subtitle: Text(talk.note, style: _prose(16)),
+          ),
+      ],
+      if (s.radioWitness case final RadioWitness witness) ListTile(contentPadding: EdgeInsets.zero, title: Text(strings.broadcast.title), subtitle: Text(witness.testimony)),
+      if (s.memories.isNotEmpty) ...[
+        const Divider(),
+        Text(strings.journal.keepsakes, style: _label()),
+        for (final story in s.stories.where((story) => s.memories.contains(story.id)))
+          ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.bookmark_border), title: Text(story.memento)),
+      ],
+    ],
+  ),
+);

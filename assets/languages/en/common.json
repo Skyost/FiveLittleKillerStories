@@ -1,0 +1,18 @@
+{
+  "app": "Five Little Killer Stories",
+  "close": "Close",
+  "cancel": "Cancel",
+  "settings": "Settings",
+  "credits": "Credits",
+  "stories": "Tales heard",
+  "titleScreen": "Title screen",
+  "guide": "How to play",
+  "locations": "Places",
+  "journal": "Notebook",
+  "back": "Back",
+  "fieldNotes": "Field notes",
+  "countOf": "${done} of ${total}",
+  "progress": "Tale progress",
+  "menu": "Menu",
+  "proceed": "Continue"
+}

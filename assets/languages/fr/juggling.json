@@ -1,0 +1,15 @@
+{
+  "pink": "rose",
+  "rising": "monte",
+  "amber": "ambrée",
+  "fromLeft": "à gauche",
+  "fromRight": "à droite",
+  "fromCenter": "au centre",
+  "toLeft": "la gauche",
+  "toCenter": "le centre",
+  "toRight": "la droite",
+  "turquoise": "turquoise",
+  "falling": "redescend",
+  "apex": "passe au sommet",
+  "flight": "Lancée ${origin}, la balle ${ball} ${motion} vers ${destination}."
+}

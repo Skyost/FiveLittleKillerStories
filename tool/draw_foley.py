@@ -1,0 +1,79 @@
+"""Synthesize deterministic footsteps, interaction cues and coastal radio callsigns."""
+import argparse
+import json
+import sys
+import wave
+from array import array
+from math import exp, pi, sin
+from pathlib import Path
+from random import Random
+
+RATE = 22050
+OUT = Path(__file__).resolve().parents[1] / 'assets' / 'audio'
+# Base pitch and rate of decay for the heel striking each surface.
+SURFACES = {'wood': (155, 34), 'stone': (235, 47), 'earth': (76, 42), 'metal': (325, 28)}
+
+
+def write(name, samples):
+    values = array('h', (int(max(-1, min(1, value)) * 29000) for value in samples))
+    if sys.byteorder != 'little':
+        values.byteswap()
+    with wave.open(str(OUT / f'{name}.wav'), 'wb') as sound:
+        sound.setparams((1, 2, RATE, len(values), 'NONE', 'not compressed'))
+        sound.writeframes(values.tobytes())
+
+
+def steps(surface, foot):
+    rng = Random(134 + foot + sum(map(ord, surface)))
+    frequency, decay = SURFACES[surface]
+    low = 0
+    for i in range(round(RATE * .145)):
+        t = i / RATE
+        low = .78 * low + .22 * rng.uniform(-1, 1)
+        heel = min(t * 480, 1) * exp(-t * decay)
+        toe = max(0, t - .039)
+        body = sin(2 * pi * (frequency + foot * 10) * t) * (.07 if surface == 'earth' else .18)
+        grit = (low * 1.1 + rng.uniform(-.13, .13)) * (1.5 if surface == 'earth' else .65)
+        ring = .07 * sin(t * 2 * pi * 1090) * exp(-t * 16) if surface == 'metal' else 0
+        yield heel * (body + grit + ring) + .11 * low * min(1, toe * 250) * exp(-toe * 43)
+
+
+def detail(name):
+    for i in range(int(RATE * .32)):
+        t = i / RATE
+        if name == 'passage':
+            yield min(t * 500, 1) * (
+                .18 * sin(2 * pi * (128 - 75 * t) * t) * exp(-t * 22)
+                + .04 * sin(2 * pi * 695 * t) * exp(-t * 45)
+            )
+        else:
+            second = max(0, t - .065)
+            yield (min(t * 190, 1) * .14 * sin(2 * pi * 660 * t) * exp(-t * 21)
+                   + min(second * 160, 1) * .12 * sin(2 * pi * 880 * second) * exp(-second * 20))
+
+
+def callsign(marks):
+    """Key the coastal receiver's carrier with a quiet gap between marks."""
+    for mark in marks:
+        duration = .14 if mark == '.' else .42
+        for i in range(round(RATE * duration)):
+            t = i / RATE
+            edge = max(0, min(1, t / .008, (duration - t) / .012))
+            yield edge * (.29 * sin(2 * pi * 620 * t) + .035 * sin(2 * pi * 1240 * t))
+        yield from (0 for _ in range(round(RATE * .12)))
+
+
+if __name__ == '__main__':
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    radio = json.loads((OUT.parent / 'stories' / 'radio.json').read_text(encoding='utf-8'))
+    receiver = next(action['puzzle'] for room in radio['rooms'] for action in room['actions']
+                    if action.get('puzzle', {}).get('kind') == 'receiver')
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    for material in SURFACES:
+        for foot in range(2):
+            write(f'step-{material}-{foot}', steps(material, foot))
+    for sound in ['finding', 'passage']:
+        write(sound, detail(sound))
+    for station, marks in enumerate(receiver['grid']):
+        write(f'callsign-{station}', callsign(marks))

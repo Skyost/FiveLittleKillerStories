@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night of the campfire, matches the game's darkest surface (#0c151b). -->
+    <color name="campfire_night">#FF0C151B</color>
+</resources>

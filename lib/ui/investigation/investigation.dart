@@ -1,0 +1,332 @@
+part of '../game_app.dart';
+
+/// Interaction panels and HUD for an investigation. Locomotion stays in the room.
+mixin _Investigation on State<_SideExploration> {
+  /// Campaign state.
+  Session get s => widget.s;
+
+  /// Staging supplies the same set art to the floor and to the travel menu.
+  Stage get stage => widget.stage;
+
+  /// Plays a sound cue.
+  ValueChanged<String> get cue => widget.cue;
+
+  /// Halts any walk before a panel takes the focus.
+  void _stop();
+
+  bool get _canTravel;
+
+  /// Reacts when [found] begins or ends the killer's hunt.
+  void _huntTurned(Discovery found);
+
+  /// Lists nearby discoveries. In the dark only [visible] ones show their name.
+  Future<void> _nearby(bool Function(Discovery) available, ValueChanged<Discovery> approach, {required bool Function(Discovery) visible, required Map<Discovery, String> directions}) async {
+    _stop();
+    final Discovery? choice = await _sheet<Discovery>(
+      context,
+      s.place.name,
+      Builder(
+        builder: (ctx) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.place.description, style: _prose(17)),
+            const Divider(),
+            for (final entry in directions.entries)
+              ListTile(
+                key: ValueKey(entry.value),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.explore_outlined, color: _ember),
+                title: Text(entry.value),
+                onTap: () => Navigator.pop(ctx, entry.key),
+              ),
+            for (final a in s.place.actions.where(available))
+              ListTile(
+                key: ValueKey('nearby-${a.id}'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(visible(a) ? (s.seen.contains(a.id) ? Icons.check : Icons.location_searching) : Icons.blur_on, color: _ember),
+                title: Text(visible(a) ? a.name : strings.explore.inTheDark),
+                onTap: () => Navigator.pop(ctx, a),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice != null && mounted) {
+      approach(choice);
+    }
+  }
+
+  /// Opens a discovery: its missing clue, its puzzle, then its account.
+  Future<void> _examine(Discovery a, Resident? person) async {
+    final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
+    final String blocked = s.blocked(a);
+    if (blocked.isNotEmpty) {
+      await _note(context, a.name, blocked);
+      return;
+    }
+    if (s.seen.contains(a.id)) {
+      await _note(context, person?.name ?? a.name, person?.aside ?? a.text, voice: a.opensFieldNote ? person : null, illustration: view);
+      return;
+    }
+    if (a.puzzle != null) {
+      final bool? result = await _sheet<bool>(context, a.name, _Device(a.puzzle!, s, cue));
+      if (result != true || !mounted) {
+        return;
+      }
+    }
+    if (a.item.isNotEmpty || a.puzzle != null || a.secret || a.clue) {
+      cue('finding');
+    }
+    s.discover(a, solved: a.puzzle != null);
+    if (a.opensFieldNote && s.phase == Phase.explore) {
+      final int unlocked = s.story.rooms.indexWhere((r) => r.gate == a.id);
+      await _note(
+        context,
+        a.secret ? s.story.memento : person?.name ?? a.name,
+        // A witness greets the player once; later conversations have their own account.
+        person != null && person.action == a.id ? person.greeting : a.text,
+        voice: person,
+        spoken: person != null && person.action == a.id,
+        illustration: view,
+        passage: _canTravel && unlocked >= 0
+            ? (
+                s.story.rooms[unlocked].name,
+                () {
+                  if (_canTravel) {
+                    s.travel(unlocked);
+                  }
+                },
+              )
+            : null,
+        tag: a.secret
+            ? strings.explore.memento
+            : a.clue
+            ? strings.explore.clue
+            : a.item.isEmpty
+            ? strings.common.fieldNotes
+            : strings.explore.holding(item: s.story.itemName(a.item)),
+      );
+    }
+    if (mounted && s.seen.contains(a.id)) {
+      _huntTurned(a);
+    }
+  }
+
+  void _bag() {
+    _stop();
+    _inventory(context, s);
+  }
+
+  void _map() {
+    _stop();
+    _travel(context, s, stage, permitted: () => _canTravel);
+  }
+
+  void _journal() {
+    _stop();
+    _notes(context, s);
+  }
+
+  Future<void> _menu() async {
+    _stop();
+    final int? choice = await _sheet<int>(
+      context,
+      strings.explore.camp,
+      Builder(
+        builder: (ctx) => Column(
+          children: [
+            for (final (i, label, icon) in [
+              (0, strings.common.journal, Icons.menu_book_outlined),
+              (1, strings.common.settings, Icons.tune),
+              (2, strings.common.titleScreen, Icons.nights_stay_outlined),
+            ])
+              ListTile(leading: Icon(icon), title: Text(label), onTap: () => Navigator.pop(ctx, i)),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) {
+      return;
+    }
+    switch (choice) {
+      case 0:
+        _journal();
+      case 1:
+        widget.settings();
+      case 2:
+        widget.home();
+    }
+  }
+
+  /// The chapter and room titles, shown for a moment after each arrival.
+  Widget _banner(Animation<double> banner, bool short) => IgnorePointer(
+    child: AnimatedBuilder(
+      animation: banner,
+      builder: (context, child) {
+        final double t = banner.value;
+        final double opacity = !banner.isAnimating ? 0 : (t < .12 ? t / .12 : (t > .78 ? (1 - t) / .22 : 1));
+        return opacity == 0 ? const SizedBox.shrink() : Opacity(opacity: opacity, child: child);
+      },
+      child: Align(
+        alignment: const Alignment(0, -.42),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              strings.explore.chapterTitle(chapter: _romans[s.chapter], title: s.story.title).toUpperCase(),
+              style: _label().copyWith(
+                shadows: const [Shadow(color: _ink, offset: Offset(1, 1), blurRadius: 3)],
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              s.place.name,
+              textAlign: TextAlign.center,
+              style: _display(short ? 30 : 44).copyWith(
+                shadows: const [
+                  Shadow(color: _ink, offset: Offset(2, 2)),
+                  Shadow(color: Color(0xaa000000), blurRadius: 14),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  /// Objective, tools, warnings, the object in hand and the main action.
+  ///
+  /// [action] is the icon, label and callback of the contextual button; [extra]
+  /// sits next to the observe button.
+  Widget _hud({required bool short, required String alarm, required String hint, required VoidCallback observe, (IconData, String, VoidCallback)? action, List<Widget> extra = const []}) => SafeArea(
+    child: Padding(
+      padding: EdgeInsets.all(short ? 6 : 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Flexible(
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 360),
+                    child: _Frame(
+                      child: InkWell(
+                        onTap: _journal,
+                        customBorder: _bevel,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 6, 12, 8),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(s.place.name, style: _display(short ? 19 : 23), maxLines: 2, overflow: TextOverflow.ellipsis),
+                              if (s.beats > 0)
+                                Text(
+                                  strings.explore.steps(done: s.beats, total: s.story.milestones.length),
+                                  style: _label(color: _quiet),
+                                ),
+                              const SizedBox(height: 3),
+                              Text(s.objective, style: _prose(14, color: _quiet).copyWith(height: 1.2)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              _Frame(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _Tool(strings.common.locations, Icons.explore_outlined, _map),
+                    _Tool(strings.explore.bag(count: s.bag.length), Icons.backpack_outlined, _bag),
+                    _Tool(strings.common.menu, Icons.menu, _menu),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (alarm.isNotEmpty) _Notice(alarm, fill: const Color(0xf2401018), live: true) else if (hint.isNotEmpty) _Notice(hint),
+          const Spacer(),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _Frame(child: _Tool(strings.explore.observe, Icons.visibility_outlined, observe)),
+              ...extra,
+              const SizedBox(width: 6),
+              if (s.held.isNotEmpty)
+                Flexible(
+                  flex: 2,
+                  child: _Frame(
+                    child: Tooltip(
+                      message: strings.explore.heldObject,
+                      child: InkWell(
+                        onTap: _bag,
+                        customBorder: _bevel,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+                          // Narrow phones keep the icon at its own 16-pixel size.
+                          child: LayoutBuilder(
+                            builder: (context, box) => Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _ItemIcon(s.held, size: box.maxWidth < 120 ? 16 : 32, lit: true),
+                                const SizedBox(width: 7),
+                                Flexible(
+                                  child: Text(s.story.itemName(s.held), style: _display(17), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              const Spacer(),
+              if (action case (final IconData icon, final String label, final VoidCallback onPressed))
+                // The next thing to do matters more than the gap before it on narrow screens.
+                Flexible(flex: 4, child: _ActionButton(label, icon, onPressed)),
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A short line centred under the HUD: a hint, or in red a warning that
+/// screen readers announce, the visual twin of the prowler's sounds.
+class _Notice extends StatelessWidget {
+  const _Notice(this.text, {this.fill = _panelFill, this.live = false});
+  final String text;
+  final Color fill;
+  final bool live;
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.topCenter,
+    child: Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Semantics(
+        liveRegion: live,
+        child: _Frame(
+          fill: fill,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Text(
+              text,
+              style: _display(16, color: _paper).copyWith(letterSpacing: .3),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

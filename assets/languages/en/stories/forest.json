@@ -1,0 +1,307 @@
+{
+  "title": "A Shadow in the Bluestock Forest",
+  "who": "Jason",
+  "time": "Nightfall",
+  "opening": "Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we said she’d taken the long way. There never was a long way.”\n\nIn his story, you are Jason, son of the Bluestock forest ranger. On the night of a flood, your mother went out to survey the trail map and never came back. Since then, a hooded figure has prowled among the trees: the Shadow.\n\nAt the foot of the trail, her shoes are waiting for you, neatly lined up and dry. On the other side of the river, a voice that sounds like hers is calling the dog from your childhood. Follow her markers to her.",
+  "ending": "At the last birch, you find your mother. She hasn’t aged. You reach for her sleeve and your hand passes through it. From the far bank, a child wearing your shoes shouts “Mum!” The Shadow pulls its hood down over you both.\n\nJason puts another log on the fire. The wind smells of silt. Someone has drawn the trail’s three markers on Adrian’s bag, in the right order.",
+  "memento": "The map of the long way",
+  "rooms(map,fallback,interface=RoomText)": {
+    "trailhead": {
+      "name": "Trailhead",
+      "description": "At a child’s height, the sign bears a fish-shaped scratch. Lower down, the rain has washed the chalk away."
+    },
+    "cabin": {
+      "name": "Ranger’s cabin",
+      "description": "The stove is cold. A sweater, still damp, hangs from a hook just above the logbook."
+    },
+    "ford": {
+      "name": "Alder ford",
+      "description": "A footbridge hangs above the water. The stones trace a second crossing, just beneath the surface."
+    },
+    "grove": {
+      "name": "Birch circle",
+      "description": "The trees bear marks at three heights. In the evening, every shadow but one points toward the water."
+    },
+    "lookout": {
+      "name": "Ranger lookout",
+      "description": "A telescope is trained on the clearing. In its glass, the night looks like a pool of ink."
+    },
+    "hollowYew": {
+      "name": "Hollow yew",
+      "description": "The tree has grown around a ranger’s bell. Between the roots, pieces of trail meet up."
+    },
+    "quay": {
+      "name": "High-water quay",
+      "description": "A rowing boat rubs against the quay. The ferrywoman keeps one hand on the rope and the other on a small, neatly folded life vest."
+    },
+    "windStation": {
+      "name": "Wind station",
+      "description": "The black cups of the anemometer turn despite the stillness of the undergrowth. In the rain gauge, chalk dust has replaced the water."
+    },
+    "nursery": {
+      "name": "Ranger nursery",
+      "description": "Under the broken panes, three trays of saplings wait for their labels. In a corner, the seedlings make up the silhouette of a child."
+    },
+    "refuge": {
+      "name": "Flood shelter",
+      "description": "The waterline on the door reaches a child’s chest. Behind a broken pane, the last map of the basin is still legible."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "sign": {
+      "name": "The marker sign",
+      "text": "The forest ranger drew signs for her son. A stands for the alder by the water, B for the birch that marks the middle, C for the cedar beyond the river."
+    },
+    "ribbon": {
+      "name": "The marker ribbon",
+      "text": "A hand-sewn red canvas ribbon. You used to recognise it from very far away."
+    },
+    "boots": {
+      "name": "The pair of shoes",
+      "text": "The soles are new. In one of the shoes, a squashed blueberry has drawn a little blue rose."
+    },
+    "clapper": {
+      "name": "The clapper on the stump",
+      "text": "A brass bell clapper hangs from a string on the stump. Your mother took it out so her bell wouldn’t ring as she walked. She only put it back to call."
+    },
+    "fish": {
+      "name": "The fish on the birch",
+      "text": "At a child’s height, someone has carved a fish into the bark. Beneath it, tally marks in fives. The last stroke stands alone, deeper than the others. The shavings are still fresh."
+    },
+    "compass": {
+      "name": "The cracked case",
+      "text": "A compass still works. Its case springs open as soon as you turn it over."
+    },
+    "ledger": {
+      "name": "The flood logbook",
+      "text": "“When the footbridge is under water, head downstream. Follow the alder first, then the cedar. The old birch grows on an islet.” A line connects the passable banks."
+    },
+    "drawer": {
+      "name": "The map under glass",
+      "text": "North swings back into place. In the compass glass, you see where the map is upside down. A path toward the ford becomes clear.",
+      "hint": "The ribbon from the sign could keep the case from springing open."
+    },
+    "keepsake": {
+      "name": "The sweater pocket",
+      "text": "In the pocket, a coloured-in map calls the route “the long way.” Your mother drew it so you wouldn’t count the days she was gone."
+    },
+    "cross": {
+      "name": "Cross the stones",
+      "text": "You reach the dry bank. The Shadow, left behind on the islet, waves your mother’s arm.",
+      "hint": "The logbook names the safe trees. The sign translates their initials."
+    },
+    "whistle": {
+      "name": "The ranger’s whistle",
+      "text": "The test note comes from the far bank before you even blow. You pocket the whistle again."
+    },
+    "bark": {
+      "name": "Read the notches",
+      "text": "As a child, you always made the lowest mark. On the first tree, it’s to the east. On the second, to the north. On the third, to the west. The high marks are fresh."
+    },
+    "call": {
+      "name": "Answer the woods",
+      "text": "Your whistle drowns out the false voice. A flight of jays rises above the lookout.",
+      "hint": "The ranger’s whistle rolled near the ford."
+    },
+    "bearings": {
+      "name": "Point the stakes",
+      "text": "The three arrows, lined up, point to a ladder in the branches.",
+      "hint": "The height of the notches tells you which marks to trust."
+    },
+    "threshold": {
+      "name": "The sound of the old buoy",
+      "text": "The answer to the whistle comes from beyond the lookout. You recognise the bell of the ferry from your childhood, past a curtain of branches. The quay stays dry for a few hours each year.",
+      "hint": "Drown out the false voice with the ranger’s whistle."
+    },
+    "scope": {
+      "name": "The telescope",
+      "text": "In the clearing, the Shadow stands at the foot of the birch. The way back goes past the cedar, then the alder. The birch must stay on your left, off the path."
+    },
+    "tally": {
+      "name": "The notches on the door frame",
+      "text": "Two heights stop on the same day, yours and that of a boy named Adrian. The second mark is a hand lower. Your mother’s writing shakes on the second name."
+    },
+    "final": {
+      "name": "Reach the voice",
+      "text": "You slip behind the Shadow without rustling a leaf. The voice calling you is very close now.",
+      "hint": "Look at the route from the lookout, then take your compass."
+    },
+    "lure": {
+      "name": "Ring the bell",
+      "text": "The clapper hangs in the yew’s bell again. You pull on the strap. The sound rolls off toward the river. The Shadow turns its head toward the water, as on the night of the flood, and moves away from the trail.",
+      "hint": "The yew’s bell has no clapper. One was hanging at the trailhead, and you’d need something to tie it with."
+    },
+    "ferry": {
+      "name": "Question the ferrywoman",
+      "text": "The ferrywoman brought both children back. The Shadow stayed in the boat, and the ranger drew it away by ringing the bell from the bank. A level marking survives under the paint of the quay."
+    },
+    "passenger": {
+      "name": "The second child",
+      "text": "The ferrywoman lets go of the rope. “Adrian. So it was him.” She looks at the empty seat in the bow. “I left him on the quay thinking someone would come.”",
+      "hint": "The ferrywoman doesn’t know the second child’s name. The heights recorded at the lookout could give it back to her."
+    },
+    "depth": {
+      "name": "The level markers",
+      "text": "To track the water heights, the ranger poured sand between two standard containers. A holds seven measures and B five. At today’s line, A needs two."
+    },
+    "vest": {
+      "name": "The vest on the post",
+      "text": "A small yellow life vest is drying on a mooring post. Inside the collar, a first name was written in marker and then bleached. Only the end is still legible: “…rian.”"
+    },
+    "level": {
+      "name": "Rebuild the level",
+      "text": "The level pushes an old float out of its groove. On the wood, three marker colours have survived the flood.",
+      "hint": "The marks on the quay give the capacities and today’s level."
+    },
+    "wind": {
+      "name": "The wind notebook",
+      "text": "White-barked trees like the north, round-leaved trees the west. Those that keep their needles prefer the east. The ranger sorted her seedlings in that same order."
+    },
+    "seed": {
+      "name": "The seedling labels",
+      "text": "Alder has round leaves, cedar keeps its needles and birch has white bark. The pots are lined up alder, birch, cedar, from left to right."
+    },
+    "seedling": {
+      "name": "The seedling silhouette",
+      "text": "Someone has replanted the seedlings in the shape of a child, arms by its sides. Where the heart should be, a red thread is tied to a stake. The soil has been patted down by small hands."
+    },
+    "plant": {
+      "name": "Set the vanes back",
+      "text": "Each vane turns toward its window. A path above the water appears behind the nursery and leads to the old shelter.",
+      "hint": "The leaves and the bark let you cross-check the notebook and the labels."
+    },
+    "restore": {
+      "name": "Hold the float against the pane",
+      "text": "The bottom of the float matches the flood mark. At that height, the wave carved in the wood lines up with a pencil line behind the glass. Your mother went round the basin by the Hollow Yew. At the end of the line, she drew her little bell.",
+      "hint": "The level at the wind station frees the float."
+    },
+    "heights": {
+      "name": "The heights on the door",
+      "text": "When you finally passed the first line, your mother drew a tiny wave above it. “You grow even when nobody’s looking,” she wrote."
+    },
+    "strap": {
+      "name": "The strap on the nail",
+      "text": "A leather strap hangs from a nail, knotted in a loop. It’s exactly the width of a bell clapper. The leather is worn where a hand used to pull."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "final": {
+      "name": "The Shadow",
+      "aside": "Something turns its head in the hollow of the yew.",
+      "greeting": "Jason… Do you recognise the sound of that bell?"
+    },
+    "ferry": {
+      "name": "The ferrywoman",
+      "aside": "Since the flood, I always leave an empty seat in the bow.",
+      "greeting": "Both children got back into my boat. That thing was still in it. It was the ranger’s bell that drew it onto the bank. Look under the old paint on the quay."
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "cross": {
+      "prompt": "Cross by way of the logbook’s two markers in the right order. Avoid the third.",
+      "labels": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ]
+    },
+    "bearings": {
+      "prompt": "Point each stake toward the notch you made on its tree as a child. A single cord links them: when one turns a quarter, its neighbours turn back as much.",
+      "labels": [
+        "Tree 1",
+        "Tree 2",
+        "Tree 3"
+      ]
+    },
+    "final": {
+      "prompt": "Head back in the order you saw through the telescope, without touching the Shadow’s marker.",
+      "labels": [
+        "North",
+        "East",
+        "South",
+        "West"
+      ]
+    },
+    "ferry": {
+      "prompt": "The ferrywoman made the crossing during the flood. Find out who drew the Shadow away from the children.",
+      "labels": [
+        "How many vests?",
+        "Where did the bell come from?",
+        "Who was minding the boat?"
+      ],
+      "positions": [
+        "The youngest boy",
+        "The ranger, from the bank",
+        "The ferrywoman, in the boat"
+      ],
+      "replies": [
+        "“Two vests for two kids, you and the little one who didn’t talk much. I counted them when we left and when we arrived. And yet the boat wouldn’t ride up in the water.”",
+        "“From the bank. The ranger was waving her arm at the end of the quay. I saw the thing at the bottom of my boat turn its head, then dive toward her.”",
+        "“Me. I was still holding the rope when the boys could touch the bottom. The bottom of the boat already smelled of wet earth.”"
+      ]
+    },
+    "passenger": {
+      "prompt": "The ferrywoman never knew the second child’s name. Compare her memory with the heights recorded at the lookout.",
+      "labels": [
+        "What did the little one look like?",
+        "What was he holding?",
+        "Who was waiting for him on the quay?"
+      ],
+      "positions": [
+        "The little boy was the ferrywoman’s son.",
+        "The little boy was Adrian.",
+        "The little boy was you."
+      ],
+      "replies": [
+        "“A hand smaller than you. He didn’t talk, he listened to the water.”",
+        "“A spool of red thread. He’d tied one end to your wrist so he wouldn’t lose you.”",
+        "“Nobody. Your mother was supposed to come back for him.”"
+      ]
+    },
+    "level": {
+      "prompt": "Put exactly two measures in A, as on the quay.",
+      "labels": [
+        "Fill A",
+        "Fill B",
+        "Empty A",
+        "Empty B",
+        "A into B",
+        "B into A"
+      ]
+    },
+    "plant": {
+      "prompt": "Point each vane according to the species in its pot. A rusty rod links them: when one moves a quarter turn forward, its neighbours turn back as much.",
+      "labels": [
+        "Alder",
+        "Birch",
+        "Cedar"
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "redRibbon": "Red ribbon",
+    "crackedCompass": "Cracked compass",
+    "whistle": "Whistle",
+    "carvedFloat": "Carved float",
+    "strappedCompass": "Strapped compass",
+    "bellClapper": "Bell clapper",
+    "leatherStrap": "Leather strap",
+    "strappedClapper": "Clapper on a strap"
+  },
+  "recipes(map,fallback)": {
+    "strappedCompass": "The ribbon holds the lid shut. For the first time, the needle stops trembling.",
+    "strappedClapper": "You thread the strap through the clapper’s ring and tighten your mother’s knot. The brass knocks against your palm. Somewhere in the woods, something turns its head."
+  },
+  "objectives(map,fallback)": {
+    "drawer": "Orient the map at the ranger post.",
+    "cross": "Cross the ford in the ranger’s footsteps.",
+    "call": "Drive off the false voice.",
+    "ferry": "Find the witness of the flood.",
+    "passenger": "Give the second child in the boat back his name.",
+    "level": "Work out the height of the lake.",
+    "restore": "Follow your mother’s last survey.",
+    "lure": "Lead the Shadow away from the trail, as your mother did.",
+    "final": "Cross the clearing of the Yew."
+  }
+}

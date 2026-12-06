@@ -1,0 +1,362 @@
+{
+  "title": "The Mask of Darkness",
+  "who": "Billy",
+  "time": "Dusk",
+  "opening": "Billy pulls a splinter out of the bench. “At twelve, I could cry on cue. One night, someone clapped before I even started.” He claps his hands twice. The sound of the lake turns into the rustle of programmes.\n\nIn his story, you are Billy, understudy for the part of the Moon in an old theatre. Lise, who played the Moon, vanished on opening night, just before her entrance. Since then, people say a masked spectator steals the parts of the actors he chooses. Tonight, the house is empty, and he’s already bowing from the back row.\n\nFind out what happened to Lise before the Mask takes your place.",
+  "ending": "The mask bows to you. On the other side of the curtain, a packed house rises. You want to step down and take your bow. Your shoes are painted on the boards. When the curtain falls, the painter erases your silhouette.\n\nBilly stays standing at the edge of the fire. “Where were you all when I broke my leg?” Freddy remembers the cast. Adrian remembers the number of steps. Billy had never told him.",
+  "memento": "The paper flower",
+  "rooms(map,fallback,interface=RoomText)": {
+    "foyer": {
+      "name": "Theatre foyer",
+      "description": "The exit doors only have handles on the street side. A paper bouquet is waiting for its recipient."
+    },
+    "dressingRoom": {
+      "name": "Understudy’s dressing room",
+      "description": "The mirror bulb is still warm. The costume in your size has been taken in at the shoulders several times."
+    },
+    "stage": {
+      "name": "Stage of the stars",
+      "description": "A plywood moon hangs over a cardboard town. The dust keeps the marks of two small shoes."
+    },
+    "flyLoft": {
+      "name": "Fly gallery",
+      "description": "The follow-spot levers are linked by three copper wires. A breath of air makes them sing above the drop."
+    },
+    "pit": {
+      "name": "Orchestra pit",
+      "description": "The piano is open. On each key rests an empty glove finger."
+    },
+    "curtainCall": {
+      "name": "Final bow",
+      "description": "In the middle of the stage, the Mask is now wearing your costume. A white beam passes through it."
+    },
+    "modelShop": {
+      "name": "Model workshop",
+      "description": "Every facade fits in the palm of your hand. In the back row of the miniature theatre, a tiny spectator has turned around."
+    },
+    "seamstress": {
+      "name": "Seamstress of shadows",
+      "description": "Under the cutting table, a thimble tips one way, then the other. The seamstress keeps working while you talk."
+    },
+    "soundBooth": {
+      "name": "Sound-effects booth",
+      "description": "A padded curtain cuts off the noise from the wings. A box of pebbles has been set under a thunder sheet."
+    },
+    "rehearsal": {
+      "name": "Rehearsal studio",
+      "description": "A white line divides the floor between Lise and her reflection. A child’s shoes have been left on your side."
+    }
+  },
+  "discoveries(map,fallback,interface=DiscoveryText)": {
+    "bill": {
+      "name": "Read the poster",
+      "text": "“Dawn gives birth to the bird. The bird wakes the king. The king calls the night.” A stagehand has underlined the three characters. At the foot of the poster, you pick up one of the small ring magnets that held it up."
+    },
+    "bouquet": {
+      "name": "The paper bouquet",
+      "text": "On the pedestal table, a bouquet of paper flowers, carefully folded. The ribbon is waiting for a card. Someone has taken it off."
+    },
+    "stub": {
+      "name": "The ticket stub",
+      "text": "At the cloakroom, they tore your ticket in two. The left half bears a sun and the word “understudy.”"
+    },
+    "cloak": {
+      "name": "The coat on the hook",
+      "text": "On the last hook in the cloakroom hangs a child’s coat nobody has claimed. Its token bears the number 6. In the pocket, a half-unwound spool of red thread."
+    },
+    "voice": {
+      "name": "Talk to the box-office woman",
+      "text": "The box-office woman keeps Lise’s dressing room just as she left it. She speaks of her in the present tense, like a colleague away on tour, and remembers the flowers she used to sew into her linings."
+    },
+    "testimony": {
+      "name": "Challenge the box-office woman’s memory",
+      "text": "The box-office woman clutches her takings book. “Silk… So it wasn’t her.” She takes a small card from under the till. “It went with the bouquet. I never knew who to give it to.”",
+      "hint": "Before contradicting the box-office woman, you need to hear the seamstress and read her swatch book."
+    },
+    "bell": {
+      "name": "The act chimes",
+      "text": "The three gongs ring out behind the velvet. The stage manager opens the stage.",
+      "hint": "The stagehand underlined the characters on the poster."
+    },
+    "moon": {
+      "name": "The costume pocket",
+      "text": "Half a moon ticket slips out of the pocket. Its torn edge looks familiar."
+    },
+    "chalk": {
+      "name": "The greasepaint pot",
+      "text": "The stage white sticks to your finger. The former understudy used it to pick out her marks."
+    },
+    "hem": {
+      "name": "The embroidered cuff",
+      "text": "The steel thimble comes up through the tear. Lise had tucked a tiny paper flower in there. Behind each petal, someone has written to her “Come back.”",
+      "hint": "A steel thimble rolls between the cloth and the lining. The tear barely lets the tip of your finger through."
+    },
+    "mirror": {
+      "name": "The notes on the mirror",
+      "text": "“Stage left, my reflection raises its right hand. Stage right, it raises its left. Alone in the centre, I can lower both.” A spare lace hangs from the mirror frame, next to the drawing of three circles. The middle one is white."
+    },
+    "lift": {
+      "name": "The control turnstile",
+      "text": "The rebuilt ticket fits into the turnstile. Above the stage, the gallery unfolds.",
+      "hint": "The stub from the foyer and the one from the dressing room belong to the same ticket."
+    },
+    "marks": {
+      "name": "The marks on the floor",
+      "text": "Under the white, three rows of places appear. The Moon enters by row 2, the Bird by row 5, the King by row 3.",
+      "hint": "The old marks only show under the greasepaint."
+    },
+    "score": {
+      "name": "The locked music stand",
+      "text": "The numbers click. In the prompt book, the stagehands have written “Before the bow, leave only the centre lit.”",
+      "hint": "The row numbers marked the floor."
+    },
+    "threshold": {
+      "name": "The set behind the backdrop",
+      "text": "Pulling the painted backdrop aside, you find a whole little theatre at knee height. A woman is working behind the model. Her smock has the same darns as your costume.",
+      "hint": "Bring out the understudy’s marks."
+    },
+    "diagram": {
+      "name": "The lamp diagram",
+      "text": "Each key flips its own lamp and the lamps right next to it. A bright dot stands for a lit lamp. The pit logbook has the rehearsal instruction."
+    },
+    "practice": {
+      "name": "Rehearse the blackout",
+      "text": "Darkness falls. In the pit, a staircase the light was hiding takes shape.",
+      "hint": "The centre controls all three lamps. The sides control two."
+    },
+    "reed": {
+      "name": "The mute",
+      "text": "Between the strings, a felt mute still bears a small label reading “BOW.”"
+    },
+    "piano": {
+      "name": "The clapping piano",
+      "text": "The mute muffles the mechanical applause. Now you can clearly hear the Mask’s step as it comes to take its bow.",
+      "hint": "A piece of felt is lying between the strings."
+    },
+    "lise": {
+      "name": "Lise’s notebook",
+      "text": "“Don’t be ashamed to clap when you’re scared. I clap too, to know whether I still have hands.” The rest is in your own handwriting."
+    },
+    "bench": {
+      "name": "The accompanist’s stool",
+      "text": "Under the cushion, a sheet of school paper. Someone has counted the steps of the stage staircase, thirteen, and drawn a little figure falling at the ninth. At the bottom: “I saw him fall. Nobody asked me.”"
+    },
+    "final": {
+      "name": "Take the follow spot",
+      "text": "An island of light forms in the centre. The Mask steps into it and the rest of the theatre vanishes into darkness.",
+      "hint": "On stage, the prompt book locked in the music stand gives the cues for the bow."
+    },
+    "tribute": {
+      "name": "Offer the bouquet",
+      "text": "You lay the bouquet on Lise’s mark, where she should have taken her bow. The Mask stops dead. It can steal a part left in the shadows, not a bow that has already received its flowers. It backs away into the follow spot.",
+      "hint": "The Mask is waiting for a bow. In the foyer, a bouquet never reached its recipient."
+    },
+    "model": {
+      "name": "Set the model’s footlights",
+      "text": "The two lamps in the wings each cast a shadow. They meet in the middle, on the outline of a door. You run a fingernail along the slit. Behind it, someone is pulling a needle."
+    },
+    "cast": {
+      "name": "The casting register",
+      "text": "The Moon wears silver, the Bird gold and the King copper. The seamstress lined them in different fabrics so the coats could be told apart in the dark."
+    },
+    "audience": {
+      "name": "The box of figurines",
+      "text": "In the miniature theatre’s box, one figurine is kept apart. A hand-painted boy, smaller than the others, his hands already together to clap. Its base bears a date: the night of your dress rehearsal."
+    },
+    "seam": {
+      "name": "Listen to the seamstress",
+      "text": "The seamstress heard Lise rehearsing in her dressing room while the audience could already see the Moon on stage. The Mask had stolen her entrance. A cue sheet is in the sound-effects booth."
+    },
+    "lining": {
+      "name": "The sewn swatch book",
+      "text": "Silver is lined with linen, copper with silk, gold with wool. Three hems are laid out from left to right for the King, the Bird, the Moon."
+    },
+    "coat": {
+      "name": "Sew in the linings",
+      "text": "On the inside of the coat, you find the outline of Lise’s steps. Rough linen marks the bow and slippery silk shows the moves.",
+      "hint": "Cross-check the casting register with the seamstress’s swatch book."
+    },
+    "foley": {
+      "name": "The storm props",
+      "text": "Sand rolls for the rain, a flexible sheet shakes for the thunder, pebbles drop for footsteps. Lise’s sheet reads “you hear the downpour, someone comes closer, the sky bursts, the footsteps fade.”"
+    },
+    "cue": {
+      "name": "Play the sound effects",
+      "text": "The invisible scene plays through the speakers. The door of the dance studio opens a crack at the sound of the last footsteps.",
+      "hint": "Match each sound on the sheet to its prop."
+    },
+    "steps": {
+      "name": "The lesson on the floor",
+      "text": "Lise drew herself facing the mirror. Her reflection goes stage right, bows, goes stage left, comes back stage left. The real dancer swaps the sides, never the bow."
+    },
+    "restore": {
+      "name": "Take on Lise’s part",
+      "text": "At last you dance her real entrance. The old theatre stops keeping her as an understudy. Only a Mask remains on stage, robbed of every step it had taken from her.",
+      "hint": "Find the seamstress’s coat and read the lesson on the floor."
+    }
+  },
+  "witnesses(map,fallback,interface=WitnessText)": {
+    "voice": {
+      "name": "The box-office woman",
+      "aside": "I knew Lise by her footsteps before the curtain even went up.",
+      "greeting": "I keep her dressing room as she left it. The Moon used to sew flowers into her linings. If you see Lise, tell her the takings paid for the heating."
+    },
+    "final": {
+      "name": "The Mask",
+      "aside": "Watch carefully which hand I raise.",
+      "greeting": "Your turn, Billy. If I go stage left, which way does your reflection open?"
+    },
+    "seam": {
+      "name": "The seamstress",
+      "aside": "She did her hems left-handed. Show me a lining, I’ll tell you if it’s hers.",
+      "greeting": "I could hear Lise rehearsing behind that door. At the very same second, the house was applauding the Moon. Here, the sound-effects booth kept the cue sheet."
+    }
+  },
+  "puzzles(map,fallback,interface=PuzzleText)": {
+    "bell": {
+      "prompt": "Announce the three parts that enter after dawn.",
+      "labels": [
+        "Night",
+        "King",
+        "Bird",
+        "Moon"
+      ]
+    },
+    "score": {
+      "prompt": "Set each row to its performer’s entrance.",
+      "labels": [
+        "King",
+        "Moon",
+        "Bird"
+      ],
+      "positions": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "practice": {
+      "prompt": "Rehearsal. Turn off the three follow-spot lamps.",
+      "labels": [
+        "Stage left",
+        "Centre",
+        "Stage right"
+      ]
+    },
+    "final": {
+      "prompt": "The Mask steals the parts left in the shadows. Reproduce the lighting from the prompt book.",
+      "labels": [
+        "Stage left",
+        "Centre",
+        "Stage right"
+      ]
+    },
+    "model": {
+      "prompt": "Three pulls control the model’s footlights. A pull flips its lamp and the ones touching it. On the base, two burn marks, one stage left, one stage right. The middle must stay dark.",
+      "labels": [
+        "Stage left",
+        "Middle",
+        "Stage right"
+      ]
+    },
+    "seam": {
+      "prompt": "The seamstress was there the night Lise disappeared. Which detail of her statement splits the part in two?",
+      "labels": [
+        "Where was Lise?",
+        "Whose coat was it?",
+        "What did the audience hear?"
+      ],
+      "positions": [
+        "Lise was talking in her dressing room during her entrance",
+        "The seats were numbered",
+        "One sleeve was too short"
+      ],
+      "replies": [
+        "“In the dressing room. She asked me if I could redo the sleeve. She was talking very quietly. We heard the first applause through the wall.”",
+        "“There was only one moon coat, but I had sewn two linings. I always kept a spare. One night, the whole spare vanished.”",
+        "“The rush of the storm, then footsteps. The first spectator shouted ‘The Moon!’ before I’d cut the last thread.”"
+      ]
+    },
+    "testimony": {
+      "prompt": "The box-office woman saw the Moon enter that night. Compare her memory with the seamstress’s statement and her swatch book.",
+      "labels": [
+        "What did you see come on?",
+        "What was the Moon wearing?",
+        "Who took the bow at the end?"
+      ],
+      "positions": [
+        "Lise came on late.",
+        "Someone else was wearing the Moon’s coat.",
+        "The box-office woman mixed up the Moon and the Bird."
+      ],
+      "replies": [
+        "“The Moon, on her marks, to the second. Lise never missed an entrance.”",
+        "“Her silver coat. When she turned, I saw the lining shine. Silk, perfectly smooth.”",
+        "“Nobody. The house applauded an empty circle of light.”"
+      ]
+    },
+    "coat": {
+      "prompt": "Choose the three linings in their order on the table.",
+      "labels": [
+        "Linen",
+        "Wool",
+        "Silk"
+      ]
+    },
+    "cue": {
+      "prompt": "Copy Lise’s sheet onto the cue sheet: one prop per beat.",
+      "labels": [
+        "Sheet",
+        "Sand",
+        "Pebbles"
+      ]
+    },
+    "restore": {
+      "prompt": "Dance the real phrase, swapping the sides of the reflection.",
+      "labels": [
+        "Stage left",
+        "Bow",
+        "Stage right"
+      ]
+    }
+  },
+  "items(map,fallback)": {
+    "sunHalfTicket": "Sun half-ticket",
+    "moonHalfTicket": "Moon half-ticket",
+    "stageWhite": "Stage white",
+    "mute": "Mute",
+    "rehearsalCoat": "Rehearsal coat",
+    "wholeTicket": "Whole ticket",
+    "posterMagnet": "Poster magnet",
+    "bootLace": "Boot lace",
+    "magnetOnLace": "Magnet on a lace",
+    "bouquetWithoutCard": "Bouquet without a card",
+    "bouquetCard": "Bouquet card",
+    "liseBouquet": "Lise’s bouquet"
+  },
+  "recipes(map,fallback)": {
+    "wholeTicket": "The torn fibres line up. The stage manager’s name runs across the join.",
+    "magnetOnLace": "You knot the lace through the magnet’s ring. It hangs from the end of the cord without twisting.",
+    "liseBouquet": "You slip the card under the ribbon. “For Lise, who never got her bow.” Five signatures from the troupe, and a sixth, rubbed out."
+  },
+  "objectives(map,fallback)": {
+    "bell": "Announce the three entrances of the show.",
+    "lift": "Reach the fly gallery with the understudy’s ticket.",
+    "practice": "Black out the stage.",
+    "piano": "Silence the applause.",
+    "model": "Find the hidden door in the model.",
+    "coat": "Find the coat’s linings.",
+    "testimony": "Confront the box-office woman with the seamstress’s statement.",
+    "cue": "Replay the sounds of the disappearance.",
+    "restore": "Give Lise back her entrance.",
+    "tribute": "Give Lise the bow that was stolen from her.",
+    "final": "Give the Mask its light."
+  }
+}

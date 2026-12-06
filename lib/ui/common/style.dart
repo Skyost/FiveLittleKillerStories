@@ -156,6 +156,7 @@ ThemeData _theme() {
       trackOutlineColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? _ember : _line),
     ),
     tooltipTheme: TooltipThemeData(
+      showOnFocus: true,
       textStyle: _display(15, color: _paper).copyWith(letterSpacing: .4),
       decoration: const ShapeDecoration(
         color: _ink,

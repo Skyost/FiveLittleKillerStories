@@ -62,6 +62,7 @@
     },
     "window": {
       "name": "La fenêtre de trop",
+      "target": "Les fenêtres de la station",
       "text": "Dans le reflet du lac, la fenêtre de trop est allumée. Un garçon y parle sans arrêt dans un micro. Quand tu lèves les yeux vers la façade, le mur est aveugle."
     },
     "tape": {
@@ -79,6 +80,7 @@
     },
     "deck": {
       "name": "Écouter la bande",
+      "target": "Le magnétophone",
       "text": "Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.",
       "hint": "Les deux axes tournent à vide. Devant la tête de lecture, un mince sillon est creusé dans le métal."
     },
@@ -107,6 +109,7 @@
     },
     "tune": {
       "name": "Accorder la veille",
+      "target": "Les boutons de réglage",
       "text": "Le ronflement des tubes se fond en une seule note. Derrière la vitre, le studio s’allume.",
       "hint": "Le manuel de veille donne le réglage."
     },
@@ -125,6 +128,7 @@
     },
     "final": {
       "name": "Régler le canal de nuit",
+      "target": "Le boîtier du mât",
       "text": "Un rectangle de ciel s’ouvre entre les haubans. Sur le canal de nuit, tu entends ta propre chaise grincer.",
       "hint": "Le bulletin du studio cache les trois valeurs de nuit."
     },
@@ -151,6 +155,7 @@
     },
     "patch": {
       "name": "Établir la liaison",
+      "target": "Le tableau de raccordement",
       "text": "Les écouteurs émettent trois déclics. Dans la cabine d’hydrophone, une ampoule s’allume sous l’eau.",
       "hint": "Le cahier des lignes donne la fiche de chaque ligne et le trajet de la conversation."
     },
@@ -160,6 +165,7 @@
     },
     "pulsecode": {
       "name": "Régler les intervalles",
+      "target": "Les cadrans",
       "text": "Au fond du lac, une veilleuse répond. Dans la pièce voisine, les tiroirs du courrier s’ouvrent d’un coup.",
       "hint": "Le disque de cire dit quoi mesurer, le papier de l’hydrophone donne les impulsions."
     },
@@ -169,10 +175,12 @@
     },
     "letters": {
       "name": "La case sans fond",
+      "target": "Les cases du courrier",
       "text": "Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »"
     },
     "restore": {
       "name": "Écouter les postes côtiers",
+      "target": "Le récepteur mural",
       "text": "Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.",
       "hint": "Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche."
     }

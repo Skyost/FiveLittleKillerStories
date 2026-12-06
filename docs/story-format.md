@@ -66,6 +66,8 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `finish` | Success ends the chapter |
 | `escape` | The player reaches the safe ending (dawn only) |
 
+The scene caption uses the discovery’s translated `name`. Supply a translated `target` in both languages when the name describes the solution. For example, the paper on the floor can be recognised before the player works out how to read it.
+
 ### Puzzle
 
 | Key | Meaning |

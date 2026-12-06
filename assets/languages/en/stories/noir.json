@@ -72,10 +72,12 @@
     },
     "map": {
       "name": "Check the map",
+      "target": "The tram map",
       "text": "The line runs Elms, Bridge, Bells, then Depot. The theatre is at Bridge, the market hall at Bells."
     },
     "phone": {
       "name": "Call dispatch",
+      "target": "The telephone",
       "text": "“Bells market hall, got it.” Through the window, you watch the lieutenant head off down the line. He’s left the door of number 17 open.",
       "hint": "The lieutenant is waiting for a stop. Compare Rose’s ticket with the map on the wall."
     },
@@ -102,10 +104,12 @@
     },
     "key": {
       "name": "Open the drawer",
+      "target": "The drawer",
       "text": "In the drawer, a small brass key, slipped into an envelope. Rose has written on it: “For whoever starts again”."
     },
     "letter": {
       "name": "The back of the calendar",
+      "target": "The calendar",
       "text": "On the back of the calendar, a note from Rose: “Close the shutters before reading. Daylight eats my ink.”"
     },
     "crockery": {
@@ -123,10 +127,12 @@
     },
     "shutters": {
       "name": "Close the shutters",
+      "target": "The shutters",
       "text": "You close the shutters. In the half-light, four pale dots appear on a sheet of paper on the floor."
     },
     "foot": {
       "name": "Light up the paper",
+      "target": "The sheet of paper on the floor",
       "text": "Under the lamp, a shoeprint glows on the sheet, then another on the floorboards. They lead to the service door, and across the landing.",
       "hint": "Daylight erases Rose’s ink. Read the note on the calendar again."
     },
@@ -152,6 +158,7 @@
     },
     "threshold": {
       "name": "Step into the negative",
+      "target": "The top of the stairs",
       "text": "Behind the third negative, you feel a draught. On the other side of the paper, it’s still daylight and a tram is braking. You put your hand through, then your shoulder: it’s the day before the crime.",
       "hint": "Look at the three negatives first."
     },
@@ -186,6 +193,7 @@
     },
     "bath": {
       "name": "Prepare the bath",
+      "target": "The developing trays",
       "text": "The bath is right. On the print, a second row of windows appears. You take the contact plate used for the print.",
       "hint": "The enamel measures and the dose are by the trays."
     },
@@ -199,6 +207,7 @@
     },
     "dispatch": {
       "name": "Correct the running sheet",
+      "target": "The points levers",
       "text": "The last tram follows your points, serves its three stops and returns to the depot. The way to the studio is clear.",
       "hint": "The bell tape gives the order of the stops, and the poster in the depot says where the tram must end up."
     },
@@ -209,6 +218,7 @@
     },
     "restore": {
       "name": "Reassemble the print",
+      "target": "The plate on the easel",
       "text": "The picture comes back together. The little boy steps off the tram and Rose takes him in her arms. In the present, the negative keeps his outline: Blanc can no longer say there was nobody there.",
       "hint": "You need the plate from the darkroom, and the boy framed in the view camera."
     },

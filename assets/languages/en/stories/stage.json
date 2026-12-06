@@ -50,6 +50,7 @@
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "bill": {
       "name": "Read the poster",
+      "target": "The poster",
       "text": "“Dawn wakes the Bird. The Bird wakes the King. The King calls the Night.” A stagehand has underlined the three characters. At the foot of the poster, you pick up one of the little magnets holding it up."
     },
     "bouquet": {
@@ -121,6 +122,7 @@
     },
     "practice": {
       "name": "Rehearse the blackout",
+      "target": "The three levers",
       "text": "Darkness falls. In the black, a glow outlines the stairs down to the pit.",
       "hint": "The plan of the lamps is pinned to the wall of the flies."
     },
@@ -130,6 +132,7 @@
     },
     "piano": {
       "name": "The clapping piano",
+      "target": "The piano",
       "text": "The mute smothers the piano’s applause. In the silence, you hear footsteps climbing onto the stage to bow.",
       "hint": "You’d need something to deaden the strings."
     },
@@ -148,11 +151,13 @@
     },
     "tribute": {
       "name": "Offer the bouquet",
+      "target": "The mark on the floor",
       "text": "You lay the bouquet on Lise’s mark, where she should have taken her bow. The Mask stops dead. It steals parts left in the shadows, not a bow that has already had its flowers.",
       "hint": "The Mask is waiting for a bow. In the foyer, a bouquet never found its way to her."
     },
     "model": {
       "name": "Set the model’s footlights",
+      "target": "The model theatre",
       "text": "You light the two lamps in the miniature wings. Their shadows meet on the outline of a tiny door. You slide a fingernail into it: behind, someone is pulling a needle."
     },
     "cast": {
@@ -173,6 +178,7 @@
     },
     "coat": {
       "name": "Sew in the linings",
+      "target": "The coat on the dress form",
       "text": "You fit the three linings into the rehearsal coat. Inside, a seam traces Lise’s steps.",
       "hint": "The costume register gives each part’s colour, the swatch book each colour’s lining."
     },
@@ -182,6 +188,7 @@
     },
     "cue": {
       "name": "Play the sound effects",
+      "target": "The sound effects desk",
       "text": "The invisible storm plays through the speakers. At the last footsteps, the door to the dance studio swings ajar.",
       "hint": "Lise’s sheet gives the order of the sounds."
     },
@@ -191,6 +198,7 @@
     },
     "restore": {
       "name": "Take on Lise’s part",
+      "target": "The wall mirror",
       "text": "At last you dance Lise’s entrance, the right way round. The old theatre stops keeping her in reserve. On stage, the Mask has just lost every step it took from her.",
       "hint": "You need the rehearsal coat and the entrance written on the studio mirror."
     }

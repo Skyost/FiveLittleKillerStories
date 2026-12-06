@@ -87,6 +87,7 @@
     },
     "cross": {
       "name": "Traverser les pierres",
+      "target": "Les pierres du gué",
       "text": "Tu passes de pierre en pierre jusqu’à la rive. Derrière toi, sur l’îlot, l’Ombre agite un bras qui ressemble à celui de ta mère.",
       "hint": "Le registre nomme les arbres à suivre, le panneau du départ leurs initiales."
     },
@@ -96,15 +97,18 @@
     },
     "bark": {
       "name": "Lire les entailles",
+      "target": "Les entailles du bouleau",
       "text": "Enfant, tu faisais toujours l’entaille la plus basse. Sur le premier arbre, elle regarde l’est, sur le deuxième le nord, sur le troisième l’ouest. Les entailles du haut sont fraîches."
     },
     "call": {
       "name": "Répondre au bois",
+      "target": "La souche",
       "text": "Ton sifflet couvre la fausse voix. Un vol de geais s’élève au-dessus de la vigie.",
       "hint": "La voix imite ta mère. Il faudrait un son plus fort que le sien."
     },
     "bearings": {
       "name": "Orienter les jalons",
+      "target": "Les jalons",
       "text": "Les trois jalons s’alignent sur tes entailles d’enfant. Ils montrent l’échelle de la vigie, dans les branches.",
       "hint": "Fie-toi aux entailles du bas, celles que tu faisais enfant."
     },
@@ -128,6 +132,7 @@
     },
     "lure": {
       "name": "Faire sonner la cloche",
+      "target": "La cloche de l’if",
       "text": "Tu remets le battant dans la cloche de l’if et tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du chemin.",
       "hint": "La cloche bouge sans un son. À l’intérieur, il reste un anneau de fer poli par le frottement."
     },
@@ -150,6 +155,7 @@
     },
     "level": {
       "name": "Reconstituer la cote",
+      "target": "La jauge",
       "text": "Tu montes la jauge jusqu’à la cote peinte sur le quai. Dans sa rainure, un vieux flotteur se libère. Sur le bois, trois couleurs de balise ont survécu à l’eau.",
       "hint": "La jauge attend la cote de la nuit. Elle est peinte quelque part sur le quai."
     },
@@ -167,11 +173,13 @@
     },
     "plant": {
       "name": "Replacer les girouettes",
+      "target": "Les girouettes",
       "text": "Tu tournes chaque girouette vers le vent de son arbre. Derrière la pépinière, une allée restée hors de l’eau mène au refuge.",
       "hint": "Le carnet de la station des vents dit où regarde chaque girouette."
     },
     "restore": {
       "name": "Poser le flotteur contre la vitre",
+      "target": "La carte sous la vitre fendue",
       "text": "Le bas du flotteur se pose sur la ligne d’eau. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon sur la carte : ta mère a contourné le bassin par l’if creux. Au bout du trait, elle a dessiné sa petite cloche.",
       "hint": "Le flotteur de la station des vents porte la même vague que la carte."
     },

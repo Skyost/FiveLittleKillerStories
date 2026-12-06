@@ -62,6 +62,7 @@
     },
     "window": {
       "name": "The extra window",
+      "target": "The station windows",
       "text": "In the lake’s reflection, the extra window is lit. A boy inside is talking non-stop into a microphone. When you look up at the building, the wall is blank."
     },
     "tape": {
@@ -79,6 +80,7 @@
     },
     "deck": {
       "name": "Listen to the tape",
+      "target": "The tape recorder",
       "text": "A little girl reads out an inventory: “The lake before the wind. The wind before the rain.” Behind her voice, someone slowly plays the three notes of a call sign.",
       "hint": "The two spindles turn freely. A narrow groove has worn into the metal in front of the playback head."
     },
@@ -107,6 +109,7 @@
     },
     "tune": {
       "name": "Tune the watch",
+      "target": "The tuning knobs",
       "text": "The hum of the valves merges into a single note. Behind the glass, the studio lights up.",
       "hint": "The watch manual gives the setting."
     },
@@ -125,6 +128,7 @@
     },
     "final": {
       "name": "Set the night channel",
+      "target": "The control box on the mast",
       "text": "A rectangle of sky opens between the guy wires. On the night channel, you hear your own chair creak.",
       "hint": "The studio bulletin hides the three night values."
     },
@@ -151,6 +155,7 @@
     },
     "patch": {
       "name": "Make the connection",
+      "target": "The patch panel",
       "text": "The earpieces give three clicks. In the hydrophone booth, a bulb lights up under the water.",
       "hint": "The line book gives each line’s plug and the conversation’s route."
     },
@@ -160,6 +165,7 @@
     },
     "pulsecode": {
       "name": "Set the intervals",
+      "target": "The dials",
       "text": "At the bottom of the lake, a night light answers. In the next room, the mail drawers spring open.",
       "hint": "The wax disc says what to measure, the hydrophone paper gives the pulses."
     },
@@ -169,10 +175,12 @@
     },
     "letters": {
       "name": "The bottomless slot",
+      "target": "The mail slots",
       "text": "Under Adrian’s slot, on the floor, unopened letters pile up. All are in his handwriting, addressed to himself: “Tell me about your day.”"
     },
     "restore": {
       "name": "Listen to the coastal stations",
+      "target": "The wall receiver",
       "text": "The hiss stops. Four knocks on the wood of a microphone. You recognise them before you even hear Freddy laugh. Someone did listen to the first broadcast. Adrian keeps the headphones on to the very end.",
       "hint": "Read the letter left in the slot, then plug a working headset into the receiver."
     }

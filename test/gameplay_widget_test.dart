@@ -218,6 +218,24 @@ void main() {
     expect(s.started, isTrue);
   });
 
+  testWidgets('Tab identifies a friend at the fire and Enter talks to that friend', (tester) async {
+    reduceMotion(tester);
+    useWindow(tester, const Size(1200, 800));
+    await tester.pumpWidget(GameApp(stages: stages, session: Session(stories), hasSave: true));
+    await tester.tap(find.text('Return to the fire'));
+    await tester.pumpAndSettle();
+    final String caption = strings.camp.speak(who: 'Billy');
+    for (int step = 0; step < 25 && find.text(caption).evaluate().isEmpty; step++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text(caption), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.text('Billy'), findsOneWidget);
+    expect(find.text('Join Freddy'), findsOneWidget);
+  });
+
   testWidgets('At the camp, Enter listens to the storyteller like the E key does', (tester) async {
     reduceMotion(tester);
     await tester.pumpWidget(GameApp(stages: stages, session: Session(stories), hasSave: false));

@@ -50,6 +50,7 @@
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "bill": {
       "name": "Lire l’affiche",
+      "target": "L’affiche",
       "text": "« L’aube réveille l’oiseau. L’oiseau réveille le roi. Le roi appelle la nuit. » Un machiniste a souligné les trois personnages. Au pied de l’affiche, tu ramasses un des petits aimants qui la tenaient."
     },
     "bouquet": {
@@ -121,6 +122,7 @@
     },
     "practice": {
       "name": "Répéter le noir",
+      "target": "Les trois leviers",
       "text": "Le noir se fait. Dans l’obscurité, une lueur dessine l’escalier qui descend à la fosse.",
       "hint": "Le plan des lampes est affiché au mur des cintres."
     },
@@ -130,6 +132,7 @@
     },
     "piano": {
       "name": "Le piano qui applaudit",
+      "target": "Le piano",
       "text": "La sourdine étouffe les applaudissements du piano. Dans le silence, tu entends des pas monter sur la scène pour saluer.",
       "hint": "Il faudrait de quoi étouffer les cordes."
     },
@@ -148,11 +151,13 @@
     },
     "tribute": {
       "name": "Offrir le bouquet",
+      "target": "La marque au sol",
       "text": "Tu poses le bouquet sur la marque de Lise, là où elle aurait dû saluer. Le Masque s’arrête net. Il vole les rôles laissés dans l’ombre, pas un salut qui a déjà reçu ses fleurs.",
       "hint": "Le Masque attend un salut. Au foyer, un bouquet n’a jamais trouvé sa destinataire."
     },
     "model": {
       "name": "Régler la rampe de la maquette",
+      "target": "Le théâtre miniature",
       "text": "Tu allumes les deux lampes des coulisses miniatures. Leurs ombres se rejoignent sur la découpe d’une porte minuscule. Tu y passes l’ongle : derrière, quelqu’un tire une aiguille."
     },
     "cast": {
@@ -173,6 +178,7 @@
     },
     "coat": {
       "name": "Monter les doublures",
+      "target": "Le manteau sur le mannequin",
       "text": "Tu montes les trois doublures sur le manteau de répétition. À l’envers, une couture trace les pas de Lise.",
       "hint": "Le registre des costumes donne la couleur de chaque rôle, le nuancier la doublure de chaque couleur."
     },
@@ -182,6 +188,7 @@
     },
     "cue": {
       "name": "Jouer le bruitage",
+      "target": "Le pupitre de bruitage",
       "text": "L’orage invisible passe dans les haut-parleurs. Aux derniers pas, la porte du studio de danse s’entrouvre.",
       "hint": "La feuille de Lise donne l’ordre des bruits."
     },
@@ -191,6 +198,7 @@
     },
     "restore": {
       "name": "Endosser le rôle de Lise",
+      "target": "Le grand miroir",
       "text": "Tu danses enfin l’entrée de Lise, du bon côté. Le vieux théâtre cesse de la garder en réserve. Sur scène, le Masque vient de perdre tous les pas qu’il lui avait pris.",
       "hint": "Il te faut le manteau de répétition et l’entrée notée sur le miroir du studio."
     }

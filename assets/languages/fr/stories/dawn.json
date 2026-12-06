@@ -42,15 +42,18 @@
     },
     "page": {
       "name": "Lire la dernière page",
+      "target": "La page épinglée",
       "text": "Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.",
       "hint": "Tu devines des lettres au verso. La lueur des braises passe à travers le papier, juste assez pour en lire une ou deux."
     },
     "embers": {
       "name": "Écouter les braises",
+      "target": "Les braises",
       "text": "Entre deux craquements, les braises répètent la phrase d’Adrian. À chaque fois, il manque un mot."
     },
     "play": {
       "name": "Donner la lumière",
+      "target": "Les projecteurs",
       "text": "Il ne reste qu’une ombre sur la toile. Elle pointe vers le sentier de Jason.",
       "hint": "La dernière page du cahier dit quelle lampe laisser allumée."
     },
@@ -60,6 +63,7 @@
     },
     "cross": {
       "name": "Suivre les balises",
+      "target": "Les balises du sentier",
       "text": "Tu sors du cercle des arbres. Au bout de l’allée attend une roulotte.",
       "hint": "L’itinéraire est brodé dans un manteau de la tente."
     },
@@ -69,6 +73,7 @@
     },
     "wheel": {
       "name": "Retourner les trois masques",
+      "target": "La roue aux masques",
       "text": "La petite porte s’ouvre sur un chemin vers la route. Sur les marches, la pièce de Michael tombe enfin, côté pile.",
       "hint": "Les masques de la vitre sont à l’envers."
     },
@@ -78,11 +83,13 @@
     },
     "radio": {
       "name": "Appeler le poste de garde",
+      "target": "Le poste de secours",
       "text": "« J’ai ton reflet dans ma vitre », dit l’opératrice. Elle allume la lampe du poste. « Garde la ligne ouverte. La route est juste derrière toi. »",
       "hint": "Lis la consigne au mur. Une seule ligne répond en direct."
     },
     "exit": {
       "name": "Décrocher le casque",
+      "target": "Le casque",
       "text": "Tu enlèves le casque. Entre la voix d’Adrian et celle de l’opératrice, tu choisis celle que tu suis.",
       "hint": "Trouve d’abord la ligne qui répond en direct."
     },
@@ -92,6 +99,7 @@
     },
     "bus": {
       "name": "Monter dans le car",
+      "target": "La porte du car",
       "text": "La porte se referme derrière toi. Le car quitte Bluestock.",
       "hint": "Le chauffeur attend à l’arrêt."
     }

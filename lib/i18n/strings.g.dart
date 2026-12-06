@@ -4,7 +4,7 @@
 /// To regenerate, run: `dart run slang`
 ///
 /// Locales: 2
-/// Strings: 2972 (1486 per locale)
+/// Strings: 3076 (1538 per locale)
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -251,6 +251,7 @@ mixin DiscoveryText {
   String get name;
   String get text;
   String? get hint => null;
+  String? get target => null;
 
   @override
   bool operator ==(Object other) {
@@ -281,6 +282,7 @@ mixin DiscoveryText {
     name,
     text,
     hint,
+    target,
   ];
 }
 

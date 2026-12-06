@@ -122,13 +122,16 @@ class _CampWorld extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final int flameOffset = chapter >= 4 ? 8 : 0;
+    const Size canvas = Size(600, 400);
+    final Size view = MediaQuery.sizeOf(context);
+    final double paintScale = math.max(view.width / canvas.width, view.height / canvas.height);
     return ClipRect(
       child: FittedBox(
         fit: BoxFit.cover,
         alignment: const Alignment(.47, .16),
         child: SizedBox(
-          width: 600,
-          height: 400,
+          width: canvas.width,
+          height: canvas.height,
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -217,11 +220,7 @@ class _CampWorld extends StatelessWidget {
                       top: _seats[i].dy - 42,
                       width: 38,
                       height: 45,
-                      child: Semantics(
-                        button: true,
-                        label: _campers[i],
-                        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => onPerson!(i)),
-                      ),
+                      child: _SceneTarget(i == _playerSeat ? strings.camp.yourSeat : strings.camp.speak(who: _campers[i]), () => onPerson!(i), paintScale: paintScale),
                     ),
             ],
           ),

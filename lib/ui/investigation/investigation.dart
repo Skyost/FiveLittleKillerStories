@@ -214,24 +214,27 @@ mixin _Investigation on State<_SideExploration> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 360),
                     child: _Frame(
-                      child: InkWell(
-                        onTap: _journal,
-                        customBorder: _bevel,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(10, 6, 12, 8),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(s.place.name, style: _display(short ? 19 : 23), maxLines: short ? 2 : 3, overflow: TextOverflow.ellipsis),
-                              if (s.beats > 0)
-                                Text(
-                                  strings.explore.steps(done: s.beats, total: s.story.milestones.length),
-                                  style: _label(color: _quiet),
-                                ),
-                              const SizedBox(height: 3),
-                              Text(s.objective, style: _prose(14, color: _quiet).copyWith(height: 1.2)),
-                            ],
+                      child: Tooltip(
+                        message: strings.explore.openNotebook,
+                        child: InkWell(
+                          onTap: _journal,
+                          customBorder: _bevel,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(10, 6, 12, 8),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(s.place.name, style: _display(short ? 19 : 23), maxLines: short ? 2 : 3, overflow: TextOverflow.ellipsis),
+                                if (s.beats > 0)
+                                  Text(
+                                    strings.explore.steps(done: s.beats, total: s.story.milestones.length),
+                                    style: _label(color: _quiet),
+                                  ),
+                                const SizedBox(height: 3),
+                                Text(s.objective, style: _prose(14, color: _quiet).copyWith(height: 1.2)),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -265,7 +268,7 @@ mixin _Investigation on State<_SideExploration> {
                   flex: 2,
                   child: _Frame(
                     child: Tooltip(
-                      message: strings.explore.heldObject,
+                      message: '${strings.explore.holding(item: s.story.itemName(s.held))}\n${strings.explore.openBag}',
                       child: InkWell(
                         onTap: _bag,
                         customBorder: _bevel,

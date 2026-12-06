@@ -15,6 +15,7 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | `assets/items/` | 16 × 16 pixel icons drawn by `tool/draw_items.py` in a shared palette with a dark outline. The variants distinguish, among others, the two states of the viewer and the magnet before and after assembly. |
 | `assets/audio/` | Ambiences for the tales and the camp, footsteps per floor type and sound effects. `tool/draw_foley.py` also synthesises the three radio call signs from the pulses in the script. |
 | `assets/fonts/` | Barlow Condensed and Spectral, with their SIL Open Font License texts. |
+| Application icons | A 32 × 32 campfire drawn by `tool/draw_app_icon.py`, which writes the launcher, window and Web icons of every platform (`android/`, `ios/`, `macos/`, `windows/`, `linux/`, `web/`) and `docs/icon.png`. Sizes that are a multiple of 32 keep sharp pixels; macOS gets a rounded tile. |
 
 Every set, prop and icon is drawn by the scripts in `tool/`, which run from a public checkout. No third-party tiles are used. The 2023 scenario and other working files are kept out of the public repository, in `__private_resources/`. The Flutter bundle contains the game assets declared in `pubspec.yaml`.
 

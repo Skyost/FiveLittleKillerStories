@@ -8,6 +8,7 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/side/actors/` |
 | `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/side/rooms/`, `assets/side/stages/` (except `noir.json`), `assets/puzzles/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
+| `python tool/draw_app_icon.py` | The campfire application icon at every platform size | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` |
 | `python tool/draw_foley.py` | Two footsteps per surface, discovery and doorway sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
 
 ## Setup
@@ -51,3 +52,14 @@ Pass chapter IDs to rebuild only those tales, for example `python tool/draw_side
 [draw_items.py](draw_items.py) draws every icon on a 16 × 16 grid, either as rows of palette letters (`drawn`) or as shapes outlined automatically (`sketch`). Variants of one object share a drawing. The output file name is the item key used in the tale files and in saves, so never rename one.
 
 Rose’s UV lamp uses the same drawing on her filing cabinet and in the bag. After changing `uv_lamp()`, run both `python tool/draw_items.py` and `python tool/draw_side_rooms.py noir`.
+
+## Changing the application icon
+
+The campfire icon is drawn row by row in `FLAME_ROWS`, with its logs, stones and glow, in `tool/draw_app_icon.py`. Preview it at a few sizes, then write every platform's icons:
+
+```sh
+python tool/draw_app_icon.py --preview /tmp/icon.png
+python tool/draw_app_icon.py
+```
+
+The script reads the iOS and macOS sizes from their asset catalogues, so a new Xcode size is picked up automatically.

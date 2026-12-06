@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show PointerDeviceKind;
 
 import 'package:five_little_killer_stories/adventure/confrontation.dart';

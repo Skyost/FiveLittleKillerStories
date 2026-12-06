@@ -8,6 +8,7 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | --- | --- |
 | `assets/side/rooms/` | Sets drawn by `tool/draw_side_rooms.py`. Walls, floors, skies and weather are drawn room by room in `tool/side/<tale>.py`; furniture, doors, lamps and far silhouettes come from `tool/side/props.py`. Colour ramps give each tale its identity. The moss floor is used for Jason’s board. |
 | `assets/side/actors/` | Sheets drawn by `tool/draw_side_people.py`. Each character has ten poses in four directions, in 32 × 48 pixel cells. |
+| `assets/camp/clearing-motion.png` | `tool/draw_camp_motion.py` marks the pines in red and the open water in green. `shaders/clearing.frag` shifts only those pixels, one row or column at a time, so the pines lean in the wind and the lake moves. Rerun the script after repainting the clearing. |
 | `assets/camp/clearing.png` | The lakeside clearing, painted with ImageGen and fitted to the camp sprites at 600 × 400 pixels. The stone ring is part of the painting. The game adds the campers, their shadows, the flame and drifting sparks. |
 | `assets/figures/` | Camp and forest board figures in 48 × 56 pixel cells. They share the tale actors’ heads, torsos and pixel scale. Seated knees and hand-held props are posed separately. |
 | `assets/portraits/` | `tool/draw_people.py` reads the tales’ conversations and draws the six front-facing expressions used in dialogues. Each cell is 48 × 56 pixels. |

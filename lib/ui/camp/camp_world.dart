@@ -132,7 +132,7 @@ class _CampWorld extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              const _Art(_camp, fit: BoxFit.fill),
+              const _ClearingBackdrop(),
               if (onGround != null) GestureDetector(excludeFromSemantics: true, behavior: HitTestBehavior.opaque, onTapUp: (event) => onGround!(_campCell(event.localPosition))),
               IgnorePointer(
                 child: fallen
@@ -141,7 +141,7 @@ class _CampWorld extends StatelessWidget {
                         builder: (tick) => Stack(
                           fit: StackFit.expand,
                           children: [
-                            CustomPaint(painter: _CampElements(tick)),
+                            CustomPaint(painter: _CampElements(tick, chapter)),
                             Positioned(
                               left: _hearth.dx - 16,
                               top: _hearth.dy - 29,
@@ -253,23 +253,149 @@ class _LastEmbers extends CustomPainter {
   bool shouldRepaint(_LastEmbers old) => false;
 }
 
-class _CampElements extends CustomPainter {
-  const _CampElements(this.tick);
+/// Strength of the wind over the clearing at [tick], from a breeze (0) to a
+/// gust (1). The pines, the lake and the blown needles share it.
+double _gust(int tick) {
+  final double t = tick / 8;
+  return (.5 + .42 * math.sin(t * .29) + .22 * math.sin(t * .73 + 1.7)).clamp(0, 1).toDouble();
+}
+
+/// The painted clearing. Once its shader is ready, the pines lean in the
+/// wind and the lake moves; until then, or where shaders are unavailable,
+/// the painting stays still.
+class _ClearingBackdrop extends StatefulWidget {
+  const _ClearingBackdrop();
+  @override
+  State<_ClearingBackdrop> createState() => _ClearingBackdropState();
+}
+
+class _ClearingBackdropState extends State<_ClearingBackdrop> {
+  static Future<_ClearingMotion?>? _loading;
+  _ClearingMotion? motion;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      (_loading ??= _ClearingMotion.load()).then((ready) {
+        if (mounted && ready != null) {
+          setState(() => motion = ready);
+        }
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final _ClearingMotion? ready = motion;
+    return ready == null ? const _Art(_camp, fit: BoxFit.fill) : _SceneClock(builder: (tick) => CustomPaint(painter: _ClearingPainter(ready, tick)));
+  }
+}
+
+/// The wind shader with the painting and the map of what may move.
+class _ClearingMotion {
+  _ClearingMotion(this.shader, this.image, this.mask);
+  final ui.FragmentShader shader;
+  final ui.Image image;
+  final ui.Image mask;
+
+  static Future<_ClearingMotion?> load() async {
+    try {
+      final ui.FragmentProgram program = await ui.FragmentProgram.fromAsset('shaders/clearing.frag');
+      final (ui.Image image, ui.Image mask) = await (_decode(_camp), _decode(_campMotion)).wait;
+      return _ClearingMotion(program.fragmentShader(), image, mask);
+    } on Object catch (error) {
+      // Some renderers cannot run shaders. The still painting is complete on its own.
+      debugPrint('The clearing stays still: $error');
+      return null;
+    }
+  }
+
+  static Future<ui.Image> _decode(String asset) async {
+    final ByteData bytes = await rootBundle.load(asset);
+    final ui.Codec codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
+    return (await codec.getNextFrame()).image;
+  }
+}
+
+class _ClearingPainter extends CustomPainter {
+  const _ClearingPainter(this.motion, this.tick);
+  final _ClearingMotion motion;
   final int tick;
+
+  // Every wave of the shader completes whole cycles in this many seconds,
+  // so wrapping the clock never makes the trees jump.
+  static const double _period = 200 * math.pi;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final ui.FragmentShader shader = motion.shader
+      ..setFloat(0, 600)
+      ..setFloat(1, 400)
+      ..setFloat(2, (tick / 8) % _period)
+      ..setFloat(3, _gust(tick))
+      ..setImageSampler(0, motion.image)
+      ..setImageSampler(1, motion.mask);
+    canvas
+      ..save()
+      ..scale(size.width / 600, size.height / 400)
+      ..drawRect(const Rect.fromLTWH(0, 0, 600, 400), Paint()..shader = shader)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_ClearingPainter old) => tick != old.tick || motion != old.motion;
+}
+
+/// White flowers in the grass, where fireflies gather.
+const _flowers = [Offset(287, 207), Offset(470, 136), Offset(505, 225), Offset(240, 287), Offset(387, 345), Offset(380, 24)];
+
+class _CampElements extends CustomPainter {
+  const _CampElements(this.tick, this.chapter);
+  final int tick;
+  final int chapter;
   @override
   void paint(Canvas canvas, Size size) {
     final Paint p = Paint()..isAntiAlias = false;
+    // A log cracks now and then: the glow jumps and a few sparks burst out.
+    final int sinceCrack = tick % 29;
+    final int crack = tick ~/ 29;
+    final bool cracking = (crack * 7) % 3 != 0 && sinceCrack < 9;
+    final double heat = chapter >= 4 ? .55 : 1;
     // The glow and drifting sparks move independently of the eight flame poses.
-    final double pulse = .5 + .5 * math.sin(tick * 1.1);
+    final double pulse = .5 + .5 * math.sin(tick * 1.1) + (cracking && sinceCrack < 2 ? .7 : 0);
     final Rect glow = Rect.fromCircle(center: _hearth, radius: 47 + 6 * pulse);
     p.shader = RadialGradient(colors: [Color.fromRGBO(255, 178, 70, .20 + pulse * .07), const Color(0x00ff993b)]).createShader(glow);
     canvas.drawOval(glow, p);
     p.shader = null;
-    void pixel(double x, double y, double w, double h, Color color) => canvas.drawRect(Rect.fromLTWH(x, y, w, h), p..color = color);
+    void pixel(double x, double y, double w, double h, Color color) => canvas.drawRect(Rect.fromLTWH(x.roundToDouble(), y.roundToDouble(), w, h), p..color = color);
+
+    // Smoke climbs from the flame and leans with the wind.
+    final double gust = _gust(tick);
+    for (int i = 0; i < 5; i++) {
+      final double t = ((tick + 13 * i) % 64) / 64;
+      final double width = 2 + t * 7;
+      pixel(
+        _hearth.dx - width / 2 + math.sin(t * 5 + i) * 3 + t * (10 + 26 * gust),
+        _hearth.dy - 24 - t * 70,
+        width.roundToDouble(),
+        2 + (t * 3).roundToDouble(),
+        Color.fromRGBO(146, 158, 178, .16 * heat * math.sin(t * math.pi)),
+      );
+    }
     for (int i = 0; i < 6; i++) {
       final double t = ((tick + 9 * i) % 39) / 39;
-      pixel((_hearth.dx + math.sin(t * 7 + i) * 6 + t * 13).roundToDouble(), (_hearth.dy - 12 - t * 34).roundToDouble(), 1.5, 2, Color.fromRGBO(255, 202, 105, 1 - t));
+      pixel(_hearth.dx + math.sin(t * 7 + i) * 6 + t * 13, _hearth.dy - 12 - t * 34, 1.5, 2, Color.fromRGBO(255, 202, 105, 1 - t));
     }
+    if (cracking) {
+      final double t = sinceCrack / 9;
+      for (int i = 0; i < 5; i++) {
+        final double angle = -math.pi / 2 + ((crack * 5 + i * 3) % 11 - 5) * .22;
+        final double reach = (14 + (crack + i) % 4 * 5) * heat * t;
+        pixel(_hearth.dx + math.cos(angle) * reach, _hearth.dy - 10 + math.sin(angle) * reach + 30 * t * t, 1, 1, Color.fromRGBO(255, 226, 150, 1 - t));
+      }
+    }
+
     // Open water north of the jetty. Only short fragments of the ripples catch light.
     const ripples = [Offset(464, 12), Offset(504, 31), Offset(528, 21), Offset(554, 45), Offset(579, 69)];
     for (int i = 0; i < ripples.length; i++) {
@@ -277,10 +403,33 @@ class _CampElements extends CustomPainter {
       final double crest = math.sin(phase * math.pi / 25);
       pixel(ripples[i].dx + phase ~/ 8, ripples[i].dy, 2 + (3 * crest).roundToDouble(), 1, Color.fromRGBO(96, 137, 171, .26 * crest));
     }
+
+    // Fireflies drift around the flowers and light up in turn.
+    for (int i = 0; i < 9; i++) {
+      final Offset flower = _flowers[i % _flowers.length];
+      final double t = tick / 8 + i * 2.3;
+      final double glowing = math.sin(t * (.9 + i % 3 * .25) + i);
+      if (glowing < .2) {
+        continue;
+      }
+      final Offset fly = flower + Offset(math.sin(t * .43 + i) * 18, math.sin(t * .61 + i * 2) * 10 - 6);
+      pixel(fly.dx - 1, fly.dy - 1, 3, 3, Color.fromRGBO(196, 240, 120, .18 * glowing));
+      pixel(fly.dx, fly.dy, 1, 1, Color.fromRGBO(226, 255, 150, .9 * glowing));
+    }
+
+    // In a gust, needles torn from the pines cross the clearing.
+    if (gust > .45) {
+      for (int i = 0; i < 8; i++) {
+        final double t = ((tick * (1.2 + i % 3 * .3) + i * 37) % 120) / 120;
+        final double x = -20 + t * 640 + (i * 53) % 90;
+        final double y = (i * 61) % 360 + t * 70 + math.sin(t * 20 + i) * 4;
+        pixel(x, y, 2, 1, Color.fromRGBO(90, 120, 96, .7 * (gust - .45) / .55));
+      }
+    }
   }
 
   @override
-  bool shouldRepaint(_CampElements old) => tick != old.tick;
+  bool shouldRepaint(_CampElements old) => tick != old.tick || chapter != old.chapter;
 }
 
 /// The clearing is painted at dusk. With each tale the circle of firelight shrinks.

@@ -9,6 +9,7 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/side/rooms/`, `assets/side/stages/` (except `noir.json`), `assets/puzzles/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
 | `python tool/draw_app_icon.py` | The camp’s flame animation and the application icons | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire, plus `assets/camp/flame.png` |
+| `python tool/draw_camp_motion.py` | The map of the clearing’s pines and lake for the wind shader | `assets/camp/clearing-motion.png` |
 | `python tool/draw_foley.py` | Two footsteps per surface, discovery and doorway sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
 
 ## Setup

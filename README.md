@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" alt="" width="96">
+</p>
+
 <h1 align="center">Five Little Killer Stories</h1>
 
 <p align="center">
@@ -9,6 +13,11 @@
 </p>
 
 <p align="center">
+  <a href="https://fivelittlekillerstories.skyost.eu/"><strong>Play in your browser »</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Skyost/FiveLittleKillerStories/releases/latest">Download</a> ·
   <a href="docs/playing.md">How to play</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
@@ -43,6 +52,17 @@
 | *A Shadow in the Bluestock Forest.* | *The Clown’s Smile.* |
 
 ## Play
+
+The latest version can be [played in your browser](https://fivelittlekillerstories.skyost.eu/), with nothing to install. Each [release](https://github.com/Skyost/FiveLittleKillerStories/releases/latest) also has downloads for:
+
+| Platform | File | To start |
+| --- | --- | --- |
+| Android | `five-little-killer-stories-android.apk` | Open the file on the device and allow the installation. |
+| Windows | `five-little-killer-stories-windows-x64.zip` | Extract the folder and run `five_little_killer_stories.exe`. |
+| macOS | `five-little-killer-stories-macos.dmg` | Drag the game into Applications. The app isn’t notarised: the first time, right-click it and choose **Open**. |
+| Linux | `five-little-killer-stories-linux-x64.tar.gz` | Extract the folder and run `five_little_killer_stories`. Sound needs GStreamer, installed on most desktops. |
+
+### From source
 
 You need Flutter 3.50 or later, with Dart 3.14. From the project folder:
 
@@ -92,4 +112,4 @@ Bug reports, translations, fixes and ideas are welcome. Please read the [contrib
 
 The source code is released under the [GNU General Public License v3.0](LICENSE).
 
-The sets, characters, portraits, bag icons and sound effects drawn by the generators in `tool/` are released under the same licence. The fonts, Barlow Condensed and Spectral, are under the SIL Open Font License; their licences are in `assets/fonts/`. See [Art and asset sources](docs/art.md) for the origin of every asset.
+The sets, characters, portraits, bag icons, application icon and sound effects drawn by the generators in `tool/` are released under the same licence. The fonts, Barlow Condensed and Spectral, are under the SIL Open Font License; their licences are in `assets/fonts/`. See [Art and asset sources](docs/art.md) for the origin of every asset.

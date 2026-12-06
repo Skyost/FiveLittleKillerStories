@@ -324,6 +324,20 @@ PALETTE = (
     ['#3a1a08', '#7a3810', '#c2621e', '#ee9a3a', '#ffd690'],
 )
 
+# What drifts in each room besides its weather; see docs/story-format.md.
+AMBIENCE = {
+    'pier': ['stars', 'moths'],
+    'booth': ['motes'],
+    'archives': ['motes'],
+    'transmitters': ['sparks'],
+    'studio': ['motes'],
+    'mast': ['stars', 'sparks'],
+    'cuttingRoom': ['motes'],
+    'switchboard': ['sparks'],
+    'hydrophone': ['drips'],
+    'messages': ['motes'],
+}
+
 ROOMS = {
     'pier': radio_pier,
     'booth': radio_booth,

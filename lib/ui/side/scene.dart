@@ -142,6 +142,12 @@ class _SideScene extends StatelessWidget {
               // Out of every light, the prowler is a shape one can barely make out.
               if ((darkness, prowler) case (_?, (final String sprite, final double at, final int heading, final int frame, false)))
                 lens.figure(at, IgnorePointer(child: _ProwlerFigure(sprite, heading, frame, unseen: true)), key: const ValueKey('side-prowler-unseen')),
+              if (room.ambience.isNotEmpty)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: _SceneClock(builder: (tick) => CustomPaint(painter: _Ambience(room, lens, tick, room.lightsOn(s.seen).toList()))),
+                  ),
+                ),
               for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value),
               for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
               for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !openLocks.contains(a.id) && visible(a)))
@@ -351,6 +357,164 @@ class _Lamps extends CustomPainter {
   @override
   bool shouldRepaint(_Lamps old) =>
       room != old.room || lens.top != old.lens.top || !setEquals(off, old.off) || tick != old.tick || trembling != old.trembling || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
+}
+
+/// The small lives of a room: dust and moths in the lamplight, leaves and
+/// fireflies outdoors, drips, sparks, confetti, stars, birds and lightning.
+/// Everything is drawn on the backdrop's pixel grid.
+class _Ambience extends CustomPainter {
+  const _Ambience(this.room, this.lens, this.tick, this.lights);
+  final StageRoom room;
+  final _Lens lens;
+  final int tick;
+
+  /// The lamps still glowing, which dust, moths and sparks gather around.
+  final List<StageLight> lights;
+
+  static const List<Color> _confetti = [Color(0xffd9443a), Color(0xffe8c35a), Color(0xfff0e6d2), Color(0xff6aa0d8)];
+  static const List<Color> _leaves = [Color(0xffb0642c), Color(0xff8a7a3a), Color(0xffc4893a)];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double u = lens.scale;
+    final double t = tick / 8;
+    final Paint ink = Paint()..isAntiAlias = false;
+    void dot(double x, double y, double w, double h, Color color) {
+      final Offset at = lens.at(x.roundToDouble(), y.roundToDouble());
+      canvas.drawRect(Rect.fromLTWH(at.dx, at.dy, w * u, h * u), ink..color = color);
+    }
+
+    Color tint(StageLight light) => switch (light.tint) {
+      'cold' => _moonLight,
+      'red' => _safeLight,
+      _ => _lampLight,
+    };
+    final double width = room.width.toDouble();
+    final Set<String> kinds = room.ambience;
+
+    if (kinds.contains('stars')) {
+      for (int i = 0; i < 16; i++) {
+        final double shine = math.sin(t * (.7 + i % 4 * .3) + i * 1.9);
+        if (shine > .3) {
+          dot((i * 97 + 23) % width, 3 + (i * 7) % 24, 1, 1, _paper.withValues(alpha: .25 + .5 * (shine - .3)));
+        }
+      }
+      // Now and then a shooting star.
+      final int fall = tick % 190;
+      if (fall < 6) {
+        final double start = (tick ~/ 190 * 131) % (width - 60) + 40;
+        for (int k = 0; k < 4; k++) {
+          dot(start + fall * 7 - k * 2, 6.0 + fall * 2 - k, 1, 1, _paper.withValues(alpha: (1 - k / 4) * (1 - fall / 6)));
+        }
+      }
+    }
+    if (kinds.contains('motes')) {
+      for (final (int l, StageLight light) in lights.indexed) {
+        for (int i = 0; i < 7; i++) {
+          final double r = light.radius;
+          final double dx = math.sin(t * .23 + i * 1.7 + l) * r * .55;
+          final double dy = (t * 2.2 + i * r / 7) % (r * 1.2) - r * .5;
+          final double near = 1 - Offset(dx, dy * 1.6).distance / r;
+          if (near > 0) {
+            dot(light.x + dx, light.y + dy, 1, 1, tint(light).withValues(alpha: .65 * near * (.6 + .4 * math.sin(t * 3 + i))));
+          }
+        }
+      }
+    }
+    if (kinds.contains('moths') && lights.isNotEmpty) {
+      final StageLight lamp = lights.first;
+      for (int i = 0; i < 2; i++) {
+        final double a = t * (2.4 + i * .7) + i * math.pi;
+        final bool open = (tick + i).isEven;
+        dot(lamp.x + math.cos(a) * (7 + 3 * math.sin(t * 1.3 + i)), lamp.y - 4 + math.sin(a * 1.6) * 5, open ? 2 : 1, open ? 1 : 2, const Color(0xffe2d8bf));
+      }
+    }
+    if (kinds.contains('sparks')) {
+      for (final (int l, StageLight light) in lights.indexed) {
+        final int beat = (tick + l * 11) % 31;
+        if (beat > 2) {
+          continue;
+        }
+        // A short crackle that jumps sideways in three steps.
+        final int seed = (tick + l * 11) ~/ 31;
+        double x = light.x + (seed * 7 % 9 - 4) * light.radius * .08;
+        double y = light.y - light.radius * .2;
+        for (int k = 0; k < 4; k++) {
+          dot(x, y, 1, 1, Color.lerp(const Color(0xffe6f4ff), _moonLight, k / 4)!.withValues(alpha: 1 - beat / 3));
+          x += (seed + k).isEven ? 1 : -1;
+          y += 1 + (seed + k) % 2;
+        }
+      }
+    }
+    if (kinds.contains('drips')) {
+      for (int i = 0; i < 2; i++) {
+        final double x = width * (.31 + i * .41);
+        final int beat = (tick + i * 23) % 47;
+        if (beat < 30) {
+          // A drop swells under the ceiling.
+          dot(x, 33, 1, beat > 15 ? 2 : 1, _mist.withValues(alpha: .55));
+        } else if (beat < 41) {
+          final double s = (beat - 30) / 11;
+          dot(x, 33 + s * s * (Stage.floor - 33), 1, 2, _mist.withValues(alpha: .7));
+        } else {
+          final double spread = (beat - 41).toDouble();
+          dot(x - 1 - spread, Stage.floor - 1 - (spread > 2 ? 0 : 1), 1, 1, _mist.withValues(alpha: .6 - spread * .1));
+          dot(x + 1 + spread, Stage.floor - 1 - (spread > 2 ? 0 : 1), 1, 1, _mist.withValues(alpha: .6 - spread * .1));
+        }
+      }
+    }
+    if (kinds.contains('leaves')) {
+      for (int i = 0; i < 11; i++) {
+        final double x = (i * 83 + tick * (.5 + i % 3 * .2) + math.sin(t * .8 + i) * 6) % (width + 20) - 10;
+        final double y = (i * 29 + tick * (.45 + i % 2 * .2)) % (Stage.floor + 12) - 10;
+        final bool flat = (tick ~/ 3 + i).isEven;
+        dot(x, y, flat ? 2 : 1, flat ? 1 : 2, _leaves[i % _leaves.length]);
+      }
+    }
+    if (kinds.contains('fireflies')) {
+      for (int i = 0; i < 9; i++) {
+        final double glow = math.sin(t * (.8 + i % 3 * .3) + i * 2.1);
+        if (glow < .25) {
+          continue;
+        }
+        final double x = (i * 67 + 30) % width + math.sin(t * .37 + i) * 16;
+        final double y = 72 + (i * 13) % 30 + math.sin(t * .52 + i * 2) * 7;
+        dot(x - 1, y - 1, 3, 3, const Color(0xffc4f078).withValues(alpha: .2 * glow));
+        dot(x, y, 1, 1, const Color(0xffe2ff96).withValues(alpha: .9 * glow));
+      }
+    }
+    if (kinds.contains('confetti') || kinds.contains('petals')) {
+      final bool petals = kinds.contains('petals');
+      for (int i = 0; i < (petals ? 14 : 22); i++) {
+        final double x = (i * 71 + math.sin(t * .9 + i) * 9 + tick * .2) % width;
+        final double y = (i * 37 + tick * (.35 + i % 3 * .12)) % (Stage.floor + 8) - 8;
+        final bool edge = (tick ~/ 2 + i) % 3 == 0;
+        final Color color = petals ? (i.isEven ? const Color(0xffc8324a) : const Color(0xffe07a8c)) : _confetti[i % _confetti.length];
+        dot(x, y, edge ? 1 : 2, edge ? 2 : 1, color.withValues(alpha: .85));
+      }
+    }
+    if (kinds.contains('birds')) {
+      for (int i = 0; i < 3; i++) {
+        final double x = (tick * .9 + i * 31) % (width + 80) - 40;
+        final double y = 22 + i * 6 + math.sin(t + i) * 2;
+        final bool up = (tick + i) % 4 < 2;
+        const Color bird = Color(0xff2a2024);
+        dot(x - 2, y + (up ? -1 : 1), 2, 1, bird);
+        dot(x, y, 1, 1, bird);
+        dot(x + 1, y + (up ? -1 : 1), 2, 1, bird);
+      }
+    }
+    if (kinds.contains('lightning')) {
+      final int beat = tick % 137;
+      if (beat == 0 || beat == 3) {
+        canvas.drawRect(Offset.zero & size, Paint()..color = _mist.withValues(alpha: beat == 0 ? .28 : .16));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Ambience old) =>
+      tick != old.tick || room != old.room || lens.camera != old.lens.camera || lens.scale != old.lens.scale || lens.top != old.lens.top || !listEquals(lights, old.lights);
 }
 
 /// Rain outside, and the visual twin of approaching footsteps: dust shaken

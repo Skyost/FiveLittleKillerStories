@@ -47,7 +47,8 @@ def build_chapter(chapter):
         backdrop = f'{chapter}-{location}'
         room.image.save(tiles.OUT / f'{backdrop}.png', optimize=True)
         room.meta['backdrop'] = backdrop
-        fields = ('width', 'backdrop', 'spawn', 'weather', 'dark', 'litBy',
+        room.meta['ambience'] = chapter_art.AMBIENCE.get(location, [])
+        fields = ('width', 'backdrop', 'spawn', 'weather', 'ambience', 'dark', 'litBy',
                   'doors', 'spots', 'residents', 'hides', 'lights')
         placements.append({k: room.meta[k] for k in fields if k in room.meta and room.meta[k] not in ({}, [])})
     # One room per line, like the hand-authored noir layout.

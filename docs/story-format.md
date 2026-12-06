@@ -115,6 +115,7 @@ Rooms are listed in the same order as in the tale file. Positions are pixels fro
 | `backdropsAfter` | Alternate images keyed by the discovery that changes the room |
 | `spawn` | Where the player appears without using a door |
 | `weather` | `rain`, `fog`, `spray`, `ash`, or `clear` (or nothing) |
+| `ambience` | Small animations drawn over the room: `motes` (dust in each lamp’s glow), `moths` (around the first lamp), `sparks` (crackling at the lamps), `leaves`, `fireflies`, `drips`, `confetti`, `petals`, `stars`, `birds` and `lightning` |
 | `dark`, `litBy` | Whether only lamps and the lantern show the room, and the discovery that brings the light back |
 | `doors` | Keyed by the index of the room they lead to. `kind` is `back` (default), `edge`, `up` or `down` |
 | `spots` | Keyed by discovery: `[x, markerRow]`, optionally followed by the left, top, right and bottom of the painted object |

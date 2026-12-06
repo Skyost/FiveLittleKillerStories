@@ -409,6 +409,20 @@ PALETTE = (
     ['#3a1c0c', '#7a3516', '#c25a2a', '#ee8a4a', '#ffd09a'],
 )
 
+# What drifts in each room besides its weather; see docs/story-format.md.
+AMBIENCE = {
+    'trailhead': ['stars', 'leaves', 'fireflies'],
+    'cabin': ['moths'],
+    'ford': ['stars', 'fireflies'],
+    'grove': ['stars', 'leaves', 'fireflies'],
+    'lookout': ['motes'],
+    'hollowYew': ['stars', 'fireflies'],
+    'quay': ['stars', 'moths'],
+    'windStation': ['motes'],
+    'nursery': ['motes'],
+    'refuge': ['motes'],
+}
+
 ROOMS = {
     'trailhead': forest_trailhead,
     'cabin': forest_cabin,

@@ -109,6 +109,7 @@ void main() {
         }
         expect(File('assets/side/actors/${story.id}.png').existsSync(), isTrue);
         expect(const ['', 'clear', 'rain', 'fog', 'spray', 'ash'], contains(room.weather), reason: room.backdrop);
+        expect(StageRoom.ambiences, containsAll(room.ambience), reason: room.backdrop);
         // A dark room always has a lamp to fill the lantern under.
         if (room.dark) {
           expect(room.lights, isNotEmpty, reason: room.backdrop);

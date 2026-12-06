@@ -114,8 +114,6 @@ class _Translations$bag$en extends Translations$bag$fr {
   String get empty => 'The bag is empty. Examine the things around you.';
   @override
   String get cannotCombine => 'These two objects don’t fit together.';
-  @override
-  String equipFirst({required Object item}) => 'Take “${item}” in hand from the bag.';
 }
 
 // Path: broadcast
@@ -915,7 +913,7 @@ class _Translations$prologue$en extends Translations$prologue$fr {
   @override
   List<String> get steps => [
     'Listen to a storyteller, then step into their tale.',
-    'Explore. Examine what’s around you, pick up and combine objects, solve the mechanisms that block the way.',
+    'Search each room and pick up what looks useful. Choose an item in your bag to hold it. You can also combine two items.',
     'When footsteps approach, hide. At the end of the tale, you’ll have to face its monster.',
     'Between tales, talk to the others around the fire. The unsettling details you noticed in the stories open up new questions, and your notebook keeps track of what doesn’t add up.',
   ];
@@ -2385,7 +2383,7 @@ class _Translations$stories$circus$discoveries$photo$en extends Translations$sto
   @override
   String get text => 'The sou slides through the slot and the false bottom opens. Inside, a single photo: the clown without make-up, frowning. On the back: “For Michael.”';
   @override
-  String get hint => 'The slot is just wide enough for a sou, if it hangs on a thread.';
+  String get hint => 'There’s a copper tab deep in the slot, just beyond the reach of your fingernail.';
 }
 
 // Path: stories.circus.discoveries.palette
@@ -2426,7 +2424,7 @@ class _Translations$stories$circus$discoveries$pendulum$en extends Translations$
   @override
   String get text => 'The hanging sou sets the pendulum swinging again. The stools start to turn.';
   @override
-  String get hint => 'The pendulum has lost its weight. A sou on a thread would do instead.';
+  String get hint => 'Only a hook is left at the bottom of the pendulum. A tug makes one of the stools turn a notch.';
 }
 
 // Path: stories.circus.discoveries.stools
@@ -2583,7 +2581,7 @@ class _Translations$stories$circus$discoveries$gift$en extends Translations$stor
   String get text =>
       'You set the portrait on the first chair. Émile stops bowing. He looks at the print for a long time: his hand, and the small hand in it. “That’s the right one,” he says. Then he picks up his balls again, without smiling.';
   @override
-  String get hint => 'Émile bows to empty chairs. He’s waiting for a photo of himself, in the frame made for it.';
+  String get hint => 'A rectangle of clean wood shows through the dust on the front chair. After every bow, Émile glances down at the empty spot.';
 }
 
 // Path: stories.circus.discoveries.photographer
@@ -3083,7 +3081,7 @@ class _Translations$stories$dawn$discoveries$page$en extends Translations$storie
   @override
   String get text => 'You shine the light through the last page. On the back, someone has copied out Billy’s instruction for the bow: “Only the centre stays lit.” A chalk line leads to a tent.';
   @override
-  String get hint => 'The page is too dark for your lantern. As at Rose’s, a proper torch would do.';
+  String get hint => 'There’s writing on the other side. The embers shine through the paper just enough to make out a letter or two.';
 }
 
 // Path: stories.dawn.discoveries.embers
@@ -3570,7 +3568,7 @@ class _Translations$stories$forest$discoveries$drawer$en extends Translations$st
   @override
   String get text => 'The compass stays shut. You turn the map under the glass to face north, and the way to the ford appears.';
   @override
-  String get hint => 'The map is no use without a compass that stays shut.';
+  String get hint => 'The map turns under the glass. An arrow marks north on the paper, but there’s no mark on the frame.';
 }
 
 // Path: stories.forest.discoveries.keepsake
@@ -3728,7 +3726,7 @@ class _Translations$stories$forest$discoveries$lure$en extends Translations$stor
   String get text =>
       'You put the clapper back in the yew’s bell and pull the strap. The sound carries towards the river. The Shadow turns its head to the water, as on the night of the flood, and moves away from the path.';
   @override
-  String get hint => 'The yew’s bell has no clapper. There was one on a stump at the trailhead, but you’d need something to hang it by.';
+  String get hint => 'The bell swings without a sound. Inside, an iron ring has been rubbed smooth.';
 }
 
 // Path: stories.forest.discoveries.ferry
@@ -4441,6 +4439,8 @@ class _Translations$stories$noir$discoveries$keepsake$en extends Translations$st
   String get name => 'The little portrait';
   @override
   String get text => 'Under the violet light, the little portrait of children on the wall shows one more, drawn in invisible ink. Under the five faces, a single word: “Together”.';
+  @override
+  String get hint => 'There are two shades of white on the yellowed paper. Even up close, you can barely make out the second one.';
 }
 
 // Path: stories.noir.discoveries.breaker
@@ -4455,7 +4455,7 @@ class _Translations$stories$noir$discoveries$breaker$en extends Translations$sto
   @override
   String get text => 'The torch beam reaches the fuse box. You flip the switch and the light comes back on the landing.';
   @override
-  String get hint => 'The fuse box is too high for your lantern. You’d need a proper torch, with a battery that works.';
+  String get hint => 'Your lantern lights the foot of the wall. Higher up, the labels on the panel are still in shadow.';
 }
 
 // Path: stories.noir.discoveries.negatives
@@ -4486,7 +4486,7 @@ class _Translations$stories$noir$discoveries$latch$en extends Translations$stori
   @override
   String get text => 'The handle of the door opposite has been torn off. You hook the paper clip through the ring of the latch, and the door slides open.';
   @override
-  String get hint => 'This latch is missing a grip. Something thin and hooked would do.';
+  String get hint => 'There’s a little ring where the handle used to be. You can’t get a finger through it.';
 }
 
 // Path: stories.noir.discoveries.threshold
@@ -4668,7 +4668,7 @@ class _Translations$stories$noir$discoveries$camera$en extends Translations$stor
   @override
   String get text => 'You slide the class photo into the holder. On the ground glass, Rose had marked a place on the right. The little face fits it exactly.';
   @override
-  String get hint => 'The ground glass is waiting for a child’s portrait. The photo with a hole in your office could do, if you find the face it’s missing.';
+  String get hint => 'Rose marked a spot on the ground glass, around a little sailor collar at the right of the group. The face above it is missing.';
 }
 
 // Path: stories.noir.discoveries.restore
@@ -5147,7 +5147,7 @@ class _Translations$stories$radio$discoveries$deck$en extends Translations$stori
   @override
   String get text => 'A little girl reads out an inventory: “The lake before the wind. The wind before the rain.” Behind her voice, someone slowly plays the three notes of a call sign.';
   @override
-  String get hint => 'The tape can’t be played without a reel.';
+  String get hint => 'The two spindles turn freely. A narrow groove has worn into the metal in front of the playback head.';
 }
 
 // Path: stories.radio.discoveries.catalog
@@ -5189,6 +5189,8 @@ class _Translations$stories$radio$discoveries$voices$en extends Translations$sto
   String get name => 'The other side of the tape';
   @override
   String get text => 'On the other side of the tape, four children say their names, then a silence. The girl adds: “Adrian, you can speak too.”';
+  @override
+  String get hint => 'On the back of the box, a child has written “side B”.';
 }
 
 // Path: stories.radio.discoveries.threshold
@@ -5954,7 +5956,7 @@ class _Translations$stories$stage$discoveries$lift$en extends Translations$stori
   @override
   String get text => 'The stagehand looks over the mended ticket, stamped “understudy”, and lowers the ladder to the flies for you.';
   @override
-  String get hint => 'The stagehand only lets the company up. A whole understudy’s ticket would do.';
+  String get hint => 'The stagehand keeps hold of the ladder. “Let me see the whole stamp. I’ve been caught out before.”';
 }
 
 // Path: stories.stage.discoveries.marks
@@ -5969,7 +5971,7 @@ class _Translations$stories$stage$discoveries$marks$en extends Translations$stor
   @override
   String get text => 'Under the white, old marks reappear on the floor, with a row number for each part: the Moon on 2, the Bird on 5, the King on 3.';
   @override
-  String get hint => 'The actors’ marks have faded. They’d need going over with stage white.';
+  String get hint => 'Three faint chalk marks show where the actors used to stand.';
 }
 
 // Path: stories.stage.discoveries.score

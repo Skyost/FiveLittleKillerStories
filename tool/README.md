@@ -8,7 +8,7 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/side/actors/` |
 | `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/side/rooms/`, `assets/side/stages/` (except `noir.json`), `assets/puzzles/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
-| `python tool/draw_app_icon.py` | The campfire application icon at every platform size | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire |
+| `python tool/draw_app_icon.py` | The camp’s flame animation and the application icons | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire, plus `assets/camp/flame.png` |
 | `python tool/draw_foley.py` | Two footsteps per surface, discovery and doorway sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
 
 ## Setup
@@ -25,9 +25,9 @@ On Windows, activate the environment in PowerShell with `.\.venv\Scripts\Activat
 
 ## Changing a character
 
-Start with `PEOPLE` in [draw_people.py](draw_people.py). It defines the palette, clothing, hair and props shared by the camp and side-view sprites. For a costume change, run both art commands. For a change to the side-view walk alone, run the side-view generator.
+Start with `PEOPLE` in [people_art.py](people_art.py). It defines the palette, clothing, hair and props shared by the camp and side-view sprites. For a costume change, run both art commands. For a change to the side-view walk alone, run the side-view generator.
 
-The camp uses eight 48 × 56 frames per direction. Dialogue portraits use six front-facing poses. Side-view actors use ten 32 × 48 frames per direction, with the four walking poses in columns 6–9 (counting from zero). The camp generator reads the stories in [assets/stories/](../assets/stories/) to select witnesses who speak in a field note.
+The camp uses eight 48 × 56 frames per direction. Camp and side-view figures use the same head and clothing drawings at the same pixel scale. The extra space in the camp cells accommodates bent knees and hand-held props. Dialogue portraits use six front-facing poses at close-up scale. Side-view actors use ten 32 × 48 frames per direction, with the four walking poses in columns 6–9 (counting from zero). The camp generator reads the stories in [assets/stories/](../assets/stories/) to select witnesses who speak in a field note.
 
 ## Changing a sound
 
@@ -55,7 +55,7 @@ Rose’s UV lamp uses the same drawing on her filing cabinet and in the bag. Aft
 
 ## Changing the application icon
 
-The campfire icon is drawn row by row in `FLAME_ROWS`, with its logs, stones and glow, in `tool/draw_app_icon.py`. Preview it at a few sizes, then write every platform's icons:
+The clearing uses the eight poses from `flame()` and a second set for the dying fire. The icon pairs one of those frames with the stone ring from `assets/camp/clearing.png`. The README and Web loading screen show it on transparency. Launchers get a night background. Preview the sizes, then rebuild the strip and icons together.
 
 ```sh
 python tool/draw_app_icon.py --preview /tmp/icon.png

@@ -43,7 +43,7 @@
     "page": {
       "name": "Read the last page",
       "text": "You shine the light through the last page. On the back, someone has copied out Billy’s instruction for the bow: “Only the centre stays lit.” A chalk line leads to a tent.",
-      "hint": "The page is too dark for your lantern. As at Rose’s, a proper torch would do."
+      "hint": "There’s writing on the other side. The embers shine through the paper just enough to make out a letter or two."
     },
     "embers": {
       "name": "Listen to the embers",

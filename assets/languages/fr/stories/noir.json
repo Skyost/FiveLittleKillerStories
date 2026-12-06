@@ -132,12 +132,13 @@
     },
     "keepsake": {
       "name": "Le petit portrait",
-      "text": "Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble »."
+      "text": "Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».",
+      "hint": "Le papier jauni porte deux blancs différents. Même de près, tu distingues à peine le second."
     },
     "breaker": {
       "name": "Le disjoncteur",
       "text": "Le faisceau de la torche atteint le tableau. Tu relèves le disjoncteur et la lumière revient sur le palier.",
-      "hint": "Le tableau est trop haut pour ta lanterne. Il faudrait une vraie torche, avec une pile qui marche."
+      "hint": "Ta lanterne éclaire le bas du mur. Plus haut, les étiquettes du tableau restent dans l’ombre."
     },
     "negatives": {
       "name": "La planche de négatifs",
@@ -147,7 +148,7 @@
     "latch": {
       "name": "L’anneau de la porte",
       "text": "La poignée de la porte d’en face a été arrachée. Tu passes le trombone dans l’anneau de la tirette, et la porte coulisse.",
-      "hint": "Il manque une prise à cette tirette. Quelque chose de fin et de crochu ferait l’affaire."
+      "hint": "Il ne reste qu’un petit anneau au fond de la poignée. Ton doigt ne passe pas dedans."
     },
     "threshold": {
       "name": "Entrer dans le négatif",
@@ -204,7 +205,7 @@
     "camera": {
       "name": "La chambre photographique",
       "text": "Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué une place, à droite. Le petit visage y tient exactement.",
-      "hint": "Le dépoli attend le portrait d’un enfant. La photo trouée de ton bureau pourrait servir, si tu retrouves le visage qui lui manque."
+      "hint": "Sur le dépoli, Rose a tracé un cadre autour d’un petit col marin, à droite du groupe. L’emplacement du visage est vide."
     },
     "restore": {
       "name": "Recomposer le tirage",

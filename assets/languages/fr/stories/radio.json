@@ -80,7 +80,7 @@
     "deck": {
       "name": "Écouter la bande",
       "text": "Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.",
-      "hint": "La bande ne se lit pas sans bobine."
+      "hint": "Les deux axes tournent à vide. Devant la tête de lecture, un mince sillon est creusé dans le métal."
     },
     "catalog": {
       "name": "Les fiches de prêt",
@@ -93,7 +93,8 @@
     },
     "voices": {
       "name": "Le revers de la bande",
-      "text": "Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »"
+      "text": "Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »",
+      "hint": "Au dos de la boîte, quelqu’un a écrit « face B » de sa main d’enfant."
     },
     "threshold": {
       "name": "La fiche sans date",

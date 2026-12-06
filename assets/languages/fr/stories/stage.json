@@ -98,12 +98,12 @@
     "lift": {
       "name": "Le tourniquet de régie",
       "text": "Le machiniste examine le billet recollé, tamponné « doublure », et déroule pour toi l’échelle des cintres.",
-      "hint": "Le machiniste ne laisse monter que la troupe. Un billet de doublure en entier ferait l’affaire."
+      "hint": "Le machiniste retient l’échelle. « Je veux voir le tampon en entier. On m’a déjà fait le coup. »"
     },
     "marks": {
       "name": "Les marques au sol",
       "text": "Sous le blanc, d’anciennes marques réapparaissent au sol, avec un numéro de rangée pour chaque rôle : la Lune au 2, l’Oiseau au 5, le Roi au 3.",
-      "hint": "Les marques des comédiens ne se voient plus. Il faudrait les repasser au blanc."
+      "hint": "Là où les comédiens posaient les pieds, il reste trois petits traits de craie presque effacés."
     },
     "score": {
       "name": "Le pupitre fermé",

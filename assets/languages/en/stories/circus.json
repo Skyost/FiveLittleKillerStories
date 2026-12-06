@@ -76,7 +76,7 @@
     "photo": {
       "name": "The box on the floor",
       "text": "The sou slides through the slot and the false bottom opens. Inside, a single photo: the clown without make-up, frowning. On the back: “For Michael.”",
-      "hint": "The slot is just wide enough for a sou, if it hangs on a thread."
+      "hint": "There’s a copper tab deep in the slot, just beyond the reach of your fingernail."
     },
     "palette": {
       "name": "The greasepaint tins",
@@ -89,7 +89,7 @@
     "pendulum": {
       "name": "The little pendulum",
       "text": "The hanging sou sets the pendulum swinging again. The stools start to turn.",
-      "hint": "The pendulum has lost its weight. A sou on a thread would do instead."
+      "hint": "Only a hook is left at the bottom of the pendulum. A tug makes one of the stools turn a notch."
     },
     "stools": {
       "name": "The seating refrain",
@@ -139,7 +139,7 @@
     "gift": {
       "name": "Set down the portrait",
       "text": "You set the portrait on the first chair. Émile stops bowing. He looks at the print for a long time: his hand, and the small hand in it. “That’s the right one,” he says. Then he picks up his balls again, without smiling.",
-      "hint": "Émile bows to empty chairs. He’s waiting for a photo of himself, in the frame made for it."
+      "hint": "A rectangle of clean wood shows through the dust on the front chair. After every bow, Émile glances down at the empty spot."
     },
     "photographer": {
       "name": "Question the photographer",

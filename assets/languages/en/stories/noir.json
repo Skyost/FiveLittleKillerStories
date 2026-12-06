@@ -132,12 +132,13 @@
     },
     "keepsake": {
       "name": "The little portrait",
-      "text": "Under the violet light, the little portrait of children on the wall shows one more, drawn in invisible ink. Under the five faces, a single word: “Together”."
+      "text": "Under the violet light, the little portrait of children on the wall shows one more, drawn in invisible ink. Under the five faces, a single word: “Together”.",
+      "hint": "There are two shades of white on the yellowed paper. Even up close, you can barely make out the second one."
     },
     "breaker": {
       "name": "The fuse box",
       "text": "The torch beam reaches the fuse box. You flip the switch and the light comes back on the landing.",
-      "hint": "The fuse box is too high for your lantern. You’d need a proper torch, with a battery that works."
+      "hint": "Your lantern lights the foot of the wall. Higher up, the labels on the panel are still in shadow."
     },
     "negatives": {
       "name": "The negative strip",
@@ -147,7 +148,7 @@
     "latch": {
       "name": "The door ring",
       "text": "The handle of the door opposite has been torn off. You hook the paper clip through the ring of the latch, and the door slides open.",
-      "hint": "This latch is missing a grip. Something thin and hooked would do."
+      "hint": "There’s a little ring where the handle used to be. You can’t get a finger through it."
     },
     "threshold": {
       "name": "Step into the negative",
@@ -204,7 +205,7 @@
     "camera": {
       "name": "The view camera",
       "text": "You slide the class photo into the holder. On the ground glass, Rose had marked a place on the right. The little face fits it exactly.",
-      "hint": "The ground glass is waiting for a child’s portrait. The photo with a hole in your office could do, if you find the face it’s missing."
+      "hint": "Rose marked a spot on the ground glass, around a little sailor collar at the right of the group. The face above it is missing."
     },
     "restore": {
       "name": "Reassemble the print",

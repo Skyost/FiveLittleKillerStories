@@ -76,7 +76,7 @@
     "photo": {
       "name": "La boîte au sol",
       "text": "Le sou glisse dans la fente et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »",
-      "hint": "La fente est juste assez large pour un sou, s’il pend au bout d’un fil."
+      "hint": "Au fond de la fente, une languette de cuivre. Il manque un bon centimètre pour l’atteindre du bout de l’ongle."
     },
     "palette": {
       "name": "Les boîtes de fard",
@@ -89,7 +89,7 @@
     "pendulum": {
       "name": "Le petit balancier",
       "text": "Le sou suspendu remet le pendule en mouvement. Les tabourets se mettent à tourner.",
-      "hint": "Le pendule a perdu son poids. Un sou au bout d’un fil le remplacerait."
+      "hint": "Il ne reste qu’un crochet au bas du balancier. Quand tu tires dessus, un tabouret tourne d’un cran."
     },
     "stools": {
       "name": "Le refrain des places",
@@ -139,7 +139,7 @@
     "gift": {
       "name": "Poser le portrait",
       "text": "Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.",
-      "hint": "Émile salue des chaises vides. Il attend une photo de lui, dans le cadre fait pour elle."
+      "hint": "Sur la première chaise, un rectangle de bois clair se détache dans la poussière. Émile y jette un coup d’œil après chaque salut."
     },
     "photographer": {
       "name": "Interroger le photographe",

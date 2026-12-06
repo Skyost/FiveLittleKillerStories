@@ -8,6 +8,5 @@
   "holding": "IN HAND · ${item}",
   "choosePartner": "Choose the piece to put together with “${item}”.",
   "empty": "The bag is empty. Examine the things around you.",
-  "cannotCombine": "These two objects don’t fit together.",
-  "equipFirst": "Take “${item}” in hand from the bag."
+  "cannotCombine": "These two objects don’t fit together."
 }

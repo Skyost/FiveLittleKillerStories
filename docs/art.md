@@ -8,14 +8,14 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | --- | --- |
 | `assets/side/rooms/` | Sets drawn by `tool/draw_side_rooms.py`. Walls, floors, skies and weather are drawn room by room in `tool/side/<tale>.py`; furniture, doors, lamps and far silhouettes come from `tool/side/props.py`. Colour ramps give each tale its identity. The moss floor is used for Jason’s board. |
 | `assets/side/actors/` | Sheets drawn by `tool/draw_side_people.py`. Each character has ten poses in four directions, in 32 × 48 pixel cells. |
-| `assets/camp/clearing.png` | Original illustration of the clearing made with ImageGen. The campers, the fire, the embers and their shadows are added in game. |
-| `assets/figures/` | Characters of the campfire and of Jason’s board, drawn by `tool/draw_people.py` in 48 × 56 pixel cells. |
-| `assets/portraits/` | The same script reads the tales’ conversations and draws the six front-facing expressions used in dialogues. Each cell is 48 × 56 pixels. |
+| `assets/camp/clearing.png` | Original illustration of the clearing made with ImageGen. The stone ring is part of the painting. The game adds the campers, their shadows, the flame and drifting sparks. |
+| `assets/figures/` | Camp and forest board figures in 48 × 56 pixel cells. They share the tale actors’ heads, torsos and pixel scale. Seated knees and hand-held props are posed separately. |
+| `assets/portraits/` | `tool/draw_people.py` reads the tales’ conversations and draws the six front-facing expressions used in dialogues. Each cell is 48 × 56 pixels. |
 | `assets/puzzles/` | The depot illustration, made with ImageGen, is cut into tiles for Freddy’s photo puzzle. The three frames of Émile’s negative are composed from the circus characters. |
 | `assets/items/` | 16 × 16 pixel icons drawn by `tool/draw_items.py` in a shared palette with a dark outline. The variants distinguish, among others, the two states of the viewer and the magnet before and after assembly. |
 | `assets/audio/` | Ambiences for the tales and the camp, footsteps per floor type and sound effects. `tool/draw_foley.py` also synthesises the three radio call signs from the pulses in the script. |
 | `assets/fonts/` | Barlow Condensed and Spectral, with their SIL Open Font License texts. |
-| Application icons | A 32 × 32 campfire drawn by `tool/draw_app_icon.py`, which writes the launcher, window and Web icons of every platform (`android/`, `ios/`, `macos/`, `windows/`, `linux/`, `web/`) `docs/icon.png`, and the bare fire of the Web loading screen (`web/icons/campfire.png`). Sizes that are a multiple of 32 keep sharp pixels; macOS gets a rounded tile. |
+| `assets/camp/flame.png` and application icons | `tool/draw_app_icon.py` draws eight flame poses at two intensities. It combines one bright frame with the painted stone ring for the transparent README and Web loading icons. Launcher and window icons use a night background. |
 
 Every set, prop and icon is drawn by the scripts in `tool/`, which run from a public checkout. No third-party tiles are used. The 2023 scenario and other working files are kept out of the public repository, in `__private_resources/`. The Flutter bundle contains the game assets declared in `pubspec.yaml`.
 

@@ -138,7 +138,23 @@ class _CampWorld extends StatelessWidget {
               ColoredBox(color: Color.fromRGBO(4, 10, 26, 1 - light.clamp(0, 1))),
               if (onGround != null) GestureDetector(excludeFromSemantics: true, behavior: HitTestBehavior.opaque, onTapUp: (event) => onGround!(_campCell(event.localPosition))),
               IgnorePointer(
-                child: fallen ? const CustomPaint(key: ValueKey('camp-embers'), painter: _LastEmbers()) : _SceneClock(builder: (tick) => CustomPaint(painter: _CampElements(tick, chapter))),
+                child: fallen
+                    ? const CustomPaint(key: ValueKey('camp-embers'), painter: _LastEmbers())
+                    : _SceneClock(
+                        builder: (tick) => Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            CustomPaint(painter: _CampElements(tick)),
+                            Positioned(
+                              left: _hearth.dx - 16,
+                              top: _hearth.dy - 29,
+                              width: 32,
+                              height: 32,
+                              child: _Actor.campStrip('flame', tick % 8 + (chapter >= 4 ? 8 : 0), columns: 16),
+                            ),
+                          ],
+                        ),
+                      ),
               ),
               _SceneClock(
                 builder: (tick) {
@@ -194,9 +210,8 @@ class _CampWorld extends StatelessWidget {
                 child: fallen ? const ColoredBox(color: Color(0x40112236)) : _SceneClock(builder: (tick) => CustomPaint(painter: _Nightfall(tick, chapter))),
               ),
               for (final int friend in pending)
-                if (friend != speaker) Positioned(left: _seats[friend].dx + 10, top: _seats[friend].dy - 47, width: 13, height: 10, child: const _SpeechMark(pending: true)),
-              if (speaker != null && (speaker != 5 || !onFoot))
-                Positioned(left: _seats[speaker!].dx + 10, top: _seats[speaker!].dy - (fallen && speaker == 4 ? 53 : 47), width: 13, height: 10, child: const _SpeechMark()),
+                if (friend != speaker) Positioned(left: _seats[friend].dx + 5, top: _seats[friend].dy - 40, width: 13, height: 10, child: const _SpeechMark(pending: true)),
+              if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: _seats[speaker!].dx + 5, top: _seats[speaker!].dy - 40, width: 13, height: 10, child: const _SpeechMark()),
               if (onPerson != null)
                 for (int i = 0; i < 6; i++)
                   if (i != 5 || !onFoot)
@@ -234,37 +249,18 @@ class _LastEmbers extends CustomPainter {
 }
 
 class _CampElements extends CustomPainter {
-  const _CampElements(this.tick, this.chapter);
+  const _CampElements(this.tick);
   final int tick;
-  final int chapter;
   @override
   void paint(Canvas canvas, Size size) {
     final Paint p = Paint()..isAntiAlias = false;
-    // The light pools inside the clearing. Each row makes a two-pixel step in the flame.
+    // The glow and drifting sparks move independently of the eight flame poses.
     final double pulse = .5 + .5 * math.sin(tick * 1.1);
     final Rect glow = Rect.fromCircle(center: _hearth, radius: 47 + 6 * pulse);
     p.shader = RadialGradient(colors: [Color.fromRGBO(255, 178, 70, .20 + pulse * .07), const Color(0x00ff993b)]).createShader(glow);
     canvas.drawOval(glow, p);
     p.shader = null;
     void pixel(double x, double y, double w, double h, Color color) => canvas.drawRect(Rect.fromLTWH(x, y, w, h), p..color = color);
-    final int frame = tick % 8;
-    for (final offset in [-6, 6]) {
-      final int tongue = 6 + (frame + (offset < 0 ? 1 : 4)) % 6;
-      for (int y = 0; y < tongue; y++) {
-        final double w = 1 + (tongue - y) / 3;
-        pixel(_hearth.dx + offset + (y / 4).round() * (offset < 0 ? -1 : 1), _hearth.dy - 2 - y * 1.6, w.floorToDouble() + 1, 2, const Color(0xffdf6c26));
-      }
-    }
-    for (int layer = 0; layer < 3; layer++) {
-      final Color color = [const Color(0xffc95728), const Color(0xffff9e37), const Color(0xffffe28a)][layer];
-      final int height = [15, 11, 7][layer] + const [0, 1, 3, 2, 0, -1, 1, 2][(frame + layer) % 8] - (chapter >= 4 ? 3 : 0);
-      for (int y = 0; y < height; y++) {
-        final double u = y / height;
-        final double width = (10 - layer * 2) * (1 - u) + 1;
-        final int drift = (math.sin(y * .30 + frame * .8) * u * 3).round();
-        pixel(_hearth.dx - width.floor() + drift, _hearth.dy - y * 1.7, width.floor() * 2, 2, color);
-      }
-    }
     for (int i = 0; i < 6; i++) {
       final double t = ((tick + 9 * i) % 39) / 39;
       pixel((_hearth.dx + math.sin(t * 7 + i) * 6 + t * 13).roundToDouble(), (_hearth.dy - 12 - t * 34).roundToDouble(), 1.5, 2, Color.fromRGBO(255, 202, 105, 1 - t));
@@ -278,7 +274,7 @@ class _CampElements extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CampElements old) => tick != old.tick || chapter != old.chapter;
+  bool shouldRepaint(_CampElements old) => tick != old.tick;
 }
 
 /// The hour of the evening: a warm haze at first, then darkness closing in

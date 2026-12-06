@@ -98,12 +98,12 @@
     "lift": {
       "name": "The control turnstile",
       "text": "The stagehand looks over the mended ticket, stamped “understudy”, and lowers the ladder to the flies for you.",
-      "hint": "The stagehand only lets the company up. A whole understudy’s ticket would do."
+      "hint": "The stagehand keeps hold of the ladder. “Let me see the whole stamp. I’ve been caught out before.”"
     },
     "marks": {
       "name": "The marks on the floor",
       "text": "Under the white, old marks reappear on the floor, with a row number for each part: the Moon on 2, the Bird on 5, the King on 3.",
-      "hint": "The actors’ marks have faded. They’d need going over with stage white."
+      "hint": "Three faint chalk marks show where the actors used to stand."
     },
     "score": {
       "name": "The locked music stand",

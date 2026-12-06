@@ -3,7 +3,7 @@
 The rooms seen from the side are assembled from 16-pixel tiles whose doors
 stand 44 pixels tall, so these figures are some 36 pixels tall, drawn on
 32 × 48 frames at the same pixel density. They reuse the looks of
-tool/draw_people.py: palette, hair, headwear, clothes and prop.
+tool/people_art.py: palette, hair, headwear, clothes and prop.
 
 Each sheet has four rows, facing the viewer, right, away and left, of ten
 frames: 0 rest, 1 blink, 2 breath, 3 speech, 4 showing a prop, 5 recoil,
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from draw_people import (BAND, CLOAK, COAT, DARK, HAIR, HAND, HAT, INK, LEGS, PEOPLE, PROP2, SHIRT, SHOES, SKIN, SLEEVE, TRIM, BUN, Figure, mix,
+from people_art import (BAND, CLOAK, COAT, DARK, HAIR, HAND, HAT, INK, LEGS, PEOPLE, PROP2, SHIRT, SHOES, SKIN, SLEEVE, TRIM, BUN, Figure, mix,
                          palette, rgb)
 
 OUT = Path(__file__).resolve().parents[1] / 'assets' / 'side' / 'actors'
@@ -216,14 +216,30 @@ def features(f, look, side, y, blink, talk):
             f.dot(20, y + 11, mouth)
 
 
-def body(f, look, side, y, step, arm):
+def body(f, look, side, y, step, arm, *, seated=False):
     """Torso, arms and legs. step: None at rest, else 0 to 3 of the walk."""
     kind = look['body']
     long_coat = kind in ('trench', 'dress', 'cloak', 'clown')
     top = y + 12
     bottom = y + (27 if long_coat else 24)
     feet = GROUND
-    if side == 1:
+    if seated:
+        bottom = min(bottom, 39)
+        if side == 0:
+            for x in (11, 17):
+                f.oval((x, 36, x + 4, 40), LEGS)
+                f.rect((x + 1, 39, x + 3, 44), LEGS)
+                f.rect((x, 44, x + 4, 46), SHOES)
+        elif side == 1:
+            for x, knee in ((15, 23), (13, 20)):
+                lift = 2 if knee == 23 else 0
+                f.poly([(x, 36), (knee + 2, 36), (knee + 2, 40), (x, 39)], LEGS)
+                f.rect((knee, 39, knee + 2, 44 - lift), LEGS)
+                f.rect((knee, 44 - lift, knee + 4, 46 - lift), SHOES)
+        else:
+            # From behind, the log hides the dangling shins.
+            f.oval((10, 35, 21, 40), LEGS)
+    elif side == 1:
         # Thigh and foot offsets of the far and near legs in a four-step walk.
         stride = [(-3, 3), (0, 0), (3, -3), (0, 0)][step] if step is not None else (0, 0)
         for dx in stride:
@@ -261,9 +277,11 @@ def body(f, look, side, y, step, arm):
             if side == 0:
                 f.poly([(15, top + 1), (16, top + 1), (17, bottom + 1), (14, bottom + 1)], CLOAK)
     clothes(f, look, side, top, bottom)
-    if cloak and arm is None:
+    if cloak and arm in (None, 'held'):
         return
     if side == 1:
+        if arm == 'held':
+            return
         if arm == 'show':
             f.rect((16, top + 1, 18, top + 4), SLEEVE)
             f.rect((17, top + 4, 22, top + 6), SLEEVE)
@@ -286,10 +304,10 @@ def body(f, look, side, y, step, arm):
     elif side == 0 and arm in ('speak', 'recoil'):
         f.poly([(9, top + 1), (10, top + 1), (8, top - 4), (7, top - 4)], SLEEVE)
         f.rect((6, top - 6, 8, top - 4), HAND)
-    elif not cloak:
+    elif not cloak and (arm != 'held' or side == 2):
         f.rect((9, top + 1 + max(0, left), 10, top + 8 + left), SLEEVE)
         f.rect((9, top + 9 + left, 10, top + 10 + left), HAND)
-    if not cloak:
+    if not cloak and (arm != 'held' or side == 0):
         f.rect((21, top + 1 + max(0, right), 22, top + 8 + right), SLEEVE)
         f.rect((21, top + 9 + right, 22, top + 10 + right), HAND)
 

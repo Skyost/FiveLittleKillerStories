@@ -79,7 +79,7 @@
     "drawer": {
       "name": "The map under glass",
       "text": "The compass stays shut. You turn the map under the glass to face north, and the way to the ford appears.",
-      "hint": "The map is no use without a compass that stays shut."
+      "hint": "The map turns under the glass. An arrow marks north on the paper, but there’s no mark on the frame."
     },
     "keepsake": {
       "name": "The sweater pocket",
@@ -129,7 +129,7 @@
     "lure": {
       "name": "Ring the bell",
       "text": "You put the clapper back in the yew’s bell and pull the strap. The sound carries towards the river. The Shadow turns its head to the water, as on the night of the flood, and moves away from the path.",
-      "hint": "The yew’s bell has no clapper. There was one on a stump at the trailhead, but you’d need something to hang it by."
+      "hint": "The bell swings without a sound. Inside, an iron ring has been rubbed smooth."
     },
     "ferry": {
       "name": "Question the ferrywoman",

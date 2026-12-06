@@ -80,7 +80,7 @@
     "deck": {
       "name": "Listen to the tape",
       "text": "A little girl reads out an inventory: “The lake before the wind. The wind before the rain.” Behind her voice, someone slowly plays the three notes of a call sign.",
-      "hint": "The tape can’t be played without a reel."
+      "hint": "The two spindles turn freely. A narrow groove has worn into the metal in front of the playback head."
     },
     "catalog": {
       "name": "The loan cards",
@@ -93,7 +93,8 @@
     },
     "voices": {
       "name": "The other side of the tape",
-      "text": "On the other side of the tape, four children say their names, then a silence. The girl adds: “Adrian, you can speak too.”"
+      "text": "On the other side of the tape, four children say their names, then a silence. The girl adds: “Adrian, you can speak too.”",
+      "hint": "On the back of the box, a child has written “side B”."
     },
     "threshold": {
       "name": "The undated card",

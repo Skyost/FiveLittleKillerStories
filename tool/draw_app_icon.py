@@ -1,11 +1,4 @@
-"""Build the application icon for every platform. Run with Python and Pillow from the project root.
-
-The icon is a 32 × 32 campfire: the flame is drawn row by row, the logs,
-stones and glow are placed around it. Each platform receives it
-at its own sizes: sizes that are a multiple of 32 keep sharp pixels, smaller or
-fractional ones are reduced from the next multiple. macOS gets a rounded tile
-with the usual margin; the other platforms crop or mask the square themselves.
-"""
+"""Build the animated clearing fire and use one of its frames for the app icons."""
 import argparse
 import json
 import math
@@ -14,90 +7,67 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-GRID = 32
-
+CAMP = ROOT / 'assets' / 'camp'
+GRID = 64
+CELL = 32
+FRAMES = 8
 NIGHT = (18, 38, 50)
-GLOW = ((25, 47, 56), (34, 58, 62), (46, 66, 64))
-EMBER = (196, 72, 52)
-FLAME = (237, 117, 69)
-GOLD = (255, 181, 95)
-CORE = (255, 240, 174)
-SPARK = (255, 205, 120)
-LOG = ((228, 174, 120), (184, 137, 98), (120, 82, 58))
-STONE = ((138, 150, 156), (96, 108, 116), (62, 74, 82))
+# The lower centre of a flame cell sits at (402, 239) in the clearing.
+HEARTH = (402, 239)
+FLAME_FOOT = (16, 29)
 
-# The flame, row by row: dark edge (R), flame (O), gold (Y) and white core (W).
-FLAME_ROWS = (
-    '........R.......',
-    '.......RO.......',
-    '.......RO.....R.',
-    '......ROOR...RO.',
-    '..R...ROYOR..RO.',
-    '..RO..ROYOR.ROOR',
-    '.ROO.ROYYOR.ROOR',
-    '.ROOR.ROYYOROOOR',
-    '.ROYOROYYYOROYOR',
-    'ROOYOROYWYYOOYOR',
-    'ROYYOOYYWYYOYYOR',
-    'ROYYYOYWWWYYYYOR',
-    'ROYYYYYWWWYYYYOR',
-    '.ROYYYWWWWWYYYOR',
-    '.ROYYYWWWWWYYOR.',
-    '..ROYYYWWWYYYOR.',
-    '...ROOYYYYYOOR..',
-    '....RROOOOORR...',
-)
-FLAME_ORIGIN = (8, 4)
-SPARKS = ((9, 5), (22, 3), (6, 10), (25, 7), (19, 1))
+
+def flame(frame, low=False):
+    """One pose of the fire, including the shorter core late in the vigil."""
+    image = Image.new('RGBA', (CELL, CELL))
+    draw = ImageDraw.Draw(image)
+    cx, base = FLAME_FOOT
+
+    def row(left, y, width, colour):
+        draw.rectangle((left, y, left + width - 1, y + 1), fill=colour)
+
+    for offset in (-6, 6):
+        height = 6 + (frame + (1 if offset < 0 else 4)) % 6
+        for y in range(height):
+            bend = math.floor(y / 4 + .5) * (-1 if offset < 0 else 1)
+            row(cx + offset + bend, base - 2 - round(y * 1.6), 2 + (height - y) // 3, '#df6c26')
+    flicker = (0, 1, 3, 2, 0, -1, 1, 2)
+    for layer, (height, colour) in enumerate(((15, '#c95728'), (11, '#ff9e37'), (7, '#ffe28a'))):
+        height += flicker[(frame + layer) % FRAMES] - (3 if low else 0)
+        for y in range(height):
+            u = y / height
+            width = int((10 - layer * 2) * (1 - u) + 1)
+            drift = round(math.sin(y * .30 + frame * .8) * u * 3)
+            row(cx - width + drift, base - round(y * 1.7), 2 * width, colour)
+    return image
+
+
+def flame_strip():
+    strip = Image.new('RGBA', (CELL * FRAMES * 2, CELL))
+    for low in (False, True):
+        for frame in range(FRAMES):
+            strip.paste(flame(frame, low), ((int(low) * FRAMES + frame) * CELL, 0))
+    return strip
 
 
 def campfire(backdrop=True):
-    """The 32 × 32 icon on its night background, or the fire alone on transparency."""
-    image = Image.new('RGBA', (GRID, GRID), NIGHT + (255,) if backdrop else (0, 0, 0, 0))
-    px = image.load()
-    # Concentric light around the fire.
-    for y in range(GRID if backdrop else 0):
-        for x in range(GRID):
-            d = math.hypot(x + 0.5 - 16, (y + 0.5 - 17) * 1.08)
-            for radius, colour in zip((14.5, 11.5, 8.5), GLOW):
-                if d <= radius:
-                    px[x, y] = colour
-    # Two crossed logs, each with a light top, a dark underside and a cut end.
-    for (x0, y0, x1, y1) in ((8, 27, 23, 20), (9, 20, 24, 27)):
-        log(px, x0, y0, x1, y1)
-    # The flame, from its dark edge to its white core.
-    colours = {'R': EMBER, 'O': FLAME, 'Y': GOLD, 'W': CORE}
-    assert all(len(row) == 16 for row in FLAME_ROWS)
-    for dy, row in enumerate(FLAME_ROWS):
-        for dx, key in enumerate(row):
-            if key != '.':
-                px[FLAME_ORIGIN[0] + dx, FLAME_ORIGIN[1] + dy] = colours[key]
-    # Stones in front of the logs.
-    for sx, sy in ((6, 26), (25, 26), (12, 28), (19, 28)):
-        stone(px, sx, sy)
-    for x, y in SPARKS:
-        px[x, y] = SPARK
-    return image if not backdrop else image.convert('RGB')
-
-
-def stone(px, cx, cy):
-    """A stone three pixels wide, lit from above."""
-    for dx, dy, shade in ((-1, 0, 1), (0, 0, 1), (1, 0, 2), (0, -1, 0), (-1, -1, 0), (1, -1, 1), (-1, 1, 2), (0, 1, 2), (1, 1, 2)):
-        px[cx + dx, cy + dy] = STONE[shade]
-
-
-def log(px, x0, y0, x1, y1):
-    """A log two pixels thick between two points, with a cut ring at its lower end."""
-    steps = max(abs(x1 - x0), abs(y1 - y0))
-    for i in range(steps + 1):
-        x = round(x0 + (x1 - x0) * i / steps)
-        y = round(y0 + (y1 - y0) * i / steps)
-        px[x, y] = LOG[0]
-        px[x, y + 1] = LOG[1]
-        px[x, y + 2] = LOG[2]
-    end = (x0, y0) if y0 > y1 else (x1, y1)
-    px[end[0], end[1]] = LOG[1]
-    px[end[0], end[1] + 1] = LOG[0]
+    """Lift the painted stones out of the clearing and place a game frame on them."""
+    left, top = HEARTH[0] - GRID // 2, HEARTH[1] - 40
+    with Image.open(CAMP / 'clearing.png') as clearing:
+        stones = clearing.convert('RGB').crop((left, top, left + GRID, top + GRID))
+    mask = Image.new('L', stones.size)
+    rows = ImageDraw.Draw(mask)
+    # The outer rim is blue-grey against ochre earth. Keep the warm highlights
+    # inside the rim and discard every pixel of ground surrounding it.
+    for y in range(223 - top, 259 - top):
+        rim = [x for x in range(GRID) if stones.getpixel((x, y))[2] > stones.getpixel((x, y))[0] * .9]
+        if rim:
+            rows.line((rim[0], y, rim[-1], y), fill=255)
+    stones.putalpha(mask)
+    image = Image.new('RGBA', stones.size, NIGHT if backdrop else (0, 0, 0, 0))
+    image.alpha_composite(stones)
+    image.alpha_composite(flame(2), (HEARTH[0] - left - FLAME_FOOT[0], HEARTH[1] - top - FLAME_FOOT[1]))
+    return image.convert('RGB') if backdrop else image
 
 
 def scaled(icon, size):
@@ -131,9 +101,11 @@ def write(image, path):
 
 def build():
     icon = campfire()
-    write(scaled(icon, 512), ROOT / 'docs' / 'icon.png')
+    write(flame_strip(), CAMP / 'flame.png')
+    bare = campfire(backdrop=False)
+    write(scaled(bare, 512), ROOT / 'docs' / 'icon.png')
     # The Web loading screen draws its own glow around the bare fire.
-    write(campfire(backdrop=False), ROOT / 'web' / 'icons' / 'campfire.png')
+    write(bare, ROOT / 'web' / 'icons' / 'campfire.png')
     # Web: favicon and installable icons, full bleed so they also work masked.
     write(scaled(icon, 32), ROOT / 'web' / 'favicon.png')
     for size in (192, 512):

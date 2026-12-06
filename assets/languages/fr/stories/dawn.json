@@ -43,7 +43,7 @@
     "page": {
       "name": "Lire la dernière page",
       "text": "Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.",
-      "hint": "La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire."
+      "hint": "Tu devines des lettres au verso. La lueur des braises passe à travers le papier, juste assez pour en lire une ou deux."
     },
     "embers": {
       "name": "Écouter les braises",

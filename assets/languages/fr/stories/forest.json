@@ -79,7 +79,7 @@
     "drawer": {
       "name": "Le plan sous verre",
       "text": "La boussole tient fermée. Tu orientes le plan sous verre vers le nord, et le chemin du gué apparaît.",
-      "hint": "Le plan ne sert à rien sans une boussole qui tienne fermée."
+      "hint": "Le plan tourne sous le verre. Une flèche indique le nord sur la feuille, mais le cadre ne porte aucun repère."
     },
     "keepsake": {
       "name": "La poche du pull",
@@ -129,7 +129,7 @@
     "lure": {
       "name": "Faire sonner la cloche",
       "text": "Tu remets le battant dans la cloche de l’if et tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du chemin.",
-      "hint": "La cloche de l’if n’a plus de battant. Il en restait un sur une souche, au départ du sentier, mais il faudrait de quoi l’accrocher."
+      "hint": "La cloche bouge sans un son. À l’intérieur, il reste un anneau de fer poli par le frottement."
     },
     "ferry": {
       "name": "Interroger la passeuse",

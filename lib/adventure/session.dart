@@ -278,14 +278,9 @@ class Session extends ChangeNotifier {
     if (seen.contains(action.id)) {
       return '';
     }
-    if (action.tools.isNotEmpty && !action.tools.contains(held)) {
-      final String? usable = action.tools.where(bag.contains).firstOrNull;
-      if (usable != null) {
-        return strings.bag.equipFirst(item: story.itemName(usable));
-      }
-      return action.hint.isEmpty ? strings.explore.missingClue : action.hint;
-    }
-    if (!action.needs.every(seen.contains)) {
+    // The scene gives the same clue whether or not its solution is already in the bag.
+    final bool needsTool = action.tools.isNotEmpty && !action.tools.contains(held);
+    if (needsTool || !action.needs.every(seen.contains)) {
       return action.hint.isEmpty ? strings.explore.missingClue : action.hint;
     }
     return '';

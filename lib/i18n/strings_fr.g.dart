@@ -102,9 +102,6 @@ class Translations$bag$fr {
 
   /// fr: 'Ces deux objets ne s’assemblent pas.'
   String get cannotCombine => 'Ces deux objets ne s’assemblent pas.';
-
-  /// fr: 'Prends « ${item} » en main dans le sac.'
-  String equipFirst({required Object item}) => 'Prends « ${item} » en main dans le sac.';
 }
 
 // Path: broadcast
@@ -1160,7 +1157,7 @@ class Translations$prologue$fr {
   ];
   List<String> get steps => [
     'Écoute un conteur, puis entre dans son récit.',
-    'Explore les lieux. Examine ce qui t’entoure, ramasse et combine des objets, résous les mécanismes qui barrent la route.',
+    'Examine les lieux et ramasse ce qui peut servir. Dans le sac, choisis un objet à prendre en main. Tu peux aussi en combiner deux.',
     'Quand des pas approchent, cache-toi. À la fin du récit, il faudra affronter son monstre.',
     'Entre deux récits, parle aux autres autour du feu. Les détails troublants relevés dans les histoires t’ouvrent de nouvelles questions, et ton carnet garde ce qui ne colle pas.',
   ];
@@ -2968,9 +2965,9 @@ class Translations$stories$circus$discoveries$photo$fr with DiscoveryText {
   @override
   String get text => 'Le sou glisse dans la fente et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »';
 
-  /// fr: 'La fente est juste assez large pour un sou, s’il pend au bout d’un fil.'
+  /// fr: 'Au fond de la fente, une languette de cuivre. Il manque un bon centimètre pour l’atteindre du bout de l’ongle.'
   @override
-  String? get hint => 'La fente est juste assez large pour un sou, s’il pend au bout d’un fil.';
+  String? get hint => 'Au fond de la fente, une languette de cuivre. Il manque un bon centimètre pour l’atteindre du bout de l’ongle.';
 }
 
 // Path: stories.circus.discoveries.palette
@@ -3023,9 +3020,9 @@ class Translations$stories$circus$discoveries$pendulum$fr with DiscoveryText {
   @override
   String get text => 'Le sou suspendu remet le pendule en mouvement. Les tabourets se mettent à tourner.';
 
-  /// fr: 'Le pendule a perdu son poids. Un sou au bout d’un fil le remplacerait.'
+  /// fr: 'Il ne reste qu’un crochet au bas du balancier. Quand tu tires dessus, un tabouret tourne d’un cran.'
   @override
-  String? get hint => 'Le pendule a perdu son poids. Un sou au bout d’un fil le remplacerait.';
+  String? get hint => 'Il ne reste qu’un crochet au bas du balancier. Quand tu tires dessus, un tabouret tourne d’un cran.';
 }
 
 // Path: stories.circus.discoveries.stools
@@ -3236,9 +3233,9 @@ class Translations$stories$circus$discoveries$gift$fr with DiscoveryText {
   String get text =>
       'Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.';
 
-  /// fr: 'Émile salue des chaises vides. Il attend une photo de lui, dans le cadre fait pour elle.'
+  /// fr: 'Sur la première chaise, un rectangle de bois clair se détache dans la poussière. Émile y jette un coup d’œil après chaque salut.'
   @override
-  String? get hint => 'Émile salue des chaises vides. Il attend une photo de lui, dans le cadre fait pour elle.';
+  String? get hint => 'Sur la première chaise, un rectangle de bois clair se détache dans la poussière. Émile y jette un coup d’œil après chaque salut.';
 }
 
 // Path: stories.circus.discoveries.photographer
@@ -3870,9 +3867,9 @@ class Translations$stories$dawn$discoveries$page$fr with DiscoveryText {
   @override
   String get text => 'Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.';
 
-  /// fr: 'La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire.'
+  /// fr: 'Tu devines des lettres au verso. La lueur des braises passe à travers le papier, juste assez pour en lire une ou deux.'
   @override
-  String? get hint => 'La page est trop sombre pour ta lanterne. Comme chez Rose, une vraie torche ferait l’affaire.';
+  String? get hint => 'Tu devines des lettres au verso. La lueur des braises passe à travers le papier, juste assez pour en lire une ou deux.';
 }
 
 // Path: stories.dawn.discoveries.embers
@@ -4506,9 +4503,9 @@ class Translations$stories$forest$discoveries$drawer$fr with DiscoveryText {
   @override
   String get text => 'La boussole tient fermée. Tu orientes le plan sous verre vers le nord, et le chemin du gué apparaît.';
 
-  /// fr: 'Le plan ne sert à rien sans une boussole qui tienne fermée.'
+  /// fr: 'Le plan tourne sous le verre. Une flèche indique le nord sur la feuille, mais le cadre ne porte aucun repère.'
   @override
-  String? get hint => 'Le plan ne sert à rien sans une boussole qui tienne fermée.';
+  String? get hint => 'Le plan tourne sous le verre. Une flèche indique le nord sur la feuille, mais le cadre ne porte aucun repère.';
 }
 
 // Path: stories.forest.discoveries.keepsake
@@ -4720,9 +4717,9 @@ class Translations$stories$forest$discoveries$lure$fr with DiscoveryText {
   String get text =>
       'Tu remets le battant dans la cloche de l’if et tires sur la lanière. Le son part vers la rivière. L’Ombre tourne la tête vers l’eau, comme la nuit de la crue, et s’éloigne du chemin.';
 
-  /// fr: 'La cloche de l’if n’a plus de battant. Il en restait un sur une souche, au départ du sentier, mais il faudrait de quoi l’accrocher.'
+  /// fr: 'La cloche bouge sans un son. À l’intérieur, il reste un anneau de fer poli par le frottement.'
   @override
-  String? get hint => 'La cloche de l’if n’a plus de battant. Il en restait un sur une souche, au départ du sentier, mais il faudrait de quoi l’accrocher.';
+  String? get hint => 'La cloche bouge sans un son. À l’intérieur, il reste un anneau de fer poli par le frottement.';
 }
 
 // Path: stories.forest.discoveries.ferry
@@ -5650,6 +5647,10 @@ class Translations$stories$noir$discoveries$keepsake$fr with DiscoveryText {
   /// fr: 'Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».'
   @override
   String get text => 'Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».';
+
+  /// fr: 'Le papier jauni porte deux blancs différents. Même de près, tu distingues à peine le second.'
+  @override
+  String? get hint => 'Le papier jauni porte deux blancs différents. Même de près, tu distingues à peine le second.';
 }
 
 // Path: stories.noir.discoveries.breaker
@@ -5668,9 +5669,9 @@ class Translations$stories$noir$discoveries$breaker$fr with DiscoveryText {
   @override
   String get text => 'Le faisceau de la torche atteint le tableau. Tu relèves le disjoncteur et la lumière revient sur le palier.';
 
-  /// fr: 'Le tableau est trop haut pour ta lanterne. Il faudrait une vraie torche, avec une pile qui marche.'
+  /// fr: 'Ta lanterne éclaire le bas du mur. Plus haut, les étiquettes du tableau restent dans l’ombre.'
   @override
-  String? get hint => 'Le tableau est trop haut pour ta lanterne. Il faudrait une vraie torche, avec une pile qui marche.';
+  String? get hint => 'Ta lanterne éclaire le bas du mur. Plus haut, les étiquettes du tableau restent dans l’ombre.';
 }
 
 // Path: stories.noir.discoveries.negatives
@@ -5711,9 +5712,9 @@ class Translations$stories$noir$discoveries$latch$fr with DiscoveryText {
   @override
   String get text => 'La poignée de la porte d’en face a été arrachée. Tu passes le trombone dans l’anneau de la tirette, et la porte coulisse.';
 
-  /// fr: 'Il manque une prise à cette tirette. Quelque chose de fin et de crochu ferait l’affaire.'
+  /// fr: 'Il ne reste qu’un petit anneau au fond de la poignée. Ton doigt ne passe pas dedans.'
   @override
-  String? get hint => 'Il manque une prise à cette tirette. Quelque chose de fin et de crochu ferait l’affaire.';
+  String? get hint => 'Il ne reste qu’un petit anneau au fond de la poignée. Ton doigt ne passe pas dedans.';
 }
 
 // Path: stories.noir.discoveries.threshold
@@ -5955,9 +5956,9 @@ class Translations$stories$noir$discoveries$camera$fr with DiscoveryText {
   @override
   String get text => 'Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué une place, à droite. Le petit visage y tient exactement.';
 
-  /// fr: 'Le dépoli attend le portrait d’un enfant. La photo trouée de ton bureau pourrait servir, si tu retrouves le visage qui lui manque.'
+  /// fr: 'Sur le dépoli, Rose a tracé un cadre autour d’un petit col marin, à droite du groupe. L’emplacement du visage est vide.'
   @override
-  String? get hint => 'Le dépoli attend le portrait d’un enfant. La photo trouée de ton bureau pourrait servir, si tu retrouves le visage qui lui manque.';
+  String? get hint => 'Sur le dépoli, Rose a tracé un cadre autour d’un petit col marin, à droite du groupe. L’emplacement du visage est vide.';
 }
 
 // Path: stories.noir.discoveries.restore
@@ -6560,9 +6561,9 @@ class Translations$stories$radio$discoveries$deck$fr with DiscoveryText {
   @override
   String get text => 'Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.';
 
-  /// fr: 'La bande ne se lit pas sans bobine.'
+  /// fr: 'Les deux axes tournent à vide. Devant la tête de lecture, un mince sillon est creusé dans le métal.'
   @override
-  String? get hint => 'La bande ne se lit pas sans bobine.';
+  String? get hint => 'Les deux axes tournent à vide. Devant la tête de lecture, un mince sillon est creusé dans le métal.';
 }
 
 // Path: stories.radio.discoveries.catalog
@@ -6618,6 +6619,10 @@ class Translations$stories$radio$discoveries$voices$fr with DiscoveryText {
   /// fr: 'Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »'
   @override
   String get text => 'Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »';
+
+  /// fr: 'Au dos de la boîte, quelqu’un a écrit « face B » de sa main d’enfant.'
+  @override
+  String? get hint => 'Au dos de la boîte, quelqu’un a écrit « face B » de sa main d’enfant.';
 }
 
 // Path: stories.radio.discoveries.threshold
@@ -7597,9 +7602,9 @@ class Translations$stories$stage$discoveries$lift$fr with DiscoveryText {
   @override
   String get text => 'Le machiniste examine le billet recollé, tamponné « doublure », et déroule pour toi l’échelle des cintres.';
 
-  /// fr: 'Le machiniste ne laisse monter que la troupe. Un billet de doublure en entier ferait l’affaire.'
+  /// fr: 'Le machiniste retient l’échelle. « Je veux voir le tampon en entier. On m’a déjà fait le coup. »'
   @override
-  String? get hint => 'Le machiniste ne laisse monter que la troupe. Un billet de doublure en entier ferait l’affaire.';
+  String? get hint => 'Le machiniste retient l’échelle. « Je veux voir le tampon en entier. On m’a déjà fait le coup. »';
 }
 
 // Path: stories.stage.discoveries.marks
@@ -7618,9 +7623,9 @@ class Translations$stories$stage$discoveries$marks$fr with DiscoveryText {
   @override
   String get text => 'Sous le blanc, d’anciennes marques réapparaissent au sol, avec un numéro de rangée pour chaque rôle : la Lune au 2, l’Oiseau au 5, le Roi au 3.';
 
-  /// fr: 'Les marques des comédiens ne se voient plus. Il faudrait les repasser au blanc.'
+  /// fr: 'Là où les comédiens posaient les pieds, il reste trois petits traits de craie presque effacés.'
   @override
-  String? get hint => 'Les marques des comédiens ne se voient plus. Il faudrait les repasser au blanc.';
+  String? get hint => 'Là où les comédiens posaient les pieds, il reste trois petits traits de craie presque effacés.';
 }
 
 // Path: stories.stage.discoveries.score

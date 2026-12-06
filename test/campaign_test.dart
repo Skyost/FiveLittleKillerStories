@@ -59,6 +59,7 @@ void main() {
     final Map<String, Stage> stages = await loadStages();
     final Set<String> expected = {
       'assets/camp/clearing.png',
+      'assets/camp/flame.png',
       'assets/camp/handoff.png',
       'assets/camp/freddy-bareheaded.png',
       'assets/figures/shadow.png',
@@ -325,7 +326,30 @@ void main() {
     s.seen.addAll(['phone', 'door', 'foot', 'breaker', 'negatives', 'threshold', 'rose', 'dispatch']);
     s.travel(studio);
     s.stand(s.place.world.targets['camera']!);
-    expect(s.blocked(noir.discoveries['camera']!), contains('photo with a hole'));
+    expect(s.blocked(noir.discoveries['camera']!), contains('sailor collar'));
+  });
+  test('The landing leaves the choice of tool to the player even when it is in the bag', () {
+    final s = Session(stories)
+      ..startNewGame()
+      ..begin();
+    final Discovery breaker = s.story.discoveries['breaker']!;
+    final Discovery latch = s.story.discoveries['latch']!;
+    s.seen.addAll(['phone', 'door', 'foot']);
+    s.travel(located(s.story, 'breaker'));
+    expect(s.place.actions, contains(breaker));
+    s.stand(s.place.world.targets['breaker']!);
+    expect(s.blocked(breaker), breaker.hint);
+    s.seen.addAll(['torch', 'cell', 'clip']);
+    s.combine('emptyTorch', 'battery');
+    s.equip('redPaperClip');
+    expect(s.blocked(breaker), breaker.hint);
+    s.equip('litTorch');
+    expect(s.discover(breaker), isTrue);
+    s.stand(s.place.world.targets['latch']!);
+    expect(s.blocked(latch), latch.hint);
+    expect(s.discover(latch), isFalse);
+    s.equip('redPaperClip');
+    expect(s.discover(latch), isTrue);
   });
   test('The theatre keepsake is optional and its magnet can be assembled before the ticket', () {
     for (final bool collectFlower in [false, true]) {

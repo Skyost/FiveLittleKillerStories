@@ -115,21 +115,33 @@ Future<void> _credits(BuildContext context) => _sheet<void>(
   Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      for (final (role, people) in [
-        (strings.credits.author, 'Skyost'),
-        (strings.credits.art, strings.credits.artSource),
-        (strings.credits.sets, strings.credits.setsSource),
+      Text(strings.credits.author.toUpperCase(), style: _label(color: _quiet)),
+      const SizedBox(height: 4),
+      Text('Skyost', style: _display(30)),
+      for (final (heading, credit) in [
+        (strings.credits.artAndSound, strings.credits.artAndSoundCredits),
         (strings.credits.fonts, strings.credits.fontCredits),
       ]) ...[
-        Text(role.toUpperCase(), style: _label(color: _quiet)),
-        const SizedBox(height: 3),
-        Text(people, style: _display(22)),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
+        Text(heading.toUpperCase(), style: _label(color: _quiet)),
+        const SizedBox(height: 4),
+        Text(credit, style: _prose(16)),
       ],
+      Text(strings.credits.fontLicense, style: _prose(14, color: _quiet)),
       const _Ornament(),
       Text(strings.credits.dedication, style: _prose(17)),
       const SizedBox(height: 16),
-      Builder(builder: (ctx) => _Button(strings.common.back, Icons.arrow_back, () => Navigator.pop(ctx), primary: true)),
+      Builder(
+        builder: (ctx) => Wrap(
+          spacing: 12,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _Button(strings.common.back, Icons.arrow_back, () => Navigator.pop(ctx), primary: true),
+            TextButton(onPressed: () => _licenses(ctx), child: Text(strings.settings.licenses)),
+          ],
+        ),
+      ),
     ],
   ),
 );

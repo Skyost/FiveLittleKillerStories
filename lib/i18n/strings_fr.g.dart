@@ -389,29 +389,27 @@ class Translations$credits$fr {
 
   // Translations
 
-  /// fr: 'Typographies'
-  String get fonts => 'Typographies';
+  /// fr: 'Conception et scénario'
+  String get author => 'Conception et scénario';
 
-  /// fr: 'Créées avec ImageGen'
-  String get artSource => 'Créées avec ImageGen';
+  /// fr: 'Image et son'
+  String get artAndSound => 'Image et son';
 
-  /// fr: 'Illustrations pixel-art'
-  String get art => 'Illustrations pixel-art';
+  /// fr: 'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.'
+  String get artAndSoundCredits =>
+      'Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.';
 
-  /// fr: 'Décors et objets du sac'
-  String get sets => 'Décors et objets du sac';
+  /// fr: 'Typographie'
+  String get fonts => 'Typographie';
 
-  /// fr: 'Dessinés pour le jeu'
-  String get setsSource => 'Dessinés pour le jeu';
+  /// fr: 'Barlow Condensed de Jeremy Tribby Spectral de Production Type'
+  String get fontCredits => 'Barlow Condensed de Jeremy Tribby\nSpectral de Production Type';
 
-  /// fr: 'Une aventure imaginée et écrite par'
-  String get author => 'Une aventure imaginée et écrite par';
+  /// fr: 'SIL Open Font License 1.1'
+  String get fontLicense => 'SIL Open Font License 1.1';
 
   /// fr: 'À celles et ceux qui attendaient leur tour pour raconter une histoire.'
   String get dedication => 'À celles et ceux qui attendaient leur tour pour raconter une histoire.';
-
-  /// fr: 'Barlow Condensed de Jeremy Tribby Spectral de Production Type Sous licence SIL Open Font License'
-  String get fontCredits => 'Barlow Condensed de Jeremy Tribby\nSpectral de Production Type\nSous licence SIL Open Font License';
 }
 
 // Path: device

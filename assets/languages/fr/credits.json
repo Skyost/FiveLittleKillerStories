@@ -1,10 +1,9 @@
 {
-  "fonts": "Typographies",
-  "artSource": "Créées avec ImageGen",
-  "art": "Illustrations pixel-art",
-  "sets": "Décors et objets du sac",
-  "setsSource": "Dessinés pour le jeu",
-  "author": "Une aventure imaginée et écrite par",
-  "dedication": "À celles et ceux qui attendaient leur tour pour raconter une histoire.",
-  "fontCredits": "Barlow Condensed de Jeremy Tribby\nSpectral de Production Type\nSous licence SIL Open Font License"
+  "author": "Conception et scénario",
+  "artAndSound": "Image et son",
+  "artAndSoundCredits": "Les personnages, les décors des récits et les bruitages ont été créés pour le jeu. La clairière du lac et la photo du dépôt de tram ont été réalisées avec ImageGen.",
+  "fonts": "Typographie",
+  "fontCredits": "Barlow Condensed de Jeremy Tribby\nSpectral de Production Type",
+  "fontLicense": "SIL Open Font License 1.1",
+  "dedication": "À celles et ceux qui attendaient leur tour pour raconter une histoire."
 }

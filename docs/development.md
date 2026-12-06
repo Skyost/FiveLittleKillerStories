@@ -8,7 +8,7 @@
 | A line of dialogue, a clue or an item’s displayed name | The matching file in `assets/languages/<locale>/` (tales are in `stories/`), then `dart run slang` |
 | Movement, camera, lighting or hiding places | `lib/ui/side/`. The lantern and prowler rules live in `lib/adventure/prowler.dart`, the light and door rules in `lib/adventure/stage.dart` |
 | The bag, the notebook, travelling and dialogues | `lib/ui/investigation/` |
-| The guide, credits, settings, licences and tale selection | `lib/ui/menus/` |
+| The guide, credits, settings, licences and tale selection | `lib/ui/menus/`. The title screen and the final scene share the credits in `assets/languages/<locale>/credits.json`. The credits link to the same licence notices as the settings. |
 | A mechanism | Its rules in `lib/adventure/mechanism.dart`, with a `PuzzleKind` type, its panel in `lib/ui/puzzles/devices.dart` and its controls in `lib/ui/puzzles/controls.dart` |
 | A confrontation | Its rules and data in `Duel` and `Confrontation` (`lib/adventure/confrontation.dart`), its presentation in `lib/ui/duel/`. The full rules are shown on the arena before the first move |
 | The campfire and its seated characters, the prologue of a new game and the tale openings | `lib/ui/camp/`. The prologue texts are under `prologue` in the translations. Each opening says who the player is, what happened and what they are looking for |

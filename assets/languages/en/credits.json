@@ -1,10 +1,9 @@
 {
+  "author": "Game design and story",
+  "artAndSound": "Art and sound",
+  "artAndSoundCredits": "The characters, sets and sound effects were made for the game. The lakeside clearing and the photograph of the tram depot were created with ImageGen.",
   "fonts": "Typefaces",
-  "artSource": "Created with ImageGen",
-  "art": "Pixel-art illustrations",
-  "sets": "Sets and bag objects",
-  "setsSource": "Drawn for the game",
-  "author": "An adventure imagined and written by",
-  "dedication": "To everyone who ever waited their turn to tell a story.",
-  "fontCredits": "Barlow Condensed by Jeremy Tribby\nSpectral by Production Type\nUnder the SIL Open Font License"
+  "fontCredits": "Barlow Condensed by Jeremy Tribby\nSpectral by Production Type",
+  "fontLicense": "SIL Open Font License 1.1",
+  "dedication": "To everyone who ever waited their turn to tell a story."
 }

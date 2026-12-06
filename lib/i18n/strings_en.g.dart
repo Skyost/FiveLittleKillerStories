@@ -350,21 +350,19 @@ class _Translations$credits$en extends Translations$credits$fr {
 
   // Translations
   @override
+  String get author => 'Game design and story';
+  @override
+  String get artAndSound => 'Art and sound';
+  @override
+  String get artAndSoundCredits => 'The characters, sets and sound effects were made for the game. The lakeside clearing and the photograph of the tram depot were created with ImageGen.';
+  @override
   String get fonts => 'Typefaces';
   @override
-  String get artSource => 'Created with ImageGen';
+  String get fontCredits => 'Barlow Condensed by Jeremy Tribby\nSpectral by Production Type';
   @override
-  String get art => 'Pixel-art illustrations';
-  @override
-  String get sets => 'Sets and bag objects';
-  @override
-  String get setsSource => 'Drawn for the game';
-  @override
-  String get author => 'An adventure imagined and written by';
+  String get fontLicense => 'SIL Open Font License 1.1';
   @override
   String get dedication => 'To everyone who ever waited their turn to tell a story.';
-  @override
-  String get fontCredits => 'Barlow Condensed by Jeremy Tribby\nSpectral by Production Type\nUnder the SIL Open Font License';
 }
 
 // Path: device

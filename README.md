@@ -99,6 +99,7 @@ The tests play the whole campaign twice, once through the rules and once through
 | --- | --- |
 | [How to play](docs/playing.md) | Controls, the hunt, dark rooms, confrontations and clues |
 | [Architecture](docs/architecture.md) | How the code is organised |
+| [Story bible](docs/story-bible.md) | The canon and the rules for writing game text |
 | [Story format](docs/story-format.md) | The tale and stage files |
 | [Translating](docs/translating.md) | Adding or correcting a language |
 | [Development guide](docs/development.md) | Common changes, step by step |

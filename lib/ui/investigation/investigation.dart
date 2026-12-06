@@ -223,7 +223,7 @@ mixin _Investigation on State<_SideExploration> {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(s.place.name, style: _display(short ? 19 : 23), maxLines: 2, overflow: TextOverflow.ellipsis),
+                              Text(s.place.name, style: _display(short ? 19 : 23), maxLines: short ? 2 : 3, overflow: TextOverflow.ellipsis),
                               if (s.beats > 0)
                                 Text(
                                   strings.explore.steps(done: s.beats, total: s.story.milestones.length),

@@ -8,7 +8,7 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/side/actors/` |
 | `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/side/rooms/`, `assets/side/stages/` (except `noir.json`), `assets/puzzles/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
-| `python tool/draw_app_icon.py` | The campfire application icon at every platform size | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` |
+| `python tool/draw_app_icon.py` | The campfire application icon at every platform size | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire |
 | `python tool/draw_foley.py` | Two footsteps per surface, discovery and doorway sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
 
 ## Setup

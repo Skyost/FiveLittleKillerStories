@@ -16,6 +16,8 @@ Each file is a Slang namespace, and its name is the first part of the key in the
 | `encounter.json`, `duel.json`, `response.json` | Confrontations: rules, controls and feedback |
 | `stories/<tale>.json` | One tale: title, opening, ending, rooms, discoveries, witnesses, puzzles, items, recipes and objectives |
 
+The Web loading screen is shown before Flutter and its translations load, so its five lines live in `translations` inside `web/index.html`.
+
 The tale files share the `StoryText` interface declared in `slang.yaml`, so the rules can read any tale the same way (`taleTexts()` in `lib/adventure/story.dart`).
 
 ## Adding a language
@@ -24,7 +26,8 @@ The tale files share the `StoryText` interface declared in `slang.yaml`, so the 
 2. Run `dart run slang` to regenerate `lib/i18n/`.
 3. Add the language’s own name to `languageNames` in `lib/platform/language.dart`. It appears in the settings, written in that language.
 4. For iOS and macOS, add the locale to `CFBundleLocalizations` in `ios/Runner/Info.plist` and `macos/Runner/Info.plist`.
-5. Run `flutter test test/localization_test.dart`, then play a tale in the new language in a small landscape window.
+5. Add the lines of the Web loading screen to `translations` in `web/index.html`.
+6. Run `flutter test test/localization_test.dart`, then play a tale in the new language in a small landscape window.
 
 ## Rules for translators
 
@@ -38,7 +41,7 @@ The tale files share the `StoryText` interface declared in `slang.yaml`, so the 
 
 ## How languages are chosen
 
-At first launch, the game uses the first of the device’s preferred languages that it speaks, and English otherwise (`deviceLanguage()` in `lib/platform/language.dart`). The settings offer “Same as device” and every language by its own name. The choice is stored apart from the campaign, under `<save key>.language`, so starting a new game keeps it.
+At first launch, the game uses the first of the device’s preferred languages that it speaks, and English otherwise (`deviceLanguage()` in `lib/platform/language.dart`). The settings offer “Same as device” and every language by its own name. The choice is stored apart from the campaign, under `<save key>.language`, so starting a new game keeps it. The Web loading screen reads the same stored choice before the game starts.
 
 Switching language reloads the tales and hands them to the running session (`Session.retell`). Saves only store keys, so a game started in one language resumes in another.
 

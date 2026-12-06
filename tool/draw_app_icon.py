@@ -51,12 +51,12 @@ FLAME_ORIGIN = (8, 4)
 SPARKS = ((9, 5), (22, 3), (6, 10), (25, 7), (19, 1))
 
 
-def campfire():
-    """The 32 × 32 icon on its night background."""
-    image = Image.new('RGB', (GRID, GRID), NIGHT)
+def campfire(backdrop=True):
+    """The 32 × 32 icon on its night background, or the fire alone on transparency."""
+    image = Image.new('RGBA', (GRID, GRID), NIGHT + (255,) if backdrop else (0, 0, 0, 0))
     px = image.load()
     # Concentric light around the fire.
-    for y in range(GRID):
+    for y in range(GRID if backdrop else 0):
         for x in range(GRID):
             d = math.hypot(x + 0.5 - 16, (y + 0.5 - 17) * 1.08)
             for radius, colour in zip((14.5, 11.5, 8.5), GLOW):
@@ -77,7 +77,7 @@ def campfire():
         stone(px, sx, sy)
     for x, y in SPARKS:
         px[x, y] = SPARK
-    return image
+    return image if not backdrop else image.convert('RGB')
 
 
 def stone(px, cx, cy):
@@ -132,6 +132,8 @@ def write(image, path):
 def build():
     icon = campfire()
     write(scaled(icon, 512), ROOT / 'docs' / 'icon.png')
+    # The Web loading screen draws its own glow around the bare fire.
+    write(campfire(backdrop=False), ROOT / 'web' / 'icons' / 'campfire.png')
     # Web: favicon and installable icons, full bleed so they also work masked.
     write(scaled(icon, 32), ROOT / 'web' / 'favicon.png')
     for size in (192, 512):

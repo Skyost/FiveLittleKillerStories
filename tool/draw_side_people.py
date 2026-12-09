@@ -435,7 +435,7 @@ def prop(f, look, side, top, arm):
         f.dot(hx + dx, hy + dy, rgb(color))
 
 
-def frame(name, facing, pose):
+def frame(name, facing, pose, *, empty_hand=False):
     look = PEOPLE[name]
     f = Figure(palette(look), size=(W, H))
     side = 1 if facing == 3 else facing
@@ -446,7 +446,8 @@ def frame(name, facing, pose):
     arm = {3: 'speak', 4: 'show', 5: 'recoil'}.get(pose)
     body(f, look, side, y - breath, step, arm)
     head(f, look, side, y, blink=pose == 1, talk=pose == 3)
-    prop(f, look, side, y - breath + 12, arm)
+    if not empty_hand:
+        prop(f, look, side, y - breath + 12, arm)
     image = f.pixels()
     outline = image.copy()
     alpha = image.getchannel('A').load()

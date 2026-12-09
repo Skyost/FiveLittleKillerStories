@@ -11,6 +11,7 @@ class _SideScene extends StatelessWidget {
     required this.facing,
     required this.pose,
     required this.hidden,
+    required this.hidingFigure,
     required this.speaking,
     required this.visible,
     required this.lit,
@@ -32,6 +33,7 @@ class _SideScene extends StatelessWidget {
   /// Frame of the walk cycle, or -1 at rest.
   final int pose;
   final StageSpot? hidden;
+  final Widget? hidingFigure;
   final Resident? speaking;
 
   /// Whether an object can be seen from where the player stands.
@@ -109,19 +111,14 @@ class _SideScene extends StatelessWidget {
                     children: [
                       for (final Resident person in place.residents.where((r) => _present(s, r) && room.residents.containsKey(r.sprite)))
                         ..._witness(lens, person, room.residents[person.sprite]!, tick),
-                      lens.figure(
-                        x,
-                        IgnorePointer(
-                          child: Opacity(
-                            opacity: hidden != null ? .45 : 1,
-                            child: ColorFiltered(
-                              colorFilter: hidden != null ? const ColorFilter.mode(Color(0xb0000000), BlendMode.srcATop) : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
-                              child: _Actor.side(s.story.id, facing, pose >= 0 ? pose : (tick % 37 == 0 ? 1 : (tick ~/ 5 % 3 == 0 ? 2 : 0))),
-                            ),
-                          ),
+                      if (hidingFigure case final Widget figure)
+                        lens.place(x - 24, Stage.floor - 45, 48, 48, IgnorePointer(child: figure), key: const ValueKey('side-player'))
+                      else
+                        lens.figure(
+                          x,
+                          IgnorePointer(child: _Actor.side(s.story.id, facing, pose >= 0 ? pose : (tick % 37 == 0 ? 1 : (tick ~/ 5 % 3 == 0 ? 2 : 0)))),
+                          key: const ValueKey('side-player'),
                         ),
-                        key: const ValueKey('side-player'),
-                      ),
                       if (prowler case (final String sprite, final double at, final int heading, final int frame, _))
                         lens.figure(
                           at,

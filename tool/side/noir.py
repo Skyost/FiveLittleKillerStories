@@ -89,15 +89,17 @@ def alley():
     back_door(room, 392, 'door_red')
     room.stamp('wall_lamp', 84, bottom=76, warm=True)
     room.stamp('wall_lamp', 364, bottom=76, warm=True)
-    room.stamp('lantern', 225, bottom=74, warm=True)
-    draw(room, [('rect', (231, 74, 233, FLOOR - 1), 2), ('rect', (228, FLOOR - 3, 236, FLOOR - 1), 2)])
+    with room.foreground('shadow') as front:
+        front.stamp('lantern', 225, bottom=74, warm=True)
+        draw(front, [('rect', (231, 74, 233, FLOOR - 1), 2), ('rect', (228, FLOOR - 3, 236, FLOOR - 1), 2)])
     room.stamp('bench_street', 120)
     # Blanc has put his umbrella down beside the bench.
     draw(room, [('poly', [(151, 92), (154, 87), (161, 84), (167, 86), (172, 91), (170, 94), (165, 92), (160, 95), (156, 93)], 1),
                 ('line', (151, 91, 160, 85), 7), ('line', (162, 85, 165, 91), 5),
                 ('line', (162, 94, 157, 108), 7), ('line', (157, 108, 154, 106), 7)])
-    room.stamp('bin_full', 300)
-    room.stamp('bin', 316)
+    with room.foreground('duck') as front:
+        front.stamp('bin_full', 300)
+        front.stamp('bin', 316)
     draw(room, [('rect', (206, FLOOR + 2, 213, FLOOR + 5), 10), ('line', (207, FLOOR + 3, 211, FLOOR + 3), 6)])
     return room
 
@@ -152,7 +154,8 @@ def office(photo='clipped'):
     draw(room, [('rect', (218, 90, 233, 95), 2), ('rect', (220, 91, 231, 93), 4),
                 ('rect', (222, 90, 229, 91), 8), ('rect', (229, 89, 231, 92), 6),
                 ('rect', (217, 94, 233, 97), 5), ('line', (223, 95, 227, 95), 8)])
-    room.stamp('armchair', 54, flip=True)
+    with room.foreground('duck') as front:
+        front.stamp('armchair', 54, flip=True)
     return room
 
 
@@ -187,7 +190,8 @@ def kitchen():
     room.stamp('stove', 104)
     room.stamp('sideboard', 140, bottom=FLOOR)
     room.stamp('window_curtains', 200, bottom=80)
-    room.stamp('dining', 196)
+    with room.foreground('crawl') as front:
+        front.stamp('dining', 196)
     room.stamp('wall_clock', 276, bottom=62)
     # Key board with the room key.
     draw(room, [('rect', (118, 52, 130, 62), 3), ('line', (124, 54, 124, 59), 10), ('rect', (123, 59, 125, 60), 10)])
@@ -236,7 +240,8 @@ def stairs_up(room, x0, x1):
 def bedroom(closed=False):
     room = interior(384, 'stripes', 4)
     back_door(room, 28, 'door_plain')
-    room.stamp('wardrobe_wood', 52)
+    with room.foreground('wardrobe') as front:
+        front.stamp('wardrobe_wood', 52)
     room.stamp('desk', 104)
     # The portable UV lamp stands on the filing cabinet, as it appears in the bag.
     room.image.alpha_composite(uv_lamp(), (104, 65))
@@ -253,7 +258,8 @@ def bedroom(closed=False):
             for y in range(47, 73, 4):
                 draw(room, [('line', (left + 1, y, left + 5, y), 6)])
     room.stamp('portrait', 236, bottom=70)
-    room.stamp('bed_single', 262)
+    with room.foreground('underBed') as front:
+        front.stamp('bed_single', 262)
     room.stamp('rose_print', 288, bottom=61)
     # Rose retouched the last child in violet and signed beneath the front row.
     draw(room, [('line', (308, 53, 310, 55, 312, 53), '#a29bbd'),
@@ -300,7 +306,8 @@ def bathroom():
     room.stamp('mirror', 146, bottom=74)
     room.stamp('sink', 148, bottom=96)
     draw(room, [('rect', (157, 96, 159, FLOOR - 1), 6)])
-    room.stamp('tub', 206)
+    with room.foreground('duck') as front:
+        front.stamp('tub', 206)
     room.stamp('toilet', 258)
     return room
 
@@ -334,7 +341,8 @@ def depot():
         d.ellipse((x - 6, 98, x + 6, FLOOR + 1), fill=room.tone(2))
         d.ellipse((x - 2, 102, x + 2, 106), fill=room.tone(7))
     d.rectangle((208, 100, 354, 104), fill=room.tone(3))
-    room.stamp('crates', 372, bottom=FLOOR)
+    with room.foreground('duck') as front:
+        front.stamp('crates', 372, bottom=FLOOR)
     # The way on to the junction is a dark arch on the right.
     d.rectangle((430, 60, 448, FLOOR - 1), fill=room.tone(0))
     return room
@@ -352,12 +360,13 @@ def darkroom():
         d.rectangle((x, 54, x + 6, 63), fill=room.tone(7))
         d.rectangle((x + 1, 52, x + 5, 54), fill=room.tone(3))
     # Bench with three developing baths.
-    d.rectangle((140, 84, 210, 88), fill=room.tone(5))
-    d.rectangle((144, 88, 148, FLOOR - 1), fill=room.tone(3))
-    d.rectangle((202, 88, 206, FLOOR - 1), fill=room.tone(3))
-    for x in (144, 166, 188):
-        d.rectangle((x, 80, x + 18, 84), fill=room.tone(8))
-        d.line((x + 2, 81, x + 16, 81), fill=room.tone(3))
+    with room.foreground('crawl') as front:
+        front.draw.rectangle((140, 84, 210, 88), fill=front.tone(5))
+        front.draw.rectangle((144, 88, 148, FLOOR - 1), fill=front.tone(3))
+        front.draw.rectangle((202, 88, 206, FLOOR - 1), fill=front.tone(3))
+        for x in (144, 166, 188):
+            front.draw.rectangle((x, 80, x + 18, 84), fill=front.tone(8))
+            front.draw.line((x + 2, 81, x + 16, 81), fill=front.tone(3))
     # Prints drying on a line.
     d.line((216, 46, 278, 50), fill=room.tone(7))
     for hx, hy in ((214, 44), (278, 48)):
@@ -404,7 +413,8 @@ def studio():
     d.rectangle((134, 36, 232, FLOOR - 1), fill=room.tone(6))
     for y in range(40, FLOOR, 9):
         d.line((134, y, 232, y + 4), fill=room.tone(7))
-    room.stamp('chair', 172)
+    with room.foreground('duck') as front:
+        front.stamp('chair', 172)
     # Easel holding the restored plate.
     d.line((84, 62, 76, FLOOR - 1), fill=room.tone(6))
     d.line((92, 62, 100, FLOOR - 1), fill=room.tone(6))

@@ -34,8 +34,8 @@ def stage_foyer():
     d.rectangle((0, FLOOR, room.width, FLOOR + 2), fill=accent(1))
     door(room, 1, 28, 'panel')
     # Cloakroom counter with the usher behind it.
-    rack(room, 64, 108, 70, [(9, 26, 3), (8, 22, 6), (10, 28, 2)])
-    hide(room, 86, 40)
+    with hide(room, 86, 40, 'fabric') as front:
+        rack(front, 64, 108, 70, [(9, 26, 3), (8, 22, 6), (10, 28, 2)])
     d.rectangle((126, 92, 184, FLOOR - 1), fill=room_tone(room, 3))
     d.rectangle((122, 89, 188, 92), fill=room_tone(room, 7))
     for x in range(130, 182, 12):
@@ -87,10 +87,10 @@ def stage_dressing():
     spot(room, 'moon', 68, 74)
     spot(room, 'hem', 104, 96)
     # Folding screen to slip behind.
-    for i, x in enumerate(range(146, 182, 12)):
-        d.polygon([(x, 64 + (i % 2) * 2), (x + 12, 64 + ((i + 1) % 2) * 2), (x + 12, FLOOR - 1), (x, FLOOR - 1)], fill=room_tone(room, 6 + i % 2))
-        d.line((x, 64, x, FLOOR - 1), fill=room_tone(room, 3))
-    hide(room, 164, 36)
+    with hide(room, 164, 36, 'sidestep') as front:
+        for i, x in enumerate(range(146, 182, 12)):
+            front.draw.polygon([(x, 64 + (i % 2) * 2), (x + 12, 64 + ((i + 1) % 2) * 2), (x + 12, FLOOR - 1), (x, FLOOR - 1)], fill=room_tone(front, 6 + i % 2))
+            front.draw.line((x, 64, x, FLOOR - 1), fill=room_tone(front, 3))
     # Vanity with the lit mirror and the pot of stage white.
     mirror(room, 214, 54, 250, 84, lights=True)
     # Lise's three marks: jardin and cour outlined, the centre filled white.
@@ -125,7 +125,8 @@ def stage_stage():
     d.ellipse((206, 22, 242, 58), fill=room_tone(room, 9))
     d.ellipse((212, 26, 244, 56), fill=room_tone(room, 7))
     # Wings, borders and the floorboards of the stage.
-    drape(room, 0, 52, 0, 5)
+    with hide(room, 30, 40, 'fabric') as front:
+        drape(front, 0, 52, 0, 5)
     drape(room, 396, 448, 0, 5)
     d.rectangle((0, 0, room.width, 14), fill=room_tone(room, 5))
     for x in range(0, room.width, 24):
@@ -163,7 +164,6 @@ def stage_stage():
     door(room, 3, 422, kind='up')
     door(room, 0, 4, kind='edge')
     resident(room, 'prompter', 170, 1)
-    hide(room, 30, 40)
     light(room, 224, 40, 64, 'cold')
     return room
 
@@ -202,9 +202,9 @@ def stage_flyloft():
         d.rectangle((x + 3, 75, x + 6, 78), fill=room_tone(room, 9))
     spot(room, 'practice', 232, 56, (204, 59, 260, 79))
     light(room, 232, 64, 26)
-    crate(room, 300, 30, 18, tone=4)
-    d.rectangle((296, FLOOR - 30, 334, FLOOR - 19), fill=room_tone(room, 3))
-    hide(room, 315, 36)
+    with hide(room, 315, 36, 'duck') as front:
+        crate(front, 300, 30, 18, tone=4)
+        front.draw.rectangle((296, FLOOR - 30, 334, FLOOR - 19), fill=room_tone(front, 3))
     door(room, 2, 30, kind='down')
     door(room, 4, 356, kind='down')
     return room
@@ -221,16 +221,16 @@ def stage_pit():
     d.rectangle((84, 88, 89, 93), fill=room_tone(room, 2))
     spot(room, 'reed', 86, 78)
     # Grand piano, open, with empty glove fingers on the keys.
-    d.polygon([(118, 92), (196, 92), (210, 98), (118, 98)], fill=room_tone(room, 6))
-    d.line((118, 92, 196, 92), fill=room_tone(room, 8))
-    d.polygon([(124, 92), (186, 70), (190, 73), (132, 92)], fill=room_tone(room, 5))
-    d.rectangle((114, 97, 126, 100), fill=room_tone(room, 10))
-    for x in range(115, 126, 2):
-        d.point((x, 96), fill=room_tone(room, 9))
-    for x in (122, 200):
-        d.rectangle((x, 98, x + 3, FLOOR - 1), fill=room_tone(room, 5))
+    with hide(room, 168, 40, 'crawl') as front:
+        front.draw.polygon([(118, 92), (196, 92), (210, 98), (118, 98)], fill=room_tone(front, 6))
+        front.draw.line((118, 92, 196, 92), fill=room_tone(front, 8))
+        front.draw.polygon([(124, 92), (186, 70), (190, 73), (132, 92)], fill=room_tone(front, 5))
+        front.draw.rectangle((114, 97, 126, 100), fill=room_tone(front, 10))
+        for x in range(115, 126, 2):
+            front.draw.point((x, 96), fill=room_tone(front, 9))
+        for x in (122, 200):
+            front.draw.rectangle((x, 98, x + 3, FLOOR - 1), fill=room_tone(front, 5))
     spot(room, 'piano', 150, 78, (114, 72, 205, 101))
-    hide(room, 168, 40)
     # Music stand with Lise's notebook, lit by its small lamp.
     d.line((272, 92, 272, FLOOR - 1), fill=room_tone(room, 7))
     d.line((266, FLOOR - 1, 278, FLOOR - 1), fill=room_tone(room, 7))
@@ -301,8 +301,8 @@ def stage_model():
     spot(room, 'model', 168, 54, (136, 60, 201, 92))
     light(room, 168, 62, 40)
     shelf(room, 224, 270, 60, [(8, 10, 7), (10, 14, 5), (6, 8, 9), (9, 12, 6)])
-    crate(room, 236, 30, 22, tone=4)
-    hide(room, 251, 34)
+    with hide(room, 251, 34, 'duck') as front:
+        crate(front, 236, 30, 22, tone=4)
     door(room, 7, 292, 'panel')
     spot(room, 'audience', 248, 52, (226, 56, 270, 74))
     return room
@@ -318,10 +318,10 @@ def stage_seamstress():
         d.rectangle((58 + i * 11, 46, 66 + i * 11, 66), fill=c)
     spot(room, 'lining', 73, 38, (54, 40, 92, 72))
     # Bolts of cloth to hide among.
-    for i, x in enumerate((116, 128, 140)):
-        d.rectangle((x, FLOOR - 34 + i * 4, x + 10, FLOOR - 1), fill=room_tone(room, 5 + i))
-        d.ellipse((x, FLOOR - 37 + i * 4, x + 10, FLOOR - 31 + i * 4), fill=room_tone(room, 7 + i))
-    hide(room, 134, 36)
+    with hide(room, 134, 36, 'sidestep') as front:
+        for i, x in enumerate((116, 128, 140)):
+            front.draw.rectangle((x, FLOOR - 34 + i * 4, x + 10, FLOOR - 1), fill=room_tone(front, 5 + i))
+            front.draw.ellipse((x, FLOOR - 37 + i * 4, x + 10, FLOOR - 31 + i * 4), fill=room_tone(front, 7 + i))
     # Cutting table with the thimble, the seamstress at work.
     table(room, 180, 280, 92, 6, cloth=accent(1))
     d.ellipse((240, 99, 246, 105), fill=room_tone(room, 9))
@@ -340,11 +340,11 @@ def stage_sound():
     d = room.draw
     door(room, 7, 28, 'panel')
     # Quilted curtain.
-    d.rectangle((52, 34, 84, FLOOR - 1), fill=room_tone(room, 5))
-    for y in range(36, FLOOR, 8):
-        for x in range(54, 84, 8):
-            d.rectangle((x, y, x + 5, y + 5), outline=room_tone(room, 3))
-    hide(room, 68, 32)
+    with hide(room, 68, 32, 'fabric') as front:
+        front.draw.rectangle((52, 34, 84, FLOOR - 1), fill=room_tone(front, 5))
+        for y in range(36, FLOOR, 8):
+            for x in range(54, 84, 8):
+                front.draw.rectangle((x, y, x + 5, y + 5), outline=room_tone(front, 3))
     # Foley table: sand roller, a thunder sheet, the box of pebbles.
     d.rectangle((104, 30, 150, 34), fill=room_tone(room, 6))
     d.polygon([(110, 34), (146, 34), (150, 70), (106, 70)], fill=room_tone(room, 7))
@@ -389,9 +389,9 @@ def stage_rehearsal():
         d.line((x, 36, x, 100), fill=room_tone(room, 7))
     d.line((190, 90, 326, 90), fill=room_tone(room, 7))
     spot(room, 'restore', 256, 40, (210, 44, 300, 90))
-    d.rectangle((60, 94, 104, FLOOR - 1), fill=room_tone(room, 3))
-    d.polygon([(58, 94), (106, 94), (102, 88), (62, 88)], fill=room_tone(room, 4))
-    hide(room, 82, 40)
+    with hide(room, 82, 40, 'duck') as front:
+        front.draw.rectangle((60, 94, 104, FLOOR - 1), fill=room_tone(front, 3))
+        front.draw.polygon([(58, 94), (106, 94), (102, 88), (62, 88)], fill=room_tone(front, 4))
     light(room, 256, 30, 60, 'cold')
     return room
 

@@ -30,6 +30,9 @@ class Stage {
 
   /// The staged rooms, indexed like the tale's locations.
   final List<StageRoom> rooms;
+
+  /// Hiding places in the order their two directional strips are painted.
+  late final List<StageSpot> hidingPlaces = [for (final room in rooms) ...room.hides];
 }
 
 /// How a figure leaves a room through a door.

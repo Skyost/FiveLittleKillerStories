@@ -9,8 +9,8 @@ Warm light (bulbs, flames, lit glass) is drawn with `glow(n)`. Stamped with
 `warm=True`, it becomes the chapter's accent colour; otherwise it reads as a
 plain grey like everything else.
 
-Each piece keeps the exact size of the one it replaced, so the hand-written
-positions of doors, objects and hiding places still line up.
+Rooms anchor each piece by its base. Keep doors, objects and hiding places
+aligned with their hand-written positions when changing a silhouette.
 """
 import math
 import random
@@ -536,10 +536,10 @@ def armchair():
 
 def bed_single():
     """Iron single bed with a quilt, the head on the right."""
-    s = Sprite(67, 32)
+    s = Sprite(67, 38)
     # Head rail with brass knobs.
-    s.rect(62, 3, 64, 31, 1)
-    s.vline(63, 4, 31, 7)
+    s.rect(62, 3, 64, s.h - 1, 1)
+    s.vline(63, 4, s.h - 1, 7)
     s.oval(61, 0, 65, 4, 1)
     s.oval(62, 1, 64, 3, 9)
     for y in (8, 13, 18):
@@ -547,8 +547,8 @@ def bed_single():
     s.rect(57, 6, 58, 21, 1)
     s.vline(57, 7, 21, 6)
     # Foot rail.
-    s.rect(0, 13, 2, 31, 1)
-    s.vline(1, 14, 31, 7)
+    s.rect(0, 13, 2, s.h - 1, 1)
+    s.vline(1, 14, s.h - 1, 7)
     s.oval(-1, 10, 3, 14, 1)
     s.px(1, 11, 9)
     s.px(1, 12, 8)
@@ -577,8 +577,8 @@ def bed_single():
     # Frame rail and legs.
     s.rect(1, 25, 63, 27, 1)
     s.hline(2, 62, 26, 5)
-    s.rect(3, 28, 4, 31, 1)
-    s.rect(58, 28, 59, 31, 1)
+    s.rect(3, 28, 4, s.h - 1, 1)
+    s.rect(58, 28, 59, s.h - 1, 1)
     return s.image
 
 

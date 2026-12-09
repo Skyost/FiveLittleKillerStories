@@ -1,5 +1,6 @@
 """Tiles, palettes and room surfaces shared by the six side-view chapters."""
 import colorsys
+from contextlib import contextmanager
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -51,11 +52,20 @@ def tint(image, warm=False):
 
 
 class Room:
-    def __init__(self, width, outdoor=False):
+    def __init__(self, width, outdoor=False, *, transparent=False):
         self.width = width
-        self.image = Image.new('RGBA', (width, HEIGHT), RAMP_RGB[0] + (255,))
+        self.image = Image.new('RGBA', (width, HEIGHT), (0, 0, 0, 0) if transparent else RAMP_RGB[0] + (255,))
         self.draw = ImageDraw.Draw(self.image)
         self.outdoor = outdoor
+        self.foregrounds = []
+
+    @contextmanager
+    def foreground(self, motion):
+        """Paint the prop once and keep its silhouette for the hiding frames."""
+        front = Room(self.width, transparent=True)
+        yield front
+        self.image.alpha_composite(front.image)
+        self.foregrounds.append((motion, front.image))
 
     def stamp(self, name, x, bottom=FLOOR, flip=False, warm=False, center=False):
         """Places a piece with its base on row [bottom]; x is its left edge or centre."""

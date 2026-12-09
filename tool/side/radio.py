@@ -45,9 +45,9 @@ def radio_pier():
     for y in (50, 54, 58):
         d.line((130, y, 150, y), fill=room_tone(room, 3))
     spot(room, 'plate', 140, 38)
-    crate(room, 196, 26, 22)
-    crate(room, 222, 22, 16)
-    hide(room, 222, 44)
+    with hide(room, 222, 44, 'duck') as front:
+        crate(front, 196, 26, 22)
+        crate(front, 222, 22, 16)
     d.ellipse((282, 86, 304, 108), fill=room_tone(room, 10))
     d.rectangle((282, 95, 304, 98), fill=accent(2))
     spot(room, 'buoy', 293, 76)
@@ -78,8 +78,8 @@ def radio_booth():
     d.arc((160, 87, 176, 101), 180, 360, fill=accent(2))
     spot(room, 'deck', 236, 72, (212, 82, 262, 94))
     light(room, 177, 50, 40)
-    d.rectangle((150, 98, 200, FLOOR - 1), fill=room_tone(room, 2))
-    hide(room, 175, 40)
+    with hide(room, 175, 40, 'duck') as front:
+        front.draw.rectangle((150, 98, 200, FLOOR - 1), fill=room_tone(front, 2))
     door(room, 2, 324, 'panel')
     # The duty headset on its hook, its cord cut short.
     d.point((120, 54), fill=room_tone(room, 9))
@@ -100,14 +100,14 @@ def radio_archives():
     # Card drawers, then the wavy boxes of tapes.
     cabinet(room, 62, 112, 70, 4, 3, 5)
     spot(room, 'catalog', 87, 62)
-    for px in (121, 169):
-        d.rectangle((px, 34, px + 2, FLOOR - 1), fill=room_tone(room, 4))
-    for y in (48, 70, 92):
-        shelf(room, 122, 170, y, [(10, 12, 6), (10, 13, 7), (10, 12, 5), (10, 11, 6)])
-    d.rectangle((122, 108, 170, 110), fill=room_tone(room, 5))
-    d.ellipse((132, 98, 146, 108), fill=room_tone(room, 8))
+    with hide(room, 146, 44, 'sidestep') as front:
+        for px in (121, 169):
+            front.draw.rectangle((px, 34, px + 2, FLOOR - 1), fill=room_tone(front, 4))
+        for y in (48, 70, 92):
+            shelf(front, 122, 170, y, [(10, 12, 6), (10, 13, 7), (10, 12, 5), (10, 11, 6)])
+        front.draw.rectangle((122, 108, 170, 110), fill=room_tone(front, 5))
+        front.draw.ellipse((132, 98, 146, 108), fill=room_tone(front, 8))
     spot(room, 'voices', 139, 86)
-    hide(room, 146, 44)
     # The diffusion cabinet with its three dials.
     d.rectangle((196, 64, 252, FLOOR - 1), fill=room_tone(room, 5))
     dials(room, 202, 70, 246, 84, 3, 3)
@@ -133,11 +133,11 @@ def radio_transmitters():
     shelf(room, 80, 120, 70, [(12, 16, 8), (8, 10, 6)])
     spot(room, 'manual', 94, 58)
     # Cabinets of glowing tubes.
-    for x in (140, 196):
-        d.rectangle((x, 56, x + 44, FLOOR - 1), fill=room_tone(room, 3))
-        d.rectangle((x + 4, 62, x + 40, 84), fill=room_tone(room, 1))
-        tubes(room, x + 8, 82, 5)
-    hide(room, 162, 44)
+    with hide(room, 162, 44, 'sidestep') as front:
+        for x in (140, 196):
+            front.draw.rectangle((x, 56, x + 44, FLOOR - 1), fill=room_tone(front, 3))
+            front.draw.rectangle((x + 4, 62, x + 40, 84), fill=room_tone(front, 1))
+            tubes(front, x + 8, 82, 5)
     light(room, 184, 72, 50)
     # Three geared knobs.
     d.rectangle((232, 70, 292, 94), fill=room_tone(room, 5))
@@ -179,8 +179,8 @@ def radio_studio():
         d.line((x - 2, 72, x + 2, 72), fill=room_tone(room, 4))
     spot(room, 'mic', 216, 58)
     light(room, 220, 66, 50, 'cold')
-    d.rectangle((150, 94, 290, FLOOR - 1), fill=room_tone(room, 2))
-    hide(room, 260, 40)
+    with hide(room, 260, 40, 'duck') as front:
+        front.draw.rectangle((150, 94, 290, FLOOR - 1), fill=room_tone(front, 2))
     door(room, 5, 324, kind='up')
     # A child's chair facing the second microphone.
     chair(room, 140, tone=5)
@@ -215,12 +215,12 @@ def radio_cutting():
     door(room, 2, 28, 'hatch')
     resident(room, 'engineer', 104, 1)
     # Lathe with the wax disc under the raised stylus.
-    d.rectangle((150, 96, 230, FLOOR - 1), fill=room_tone(room, 3))
-    d.rectangle((146, 92, 234, 96), fill=room_tone(room, 7))
-    d.ellipse((160, 88, 210, 94), fill=room_tone(room, 1))
-    d.line((214, 74, 196, 87), fill=room_tone(room, 9))
-    d.line((214, 74, 214, 92), fill=room_tone(room, 7))
-    hide(room, 190, 44)
+    with hide(room, 190, 44, 'duck') as front:
+        front.draw.rectangle((150, 96, 230, FLOOR - 1), fill=room_tone(front, 3))
+        front.draw.rectangle((146, 92, 234, 96), fill=room_tone(front, 7))
+        front.draw.ellipse((160, 88, 210, 94), fill=room_tone(front, 1))
+        front.draw.line((214, 74, 196, 87), fill=room_tone(front, 9))
+        front.draw.line((214, 74, 214, 92), fill=room_tone(front, 7))
     shelf(room, 262, 316, 76, [(14, 14, 2), (14, 14, 9), (14, 14, 2)])
     spot(room, 'wax', 185, 78, (160, 86, 211, 96))
     hanging_lamp(room, 190, 60, 4)
@@ -248,8 +248,8 @@ def radio_switchboard():
     d.rectangle((156, 94, 304, 99), fill=room_tone(room, 6))
     spot(room, 'patch', 230, 36, (160, 42, 300, 94))
     light(room, 230, 68, 50)
-    cabinet(room, 316, 340, 74, 3, 1, 3)
-    hide(room, 326, 32)
+    with hide(room, 326, 32, 'sidestep') as front:
+        cabinet(front, 316, 340, 74, 3, 1, 3)
     door(room, 8, 360, kind='down')
     # A torn cord with a medium plug, hanging from the desk.
     d.line((126, 97, 136, 104), fill=room_tone(room, 6))
@@ -284,9 +284,9 @@ def radio_hydrophone():
     d.rectangle((200, 90, 260, FLOOR - 1), fill=room_tone(room, 4))
     spot(room, 'pulsecode', 230, 60, (204, 72, 256, 90))
     light(room, 230, 78, 34)
-    for y in range(FLOOR - 36, FLOOR, 12):
-        d.rounded_rectangle((276, y, 306, y + 10), 4, fill=room_tone(room, 6))
-    hide(room, 291, 32)
+    with hide(room, 291, 32, 'duck') as front:
+        for y in range(FLOOR - 36, FLOOR, 12):
+            front.draw.rounded_rectangle((276, y, 306, y + 10), 4, fill=room_tone(front, 6))
     door(room, 9, 324, 'hatch')
     return room
 
@@ -314,8 +314,8 @@ def radio_messages():
     spot(room, 'restore', 201, 57, (187, 64, 216, 77))
     hanging_lamp(room, 216, 70, 4, 60)
     light(room, 216, 74, 44)
-    room.stamp('wardrobe', 258)
-    hide(room, 282, 40)
+    with hide(room, 282, 40, 'wardrobe') as front:
+        front.stamp('wardrobe', 258)
     spot(room, 'letters', 246, 26, (238, 30, 254, 54))
     return room
 

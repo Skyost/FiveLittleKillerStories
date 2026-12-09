@@ -64,10 +64,10 @@ def dawn_ashes():
     d.ellipse((90, FLOOR - 6, 116, FLOOR + 2), fill=room_tone(room, 3))
     spot(room, 'lamp', 104, 92)
     d.rectangle((98, FLOOR - 10, 110, FLOOR - 4), fill=room_tone(room, 8))
-    for x, w in ((146, 48), (330, 40)):
-        d.rounded_rectangle((x, FLOOR - 10, x + w, FLOOR), 4, fill=room_tone(room, 5))
-        d.ellipse((x - 2, FLOOR - 10, x + 6, FLOOR), fill=room_tone(room, 7))
-    hide(room, 170, 44)
+    with hide(room, 170, 44, 'crawl') as front:
+        for x, w in ((146, 48), (330, 40)):
+            front.draw.rounded_rectangle((x, FLOOR - 10, x + w, FLOOR), 4, fill=room_tone(front, 5))
+            front.draw.ellipse((x - 2, FLOOR - 10, x + 6, FLOOR), fill=room_tone(front, 7))
     # The fire, down to embers.
     for i in range(5):
         d.line((206 + i * 8, FLOOR, 214 + i * 3, FLOOR - 10), fill=room_tone(room, 3))
@@ -90,8 +90,8 @@ def dawn_costumes():
     room = plan(tent(384, 3, 5), 40)
     d = room.draw
     door(room, 0, 28, 'flap')
-    rack(room, 60, 136, 70, [(12, 28, 6), (10, 26, accent(1)), (14, 32, 8), (12, 24, 4)])
-    hide(room, 98, 44)
+    with hide(room, 98, 44, 'fabric') as front:
+        rack(front, 60, 136, 70, [(12, 28, 6), (10, 26, accent(1)), (14, 32, 8), (12, 24, 4)])
     # Three small chase lamps over a single thread.
     for px in (150, 250):
         d.rectangle((px - 1, 62, px, FLOOR - 1), fill=room_tone(room, 6))
@@ -124,8 +124,8 @@ def dawn_trail():
     for x in (60, 330):
         birch(room, x, 0, 8)
     trunk(room, 120, 12, 2)
-    bush(room, 166, 46, 30, 3)
-    hide(room, 166, 40)
+    with hide(room, 166, 40, 'brush') as front:
+        bush(front, 166, 46, 30, 3)
     # Beacons: a red rag, a white blaze, a chalk arrow.
     for x, c in ((210, accent(2)), (236, room_tone(room, 11)), (262, room_tone(room, 9))):
         d.line((x, 72, x, FLOOR - 1), fill=room_tone(room, 5))
@@ -147,8 +147,8 @@ def dawn_mirrors():
         d.ellipse((x - 4, 48, x + 4, 58), fill=room_tone(room, 9 - i))
     spot(room, 'reflection', 100, 32)
     d.ellipse((150, FLOOR - 3, 156, FLOOR + 1), fill=accent(3))
-    room.stamp('wardrobe_wood', 160)
-    hide(room, 184, 40)
+    with hide(room, 184, 40, 'wardrobe') as front:
+        front.stamp('wardrobe_wood', 160)
     # The small door guarded by three masks on a wheel.
     d.ellipse((234, 40, 286, 92), fill=room_tone(room, 5))
     for a in (90, 210, 330):
@@ -184,8 +184,8 @@ def dawn_rescue():
     spot(room, 'exit', 268, 70)
     light(room, 204, 70, 50)
     window(room, 330, 38, 352, 70, moon=False)
-    d.rectangle((150, 98, 300, FLOOR - 1), fill=room_tone(room, 3))
-    hide(room, 222, 40)
+    with hide(room, 222, 40, 'duck') as front:
+        front.draw.rectangle((150, 98, 300, FLOOR - 1), fill=room_tone(front, 3))
     door(room, 5, 368, 'glass')
     return room
 

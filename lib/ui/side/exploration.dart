@@ -68,6 +68,23 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   /// The hiding place the player is in.
   StageSpot? hidden;
 
+  /// Keep the same strip until the player has finished emerging. A second
+  /// press reverses it from the current frame.
+  StageSpot? _cover;
+  double _coverOrigin = 0;
+  bool _enterFromRight = false;
+  late final AnimationController _coverMotion = AnimationController(vsync: this, duration: const Duration(milliseconds: 540))..addListener(() => setState(() {}));
+
+  // Reach the painted prop before its pixels start to cover the actor.
+  double get _visibleX {
+    final StageSpot? cover = _cover;
+    if (cover == null || _coverMotion.isDismissed && hidden == null) {
+      return x;
+    }
+    final double t = (_coverMotion.value * 3).clamp(0, 1);
+    return ui.lerpDouble(hidden == null ? x : _coverOrigin, cover.x, t)!;
+  }
+
   Resident? speaking;
 
   /// The killer's visits to this room.
@@ -171,6 +188,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (room.hides.isNotEmpty) {
+      unawaited(precacheImage(AssetImage('assets/exploration/covers/${s.story.id}.png'), context));
+    }
+    if (MediaQuery.disableAnimationsOf(context) && _coverMotion.isAnimating) {
+      _coverMotion.value = hidden == null ? 0 : 1;
+    }
     if (!MediaQuery.disableAnimationsOf(context) && banner.status == AnimationStatus.dismissed) {
       banner.forward();
     }
@@ -183,6 +206,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     hush?.cancel();
     prowl?.cancel();
     motion.dispose();
+    _coverMotion.dispose();
     banner.dispose();
     dread.dispose();
     super.dispose();
@@ -316,15 +340,20 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   /// Advances the player, then acts on arrival. Returns whether anything changed.
   bool _walk(double dt) {
     final double? target = goal;
-    final int direction = held.isNotEmpty ? held.last : (target == null ? 0 : (target - x).sign.toInt());
-    if (direction == 0) {
+    if (held.isEmpty && (target == null || target == x)) {
       if (target != null) {
         _reached();
         return true;
       }
       return false;
     }
-    hidden = null;
+    _leaveCover();
+    // Keep the walk queued while the knees unfold or the cupboard opens.
+    // Footsteps start when the walking sprite is back on the floor.
+    if (_coverMotion.status == AnimationStatus.reverse) {
+      return false;
+    }
+    final int direction = held.isNotEmpty ? held.last : (target! - x).sign.toInt();
     final double step = pace * dt;
     double next = x + direction * step;
     if (target != null && held.isEmpty && (target - x).abs() <= step) {
@@ -534,7 +563,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     final StageSpot spot = _spotOf(a)!;
     setState(() {
       facing = (spot.x - x).abs() < 3 ? 2 : (spot.x > x ? 1 : 3);
-      hidden = null;
+      _leaveCover();
       speaking = person;
     });
     _remember();
@@ -555,22 +584,55 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       return;
     }
     // Unless the prowler watched the player slip in, it has lost the trail.
+    _stop();
     final bool seen = prowler.watchHide(x, exposed: _exposed);
     setState(() {
+      if (_cover != refuge || _coverMotion.isDismissed) {
+        _enterFromRight = x == refuge.x ? facing == 3 : x > refuge.x;
+        _coverMotion.value = 0;
+      }
+      _coverOrigin = x;
+      _cover = refuge;
       x = refuge.x;
       hidden = refuge;
-      facing = 2;
+      facing = _enterFromRight ? 3 : 1;
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _coverMotion.value = 1;
+      } else {
+        _coverMotion.forward();
+      }
     });
     _remember();
     _flush();
     _say(seen ? strings.explore.spotted : strings.explore.hidden, keep: prowler.threat != Threat.quiet);
   }
 
+  void _leaveCover({bool retraceStep = false}) {
+    if (hidden == null) {
+      return;
+    }
+    // On a held direction, walk on from the prop instead of stepping back
+    // towards the approach point first.
+    if (retraceStep || _coverMotion.value < 1 / 3) {
+      x = _coverOrigin;
+    }
+    hidden = null;
+    if (alarm == strings.explore.hidden) {
+      alarm = '';
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _coverMotion.value = 0;
+    } else {
+      _coverMotion.reverse();
+    }
+  }
+
   void _toggleHide() {
     if (hidden != null) {
-      setState(() => hidden = null);
+      setState(() => _leaveCover(retraceStep: true));
+      _remember();
+      _flush();
     } else if (_nearHide() case final StageSpot refuge) {
-      _stop();
       _hide(refuge);
     }
   }
@@ -636,6 +698,8 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     x = prowler.wakeUpPlace(room);
     facing = 0;
     hidden = null;
+    _cover = null;
+    _coverMotion.reset();
     _remember();
     _flush();
     _gone(strings.explore.caught);
@@ -720,10 +784,18 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
             _SideScene(
               s: s,
               room: room,
-              x: x,
+              x: _visibleX,
               facing: facing,
               pose: walking && hidden == null ? 6 + (walked ~/ 6) % 4 : -1,
               hidden: hidden,
+              hidingFigure: _cover != null && (hidden != null || !_coverMotion.isDismissed)
+                  ? _Actor.hiding(
+                      s.story.id,
+                      widget.stage.hidingPlaces.indexOf(_cover!) * 2 + (_enterFromRight ? 1 : 0),
+                      (_coverMotion.value * 6).floor(),
+                      rows: widget.stage.hidingPlaces.length * 2,
+                    )
+                  : null,
               speaking: speaking,
               visible: _findable,
               lit: _lit,

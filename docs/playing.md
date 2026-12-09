@@ -33,6 +33,8 @@ At a key moment of each tale, its monster starts looking for you, but only in th
 
 Footsteps approach first behind the furthest door. The message “Footsteps approaching”, dust falling from the ceiling, light flickering under the door and lamps wavering are their visual equivalent. You have a few seconds to hide or leave the room. Hidden, you let the figure search and leave, as long as it didn’t see you hide; if it did, it pulls you out. Out in the open, it grabs you and you come to somewhere else, away from it, without losing anything. The edge of the screen turns red while it is there.
 
+The hiding gesture depends on the place. Freddy can pull a wardrobe door shut or get down on his elbows beneath the bed. The same hide control brings you back out, and walking also leaves cover. With reduced motion, the game goes straight to the sheltered pose.
+
 The hunt ends with a later discovery of the same tale. The settings can turn it off.
 
 ## Dark rooms

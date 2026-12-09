@@ -60,7 +60,7 @@ python tool/draw_side_rooms.py
 python tool/draw_side_rooms.py circus
 ```
 
-`--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Rebuild the circus next if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
+`--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Rebuild each affected playable character’s chapter for their hiding poses. Rebuild the circus if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
 
 The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head takes up a third: hands and crotch are around 15 px, the belt around 17 px, the shoulders around 26 px. Furniture is measured against that body:
 
@@ -72,6 +72,8 @@ The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head t
 | Mannequin | shoulders at 31 px (`mannequin`) |
 | Clothes rack | rail at 42 px, clothes from 24 to 32 px |
 | Door | 46 px |
+
+Use `underBed` for a hiding place beneath a mattress. The actor kneels in front of the bed, then slides into the gap below the lowest rail. Check both approaches with the character's headwear visible during the kneel and hidden once underneath.
 
 An object resting on furniture moves down with it, and so does its interactive position. Nothing may float: a lamp hangs from a cord, a wire hangs from hooks or posts, a device rests on a stand or an arm.
 

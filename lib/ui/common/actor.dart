@@ -4,6 +4,7 @@ part of '../game_app.dart';
 class _Actor extends StatelessWidget {
   const _Actor.topDown(this.name, this.facing, this.frame) : prefix = 'assets/figures/', columns = 8, rows = 4;
   const _Actor.side(this.name, this.facing, this.frame) : prefix = 'assets/exploration/actors/', columns = 10, rows = 4;
+  const _Actor.hiding(this.name, this.facing, this.frame, {required this.rows}) : prefix = 'assets/exploration/covers/', columns = 7;
   const _Actor.portrait(this.name, this.frame) : prefix = 'assets/portraits/', facing = 0, columns = 6, rows = 1;
 
   const _Actor.campStrip(this.name, this.frame, {required this.columns}) : prefix = 'assets/camp/', facing = 0, rows = 1;

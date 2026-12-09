@@ -62,8 +62,8 @@ def forest_trailhead():
     room = plan(woods(416, 2), 60, weather='fog')
     d = room.draw
     birch(room, 64, 0, 7)
-    bush(room, 146, 48, 30)
-    hide(room, 146, 44)
+    with hide(room, 146, 44, 'brush') as front:
+        bush(front, 146, 48, 30)
     # Signpost carrying the beacons, with the red ribbon on its arm.
     room.stamp('signboard', 186, bottom=FLOOR)
     for i, mx in enumerate((192, 199, 206)):
@@ -123,14 +123,14 @@ def forest_cabin():
     light(room, 166, 72, 40)
     window(room, 216, 46, 250, 72)
     # Cold stove and the woodpile behind it.
-    d.rectangle((270, 88, 300, FLOOR - 1), fill=room_tone(room, 2))
-    d.rectangle((268, 86, 302, 88), fill=room_tone(room, 4))
-    d.rectangle((275, 93, 295, 104), fill=room_tone(room, 1))
-    d.rectangle((282, 0, 288, 86), fill=room_tone(room, 2))
-    for y in range(FLOOR - 30, FLOOR, 6):
-        for x in range(304, 330, 7):
-            d.ellipse((x, y, x + 6, y + 5), fill=room_tone(room, 5 + (x + y) % 2))
-    hide(room, 300, 40)
+    with hide(room, 300, 40, 'duck') as front:
+        front.draw.rectangle((270, 88, 300, FLOOR - 1), fill=room_tone(front, 2))
+        front.draw.rectangle((268, 86, 302, 88), fill=room_tone(front, 4))
+        front.draw.rectangle((275, 93, 295, 104), fill=room_tone(front, 1))
+        front.draw.rectangle((282, 0, 288, 86), fill=room_tone(front, 2))
+        for y in range(FLOOR - 30, FLOOR, 6):
+            for x in range(304, 330, 7):
+                front.draw.ellipse((x, y, x + 6, y + 5), fill=room_tone(front, 5 + (x + y) % 2))
     door(room, 2, 356, 'panel')
     return room
 
@@ -158,9 +158,9 @@ def forest_ford():
     d.rectangle((146, 78, 158, 81), fill=room_tone(room, 6))
     d.rectangle((150, 74, 156, 78), fill=room_tone(room, 10))
     spot(room, 'whistle', 152, 68)
-    for x in range(60, 96, 5):
-        d.line((x, FLOOR - 1, x + (x % 3) - 1, FLOOR - 24 - (x * 7) % 10), fill=room_tone(room, 5))
-    hide(room, 78, 36)
+    with hide(room, 78, 36, 'brush') as front:
+        for x in range(60, 96, 5):
+            front.draw.line((x, FLOOR - 1, x + (x % 3) - 1, FLOOR - 24 - (x * 7) % 10), fill=room_tone(front, 5))
     door(room, 1, 4, kind='edge')
     door(room, 3, 444, kind='edge')
     resident(room, 'prompter', 360, 3)
@@ -176,8 +176,8 @@ def forest_grove():
     for y in (60, 76, 92):
         d.line((106, y, 110, y), fill=accent(3))
     spot(room, 'bark', 108, 48)
-    bush(room, 156, 48, 28)
-    hide(room, 156, 44)
+    with hide(room, 156, 44, 'brush') as front:
+        bush(front, 156, 48, 28)
     # A stump where the jays answer.
     d.rectangle((206, 92, 226, FLOOR - 1), fill=room_tone(room, 4))
     d.ellipse((204, 88, 228, 96), fill=room_tone(room, 6))
@@ -223,9 +223,9 @@ def forest_lookout():
     d.polygon([(226, 72), (256, 66), (258, 71), (228, 77)], fill=room_tone(room, 7))
     spot(room, 'scope', 240, 56, (224, 64, 260, 90))
     light(room, 236, 56, 46, 'cold')
-    crate(room, 120, 28, 26, tone=4)
-    crate(room, 126, 18, 14, bottom=FLOOR - 26, tone=5)
-    hide(room, 134, 34)
+    with hide(room, 134, 34, 'duck') as front:
+        crate(front, 120, 28, 26, tone=4)
+        crate(front, 126, 18, 14, bottom=FLOOR - 26, tone=5)
     door(room, 5, 324, kind='down')
     return room
 
@@ -277,9 +277,9 @@ def forest_quay():
     for y in range(40, FLOOR, 6):
         d.line((316, y, 400, y), fill=room_tone(room, 3))
     door(room, 7, 352, 'panel')
-    room.stamp('barrel', 380, bottom=FLOOR)
-    room.stamp('barrel', 402, bottom=FLOOR)
-    hide(room, 396, 36)
+    with hide(room, 396, 36, 'duck') as front:
+        front.stamp('barrel', 380, bottom=FLOOR)
+        front.stamp('barrel', 402, bottom=FLOOR)
     door(room, 3, 4, kind='edge')
     door(room, 8, 444, kind='edge')
     # A small yellow life jacket drying on a mooring post.
@@ -310,8 +310,8 @@ def forest_wind():
         ax, ay = 175 + 9 * math.cos(math.radians(a)), 48 + 4 * math.sin(math.radians(a))
         d.line((175, 48, ax, ay), fill=room_tone(room, 2))
         d.ellipse((ax - 2, ay - 2, ax + 2, ay + 2), fill=room_tone(room, 1))
-    cabinet(room, 160, 198, 92, 2, 2)
-    hide(room, 179, 34)
+    with hide(room, 179, 34, 'duck') as front:
+        cabinet(front, 160, 198, 92, 2, 2)
     # Desk with the wind notebook.
     table(room, 224, 290, 96, 5)
     d.rectangle((242, 92, 260, 96), fill=room_tone(room, 10))
@@ -340,15 +340,15 @@ def forest_nursery():
             d.line((x + 3 + k * 4, 90, x + 3 + k * 4, 86 - i), fill=room_tone(room, 8))
     spot(room, 'seed', 104, 76, (80, 82, 130, 94))
     # A potting stand high enough to crouch behind.
-    for y in (FLOOR - 22, FLOOR - 1):
-        d.rectangle((162, y - 2, 210, y), fill=room_tone(room, 5))
-        for j, px in enumerate(range(166, 206, 9)):
-            d.polygon([(px + 1, y - 3), (px + 5, y - 3), (px + 6, y - 8), (px, y - 8)], fill=accent(1))
-            d.rectangle((px, y - 9, px + 6, y - 8), fill=accent(2))
-            d.line((px + 3, y - 9, px + 3 + (j % 2) * 2 - 1, y - 14), fill=room_tone(room, 8))
-    for px in (163, 208):
-        d.line((px, FLOOR - 24, px, FLOOR - 1), fill=room_tone(room, 4))
-    hide(room, 186, 44)
+    with hide(room, 186, 44, 'duck') as front:
+        for y in (FLOOR - 22, FLOOR - 1):
+            front.draw.rectangle((162, y - 2, 210, y), fill=room_tone(front, 5))
+            for j, px in enumerate(range(166, 206, 9)):
+                front.draw.polygon([(px + 1, y - 3), (px + 5, y - 3), (px + 6, y - 8), (px, y - 8)], fill=accent(1))
+                front.draw.rectangle((px, y - 9, px + 6, y - 8), fill=accent(2))
+                front.draw.line((px + 3, y - 9, px + 3 + (j % 2) * 2 - 1, y - 14), fill=room_tone(front, 8))
+        for px in (163, 208):
+            front.draw.line((px, FLOOR - 24, px, FLOOR - 1), fill=room_tone(front, 4))
     # Three weathervanes before the windows.
     for i, x in enumerate((240, 266, 292)):
         d.line((x, 70, x, FLOOR - 1), fill=room_tone(room, 7))
@@ -374,12 +374,12 @@ def forest_refuge():
     d = room.draw
     door(room, 8, 28, 'panel')
     # Bunk bed.
-    for y in (82, 102):
-        d.rectangle((64, y, 120, y + 4), fill=room_tone(room, 6))
-        d.rectangle((66, y - 3, 118, y), fill=room_tone(room, 8))
-    d.rectangle((62, 72, 65, FLOOR - 1), fill=room_tone(room, 3))
-    d.rectangle((120, 72, 123, FLOOR - 1), fill=room_tone(room, 3))
-    hide(room, 92, 40)
+    with hide(room, 92, 40, 'underBed') as front:
+        for y in (82, 102):
+            front.draw.rectangle((64, y, 120, y + 4), fill=room_tone(front, 6))
+            front.draw.rectangle((66, y - 3, 118, y), fill=room_tone(front, 8))
+        front.draw.rectangle((62, 72, 65, FLOOR - 1), fill=room_tone(front, 3))
+        front.draw.rectangle((120, 72, 123, FLOOR - 1), fill=room_tone(front, 3))
     # The last map of the basin, behind cracked glass.
     d.rectangle((168, 38, 234, 80), fill=room_tone(room, 7))
     d.rectangle((171, 41, 231, 77), fill=room_tone(room, 9))

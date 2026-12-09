@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'dart:ui' show PointerDeviceKind;
+import 'dart:ui' as ui;
 
 import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
@@ -306,6 +306,77 @@ void main() {
     expect(find.byKey(const ValueKey('side-prowler')), findsNothing);
   });
 
+  test('A hidden actor is visible only in the gap under either bed, from both sides', () async {
+    const int size = 48;
+    for (final (chapter, backdrop, gapHeight) in [('noir', 'noir-bedroom', 10), ('forest', 'forest-refuge', 5)]) {
+      final Stage stage = stages[chapter]!;
+      final StageRoom room = stage.rooms.singleWhere((room) => room.backdrop == backdrop);
+      final int firstRow = 2 * stage.hidingPlaces.indexOf(room.hides.last);
+      final ByteData sheet = await rootBundle.load('assets/exploration/covers/$chapter.png');
+      final ui.Codec codec = await ui.instantiateImageCodec(Uint8List.sublistView(sheet));
+      addTearDown(codec.dispose);
+      final ui.Image image = (await codec.getNextFrame()).image;
+      addTearDown(image.dispose);
+      final ByteData rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+      for (final int row in [firstRow, firstRow + 1]) {
+        final Set<int> visibleRows = {};
+        for (int y = 0; y < size; y++) {
+          for (int x = 6 * size; x < 7 * size; x++) {
+            final int pixel = (row * size + y) * image.width + x;
+            if (rgba.getUint8(4 * pixel + 3) != 0) {
+              visibleRows.add(y);
+              break;
+            }
+          }
+        }
+        // The floor is at y=45 in a hiding frame. The gap ends at the floorboards.
+        expect(visibleRows, isNotEmpty, reason: backdrop);
+        expect(visibleRows, everyElement(inInclusiveRange(45 - gapHeight, 44)), reason: '$backdrop, strip $row');
+      }
+    }
+  });
+
+  testWidgets('Hiding selects the prop and approach side, reverses on input and respects reduced motion', (tester) async {
+    final Stage stage = stages['noir']!;
+    final List<StageSpot> places = stage.rooms[3].hides;
+    final Finder player = find.byKey(const ValueKey('side-player'));
+    Positioned strip() => tester.widget<Positioned>(find.descendant(of: player, matching: find.byType(Positioned)).last);
+    int column() => (-strip().left! / (strip().width! / 7)).round();
+    int row() => (-strip().top! / (strip().height! / (stage.hidingPlaces.length * 2))).round();
+    Future<void> toggle() async {
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyH);
+      await tester.pump();
+    }
+
+    for (final (i, refuge) in places.indexed) {
+      final Session s = noir(room: 3, seen: ['door'])..sideX = refuge.x + (i == 0 ? -8 : 8);
+      await resume(tester, s);
+      await toggle();
+      expect(column(), 6, reason: 'reduced motion goes straight to the hidden pose');
+      expect(row(), stage.hidingPlaces.indexOf(refuge) * 2 + i, reason: 'wardrobe from the left, bed from the right');
+      await toggle();
+      expect(pose(tester), inInclusiveRange(0, 2));
+      await tester.pumpWidget(const SizedBox());
+    }
+
+    await resume(tester, noir(room: 3, seen: ['door'])..sideX = places.last.x);
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await toggle();
+    await tester.pump(const Duration(milliseconds: 280));
+    final int crouching = column();
+    expect(crouching, inInclusiveRange(2, 4));
+    await toggle();
+    expect(column(), crouching, reason: 'emerging starts at the same pose');
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(column(), lessThan(crouching));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(pose(tester), inInclusiveRange(6, 9));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+  });
+
   testWidgets('Footsteps warn, a hiding place keeps the detective safe, and the open does not', (tester) async {
     final Session s = noir(room: 1, seen: ['blanc', 'lieutenant', 'ticket', 'badge'], chase: true);
     await resume(tester, s);
@@ -499,7 +570,7 @@ void main() {
     s.cell = s.place.world.targets['shutters']!;
     await resume(tester, s);
     final String caption = '${s.story.discoveries['shutters']!.target}\n${strings.guide.inspectTitle}';
-    final TestGesture mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    final TestGesture mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
     await mouse.addPointer();
     await mouse.moveTo(tester.getCenter(find.bySemanticsLabel(caption)));
     await tester.pump(const Duration(milliseconds: 200));

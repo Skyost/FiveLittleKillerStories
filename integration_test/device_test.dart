@@ -44,6 +44,12 @@ void main() {
     await tap('Places');
     await tap('Detective’s office');
     expect(s.room, 1);
+    await tap('Hide');
+    final Finder hiding = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName == 'assets/exploration/covers/noir.png');
+    expect(hiding, findsOneWidget);
+    await tap('Come out of hiding');
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(hiding, findsNothing);
     await audio.cue('finding');
     expect(audio.effectFailure, isEmpty);
     await tap('Look around');

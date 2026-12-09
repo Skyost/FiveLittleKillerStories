@@ -69,7 +69,11 @@ void main() {
     };
     for (final Story story in stories) {
       final Stage stage = stages[story.id]!;
+      final String coverSheet = 'assets/exploration/covers/${story.id}.png';
+      final ByteData cover = await rootBundle.load(coverSheet);
+      expect((cover.getUint32(16), cover.getUint32(20)), (7 * 48, stage.hidingPlaces.length * 2 * 48), reason: 'two directional strips per shelter in ${story.id}');
       expected.addAll([
+        coverSheet,
         'assets/exploration/actors/${story.id}.png',
         'assets/figures/${story.id}.png',
         'assets/figures/stand-${story.id}.png',

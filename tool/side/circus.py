@@ -64,9 +64,9 @@ def circus_box():
     spot(room, 'coin', 179, 96)
     light(room, 194, 64, 40)
     bulbs(room, 240, 448, 24, 14, 12)
-    room.stamp('barrel', 262, bottom=FLOOR)
-    room.stamp('barrel_open', 284, bottom=FLOOR)
-    hide(room, 278, 40)
+    with hide(room, 278, 40, 'duck') as front:
+        front.stamp('barrel', 262, bottom=FLOOR)
+        front.stamp('barrel_open', 284, bottom=FLOOR)
     door(room, 2, 400, 'flap')
     # A puppet hung by its strings on the corner of the booth.
     d.line((236, 66, 236, 74), fill=room_tone(room, 9))
@@ -88,8 +88,8 @@ def circus_caravan():
     d.rectangle((52, 90, 74, FLOOR - 1), fill=room_tone(room, 5))
     d.rectangle((58, 90, 68, 92), fill=room_tone(room, 0))
     spot(room, 'photo', 63, 80, (52, 90, 74, 112))
-    room.stamp('wardrobe_wood', 90)
-    hide(room, 114, 40)
+    with hide(room, 114, 40, 'wardrobe') as front:
+        front.stamp('wardrobe_wood', 90)
     # The make-up mirror with drying smiles.
     mirror(room, 150, 52, 188, 82, lights=True)
     for x in (156, 168, 180):
@@ -136,9 +136,9 @@ def circus_ring():
         d.ellipse((x - 4, 72, x + 4, 80), fill=room_tone(room, 10))
     spot(room, 'rehearse', 302, 30, (276, 36, 328, 82))
     light(room, 224, 40, 70, 'cold')
-    d.rectangle((356, 82, 384, FLOOR - 9), fill=room_tone(room, 3))
-    d.line((356, 82, 384, 82), fill=room_tone(room, 7))
-    hide(room, 370, 32)
+    with hide(room, 370, 32, 'duck') as front:
+        front.draw.rectangle((356, 82, 384, FLOOR - 9), fill=room_tone(front, 3))
+        front.draw.line((356, 82, 384, 82), fill=room_tone(front, 7))
     door(room, 3, 414, kind='down')
     # A child's yellow umbrella, folded against the prop box.
     d.line((355, 90, 348, FLOOR - 1), fill=(214, 178, 52))
@@ -170,10 +170,10 @@ def circus_workshop():
         d.point((x, FLOOR + 2), fill=room_tone(room, 2))
     spot(room, 'strip', 264, 98, (244, 110, 284, 116))
     # An automaton cabinet; the drawing of a wagon pinned by the far door.
-    cabinet(room, 290, 322, 66, 1, 1, 3)
-    d.ellipse((300, 72, 312, 84), fill=room_tone(room, 9))
-    d.arc((302, 76, 310, 82), 20, 160, fill=accent(2))
-    hide(room, 306, 34)
+    with hide(room, 306, 34, 'sidestep') as front:
+        cabinet(front, 290, 322, 66, 1, 1, 3)
+        front.draw.ellipse((300, 72, 312, 84), fill=room_tone(front, 9))
+        front.draw.arc((302, 76, 310, 82), 20, 160, fill=accent(2))
     d.rectangle((330, 46, 346, 58), fill=room_tone(room, 10))
     d.rectangle((333, 50, 343, 55), outline=rgb('#5a8acb') + (255,))
     spot(room, 'threshold', 338, 40)
@@ -192,10 +192,10 @@ def circus_mirrors():
     # The true mirror speaks back with the cork nose.
     spot(room, 'name', 133, 34, (120, 38, 146, 98))
     spot(room, 'glass', 273, 34, (260, 38, 286, 98))
-    d.rectangle((180, 36, 222, FLOOR - 1), fill=accent(1))
-    for x in range(182, 222, 5):
-        d.line((x, 36, x, FLOOR - 1), fill=accent(0))
-    hide(room, 201, 40)
+    with hide(room, 201, 40, 'fabric') as front:
+        front.draw.rectangle((180, 36, 222, FLOOR - 1), fill=accent(1))
+        for x in range(182, 222, 5):
+            front.draw.line((x, 36, x, FLOOR - 1), fill=accent(0))
     light(room, 273, 60, 36, 'cold')
     door(room, 5, 356, 'arch')
     return room
@@ -229,10 +229,10 @@ def circus_photo():
         d.rectangle((x, FLOOR - 36, x + 8, FLOOR - 27), fill=room_tone(room, 10))
     spot(room, 'ticket', 254, 68)
     # Bellows camera on a tripod behind a drape.
-    d.rectangle((290, 50, 324, FLOOR - 1), fill=room_tone(room, 2))
-    d.rectangle((296, 72, 312, 84), fill=room_tone(room, 7))
-    d.ellipse((290, 74, 298, 82), fill=room_tone(room, 1))
-    hide(room, 307, 36)
+    with hide(room, 307, 36, 'fabric') as front:
+        front.draw.rectangle((290, 50, 324, FLOOR - 1), fill=room_tone(front, 2))
+        front.draw.rectangle((296, 72, 312, 84), fill=room_tone(front, 7))
+        front.draw.ellipse((290, 74, 298, 82), fill=room_tone(front, 1))
     light(room, 200, 40, 60)
     door(room, 8, 356, 'flap')
     return room
@@ -260,9 +260,9 @@ def circus_organ():
     d.rectangle((214, FLOOR - 19, 256, FLOOR - 16), fill=room_tone(room, 10))
     d.rectangle((222, FLOOR - 32, 248, FLOOR - 22), fill=room_tone(room, 9))
     spot(room, 'song', 236, 68, (210, 78, 261, 100))
-    for y in range(FLOOR - 40, FLOOR, 6):
-        d.polygon([(270, y), (300, y), (296, y + 6), (274, y + 6)], fill=room_tone(room, 4 + (y // 6) % 2))
-    hide(room, 285, 32)
+    with hide(room, 285, 32, 'duck') as front:
+        for y in range(FLOOR - 40, FLOOR, 6):
+            front.draw.polygon([(270, y), (300, y), (296, y + 6), (274, y + 6)], fill=room_tone(front, 4 + (y // 6) % 2))
     light(room, 160, 60, 50)
     return room
 
@@ -290,9 +290,9 @@ def circus_tailor():
     spot(room, 'wagons', 245, 74)
     hanging_lamp(room, 245, 60, 4)
     light(room, 245, 66, 40)
-    mannequin(room, 318, coat=room_tone(room, 6))
-    mannequin(room, 340, coat=accent(1))
-    hide(room, 330, 40)
+    with hide(room, 330, 40, 'sidestep') as front:
+        mannequin(front, 318, coat=room_tone(front, 6))
+        mannequin(front, 340, coat=accent(1))
     door(room, 9, 380, kind='edge')
     return room
 

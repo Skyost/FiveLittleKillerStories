@@ -30,8 +30,10 @@ def resident(room, sprite, x, facing):
     room.meta['residents'][sprite] = [x, 0, facing]
 
 
-def hide(room, x, width):
+def hide(room, x, width, motion):
+    """Keep the interaction and its foreground in the same order."""
     room.meta['hides'].append([x, 0, width])
+    return room.foreground(motion)
 
 
 def light(room, x, y, radius, tint='warm'):

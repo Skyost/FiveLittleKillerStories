@@ -201,6 +201,10 @@
       "target": "Le grand miroir",
       "text": "Tu danses enfin l’entrée de Lise, du bon côté. Le vieux théâtre cesse de la garder en réserve. Sur scène, le Masque vient de perdre tous les pas qu’il lui avait pris.",
       "hint": "Il te faut le manteau de répétition et l’entrée notée sur le miroir du studio."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Au bord de la scène, près du trou du souffleur, un petit homme en chapeau melon suit un carnet du doigt. Sur la page : « La doublure. Le Masque. Dans la salle : quelqu’un. » Son doigt s’arrête, et il lève les yeux vers toi."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -218,6 +222,11 @@
       "name": "La couturière",
       "aside": "Elle faisait ses ourlets de la main gauche. Montre-moi une doublure, je te dirai si elle est d’elle.",
       "greeting": "J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune."
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Ce soir, la salle est pleine. Enfin… il reste un fauteuil. Je vous l’ai gardé.",
+      "greeting": "Ne me cherchez pas dans le programme, un souffleur ne salue jamais. Billy connaît son rôle par cœur. C’est vous qui improvisez depuis le début, et franchement, ça se tient."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

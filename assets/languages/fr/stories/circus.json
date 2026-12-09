@@ -196,6 +196,10 @@
     "wagon": {
       "name": "Le wagon ouvert",
       "text": "Dans le dernier wagon, une couverture d’enfant encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Près du guichet, un petit homme en chapeau melon déchire des billets sans les vendre. Son carnet est ouvert sur le comptoir. Sur la page : « Ce soir, complet. Au premier rang : quelqu’un qui n’a pas payé. » Il souligne la ligne et te fait un clin d’œil."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -213,6 +217,11 @@
       "name": "Le tailleur",
       "aside": "J’ai recousu le costume d’Émile tant de fois que je pourrais le faire dans le noir.",
       "greeting": "L’orgue d’abord, ensuite les costumes. Si tu mets les gradins au fond, le timon se soulève et personne ne part."
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Michael va encore rire de sa propre blague avant la chute. Faites semblant d’être surpris.",
+      "greeting": "Vous ne payez jamais, vous. Vous étiez chez Freddy, chez Billy, chez Jason. Toujours au premier rang, jamais de billet."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

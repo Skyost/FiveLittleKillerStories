@@ -129,6 +129,10 @@ def headwear(f, look, side, y):
         f.rect((11, y - 6, 20, y + 2), HAT)
         f.rect((11, y - 1, 20, y), BAND)
         f.rect((8, y + 2, 23, y + 3) if side != 1 else (9, y + 2, 24, y + 3), HAT)
+    elif hat == 'bowler':
+        f.oval((11, y - 4, 20, y + 3), HAT)
+        f.rect((11, y + 1, 20, y + 1), BAND)
+        f.rect((9, y + 2, 22, y + 3) if side != 1 else (10, y + 2, 23, y + 3), HAT)
     elif hat == 'cone':
         f.poly([(12, y + 2), (15, y - 7), (19, y + 2)], HAT)
         f.oval((14, y - 9, 16, y - 7), BAND)

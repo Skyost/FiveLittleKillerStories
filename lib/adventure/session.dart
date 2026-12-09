@@ -96,6 +96,9 @@ class Session extends ChangeNotifier {
   /// Clues found in any tale, as `tale.discovery`, kept between tales.
   final Set<String> clues = {};
 
+  /// Tales in which the player met the Prompter, kept between tales.
+  final Set<String> cameos = {};
+
   /// Questions asked at the fire, as `tale.question`, kept between tales.
   final Set<String> asked = {};
 
@@ -301,6 +304,9 @@ class Session extends ChangeNotifier {
     if (action.clue) {
       clues.add(story.clueKey(action));
     }
+    if (action.cameo) {
+      cameos.add(story.id);
+    }
     if (story.id == 'radio' && action.id == 'engineer' && radioWitness == null) {
       phase = Phase.fireside;
     }
@@ -337,6 +343,17 @@ class Session extends ChangeNotifier {
 
   /// Clues of [tale] already found, in any visit.
   int cluesFound(Story tale) => tale.clues.where((clue) => clues.contains(tale.clueKey(clue))).length;
+
+  /// Tales in which the Prompter waits for the player.
+  Iterable<Story> get prompted => stories.where((tale) => tale.cameo != null);
+
+  /// Whether the player has met the Prompter in every tale where he waits,
+  /// which brings him to the morning road.
+  bool get followedPrompter => prompted.every((tale) => cameos.contains(tale.id));
+
+  /// Whether [person] is in the room: a witness may have left, and the
+  /// Prompter's curtain call needs every earlier meeting.
+  bool present(Resident person) => (person.leaves.isEmpty || !seen.contains(person.leaves)) && (!person.curtainCall || followedPrompter);
 
   /// Tale the friends discuss at the current fire, if one has been told.
   Story? get lastTale => chapter > 0 && chapter < stories.length ? stories[chapter - 1] : null;
@@ -425,6 +442,7 @@ class Session extends ChangeNotifier {
     won = false;
     memories.clear();
     clues.clear();
+    cameos.clear();
     asked.clear();
     radioWitness = null;
     _start(0);
@@ -499,6 +517,7 @@ class Session extends ChangeNotifier {
     'crafted': crafted.toList(),
     'memories': memories.toList(),
     'clues': clues.toList(),
+    'cameos': cameos.toList(),
     'asked': asked.toList(),
     'held': held,
     'unlocked': unlocked,
@@ -548,6 +567,7 @@ class Session extends ChangeNotifier {
     };
     s.clues.addAll((data['clues'] as List<dynamic>? ?? []).cast<String>().where(clueKeys.contains));
     s.asked.addAll((data['asked'] as List<dynamic>? ?? []).cast<String>().where(talkKeys.contains));
+    s.cameos.addAll((data['cameos'] as List<dynamic>? ?? []).cast<String>().where(s.prompted.map((tale) => tale.id).toSet().contains));
     final int room = data['room'] as int;
     s.room = s.accessible(room) ? room : 0;
     if (data['sideX'] case final num x when room == s.room && x.isFinite) {

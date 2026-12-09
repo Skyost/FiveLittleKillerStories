@@ -62,6 +62,7 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `item` | The item key received |
 | `puzzle` | A mechanism to solve, see below |
 | `clue` | An optional unsettling detail, kept between tales |
+| `cameo` | The tale’s optional meeting with the Prompter, kept between tales. It is not a clue and does not change the ending |
 | `secret` | The tale’s personal keepsake |
 | `finish` | Success ends the chapter |
 | `escape` | The player reaches the safe ending (dawn only) |
@@ -88,6 +89,7 @@ The labels, positions, replies and prompt are in the translation, under `puzzles
 | `action` | The discovery opened by talking to them |
 | `followUp` | Later conversations, in order, once their conditions are met |
 | `leaves` | The discovery after which the witness has left |
+| `curtainCall` | The witness only appears once the player has met the Prompter in every tale that has a `cameo` |
 | `poseOffset` | Shifts the idle animation so witnesses don’t blink in sync |
 
 ## Stage file

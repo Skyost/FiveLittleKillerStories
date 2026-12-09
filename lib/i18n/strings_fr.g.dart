@@ -902,6 +902,9 @@ class Translations$explore$fr {
   /// fr: 'Détail troublant'
   String get clue => 'Détail troublant';
 
+  /// fr: 'Page du souffleur'
+  String get cameo => 'Page du souffleur';
+
   /// fr: 'Objectifs accomplis · ${done}/${total}'
   String steps({required Object done, required Object total}) => 'Objectifs accomplis · ${done}/${total}';
 
@@ -1062,6 +1065,9 @@ class Translations$journal$fr {
 
   /// fr: 'ON TE CHERCHE'
   String get hunt => 'ON TE CHERCHE';
+
+  /// fr: 'LE CARNET DU SOUFFLEUR · ${met}/${total}'
+  String prompter({required Object met, required Object total}) => 'LE CARNET DU SOUFFLEUR · ${met}/${total}';
 }
 
 // Path: juggling
@@ -1999,12 +2005,14 @@ class Translations$stories$circus$fr with StoryText {
     'restore': Translations$stories$circus$discoveries$restore$fr.internal(_root),
     'horse': Translations$stories$circus$discoveries$horse$fr.internal(_root),
     'wagon': Translations$stories$circus$discoveries$wagon$fr.internal(_root),
+    'prompter': Translations$stories$circus$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'final': Translations$stories$circus$witnesses$final$fr.internal(_root),
     'photographer': Translations$stories$circus$witnesses$photographer$fr.internal(_root),
     'tailor': Translations$stories$circus$witnesses$tailor$fr.internal(_root),
+    'prompter': Translations$stories$circus$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2113,10 +2121,12 @@ class Translations$stories$dawn$fr with StoryText {
     'exit': Translations$stories$dawn$discoveries$exit$fr.internal(_root),
     'driver': Translations$stories$dawn$discoveries$driver$fr.internal(_root),
     'bus': Translations$stories$dawn$discoveries$bus$fr.internal(_root),
+    'prompter': Translations$stories$dawn$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'driver': Translations$stories$dawn$witnesses$driver$fr.internal(_root),
+    'prompter': Translations$stories$dawn$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2227,11 +2237,13 @@ class Translations$stories$forest$fr with StoryText {
     'restore': Translations$stories$forest$discoveries$restore$fr.internal(_root),
     'heights': Translations$stories$forest$discoveries$heights$fr.internal(_root),
     'strap': Translations$stories$forest$discoveries$strap$fr.internal(_root),
+    'prompter': Translations$stories$forest$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'final': Translations$stories$forest$witnesses$final$fr.internal(_root),
     'ferry': Translations$stories$forest$witnesses$ferry$fr.internal(_root),
+    'prompter': Translations$stories$forest$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2358,12 +2370,14 @@ class Translations$stories$noir$fr with StoryText {
     'camera': Translations$stories$noir$discoveries$camera$fr.internal(_root),
     'restore': Translations$stories$noir$discoveries$restore$fr.internal(_root),
     'chair': Translations$stories$noir$discoveries$chair$fr.internal(_root),
+    'prompter': Translations$stories$noir$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'blanc': Translations$stories$noir$witnesses$blanc$fr.internal(_root),
     'lieutenant': Translations$stories$noir$witnesses$lieutenant$fr.internal(_root),
     'rose': Translations$stories$noir$witnesses$rose$fr.internal(_root),
+    'prompter': Translations$stories$noir$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2489,10 +2503,12 @@ class Translations$stories$radio$fr with StoryText {
     'envelope': Translations$stories$radio$discoveries$envelope$fr.internal(_root),
     'letters': Translations$stories$radio$discoveries$letters$fr.internal(_root),
     'restore': Translations$stories$radio$discoveries$restore$fr.internal(_root),
+    'prompter': Translations$stories$radio$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'engineer': Translations$stories$radio$witnesses$engineer$fr.internal(_root),
+    'prompter': Translations$stories$radio$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2620,12 +2636,14 @@ class Translations$stories$stage$fr with StoryText {
     'cue': Translations$stories$stage$discoveries$cue$fr.internal(_root),
     'steps': Translations$stories$stage$discoveries$steps$fr.internal(_root),
     'restore': Translations$stories$stage$discoveries$restore$fr.internal(_root),
+    'prompter': Translations$stories$stage$discoveries$prompter$fr.internal(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'voice': Translations$stories$stage$witnesses$voice$fr.internal(_root),
     'final': Translations$stories$stage$witnesses$final$fr.internal(_root),
     'seam': Translations$stories$stage$witnesses$seam$fr.internal(_root),
+    'prompter': Translations$stories$stage$witnesses$prompter$fr.internal(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -3480,6 +3498,24 @@ class Translations$stories$circus$discoveries$wagon$fr with DiscoveryText {
   String get text => 'Dans le dernier wagon, une couverture d’enfant encore tiède, et une bobine de fil rouge entamée. Celui qui dormait là est parti sans rien emporter.';
 }
 
+// Path: stories.circus.discoveries.prompter
+class Translations$stories$circus$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$circus$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Près du guichet, un petit homme en chapeau melon déchire des billets sans les vendre. Son carnet est ouvert sur le comptoir. Sur la page : « Ce soir, complet. Au premier rang : quelqu’un qui n’a pas payé. » Il souligne la ligne et te fait un clin d’œil.'
+  @override
+  String get text =>
+      'Près du guichet, un petit homme en chapeau melon déchire des billets sans les vendre. Son carnet est ouvert sur le comptoir. Sur la page : « Ce soir, complet. Au premier rang : quelqu’un qui n’a pas payé. » Il souligne la ligne et te fait un clin d’œil.';
+}
+
 // Path: stories.circus.witnesses.final
 class Translations$stories$circus$witnesses$final$fr with WitnessText {
   Translations$stories$circus$witnesses$final$fr.internal(this._root);
@@ -3541,6 +3577,27 @@ class Translations$stories$circus$witnesses$tailor$fr with WitnessText {
   /// fr: 'L’orgue d’abord, ensuite les costumes. Si tu mets les gradins au fond, le timon se soulève et personne ne part.'
   @override
   String get greeting => 'L’orgue d’abord, ensuite les costumes. Si tu mets les gradins au fond, le timon se soulève et personne ne part.';
+}
+
+// Path: stories.circus.witnesses.prompter
+class Translations$stories$circus$witnesses$prompter$fr with WitnessText {
+  Translations$stories$circus$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Michael va encore rire de sa propre blague avant la chute. Faites semblant d’être surpris.'
+  @override
+  String get aside => 'Michael va encore rire de sa propre blague avant la chute. Faites semblant d’être surpris.';
+
+  /// fr: 'Vous ne payez jamais, vous. Vous étiez chez Freddy, chez Billy, chez Jason. Toujours au premier rang, jamais de billet.'
+  @override
+  String get greeting => 'Vous ne payez jamais, vous. Vous étiez chez Freddy, chez Billy, chez Jason. Toujours au premier rang, jamais de billet.';
 }
 
 // Path: stories.circus.puzzles.till
@@ -4152,6 +4209,24 @@ class Translations$stories$dawn$discoveries$bus$fr with DiscoveryText {
   String? get hint => 'Le chauffeur attend à l’arrêt.';
 }
 
+// Path: stories.dawn.discoveries.prompter
+class Translations$stories$dawn$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$dawn$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Au bord de la route, le petit homme en chapeau melon referme son carnet pour la première fois de la nuit. Il en arrache la dernière page et te la tend : six places dessinées autour d’un feu. Cinq portent un prénom. Sur la sixième, il a écrit « présent », et l’a souligné deux fois.'
+  @override
+  String get text =>
+      'Au bord de la route, le petit homme en chapeau melon referme son carnet pour la première fois de la nuit. Il en arrache la dernière page et te la tend : six places dessinées autour d’un feu. Cinq portent un prénom. Sur la sixième, il a écrit « présent », et l’a souligné deux fois.';
+}
+
 // Path: stories.dawn.witnesses.driver
 class Translations$stories$dawn$witnesses$driver$fr with WitnessText {
   Translations$stories$dawn$witnesses$driver$fr.internal(this._root);
@@ -4171,6 +4246,27 @@ class Translations$stories$dawn$witnesses$driver$fr with WitnessText {
   /// fr: 'Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?'
   @override
   String get greeting => 'Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?';
+}
+
+// Path: stories.dawn.witnesses.prompter
+class Translations$stories$dawn$witnesses$prompter$fr with WitnessText {
+  Translations$stories$dawn$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Asseyez-vous devant. Le fond du car, c’est pour ceux qu’on oublie de compter.'
+  @override
+  String get aside => 'Asseyez-vous devant. Le fond du car, c’est pour ceux qu’on oublie de compter.';
+
+  /// fr: 'C’est la dernière page. Je vous ai compté dans les cinq histoires, vous savez. Chaque fois, un de plus que prévu. Les autres ne savent pas compter jusqu’à six.'
+  @override
+  String get greeting => 'C’est la dernière page. Je vous ai compté dans les cinq histoires, vous savez. Chaque fois, un de plus que prévu. Les autres ne savent pas compter jusqu’à six.';
 }
 
 // Path: stories.dawn.puzzles.play
@@ -5044,6 +5140,24 @@ class Translations$stories$forest$discoveries$strap$fr with DiscoveryText {
   String get text => 'Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur d’un battant de cloche. Le cuir est usé là où une main tirait.';
 }
 
+// Path: stories.forest.discoveries.prompter
+class Translations$stories$forest$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$forest$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Au bord du gué, un petit homme en chapeau melon a les pieds dans l’eau et les souliers secs. Il se dit garde-pêche, mais il n’a ni canne ni filet, seulement un carnet. Sur la page, il a dessiné un poisson et des bâtons : quatre, puis un cinquième plus fin. En te voyant, il en trace un sixième.'
+  @override
+  String get text =>
+      'Au bord du gué, un petit homme en chapeau melon a les pieds dans l’eau et les souliers secs. Il se dit garde-pêche, mais il n’a ni canne ni filet, seulement un carnet. Sur la page, il a dessiné un poisson et des bâtons : quatre, puis un cinquième plus fin. En te voyant, il en trace un sixième.';
+}
+
 // Path: stories.forest.witnesses.final
 class Translations$stories$forest$witnesses$final$fr with WitnessText {
   Translations$stories$forest$witnesses$final$fr.internal(this._root);
@@ -5084,6 +5198,28 @@ class Translations$stories$forest$witnesses$ferry$fr with WitnessText {
   /// fr: 'Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive.'
   @override
   String get greeting => 'Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive.';
+}
+
+// Path: stories.forest.witnesses.prompter
+class Translations$stories$forest$witnesses$prompter$fr with WitnessText {
+  Translations$stories$forest$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Rien ne mord, ce soir. À part l’histoire.'
+  @override
+  String get aside => 'Rien ne mord, ce soir. À part l’histoire.';
+
+  /// fr: 'Garde-pêche. Si, si, regardez le chapeau. Jason raconte toujours ce passage trop vite, alors je reste au gué pour ralentir les gens. Vous comptez traverser ? Moi, je compte tout court.'
+  @override
+  String get greeting =>
+      'Garde-pêche. Si, si, regardez le chapeau. Jason raconte toujours ce passage trop vite, alors je reste au gué pour ralentir les gens. Vous comptez traverser ? Moi, je compte tout court.';
 }
 
 // Path: stories.forest.puzzles.cross
@@ -6140,6 +6276,24 @@ class Translations$stories$noir$discoveries$chair$fr with DiscoveryText {
   String get text => 'Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé.';
 }
 
+// Path: stories.noir.discoveries.prompter
+class Translations$stories$noir$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$noir$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Sous l’auvent de l’aiguillage, un petit homme en chapeau melon suit un carnet du doigt. La pluie ne le mouille pas. Sur sa page, d’une écriture minuscule : « Ruelle des Ormes. Personnages : quatre. Présents : cinq. » Il te regarde, rature le cinq et écrit six.'
+  @override
+  String get text =>
+      'Sous l’auvent de l’aiguillage, un petit homme en chapeau melon suit un carnet du doigt. La pluie ne le mouille pas. Sur sa page, d’une écriture minuscule : « Ruelle des Ormes. Personnages : quatre. Présents : cinq. » Il te regarde, rature le cinq et écrit six.';
+}
+
 // Path: stories.noir.witnesses.blanc
 class Translations$stories$noir$witnesses$blanc$fr with WitnessText {
   Translations$stories$noir$witnesses$blanc$fr.internal(this._root);
@@ -6201,6 +6355,27 @@ class Translations$stories$noir$witnesses$rose$fr with WitnessText {
   /// fr: 'Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit.'
   @override
   String get greeting => 'Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit.';
+}
+
+// Path: stories.noir.witnesses.prompter
+class Translations$stories$noir$witnesses$prompter$fr with WitnessText {
+  Translations$stories$noir$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Le tram partira quand Freddy se souviendra de la suite. Ne le pressez pas, il déteste ça.'
+  @override
+  String get aside => 'Le tram partira quand Freddy se souviendra de la suite. Ne le pressez pas, il déteste ça.';
+
+  /// fr: 'Chut. Je suis le souffleur. Freddy oublie toujours sa réplique à cet aiguillage, alors j’attends ici avec le texte. Vous, en revanche… vous n’êtes pas dans le texte.'
+  @override
+  String get greeting => 'Chut. Je suis le souffleur. Freddy oublie toujours sa réplique à cet aiguillage, alors j’attends ici avec le texte. Vous, en revanche… vous n’êtes pas dans le texte.';
 }
 
 // Path: stories.noir.puzzles.show
@@ -7143,6 +7318,24 @@ class Translations$stories$radio$discoveries$restore$fr with DiscoveryText {
   String? get hint => 'Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche.';
 }
 
+// Path: stories.radio.discoveries.prompter
+class Translations$stories$radio$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$radio$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Entre deux rayonnages, un petit homme en chapeau melon range des bobines dans des boîtes étiquetées à la main : Freddy, Billy, Jason, Michael, Adrian. Une sixième boîte attend sur la table, sans étiquette. Il te regarde, regarde la boîte, et prend un crayon.'
+  @override
+  String get text =>
+      'Entre deux rayonnages, un petit homme en chapeau melon range des bobines dans des boîtes étiquetées à la main : Freddy, Billy, Jason, Michael, Adrian. Une sixième boîte attend sur la table, sans étiquette. Il te regarde, regarde la boîte, et prend un crayon.';
+}
+
 // Path: stories.radio.witnesses.engineer
 class Translations$stories$radio$witnesses$engineer$fr with WitnessText {
   Translations$stories$radio$witnesses$engineer$fr.internal(this._root);
@@ -7162,6 +7355,27 @@ class Translations$stories$radio$witnesses$engineer$fr with WitnessText {
   /// fr: 'Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.'
   @override
   String get greeting => 'Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire.';
+}
+
+// Path: stories.radio.witnesses.prompter
+class Translations$stories$radio$witnesses$prompter$fr with WitnessText {
+  Translations$stories$radio$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Adrian raconte bien, vous ne trouvez pas ? Il ne m’a jamais demandé une seule réplique.'
+  @override
+  String get aside => 'Adrian raconte bien, vous ne trouvez pas ? Il ne m’a jamais demandé une seule réplique.';
+
+  /// fr: 'Je range les voix. Freddy, Billy, Jason, Michael, Adrian : une boîte chacun. Je vous cherche une boîte depuis le début de la soirée, mais vous parlez si peu.'
+  @override
+  String get greeting => 'Je range les voix. Freddy, Billy, Jason, Michael, Adrian : une boîte chacun. Je vous cherche une boîte depuis le début de la soirée, mais vous parlez si peu.';
 }
 
 // Path: stories.radio.puzzles.switch
@@ -8215,6 +8429,24 @@ class Translations$stories$stage$discoveries$restore$fr with DiscoveryText {
   String? get hint => 'Il te faut le manteau de répétition et l’entrée notée sur le miroir du studio.';
 }
 
+// Path: stories.stage.discoveries.prompter
+class Translations$stories$stage$discoveries$prompter$fr with DiscoveryText {
+  Translations$stories$stage$discoveries$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Parler au souffleur'
+  @override
+  String get name => 'Parler au souffleur';
+
+  /// fr: 'Au bord de la scène, près du trou du souffleur, un petit homme en chapeau melon suit un carnet du doigt. Sur la page : « La doublure. Le Masque. Dans la salle : quelqu’un. » Son doigt s’arrête, et il lève les yeux vers toi.'
+  @override
+  String get text =>
+      'Au bord de la scène, près du trou du souffleur, un petit homme en chapeau melon suit un carnet du doigt. Sur la page : « La doublure. Le Masque. Dans la salle : quelqu’un. » Son doigt s’arrête, et il lève les yeux vers toi.';
+}
+
 // Path: stories.stage.witnesses.voice
 class Translations$stories$stage$witnesses$voice$fr with WitnessText {
   Translations$stories$stage$witnesses$voice$fr.internal(this._root);
@@ -8276,6 +8508,27 @@ class Translations$stories$stage$witnesses$seam$fr with WitnessText {
   /// fr: 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune.'
   @override
   String get greeting => 'J’entendais Lise répéter derrière cette porte. À la même seconde, la salle applaudissait la Lune.';
+}
+
+// Path: stories.stage.witnesses.prompter
+class Translations$stories$stage$witnesses$prompter$fr with WitnessText {
+  Translations$stories$stage$witnesses$prompter$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Le souffleur'
+  @override
+  String get name => 'Le souffleur';
+
+  /// fr: 'Ce soir, la salle est pleine. Enfin… il reste un fauteuil. Je vous l’ai gardé.'
+  @override
+  String get aside => 'Ce soir, la salle est pleine. Enfin… il reste un fauteuil. Je vous l’ai gardé.';
+
+  /// fr: 'Ne me cherchez pas dans le programme, un souffleur ne salue jamais. Billy connaît son rôle par cœur. C’est vous qui improvisez depuis le début, et franchement, ça se tient.'
+  @override
+  String get greeting => 'Ne me cherchez pas dans le programme, un souffleur ne salue jamais. Billy connaît son rôle par cœur. C’est vous qui improvisez depuis le début, et franchement, ça se tient.';
 }
 
 // Path: stories.stage.puzzles.bell

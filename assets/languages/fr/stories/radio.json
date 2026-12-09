@@ -183,6 +183,10 @@
       "target": "Le récepteur mural",
       "text": "Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.",
       "hint": "Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Entre deux rayonnages, un petit homme en chapeau melon range des bobines dans des boîtes étiquetées à la main : Freddy, Billy, Jason, Michael, Adrian. Une sixième boîte attend sur la table, sans étiquette. Il te regarde, regarde la boîte, et prend un crayon."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -190,6 +194,11 @@
       "name": "La technicienne",
       "aside": "Pose ta paume sur la table. Tu sentiras la gravure avant de l’entendre.",
       "greeting": "Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire."
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Adrian raconte bien, vous ne trouvez pas ? Il ne m’a jamais demandé une seule réplique.",
+      "greeting": "Je range les voix. Freddy, Billy, Jason, Michael, Adrian : une boîte chacun. Je vous cherche une boîte depuis le début de la soirée, mais vous parlez si peu."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

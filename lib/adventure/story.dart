@@ -133,6 +133,7 @@ class Discovery {
       puzzle = data['puzzle'] == null ? null : Puzzle(data['puzzle'] as RecordData, puzzleText!),
       secret = data['secret'] == true,
       clue = data['clue'] == true,
+      cameo = data['cameo'] == true,
       finish = data['finish'] == true,
       escape = data['escape'] == true;
 
@@ -170,6 +171,10 @@ class Discovery {
   /// the night. Clues are kept between tales, like memories.
   final bool clue;
 
+  /// Whether this is the tale's meeting with the Prompter, who steps out of
+  /// the story to talk to the player. Meetings are kept between tales.
+  final bool cameo;
+
   /// Whether the player physically reaches the safe ending.
   final bool escape;
 
@@ -191,6 +196,7 @@ class Resident {
       aside = copy.aside,
       greeting = copy.greeting,
       leaves = data['leaves'] as String? ?? '',
+      curtainCall = data['curtainCall'] == true,
       followUps = switch (data['followUp']) {
         final String id => [id],
         final List<dynamic> ids => ids.cast<String>(),
@@ -217,6 +223,10 @@ class Resident {
 
   /// Discovery after which the witness has left.
   final String leaves;
+
+  /// Whether the witness only shows up once the player has met the Prompter
+  /// in every tale told before.
+  final bool curtainCall;
 
   /// Later conversations, in order, once the witness can be confronted with
   /// new evidence.
@@ -409,6 +419,9 @@ class Story {
       for (final action in room.actions)
         if (action.clue) action,
   ];
+
+  /// The tale's meeting with the Prompter, if it has one.
+  late final Discovery? cameo = discoveries.values.where((action) => action.cameo).firstOrNull;
 
   /// Save key of one of [clues], unique across the campaign.
   String clueKey(Discovery clue) => '$id.${clue.id}';

@@ -102,6 +102,10 @@
       "target": "The bus door",
       "text": "The door closes behind you. The bus leaves Bluestock.",
       "hint": "The driver is waiting at the stop."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "At the side of the road, the small man in the bowler hat closes his notebook for the first time all night. He tears out the last page and hands it to you: six seats drawn around a fire. Five have a name. On the sixth he has written “present”, underlined twice."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -109,6 +113,11 @@
       "name": "The driver",
       "aside": "The lake is behind us. You can sit by the window.",
       "greeting": "Hop in. The next one isn’t for an hour. Want me to leave the light on?"
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "Sit up front. The back of the bus is for the ones people forget to count.",
+      "greeting": "That’s the last page. I counted you in all five stories, you know. One more than expected, every time. The others can’t count to six."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

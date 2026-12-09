@@ -165,6 +165,10 @@
       "gate": "bell",
       "actions": [
         {
+          "id": "prompter",
+          "cameo": true
+        },
+        {
           "id": "lift",
           "tool": "wholeTicket"
         },
@@ -193,6 +197,13 @@
           ]
         }
       ],
+      "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "poseOffset": 151
+        }
+      ],
       "world": {
         "rows": [
           "################",
@@ -214,6 +225,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 152,
           "lift": 141,
           "marks": 152,
           "score": 187,

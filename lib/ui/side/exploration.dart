@@ -1,7 +1,7 @@
 part of '../game_app.dart';
 
 Resident? _residentFor(Place place, String id) => place.residents.where((r) => r.speaksFor(id)).firstOrNull;
-bool _present(Session s, Resident r) => r.leaves.isEmpty || !s.seen.contains(r.leaves);
+bool _present(Session s, Resident r) => s.present(r);
 
 /// The first later conversation the evidence now allows, or the witness's
 /// usual one. A witness is always met before being confronted.
@@ -240,7 +240,8 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
 
   /// The killer only comes into the rooms of its hunt, and never where a
   /// witness stands.
-  bool get _haunted => s.haunted && !s.place.residents.any((r) => _present(s, r));
+  // The Prompter is not part of the tale and does not keep its killer away.
+  bool get _haunted => s.haunted && !s.place.residents.any((r) => _present(s, r) && !s.story.discoveries[r.action]!.cameo);
 
   /// Tells the player when [found] wakes the killer or sends it away.
   @override

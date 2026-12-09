@@ -61,6 +61,7 @@
       "width": 352, "backdrop": "noir-junction", "spawn": 30, "ambience": ["moths"],
       "doors": {"6": {"x": 4, "kind": "edge"}, "9": {"x": 320}},
       "spots": {"signals": [98, 40, 72, 44, 125, 70], "dispatch": [215, 64, 168, 71, 262, 112]},
+      "residents": {"prompter": [290, 0, 3]},
       "lights": [[215, 54, 50, "cold"]]
     },
     {

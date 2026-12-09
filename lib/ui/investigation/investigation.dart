@@ -74,7 +74,7 @@ mixin _Investigation on State<_SideExploration> {
         return;
       }
     }
-    if (a.item.isNotEmpty || a.puzzle != null || a.secret || a.clue) {
+    if (a.item.isNotEmpty || a.puzzle != null || a.secret || a.clue || a.cameo) {
       cue('finding');
     }
     s.discover(a, solved: a.puzzle != null);
@@ -106,6 +106,10 @@ mixin _Investigation on State<_SideExploration> {
             ? strings.common.fieldNotes
             : strings.explore.holding(item: s.story.itemName(a.item)),
       );
+    }
+    // The Prompter then shows the page of his notebook he wrote about the player.
+    if (mounted && s.seen.contains(a.id) && (a.cameo || person != null && person.curtainCall)) {
+      await _note(context, person?.name ?? a.name, a.text, tag: strings.explore.cameo);
     }
     if (mounted && s.seen.contains(a.id)) {
       _huntTurned(a);

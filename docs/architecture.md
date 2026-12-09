@@ -35,7 +35,7 @@ See the [story format](story-format.md) for both files.
 `Session` (in `lib/adventure/session.dart`) is the only mutable game state. It is a `ChangeNotifier` that records:
 
 - where the player is: chapter, room, position along the floor and phase;
-- what they found: discoveries (`seen`), assemblies (`crafted`), keepsakes, clues and questions asked at the fire;
+- what they found: discoveries (`seen`), assemblies (`crafted`), keepsakes, clues, meetings with the Prompter (`cameos`) and questions asked at the fire;
 - the object in hand and the settings.
 
 The inventory is never stored. It is rebuilt from discoveries and assemblies, so a save is a small list of stable keys. `Session.encode` and `Session.decode` read and write it as JSON (version 1). `CampaignStore` writes it through `shared_preferences`, in order, after each change.

@@ -225,6 +225,10 @@
     "chair": {
       "name": "La chaise minuscule",
       "text": "Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Sous l’auvent de l’aiguillage, un petit homme en chapeau melon suit un carnet du doigt. La pluie ne le mouille pas. Sur sa page, d’une écriture minuscule : « Ruelle des Ormes. Personnages : quatre. Présents : cinq. » Il te regarde, rature le cinq et écrit six."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -242,6 +246,11 @@
       "name": "Rose",
       "aside": "Tiens les souches par les bords. L’encre du numéro est encore fraîche.",
       "greeting": "Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit."
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Le tram partira quand Freddy se souviendra de la suite. Ne le pressez pas, il déteste ça.",
+      "greeting": "Chut. Je suis le souffleur. Freddy oublie toujours sa réplique à cet aiguillage, alors j’attends ici avec le texte. Vous, en revanche… vous n’êtes pas dans le texte."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

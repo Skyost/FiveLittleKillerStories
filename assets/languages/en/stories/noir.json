@@ -225,6 +225,10 @@
     "chair": {
       "name": "The tiny chair",
       "text": "On the back of the child’s chair: “For Adrian, when he’s willing to sit still”. The cushion still holds his shape."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "Under the junction awning, a small man in a bowler hat follows a notebook with his finger. The rain doesn’t touch him. On the page, in tiny handwriting: “Elm Alley. Characters: four. Present: five.” He looks at you, crosses out the five and writes six."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -242,6 +246,11 @@
       "name": "Rose",
       "aside": "Hold the stubs by the edges. The ink on the number is still wet.",
       "greeting": "The conductor counted only one child. There were two. As long as I keep this stub, nobody can erase the little one."
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "The tram leaves when Freddy remembers what comes next. Don’t rush him, he hates that.",
+      "greeting": "Shh. I’m the prompter. Freddy always forgets his line at this junction, so I wait here with the script. You, on the other hand… you’re not in the script."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

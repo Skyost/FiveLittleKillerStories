@@ -202,7 +202,7 @@ void main() {
           s.resumeBroadcast();
         }
       }
-      expect(s.seen, story.discoveries.keys.where((id) => i < 5 || !['driver', 'bus'].contains(id)).toSet(), reason: story.id);
+      expect(s.seen, story.discoveries.keys.where((id) => i < 5 || !['prompter', 'driver', 'bus'].contains(id)).toSet(), reason: story.id);
       expect(s.beats, story.milestones.length - (i == 5 ? 1 : 0));
       if (i < 5) {
         expect(s.phase, Phase.encounter);
@@ -234,7 +234,9 @@ void main() {
     expect(s.phase, Phase.choice);
     s.answer(followRoad: true);
     expect(s.room, 5);
-    for (final id in ['driver', 'bus']) {
+    expect(s.cameos, chapterIds.take(5), reason: 'the walkthrough meets the prompter in every tale');
+    expect(s.present(s.place.residents.firstWhere((r) => r.curtainCall)), isTrue);
+    for (final id in ['prompter', 'driver', 'bus']) {
       s.stand(s.place.world.targets[id]!);
       expect(s.discover(s.story.discoveries[id]!), isTrue);
     }
@@ -282,6 +284,51 @@ void main() {
     s.startNewGame();
     expect(s.clues, isEmpty);
     expect(s.asked, isEmpty);
+  });
+  test('The prompter waits once in each tale, is remembered between tales and only comes to the road after all five', () {
+    for (final Story story in stories) {
+      final Set<String> required = {
+        for (final Discovery d in story.discoveries.values) ...d.needs,
+        for (final Place room in story.rooms) room.gate,
+        ...story.milestones.keys,
+      };
+      final Resident prompter = story.rooms.expand((room) => room.residents).singleWhere((r) => r.sprite == 'prompter', orElse: () => throw StateError(story.id));
+      expect(required, isNot(contains(prompter.action)), reason: '${story.id}: meeting the prompter stays optional');
+      expect(story.discoveries[prompter.action]!.puzzle, isNull);
+      expect(prompter.curtainCall, story.id == 'dawn');
+      expect(story.cameo?.id, story.id == 'dawn' ? isNull : prompter.action);
+    }
+    final s = Session(stories)
+      ..startNewGame()
+      ..begin();
+    final Resident finale = stories.last.rooms.last.residents.singleWhere((r) => r.curtainCall);
+    expect(s.followedPrompter, isFalse);
+    expect(s.present(finale), isFalse);
+    final int junction = located(s.story, 'prompter');
+    s.seen.add(s.story.rooms[junction].gate);
+    s.travel(junction);
+    s.stand(s.place.world.targets['prompter']!);
+    expect(s.discover(s.story.discoveries['prompter']!), isTrue);
+    expect(s.cameos, {'noir'});
+    expect(s.clues, isEmpty, reason: 'the prompter is not a clue and does not change the ending');
+    expect(s.beats, 0);
+    final Session reloaded = Session.decode(stories, s.encode());
+    expect(reloaded.cameos, {'noir'});
+    final Map<String, dynamic> older = jsonDecode(s.encode()) as Map<String, dynamic>..remove('cameos');
+    expect(Session.decode(stories, jsonEncode(older)).cameos, isEmpty);
+    final Map<String, dynamic> damaged = jsonDecode(s.encode()) as Map<String, dynamic>..['cameos'] = ['noir', 'dawn', 'nowhere'];
+    expect(Session.decode(stories, jsonEncode(damaged)).cameos, {'noir'});
+    s
+      ..unlocked = 5
+      ..replay(1);
+    expect(s.cameos, {'noir'}, reason: 'a meeting outlasts its tale');
+    s.cameos.addAll(['stage', 'forest', 'circus']);
+    expect(s.present(finale), isFalse);
+    s.cameos.add('radio');
+    expect(s.followedPrompter, isTrue);
+    expect(s.present(finale), isTrue);
+    s.startNewGame();
+    expect(s.cameos, isEmpty);
   });
   test('Each tale hides three optional clues, and every fireside question has a friend who is not telling', () {
     for (final (int i, Story story) in stories.indexed) {

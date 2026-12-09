@@ -90,6 +90,25 @@ Future<void> _notes(BuildContext context, Session s) => _sheet<void>(
             subtitle: Text(talk.note, style: _prose(16)),
           ),
       ],
+      if (s.cameos.isNotEmpty) ...[
+        const Divider(),
+        Text(
+          strings.journal.prompter(met: s.cameos.length, total: s.prompted.length),
+          style: _label(),
+        ),
+        for (final story in s.prompted.where((story) => s.cameos.contains(story.id)))
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            leading: const Icon(Icons.edit_note),
+            title: Text(story.title),
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Text(story.cameo!.text, style: _prose(16)),
+              ),
+            ],
+          ),
+      ],
       if (s.radioWitness case final RadioWitness witness) ListTile(contentPadding: EdgeInsets.zero, title: Text(strings.broadcast.title), subtitle: Text(witness.testimony)),
       if (s.memories.isNotEmpty) ...[
         const Divider(),

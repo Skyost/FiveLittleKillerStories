@@ -3,5 +3,6 @@
   "keepsakes": "KEEPSAKES FROM THE VIGIL",
   "empty": "Your first observations will be written down here.",
   "remarks": "WHAT DOESN’T ADD UP",
-  "hunt": "SOMEONE’S LOOKING FOR YOU"
+  "hunt": "SOMEONE’S LOOKING FOR YOU",
+  "prompter": "THE PROMPTER’S NOTEBOOK · ${met}/${total}"
 }

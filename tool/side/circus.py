@@ -75,6 +75,7 @@ def circus_box():
     d.line((234, 86, 233, 92), fill=room_tone(room, 8))
     d.line((238, 86, 239, 92), fill=room_tone(room, 8))
     spot(room, 'puppet', 236, 62, (228, 66, 244, 94))
+    resident(room, 'prompter', 340, 3)
     return room
 
 

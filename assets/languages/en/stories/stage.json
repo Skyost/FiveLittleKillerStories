@@ -201,6 +201,10 @@
       "target": "The wall mirror",
       "text": "At last you dance Lise’s entrance, the right way round. The old theatre stops keeping her in reserve. On stage, the Mask has just lost every step it took from her.",
       "hint": "You need the rehearsal coat and the entrance written on the studio mirror."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "At the edge of the stage, by the prompter’s box, a small man in a bowler hat follows a notebook with his finger. On the page: “The understudy. The Mask. In the audience: someone.” His finger stops, and he looks up at you."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -218,6 +222,11 @@
       "name": "The seamstress",
       "aside": "She did her hems left-handed. Show me a lining, I’ll tell you if it’s hers.",
       "greeting": "I could hear Lise rehearsing behind that door. At the very same second, the house was applauding the Moon."
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "Full house tonight. Well… one seat left. I kept it for you.",
+      "greeting": "Don’t look for me in the programme, a prompter never takes a bow. Billy knows his part by heart. You’re the one who’s been improvising from the start, and honestly, it holds together."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

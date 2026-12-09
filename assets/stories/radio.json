@@ -131,6 +131,10 @@
       "gate": "switch",
       "actions": [
         {
+          "id": "prompter",
+          "cameo": true
+        },
+        {
           "id": "catalog"
         },
         {
@@ -150,6 +154,13 @@
           "needs": [
             "cabinet"
           ]
+        }
+      ],
+      "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "poseOffset": 17
         }
       ],
       "world": {
@@ -173,6 +184,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 88,
           "catalog": 84,
           "cabinet": 88,
           "voices": 146,

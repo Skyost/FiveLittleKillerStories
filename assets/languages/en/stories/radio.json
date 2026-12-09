@@ -183,6 +183,10 @@
       "target": "The wall receiver",
       "text": "The hiss stops. Four knocks on the wood of a microphone. You recognise them before you even hear Freddy laugh. Someone did listen to the first broadcast. Adrian keeps the headphones on to the very end.",
       "hint": "Read the letter left in the slot, then plug a working headset into the receiver."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "Between two shelves, a small man in a bowler hat is filing reels into hand-labelled boxes: Freddy, Billy, Jason, Michael, Adrian. A sixth box waits on the table, unlabelled. He looks at you, then at the box, and picks up a pencil."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -190,6 +194,11 @@
       "name": "The engineer",
       "aside": "Put your palm on the table. You’ll feel the groove before you hear it.",
       "greeting": "Adrian was waiting for his turn to speak. I’ve copied the other four’s voices so many times they’ve run together. The very first take is still under the wax."
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "Adrian tells it well, don’t you think? He’s never once asked me for a line.",
+      "greeting": "I’m filing the voices. Freddy, Billy, Jason, Michael, Adrian: one box each. I’ve been looking for a box for you all evening, but you say so little."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

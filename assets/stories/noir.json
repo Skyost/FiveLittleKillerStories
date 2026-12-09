@@ -555,6 +555,10 @@
       "gate": "rose",
       "actions": [
         {
+          "id": "prompter",
+          "cameo": true
+        },
+        {
           "id": "signals"
         },
         {
@@ -582,6 +586,13 @@
           }
         }
       ],
+      "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "poseOffset": 37
+        }
+      ],
       "world": {
         "rows": [
           "################",
@@ -603,6 +614,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 118,
           "signals": 122,
           "dispatch": 118
         },

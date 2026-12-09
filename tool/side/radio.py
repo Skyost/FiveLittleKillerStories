@@ -122,6 +122,7 @@ def radio_archives():
     d.rectangle((384, 54, 394, 62), fill=room_tone(room, 10))
     spot(room, 'threshold', 389, 46)
     door(room, 6, 420, 'panel')
+    resident(room, 'prompter', 344, 3)
     return room
 
 

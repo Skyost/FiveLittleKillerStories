@@ -6,11 +6,11 @@ import 'package:five_little_killer_stories/adventure/story.dart';
 
 /// Ordered scene discoveries. Tokens beginning with & assemble the named item.
 const walks = [
-  'blanc lieutenant ticket map phone torch clip class umbrella cell key letter crockery door uv shutters foot keepsake &litTorch breaker negatives latch frames &wholeClassPhoto badge mirror threshold spool rose clock jar bath caption signals dispatch camera restore chair alibi show',
-  'bill stub bouquet cloak voice bell moon chalk mirror &magnetOnLace hem &wholeTicket lift marks score diagram practice reed piano lise bench threshold model cast audience seam lining coat testimony &liseBouquet foley cue steps restore tribute final',
-  'sign ribbon boots clapper fish compass ledger &strappedCompass drawer keepsake cross whistle bark call bearings scope tally threshold vest ferry passenger depth level wind seed seedling plant heights strap &strappedClapper restore lure final',
-  'poster coin till puppet thread diary palette frame &hangingSou photo pendulum stools rehearse umbrella strip box nose glass name threshold photographer &viewer ticket pipes song &loadedViewer tailor convoy silks wagons horse wagon restore &emilePortrait gift final',
-  'plate spool buoy window tape headset switch &lakeReel deck catalog cabinet voices manual tune weather &patchCord mic chair threshold engineer curfew wax calls jack &watchHeadset patch pulse pulsecode envelope letters restore final',
+  'blanc lieutenant ticket map phone torch clip class umbrella cell key letter crockery door uv shutters foot keepsake &litTorch breaker negatives latch frames &wholeClassPhoto badge mirror threshold spool rose clock jar bath caption signals prompter dispatch camera restore chair alibi show',
+  'bill stub bouquet cloak voice bell moon chalk mirror &magnetOnLace hem &wholeTicket lift marks prompter score diagram practice reed piano lise bench threshold model cast audience seam lining coat testimony &liseBouquet foley cue steps restore tribute final',
+  'sign ribbon boots clapper fish compass ledger &strappedCompass drawer keepsake prompter cross whistle bark call bearings scope tally threshold vest ferry passenger depth level wind seed seedling plant heights strap &strappedClapper restore lure final',
+  'poster prompter coin till puppet thread diary palette frame &hangingSou photo pendulum stools rehearse umbrella strip box nose glass name threshold photographer &viewer ticket pipes song &loadedViewer tailor convoy silks wagons horse wagon restore &emilePortrait gift final',
+  'plate spool buoy window tape headset switch &lakeReel deck catalog prompter cabinet voices manual tune weather &patchCord mic chair threshold engineer curfew wax calls jack &watchHeadset patch pulse pulsecode envelope letters restore final',
   'lamp cell &litTorch page embers play map cross reflection wheel label radio exit',
 ];
 

@@ -125,6 +125,10 @@
       "gate": "drawer",
       "actions": [
         {
+          "id": "prompter",
+          "cameo": true
+        },
+        {
           "id": "cross",
           "needs": [
             "ledger",
@@ -150,6 +154,13 @@
           "item": "whistle"
         }
       ],
+      "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "poseOffset": 89
+        }
+      ],
       "world": {
         "rows": [
           "#########..#####",
@@ -171,6 +182,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 199,
           "cross": 150,
           "whistle": 199
         },

@@ -77,7 +77,7 @@ class Figure:
 
 # Look of every character: palette, then build options.
 #   hair: short, swept, bob, long, bun, curly, bald, tied
-#   hat: fedora, kepi, peaked, beret, bandana, phones, hood, tophat, cone, pillbox, flatcap, beanie
+#   hat: fedora, kepi, peaked, beret, bandana, phones, hood, tophat, cone, pillbox, flatcap, beanie, bowler
 #   body: jacket, trench, dress, cloak, overalls, apron, stripes, vest, uniform
 #   prop: notebook, script, lantern, balls, mic, torch, camera, ticket, scissors, mask, tape, wrench, keys, whistle, pole
 PEOPLE = {
@@ -121,6 +121,9 @@ PEOPLE = {
                      hairstyle='tied', hat_style='phones', body='overalls', prop='wrench'),
     'driver': dict(skin='#dcb39b', hair='#3a3a44', coat='#2f4e66', legs='#2a3242', shoes='#1a1a22', shirt='#e8e0d0', trim='#e9c45a', hat='#2a3a4e', band='#1a2230',
                    hairstyle='short', hat_style='peaked', body='uniform', gloves='#ece6da', prop='keys'),
+    # The Prompter steps into every tale in the same bowler hat and waistcoat.
+    'prompter': dict(skin='#e6c3a8', hair='#a49e9a', coat='#2e2c38', legs='#3a3846', shoes='#1e1c24', shirt='#efe8da', trim='#b8423a', hat='#26242e', band='#b8423a',
+                     hairstyle='short', hat_style='bowler', body='vest', glasses=True, prop='notebook'),
 }
 PEOPLE['blanc-camera'] = dict(PEOPLE['blanc'], prop='camera')
 CAMPERS = ['noir', 'stage', 'forest', 'circus', 'radio', 'dawn']

@@ -196,6 +196,10 @@
     "wagon": {
       "name": "The open wagon",
       "text": "In the last wagon, a child’s blanket, still warm, and a half-used spool of red thread. Whoever slept here left without taking anything."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "By the box office, a small man in a bowler hat tears tickets without selling any. His notebook lies open on the counter. On the page: “Tonight, sold out. Front row: someone who didn’t pay.” He underlines the line and winks at you."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -213,6 +217,11 @@
       "name": "The tailor",
       "aside": "I’ve mended Émile’s costume so many times I could do it in the dark.",
       "greeting": "The organ first, then the costumes. Put the stands at the back and the drawbar lifts and nobody leaves."
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "Michael’s going to laugh at his own joke before the punchline again. Act surprised.",
+      "greeting": "You never pay, do you? You were at Freddy’s, at Billy’s, at Jason’s. Always in the front row, never a ticket."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

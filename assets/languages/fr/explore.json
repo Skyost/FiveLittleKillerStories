@@ -36,6 +36,7 @@
   "towardLeft": "Chercher plus à gauche",
   "towardRight": "Chercher plus à droite",
   "clue": "Détail troublant",
+  "cameo": "Page du souffleur",
   "steps": "Objectifs accomplis · ${done}/${total}",
   "readKeyboard": "Le billet est à tes pieds. Appuie sur E pour le lire.",
   "readTouch": "Touche le billet à tes pieds pour le lire.",

@@ -37,6 +37,16 @@ Recurring objects of Adrian: the yellow umbrella sized for a child, the spool of
 - **Rose** is the neighbourhood photographer. Her studio and darkroom are at the old tram depot, where she photographed the passengers of the last tram. The conductor counted one child; Rose kept the second stub with the same number.
 - **Blanc** hunts the player in Freddy’s tale; **the Mask** in Billy’s; **the Shadow** in Jason’s; **Émile**, the big clown, in Michael’s.
 
+## The Prompter
+
+A small man in a bowler hat, waistcoat and glasses, with a notebook. He waits once in each tale and claims a different job every time (the prompter on the stage, a fishing warden at the ford, a ticket seller at the circus, an archivist at the radio station) without ever changing his clothes. He knows he is in a story: he follows the script, knows where each storyteller forgets a line, and counts the people in the scene, always one more than expected, because he counts the player.
+
+- He is funny and puzzling, never threatening. He never explains who he is.
+- He is the only character who says “vous” / “you” to **the player** rather than to the part they play. The narration keeps saying “tu” to the hero.
+- He breaks the fourth wall about the story, the storytellers and the audience, never about the interface: no menus, saves, buttons or screens. This is the one exception to “No interface in the fiction”, and only for him.
+- He may brush against the canon (the uncounted fifth, the sixth seat) but never gives away a tale’s clue or a puzzle’s answer.
+- Met in all five tales, he waits on the morning road and hands the player the last page of his notebook: six seats around a fire, the sixth marked “present”.
+
 ## Writing rules
 
 - **One discovery, one image, one piece of information.** A discovery describes what the player sees and what it tells them. It never explains the interface.

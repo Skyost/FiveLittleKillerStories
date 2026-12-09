@@ -37,6 +37,10 @@ The bag is rebuilt from the discoveries and the history of assemblies. The loade
 4. A witness can have several conversations in a row: `followUp` accepts a list. Once the usual conversation is over, the first follow-up whose conditions are met and which has not happened yet replaces it.
 5. Place the detail in the set: for the film noir, add it to `assets/side/stages/noir.json`; for the other tales, call `spot(room, '<discovery>', x, y, zone)` in the room’s function, then regenerate.
 
+### The Prompter
+
+The Prompter (sprite `prompter`) waits once in each of the five tales, as a witness whose discovery `prompter` is marked `"cameo": true`. Keep the meeting optional: nothing may require it. `Session.cameos` remembers the tales where he was met until a new game, and the notebook shows his pages under “The prompter’s notebook”. On the morning road he is a `curtainCall` witness: `Session.present` only shows him once every tale’s meeting has happened. He does not keep a tale’s killer out of the room the way other witnesses do. His lines follow the exception described in [the story bible](story-bible.md#the-prompter).
+
 At the cutting lathe, the engineer’s answer interrupts the broadcast. The `fireside` phase keeps the room and the position. Freddy’s or Billy’s answer can still be read in the notebook. When all fifteen details are found, `Session.understood` adds `endings.understood` to Adrian’s call and `endings.farewell` to the bus ending. After changing `walks`, add the script of each new interview to `controlScripts`: the digits of the questions heard, then the index of the deduction plus the number of questions.
 
 ### Tuning a tale’s hunt

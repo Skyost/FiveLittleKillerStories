@@ -36,6 +36,7 @@
   "towardLeft": "Search further left",
   "towardRight": "Search further right",
   "clue": "Unsettling detail",
+  "cameo": "The prompter’s page",
   "steps": "Objectives done · ${done}/${total}",
   "readKeyboard": "The ticket is at your feet. Press E to read it.",
   "readTouch": "Touch the ticket at your feet to read it.",

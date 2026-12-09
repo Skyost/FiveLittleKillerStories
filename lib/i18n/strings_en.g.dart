@@ -715,6 +715,8 @@ class _Translations$explore$en extends Translations$explore$fr {
   @override
   String get clue => 'Unsettling detail';
   @override
+  String get cameo => 'The prompter’s page';
+  @override
   String steps({required Object done, required Object total}) => 'Objectives done · ${done}/${total}';
   @override
   String get readKeyboard => 'The ticket is at your feet. Press E to read it.';
@@ -835,6 +837,8 @@ class _Translations$journal$en extends Translations$journal$fr {
   String get remarks => 'WHAT DOESN’T ADD UP';
   @override
   String get hunt => 'SOMEONE’S LOOKING FOR YOU';
+  @override
+  String prompter({required Object met, required Object total}) => 'THE PROMPTER’S NOTEBOOK · ${met}/${total}';
 }
 
 // Path: juggling
@@ -1552,12 +1556,14 @@ class _Translations$stories$circus$en extends Translations$stories$circus$fr wit
     'restore': _Translations$stories$circus$discoveries$restore$en._(_root),
     'horse': _Translations$stories$circus$discoveries$horse$en._(_root),
     'wagon': _Translations$stories$circus$discoveries$wagon$en._(_root),
+    'prompter': _Translations$stories$circus$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'final': _Translations$stories$circus$witnesses$final$en._(_root),
     'photographer': _Translations$stories$circus$witnesses$photographer$en._(_root),
     'tailor': _Translations$stories$circus$witnesses$tailor$en._(_root),
+    'prompter': _Translations$stories$circus$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -1652,10 +1658,12 @@ class _Translations$stories$dawn$en extends Translations$stories$dawn$fr with St
     'exit': _Translations$stories$dawn$discoveries$exit$en._(_root),
     'driver': _Translations$stories$dawn$discoveries$driver$en._(_root),
     'bus': _Translations$stories$dawn$discoveries$bus$en._(_root),
+    'prompter': _Translations$stories$dawn$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'driver': _Translations$stories$dawn$witnesses$driver$en._(_root),
+    'prompter': _Translations$stories$dawn$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -1753,11 +1761,13 @@ class _Translations$stories$forest$en extends Translations$stories$forest$fr wit
     'restore': _Translations$stories$forest$discoveries$restore$en._(_root),
     'heights': _Translations$stories$forest$discoveries$heights$en._(_root),
     'strap': _Translations$stories$forest$discoveries$strap$en._(_root),
+    'prompter': _Translations$stories$forest$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'final': _Translations$stories$forest$witnesses$final$en._(_root),
     'ferry': _Translations$stories$forest$witnesses$ferry$en._(_root),
+    'prompter': _Translations$stories$forest$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -1871,12 +1881,14 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
     'camera': _Translations$stories$noir$discoveries$camera$en._(_root),
     'restore': _Translations$stories$noir$discoveries$restore$en._(_root),
     'chair': _Translations$stories$noir$discoveries$chair$en._(_root),
+    'prompter': _Translations$stories$noir$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'blanc': _Translations$stories$noir$witnesses$blanc$en._(_root),
     'lieutenant': _Translations$stories$noir$witnesses$lieutenant$en._(_root),
     'rose': _Translations$stories$noir$witnesses$rose$en._(_root),
+    'prompter': _Translations$stories$noir$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -1989,10 +2001,12 @@ class _Translations$stories$radio$en extends Translations$stories$radio$fr with 
     'envelope': _Translations$stories$radio$discoveries$envelope$en._(_root),
     'letters': _Translations$stories$radio$discoveries$letters$en._(_root),
     'restore': _Translations$stories$radio$discoveries$restore$en._(_root),
+    'prompter': _Translations$stories$radio$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'engineer': _Translations$stories$radio$witnesses$engineer$en._(_root),
+    'prompter': _Translations$stories$radio$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2107,12 +2121,14 @@ class _Translations$stories$stage$en extends Translations$stories$stage$fr with 
     'cue': _Translations$stories$stage$discoveries$cue$en._(_root),
     'steps': _Translations$stories$stage$discoveries$steps$en._(_root),
     'restore': _Translations$stories$stage$discoveries$restore$en._(_root),
+    'prompter': _Translations$stories$stage$discoveries$prompter$en._(_root),
   };
   @override
   Map<String, WitnessText> get witnesses => {
     'voice': _Translations$stories$stage$witnesses$voice$en._(_root),
     'final': _Translations$stories$stage$witnesses$final$en._(_root),
     'seam': _Translations$stories$stage$witnesses$seam$en._(_root),
+    'prompter': _Translations$stories$stage$witnesses$prompter$en._(_root),
   };
   @override
   Map<String, PuzzleText> get puzzles => {
@@ -2756,6 +2772,20 @@ class _Translations$stories$circus$discoveries$wagon$en extends Translations$sto
   String get text => 'In the last wagon, a child’s blanket, still warm, and a half-used spool of red thread. Whoever slept here left without taking anything.';
 }
 
+// Path: stories.circus.discoveries.prompter
+class _Translations$stories$circus$discoveries$prompter$en extends Translations$stories$circus$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$circus$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'By the box office, a small man in a bowler hat tears tickets without selling any. His notebook lies open on the counter. On the page: “Tonight, sold out. Front row: someone who didn’t pay.” He underlines the line and winks at you.';
+}
+
 // Path: stories.circus.witnesses.final
 class _Translations$stories$circus$witnesses$final$en extends Translations$stories$circus$witnesses$final$fr with WitnessText {
   _Translations$stories$circus$witnesses$final$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -2799,6 +2829,21 @@ class _Translations$stories$circus$witnesses$tailor$en extends Translations$stor
   String get aside => 'I’ve mended Émile’s costume so many times I could do it in the dark.';
   @override
   String get greeting => 'The organ first, then the costumes. Put the stands at the back and the drawbar lifts and nobody leaves.';
+}
+
+// Path: stories.circus.witnesses.prompter
+class _Translations$stories$circus$witnesses$prompter$en extends Translations$stories$circus$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$circus$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'Michael’s going to laugh at his own joke before the punchline again. Act surprised.';
+  @override
+  String get greeting => 'You never pay, do you? You were at Freddy’s, at Billy’s, at Jason’s. Always in the front row, never a ticket.';
 }
 
 // Path: stories.circus.puzzles.till
@@ -3274,6 +3319,20 @@ class _Translations$stories$dawn$discoveries$bus$en extends Translations$stories
   String get hint => 'The driver is waiting at the stop.';
 }
 
+// Path: stories.dawn.discoveries.prompter
+class _Translations$stories$dawn$discoveries$prompter$en extends Translations$stories$dawn$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$dawn$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'At the side of the road, the small man in the bowler hat closes his notebook for the first time all night. He tears out the last page and hands it to you: six seats drawn around a fire. Five have a name. On the sixth he has written “present”, underlined twice.';
+}
+
 // Path: stories.dawn.witnesses.driver
 class _Translations$stories$dawn$witnesses$driver$en extends Translations$stories$dawn$witnesses$driver$fr with WitnessText {
   _Translations$stories$dawn$witnesses$driver$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -3287,6 +3346,21 @@ class _Translations$stories$dawn$witnesses$driver$en extends Translations$storie
   String get aside => 'The lake is behind us. You can sit by the window.';
   @override
   String get greeting => 'Hop in. The next one isn’t for an hour. Want me to leave the light on?';
+}
+
+// Path: stories.dawn.witnesses.prompter
+class _Translations$stories$dawn$witnesses$prompter$en extends Translations$stories$dawn$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$dawn$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'Sit up front. The back of the bus is for the ones people forget to count.';
+  @override
+  String get greeting => 'That’s the last page. I counted you in all five stories, you know. One more than expected, every time. The others can’t count to six.';
 }
 
 // Path: stories.dawn.puzzles.play
@@ -3946,6 +4020,20 @@ class _Translations$stories$forest$discoveries$strap$en extends Translations$sto
   String get text => 'A leather strap hangs from a nail, tied in a loop. It’s as wide as a bell clapper. The leather is worn where a hand used to pull.';
 }
 
+// Path: stories.forest.discoveries.prompter
+class _Translations$stories$forest$discoveries$prompter$en extends Translations$stories$forest$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$forest$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'At the edge of the ford, a small man in a bowler hat stands with his feet in the water and his shoes dry. He says he’s the fishing warden, but he has no rod and no net, only a notebook. On the page he has drawn a fish and a row of tally marks: four, then a thinner fifth. When he sees you, he adds a sixth.';
+}
+
 // Path: stories.forest.witnesses.final
 class _Translations$stories$forest$witnesses$final$en extends Translations$stories$forest$witnesses$final$fr with WitnessText {
   _Translations$stories$forest$witnesses$final$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -3974,6 +4062,22 @@ class _Translations$stories$forest$witnesses$ferry$en extends Translations$stori
   String get aside => 'Since the flood, I always leave an empty seat in the bow.';
   @override
   String get greeting => 'Both children climbed back into my boat, and that thing with them. It was the ranger’s bell that lured it onto the bank.';
+}
+
+// Path: stories.forest.witnesses.prompter
+class _Translations$stories$forest$witnesses$prompter$en extends Translations$stories$forest$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$forest$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'Nothing’s biting tonight. Except the story.';
+  @override
+  String get greeting =>
+      'Fishing warden. Yes, yes, look at the hat. Jason always tells this bit too fast, so I stand at the ford to slow people down. Crossing? Go on, I’ll count you. Counting’s all I do.';
 }
 
 // Path: stories.forest.puzzles.cross
@@ -4771,6 +4875,20 @@ class _Translations$stories$noir$discoveries$chair$en extends Translations$stori
   String get text => 'On the back of the child’s chair: “For Adrian, when he’s willing to sit still”. The cushion still holds his shape.';
 }
 
+// Path: stories.noir.discoveries.prompter
+class _Translations$stories$noir$discoveries$prompter$en extends Translations$stories$noir$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$noir$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'Under the junction awning, a small man in a bowler hat follows a notebook with his finger. The rain doesn’t touch him. On the page, in tiny handwriting: “Elm Alley. Characters: four. Present: five.” He looks at you, crosses out the five and writes six.';
+}
+
 // Path: stories.noir.witnesses.blanc
 class _Translations$stories$noir$witnesses$blanc$en extends Translations$stories$noir$witnesses$blanc$fr with WitnessText {
   _Translations$stories$noir$witnesses$blanc$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -4814,6 +4932,21 @@ class _Translations$stories$noir$witnesses$rose$en extends Translations$stories$
   String get aside => 'Hold the stubs by the edges. The ink on the number is still wet.';
   @override
   String get greeting => 'The conductor counted only one child. There were two. As long as I keep this stub, nobody can erase the little one.';
+}
+
+// Path: stories.noir.witnesses.prompter
+class _Translations$stories$noir$witnesses$prompter$en extends Translations$stories$noir$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$noir$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'The tram leaves when Freddy remembers what comes next. Don’t rush him, he hates that.';
+  @override
+  String get greeting => 'Shh. I’m the prompter. Freddy always forgets his line at this junction, so I wait here with the script. You, on the other hand… you’re not in the script.';
 }
 
 // Path: stories.noir.puzzles.show
@@ -5537,6 +5670,20 @@ class _Translations$stories$radio$discoveries$restore$en extends Translations$st
   String get hint => 'Read the letter left in the slot, then plug a working headset into the receiver.';
 }
 
+// Path: stories.radio.discoveries.prompter
+class _Translations$stories$radio$discoveries$prompter$en extends Translations$stories$radio$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$radio$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'Between two shelves, a small man in a bowler hat is filing reels into hand-labelled boxes: Freddy, Billy, Jason, Michael, Adrian. A sixth box waits on the table, unlabelled. He looks at you, then at the box, and picks up a pencil.';
+}
+
 // Path: stories.radio.witnesses.engineer
 class _Translations$stories$radio$witnesses$engineer$en extends Translations$stories$radio$witnesses$engineer$fr with WitnessText {
   _Translations$stories$radio$witnesses$engineer$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -5550,6 +5697,21 @@ class _Translations$stories$radio$witnesses$engineer$en extends Translations$sto
   String get aside => 'Put your palm on the table. You’ll feel the groove before you hear it.';
   @override
   String get greeting => 'Adrian was waiting for his turn to speak. I’ve copied the other four’s voices so many times they’ve run together. The very first take is still under the wax.';
+}
+
+// Path: stories.radio.witnesses.prompter
+class _Translations$stories$radio$witnesses$prompter$en extends Translations$stories$radio$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$radio$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'Adrian tells it well, don’t you think? He’s never once asked me for a line.';
+  @override
+  String get greeting => 'I’m filing the voices. Freddy, Billy, Jason, Michael, Adrian: one box each. I’ve been looking for a box for you all evening, but you say so little.';
 }
 
 // Path: stories.radio.puzzles.switch
@@ -6357,6 +6519,20 @@ class _Translations$stories$stage$discoveries$restore$en extends Translations$st
   String get hint => 'You need the rehearsal coat and the entrance written on the studio mirror.';
 }
 
+// Path: stories.stage.discoveries.prompter
+class _Translations$stories$stage$discoveries$prompter$en extends Translations$stories$stage$discoveries$prompter$fr with DiscoveryText {
+  _Translations$stories$stage$discoveries$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'Talk to the prompter';
+  @override
+  String get text =>
+      'At the edge of the stage, by the prompter’s box, a small man in a bowler hat follows a notebook with his finger. On the page: “The understudy. The Mask. In the audience: someone.” His finger stops, and he looks up at you.';
+}
+
 // Path: stories.stage.witnesses.voice
 class _Translations$stories$stage$witnesses$voice$en extends Translations$stories$stage$witnesses$voice$fr with WitnessText {
   _Translations$stories$stage$witnesses$voice$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -6400,6 +6576,22 @@ class _Translations$stories$stage$witnesses$seam$en extends Translations$stories
   String get aside => 'She did her hems left-handed. Show me a lining, I’ll tell you if it’s hers.';
   @override
   String get greeting => 'I could hear Lise rehearsing behind that door. At the very same second, the house was applauding the Moon.';
+}
+
+// Path: stories.stage.witnesses.prompter
+class _Translations$stories$stage$witnesses$prompter$en extends Translations$stories$stage$witnesses$prompter$fr with WitnessText {
+  _Translations$stories$stage$witnesses$prompter$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get name => 'The prompter';
+  @override
+  String get aside => 'Full house tonight. Well… one seat left. I kept it for you.';
+  @override
+  String get greeting =>
+      'Don’t look for me in the programme, a prompter never takes a bow. Billy knows his part by heart. You’re the one who’s been improvising from the start, and honestly, it holds together.';
 }
 
 // Path: stories.stage.puzzles.bell

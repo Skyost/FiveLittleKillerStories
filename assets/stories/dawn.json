@@ -303,6 +303,9 @@
       "gate": "exit",
       "actions": [
         {
+          "id": "prompter"
+        },
+        {
           "id": "driver"
         },
         {
@@ -334,6 +337,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 118,
           "driver": 118,
           "bus": 118
         },
@@ -345,6 +349,12 @@
         }
       },
       "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "curtainCall": true,
+          "poseOffset": 211
+        },
         {
           "sprite": "driver",
           "action": "driver",

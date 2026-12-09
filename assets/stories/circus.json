@@ -7,6 +7,10 @@
       "gate": "",
       "actions": [
         {
+          "id": "prompter",
+          "cameo": true
+        },
+        {
           "id": "poster"
         },
         {
@@ -31,6 +35,13 @@
           "clue": true
         }
       ],
+      "residents": [
+        {
+          "sprite": "prompter",
+          "action": "prompter",
+          "poseOffset": 263
+        }
+      ],
       "world": {
         "rows": [
           "################",
@@ -52,6 +63,7 @@
         ],
         "spawn": 231,
         "targets": {
+          "prompter": 117,
           "poster": 179,
           "coin": 130,
           "till": 117,

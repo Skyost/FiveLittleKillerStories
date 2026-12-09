@@ -163,6 +163,7 @@ def forest_ford():
     hide(room, 78, 36)
     door(room, 1, 4, kind='edge')
     door(room, 3, 444, kind='edge')
+    resident(room, 'prompter', 360, 3)
     return room
 
 

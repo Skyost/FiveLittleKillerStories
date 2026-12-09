@@ -49,6 +49,8 @@ The current objective is shown at the top left, and the number of objectives don
 
 After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
 
+A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
+
 ## Language
 
 The game speaks English and French. It starts in your device’s language when it speaks it, and in English otherwise. The settings let you switch at any time, even in the middle of a tale.

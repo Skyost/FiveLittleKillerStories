@@ -3,5 +3,6 @@
   "keepsakes": "SOUVENIRS DE LA VEILLÉE",
   "empty": "Tes premières observations seront consignées ici.",
   "remarks": "CE QUI NE COLLE PAS",
-  "hunt": "ON TE CHERCHE"
+  "hunt": "ON TE CHERCHE",
+  "prompter": "LE CARNET DU SOUFFLEUR · ${met}/${total}"
 }

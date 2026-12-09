@@ -190,6 +190,10 @@
     "strap": {
       "name": "La lanière au clou",
       "text": "Une lanière de cuir pend à un clou, nouée en boucle. Elle a la largeur d’un battant de cloche. Le cuir est usé là où une main tirait."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Au bord du gué, un petit homme en chapeau melon a les pieds dans l’eau et les souliers secs. Il se dit garde-pêche, mais il n’a ni canne ni filet, seulement un carnet. Sur la page, il a dessiné un poisson et des bâtons : quatre, puis un cinquième plus fin. En te voyant, il en trace un sixième."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -202,6 +206,11 @@
       "name": "La passeuse",
       "aside": "Depuis la crue, je laisse toujours une place vide à l’avant.",
       "greeting": "Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive."
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Rien ne mord, ce soir. À part l’histoire.",
+      "greeting": "Garde-pêche. Si, si, regardez le chapeau. Jason raconte toujours ce passage trop vite, alors je reste au gué pour ralentir les gens. Vous comptez traverser ? Moi, je compte tout court."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

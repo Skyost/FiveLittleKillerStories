@@ -5,6 +5,6 @@
     {"width": 448, "backdrop": "dawn-trail", "spawn": 30, "weather": "fog", "ambience": ["leaves"], "doors": {"1": {"x": 4, "kind": "edge"}, "3": {"x": 444, "kind": "edge"}}, "spots": {"cross": [236, 62]}, "hides": [[166, 0, 40]]},
     {"width": 352, "backdrop": "dawn-mirrors", "spawn": 40, "ambience": ["motes"], "doors": {"2": {"x": 28}, "4": {"x": 318}}, "spots": {"reflection": [100, 32], "wheel": [260, 32]}, "hides": [[184, 0, 40]], "lights": [[260, 60, 44]]},
     {"width": 384, "backdrop": "dawn-rescue", "spawn": 40, "ambience": ["sparks"], "doors": {"3": {"x": 28}, "5": {"x": 368}}, "spots": {"label": [99, 36], "radio": [204, 56], "exit": [268, 70]}, "hides": [[222, 0, 40]], "lights": [[204, 70, 50]]},
-    {"width": 448, "backdrop": "dawn-road", "spawn": 30, "weather": "clear", "ambience": ["birds"], "doors": {"4": {"x": 4, "kind": "edge"}}, "spots": {"bus": [314, 46, 296, 51, 447, 108]}, "residents": {"driver": [270, 0, 3]}, "lights": [[300, 92, 40]]}
+    {"width": 448, "backdrop": "dawn-road", "spawn": 30, "weather": "clear", "ambience": ["birds"], "doors": {"4": {"x": 4, "kind": "edge"}}, "spots": {"bus": [314, 46, 296, 51, 447, 108]}, "residents": {"driver": [270, 0, 3], "prompter": [180, 0, 1]}, "lights": [[300, 92, 40]]}
   ]
 }

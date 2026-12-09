@@ -276,6 +276,7 @@ def dawn_road():
         d.ellipse((x - 1, axle - 1, x + 1, axle + 1), fill=room_tone(room, 3))
     spot(room, 'bus', 314, 46, (296, 51, 447, 108))
     resident(room, 'driver', 270, 3)
+    resident(room, 'prompter', 180, 1)
     light(room, 300, 92, 40)
     door(room, 4, 4, kind='edge')
     return room

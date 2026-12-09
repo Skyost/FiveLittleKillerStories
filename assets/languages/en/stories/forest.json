@@ -190,6 +190,10 @@
     "strap": {
       "name": "The strap on the nail",
       "text": "A leather strap hangs from a nail, tied in a loop. It’s as wide as a bell clapper. The leather is worn where a hand used to pull."
+    },
+    "prompter": {
+      "name": "Talk to the prompter",
+      "text": "At the edge of the ford, a small man in a bowler hat stands with his feet in the water and his shoes dry. He says he’s the fishing warden, but he has no rod and no net, only a notebook. On the page he has drawn a fish and a row of tally marks: four, then a thinner fifth. When he sees you, he adds a sixth."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -202,6 +206,11 @@
       "name": "The ferrywoman",
       "aside": "Since the flood, I always leave an empty seat in the bow.",
       "greeting": "Both children climbed back into my boat, and that thing with them. It was the ranger’s bell that lured it onto the bank."
+    },
+    "prompter": {
+      "name": "The prompter",
+      "aside": "Nothing’s biting tonight. Except the story.",
+      "greeting": "Fishing warden. Yes, yes, look at the hat. Jason always tells this bit too fast, so I stand at the ford to slow people down. Crossing? Go on, I’ll count you. Counting’s all I do."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

@@ -162,6 +162,7 @@ def stage_stage():
     spot(room, 'lift', 372, 66, (362, 70, 382, 94))
     door(room, 3, 422, kind='up')
     door(room, 0, 4, kind='edge')
+    resident(room, 'prompter', 170, 1)
     hide(room, 30, 40)
     light(room, 224, 40, 64, 'cold')
     return room

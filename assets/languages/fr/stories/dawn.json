@@ -102,6 +102,10 @@
       "target": "La porte du car",
       "text": "La porte se referme derrière toi. Le car quitte Bluestock.",
       "hint": "Le chauffeur attend à l’arrêt."
+    },
+    "prompter": {
+      "name": "Parler au souffleur",
+      "text": "Au bord de la route, le petit homme en chapeau melon referme son carnet pour la première fois de la nuit. Il en arrache la dernière page et te la tend : six places dessinées autour d’un feu. Cinq portent un prénom. Sur la sixième, il a écrit « présent », et l’a souligné deux fois."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -109,6 +113,11 @@
       "name": "Le chauffeur",
       "aside": "Le lac est derrière nous. Tu peux te mettre près de la fenêtre.",
       "greeting": "Monte. Le suivant ne passe que dans une heure. Tu veux que je laisse la lumière allumée ?"
+    },
+    "prompter": {
+      "name": "Le souffleur",
+      "aside": "Asseyez-vous devant. Le fond du car, c’est pour ceux qu’on oublie de compter.",
+      "greeting": "C’est la dernière page. Je vous ai compté dans les cinq histoires, vous savez. Chaque fois, un de plus que prévu. Les autres ne savent pas compter jusqu’à six."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {

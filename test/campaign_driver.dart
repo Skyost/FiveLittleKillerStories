@@ -128,6 +128,10 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         await button('Back to the cutting lathe');
       } else if (!a.finish) {
         await button('Continue');
+        if (a.cameo) {
+          expect(find.text('THE PROMPTER’S PAGE'), findsOneWidget, reason: 'the prompter shows his notebook after speaking');
+          await button('Continue');
+        }
       }
     }
     if (chapter < 5) {
@@ -153,9 +157,14 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
   expect(s.phase, Phase.trapped);
   await button('Go back to the radio');
   await button('Follow the headlights');
-  for (final id in ['driver', 'bus']) {
+  expect(s.followedPrompter, isTrue);
+  for (final id in ['prompter', 'driver', 'bus']) {
     await observe(id);
-    if (id == 'driver') {
+    if (id == 'prompter') {
+      await button('Continue');
+      expect(find.text(s.story.discoveries['prompter']!.text), findsOneWidget, reason: 'the last page of his notebook');
+    }
+    if (id != 'bus') {
       await button('Continue');
     }
   }

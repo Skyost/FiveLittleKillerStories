@@ -9,7 +9,7 @@ Future<Map<String, Stage>> loadStages([AssetBundle? bundle]) async {
   final AssetBundle source = bundle ?? rootBundle;
   final List<MapEntry<String, Stage>> entries = await Future.wait(
     chapterIds.map((id) async {
-      final String raw = await source.loadString('assets/side/stages/$id.json');
+      final String raw = await source.loadString('assets/exploration/stages/$id.json');
       return MapEntry(id, Stage(jsonDecode(raw) as RecordData));
     }),
   );
@@ -81,7 +81,7 @@ class StageRoom {
   String backdropFor(Set<String> seen) => backdropsAfter.entries.where((e) => seen.contains(e.key)).lastOrNull?.value ?? backdrop;
 
   /// Bundled art for this room, including changes caused by discoveries.
-  String image([Set<String> seen = const {}]) => 'assets/side/rooms/${backdropFor(seen)}.png';
+  String image([Set<String> seen = const {}]) => 'assets/exploration/rooms/${backdropFor(seen)}.png';
 
   /// The way a figure walks to leave through [door]: -1 through an opening
   /// in the left wall, 1 in the right wall, 0 through a back door or stairs.

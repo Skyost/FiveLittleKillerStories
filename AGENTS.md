@@ -12,7 +12,7 @@ Follow the explicit request first, then this guide, local conventions and Dart a
 - Compose widgets and isolate their ephemeral state. Keep the resolution rules independent of Flutter and platform services. Prefer immutable objects for content.
 - Give types and variables explicit names. Document public APIs and surprising behaviour. Handle read and write errors. Centralise colours and typography.
 - Every essential interaction must work with a keyboard, a pointer and touch. Give every sound cue a visual equivalent. Plan for small windows and portrait screens.
-- All six tales are played from the side. `assets/side/stages/` maps doors, objects and witnesses onto the backdrops in `assets/side/rooms/`. The campfire and Jason’s board have their own presentation. Keep place and discovery IDs, as well as the room order used in saves.
+- All six tales are played from the side. `assets/exploration/stages/` maps doors, objects and witnesses onto the backdrops in `assets/exploration/rooms/`. The campfire and Jason’s board have their own presentation. Keep place and discovery IDs, as well as the room order used in saves.
 - Releases are made with `dart run release` and built by `.github/workflows/release.yml`. The application icons of every platform come from `tool/draw_app_icon.py`.
 - The sources of a place and the commands that regenerate it are given in [the development guide](docs/development.md). Scenes and menus reuse the same illustrations. The documentation in docs/ is written in English and must follow behaviour changes.
 

@@ -350,7 +350,7 @@ def contact_prints():
         d.rectangle((29, 39, 61, 41), fill='#ad9f8a')
         d.rectangle((0, 42, 83, 47), fill='#373237')
         def person(name, facing, pose, at, child=False):
-            sheet = Image.open(ROOT / 'assets' / 'side' / 'actors' / f'{name}.png').convert('RGBA')
+            sheet = Image.open(ROOT / 'assets' / 'exploration' / 'actors' / f'{name}.png').convert('RGBA')
             sprite = sheet.crop((pose * 32, facing * 48, pose * 32 + 32, facing * 48 + 48))
             if child:
                 sprite = sprite.resize((23, 34), Image.Resampling.NEAREST)

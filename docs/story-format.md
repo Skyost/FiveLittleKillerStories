@@ -5,7 +5,7 @@ Each of the six chapters is described by two JSON files and a translation table:
 | File | Describes |
 | --- | --- |
 | `assets/stories/<tale>.json` | The rules: rooms, what can be examined, what it requires and gives, puzzles, recipes, the hunt |
-| `assets/side/stages/<tale>.json` | The picture: where each door, object, witness, hiding place and lamp sits in the side-view backdrop |
+| `assets/exploration/stages/<tale>.json` | The picture: where each door, object, witness, hiding place and lamp sits in the side-view backdrop |
 | `assets/languages/<locale>/stories/<tale>.json` | Every word shown to the player |
 
 The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campaign order. **Place IDs, discovery IDs, item keys and the order of rooms are stored in players’ saves.** Never rename or reorder them; add new ones instead. Item keys are English camelCase identifiers, such as `litTorch`.
@@ -85,7 +85,7 @@ The labels, positions, replies and prompt are in the translation, under `puzzles
 
 | Key | Meaning |
 | --- | --- |
-| `sprite` | The costume, from `assets/side/actors/` |
+| `sprite` | The costume, from `assets/exploration/actors/` |
 | `action` | The discovery opened by talking to them |
 | `followUp` | Later conversations, in order, once their conditions are met |
 | `leaves` | The discovery after which the witness has left |
@@ -115,7 +115,7 @@ Rooms are listed in the same order as in the tale file. Positions are pixels fro
 
 | Key | Meaning |
 | --- | --- |
-| `width`, `backdrop` | Size and image (`assets/side/rooms/<backdrop>.png`) |
+| `width`, `backdrop` | Size and image (`assets/exploration/rooms/<backdrop>.png`) |
 | `backdropsAfter` | Alternate images keyed by the discovery that changes the room |
 | `spawn` | Where the player appears without using a door |
 | `weather` | `rain`, `fog`, `spray`, `ash`, or `clear` (or nothing) |

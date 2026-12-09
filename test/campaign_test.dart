@@ -64,13 +64,13 @@ void main() {
       'assets/camp/handoff.png',
       'assets/camp/freddy-bareheaded.png',
       'assets/figures/shadow.png',
-      'assets/side/rooms/forest-floor.png',
-      'assets/side/actors/blanc-camera.png',
+      'assets/exploration/rooms/forest-floor.png',
+      'assets/exploration/actors/blanc-camera.png',
     };
     for (final Story story in stories) {
       final Stage stage = stages[story.id]!;
       expected.addAll([
-        'assets/side/actors/${story.id}.png',
+        'assets/exploration/actors/${story.id}.png',
         'assets/figures/${story.id}.png',
         'assets/figures/stand-${story.id}.png',
       ]);
@@ -82,7 +82,7 @@ void main() {
       }
       for (final Place place in story.rooms) {
         for (final Resident person in place.residents) {
-          expected.add('assets/side/actors/${person.sprite}.png');
+          expected.add('assets/exploration/actors/${person.sprite}.png');
           if (story.discoveries.values.any((action) => person.speaksFor(action.id) && action.opensFieldNote)) {
             final String portrait = 'assets/portraits/${person.sprite}.png';
             expected.add(portrait);

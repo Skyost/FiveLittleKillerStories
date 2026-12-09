@@ -1,6 +1,6 @@
 """Freddy’s rooms, including the bedroom after its shutters close.
 
-Their interactive positions are authored separately in assets/side/stages/noir.json.
+Their interactive positions are authored separately in assets/exploration/stages/noir.json.
 """
 from PIL import Image, ImageDraw
 from PIL.ImageColor import getrgb as rgb

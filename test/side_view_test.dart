@@ -80,7 +80,7 @@ void main() {
       expect(stage.rooms, hasLength(story.rooms.length));
       for (final (int i, StageRoom room) in stage.rooms.indexed) {
         final Place place = story.rooms[i];
-        final Uint8List png = File('assets/side/rooms/${room.backdrop}.png').readAsBytesSync();
+        final Uint8List png = File('assets/exploration/rooms/${room.backdrop}.png').readAsBytesSync();
         final ByteData header = ByteData.sublistView(png, 16, 24);
         expect((header.getUint32(0), header.getUint32(4)), (room.width, Stage.height), reason: room.backdrop);
         expect(room.doors.keys.toSet(), place.world.passages.keys.toSet(), reason: 'doors of ${room.backdrop}');
@@ -106,9 +106,9 @@ void main() {
         }
         expect(room.residents.keys.every((sprite) => place.residents.any((r) => r.sprite == sprite)), isTrue);
         for (final String sprite in room.residents.keys) {
-          expect(File('assets/side/actors/$sprite.png').existsSync(), isTrue, reason: sprite);
+          expect(File('assets/exploration/actors/$sprite.png').existsSync(), isTrue, reason: sprite);
         }
-        expect(File('assets/side/actors/${story.id}.png').existsSync(), isTrue);
+        expect(File('assets/exploration/actors/${story.id}.png').existsSync(), isTrue);
         expect(const ['', 'clear', 'rain', 'fog', 'spray', 'ash'], contains(room.weather), reason: room.backdrop);
         expect(StageRoom.ambiences, containsAll(room.ambience), reason: room.backdrop);
         // A dark room always has a lamp to fill the lantern under.

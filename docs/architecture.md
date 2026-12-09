@@ -20,7 +20,7 @@ lib/
 
 ## Start-up
 
-`main()` reads the language chosen in the settings (or picks the device’s), loads the six tales from `assets/stories/` and their six stage files from `assets/side/stages/`, opens the save with `CampaignStore`, then runs `GameApp`.
+`main()` reads the language chosen in the settings (or picks the device’s), loads the six tales from `assets/stories/` and their six stage files from `assets/exploration/stages/`, opens the save with `CampaignStore`, then runs `GameApp`.
 
 ## Content
 

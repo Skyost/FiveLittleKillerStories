@@ -8,7 +8,7 @@ from PIL.ImageColor import getrgb as rgb
 from .props import prop
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'assets' / 'side' / 'rooms'
+OUT = ROOT / 'assets' / 'exploration' / 'rooms'
 HEIGHT = 144
 FLOOR = 112
 WALL_TOP = 32

@@ -35,7 +35,7 @@ The bag is rebuilt from the discoveries and the history of assemblies. The loade
 2. In `talks`, at the root of the tale, add a question asked at the following fire. `camper` is the friend’s seat in `camp.names`, from 0 for Freddy to 4 for Adrian. `clue` optionally names the detail that makes the question appear.
 3. Write the question and the answer in `camp.talks`, under the key `<tale>_<question>`. An optional `note` sums up the contradiction; it joins the notebook once the question has been asked.
 4. A witness can have several conversations in a row: `followUp` accepts a list. Once the usual conversation is over, the first follow-up whose conditions are met and which has not happened yet replaces it.
-5. Place the detail in the set: for the film noir, add it to `assets/side/stages/noir.json`; for the other tales, call `spot(room, '<discovery>', x, y, zone)` in the room’s function, then regenerate.
+5. Place the detail in the set: for the film noir, add it to `assets/exploration/stages/noir.json`; for the other tales, call `spot(room, '<discovery>', x, y, zone)` in the room’s function, then regenerate.
 
 ### The Prompter
 
@@ -51,7 +51,7 @@ The monster keeps its storyteller’s costume, darkened like a silhouette agains
 
 ## Changing a set
 
-Room backdrops are drawn by `tool/draw_side_rooms.py`. Furniture, doors, lamps and far silhouettes are shared pieces in `tool/side/props.py`, drawn in grey and recoloured with each tale’s ramp. For Freddy’s tale, the interactive positions are written by hand in `assets/side/stages/noir.json`. For the five other tales, each room’s function in `tool/side/<tale>.py` places the set, the doors, the witnesses and the objects at once. `ROOMS` maps those functions to the place IDs. The generator writes the backdrops and their positions in the order of the script.
+Room backdrops are drawn by `tool/draw_side_rooms.py`. Furniture, doors, lamps and far silhouettes are shared pieces in `tool/side/props.py`, drawn in grey and recoloured with each tale’s ramp. For Freddy’s tale, the interactive positions are written by hand in `assets/exploration/stages/noir.json`. For the five other tales, each room’s function in `tool/side/<tale>.py` places the set, the doors, the witnesses and the objects at once. `ROOMS` maps those functions to the place IDs. The generator writes the backdrops and their positions in the order of the script.
 
 From the project root, with Python and Pillow, these commands rebuild the film noir and the circus respectively.
 

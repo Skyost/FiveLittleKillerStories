@@ -76,7 +76,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
           ? 'Take the hat'
           : 'Step into the story',
     );
-    final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/side/rooms/'));
+    final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/exploration/rooms/'));
     if (chapter < 5) {
       expect(sideRoom, findsOneWidget, reason: story.id);
     }

@@ -23,7 +23,7 @@ def build_chapter(chapter):
         return
 
     assets = tiles.ROOT / 'assets'
-    layouts = assets / 'side' / 'stages'
+    layouts = assets / 'exploration' / 'stages'
     layouts.mkdir(parents=True, exist_ok=True)
     story = json.loads((assets / 'stories' / f'{chapter}.json').read_text(encoding='utf-8'))
     locations = [room['id'] for room in story['rooms']]

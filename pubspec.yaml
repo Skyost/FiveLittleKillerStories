@@ -35,9 +35,9 @@ flutter:
     - assets/camp/
     - assets/figures/
     - assets/portraits/
-    - assets/side/rooms/
-    - assets/side/actors/
-    - assets/side/stages/
+    - assets/exploration/rooms/
+    - assets/exploration/actors/
+    - assets/exploration/stages/
     - assets/puzzles/
     - assets/items/
     - assets/audio/

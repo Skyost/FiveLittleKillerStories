@@ -5,8 +5,8 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | Command | What it builds | Output |
 | --- | --- | --- |
 | `python tool/draw_people.py` | Seated and standing campers, the forest shadow, witness portraits and Freddy’s hat handoff | `assets/figures/`, `assets/portraits/`, and the two handoff sheets in `assets/camp/` |
-| `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/side/actors/` |
-| `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/side/rooms/`, `assets/side/stages/` (except `noir.json`), `assets/puzzles/` |
+| `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/exploration/actors/` |
+| `python tool/draw_side_rooms.py --all` | The backdrops of all six tales, the stage layouts of the five generated tales, Jason’s board floor and the circus photo proofs | `assets/exploration/rooms/`, `assets/exploration/stages/` (except `noir.json`), `assets/puzzles/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
 | `python tool/draw_app_icon.py` | The camp’s flame animation and the application icons | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire, plus `assets/camp/flame.png` |
 | `python tool/draw_camp_motion.py` | The map of the clearing’s pines and lake for the wind shader | `assets/camp/clearing-motion.png` |
@@ -58,9 +58,9 @@ Each tale has a module in [side/](side/). Its `ROOMS` table maps the place IDs o
 - [props.py](side/props.py) draws the shared pieces: doors, furniture, lamps, windows, frames, crates, the hollow trunk and the far silhouettes. Each piece is drawn in grey levels, where `tone(n)` lands on step `n` of the twelve-step ramp, and `glow(n)` on the warm accent when the piece is stamped with `warm=True`. Keep a piece’s size when redrawing it: the stage files place doors, objects and hiding places against it.
 - [scenery.py](side/scenery.py) provides outdoor scenery and the placement helpers (`door`, `spot`, `resident`, `hide`, `light`).
 
-For Freddy’s tale, edit the drawing in [noir.py](side/noir.py) and the interactive positions in [noir.json](../assets/side/stages/noir.json), which is maintained by hand. In the other modules, `AMBIENCE` lists the small animations of each room (see the [stage format](../docs/story-format.md)). For the other tales, set each prop, witness and doorway in its room function: rebuilding writes the PNGs under `assets/side/rooms/` and the matching JSON under `assets/side/stages/`. The room order comes from [assets/stories/](../assets/stories/) and is used in saved games, so keep it.
+For Freddy’s tale, edit the drawing in [noir.py](side/noir.py) and the interactive positions in [noir.json](../assets/exploration/stages/noir.json), which is maintained by hand. In the other modules, `AMBIENCE` lists the small animations of each room (see the [stage format](../docs/story-format.md)). For the other tales, set each prop, witness and doorway in its room function: rebuilding writes the PNGs under `assets/exploration/rooms/` and the matching JSON under `assets/exploration/stages/`. The room order comes from [assets/stories/](../assets/stories/) and is used in saved games, so keep it.
 
-Pass chapter IDs to rebuild only those tales, for example `python tool/draw_side_rooms.py stage circus`. The IDs are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`; with no argument, Freddy’s tale is rebuilt. Rebuilding `circus` composes the three photo proofs from `assets/side/actors/`, so run `python tool/draw_side_people.py` first after a costume change.
+Pass chapter IDs to rebuild only those tales, for example `python tool/draw_side_rooms.py stage circus`. The IDs are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`; with no argument, Freddy’s tale is rebuilt. Rebuilding `circus` composes the three photo proofs from `assets/exploration/actors/`, so run `python tool/draw_side_people.py` first after a costume change.
 
 ## Changing a bag icon
 

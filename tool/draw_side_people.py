@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 from people_art import (BAND, CLOAK, COAT, DARK, HAIR, HAND, HAT, INK, LEGS, PEOPLE, PROP2, SHIRT, SHOES, SKIN, SLEEVE, TRIM, BUN, Figure, mix,
                          palette, rgb)
 
-OUT = Path(__file__).resolve().parents[1] / 'assets' / 'side' / 'actors'
+OUT = Path(__file__).resolve().parents[1] / 'assets' / 'exploration' / 'actors'
 W, H = 32, 48
 FRAMES = 10
 # Feet rest on this row; the game anchors figures there.

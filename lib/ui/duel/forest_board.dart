@@ -23,7 +23,7 @@ class _ForestBoard extends StatelessWidget {
         ),
         Positioned.fromRect(
           rect: arena,
-          child: const _Art('assets/side/rooms/forest-floor.png', fit: BoxFit.fill),
+          child: const _Art('assets/exploration/rooms/forest-floor.png', fit: BoxFit.fill),
         ),
         Positioned.fromRect(
           rect: arena,
@@ -174,7 +174,7 @@ class _LookoutView extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              _Art('assets/side/rooms/forest-floor.png', fit: BoxFit.fill),
+              _Art('assets/exploration/rooms/forest-floor.png', fit: BoxFit.fill),
               CustomPaint(painter: _Thicket(bell: true, firstSteps: true)),
             ],
           ),

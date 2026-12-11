@@ -16,6 +16,9 @@ mixin _Investigation on State<_SideExploration> {
 
   bool get _canTravel;
 
+  /// Lets exploration continue while the pickup text is visible.
+  void _announcePickup(String text);
+
   /// Reacts when [found] begins or ends the killer's hunt.
   void _huntTurned(Discovery found);
 
@@ -61,8 +64,15 @@ mixin _Investigation on State<_SideExploration> {
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
     final String blocked = s.blocked(a);
     if (blocked.isNotEmpty) {
-      await _note(context, a.name, blocked);
-      return;
+      if (!s.canOfferTool(a)) {
+        await _note(context, a.name, blocked);
+        return;
+      }
+      final bool? use = await _confirm(context, a.name, blocked, strings.explore.useKey);
+      if (!mounted || use != true) {
+        return;
+      }
+      s.equip(a.tools.single);
     }
     if (s.seen.contains(a.id)) {
       await _note(context, person?.name ?? a.name, person?.aside ?? a.text, voice: a.opensFieldNote ? person : null, illustration: view);
@@ -78,7 +88,9 @@ mixin _Investigation on State<_SideExploration> {
       cue('finding');
     }
     s.discover(a, solved: a.puzzle != null);
-    if (a.opensFieldNote && s.phase == Phase.explore) {
+    if (a.brief) {
+      _announcePickup(a.text);
+    } else if (a.opensFieldNote && s.phase == Phase.explore) {
       final int unlocked = s.story.rooms.indexWhere((r) => r.gate == a.id);
       await _note(
         context,
@@ -203,7 +215,15 @@ mixin _Investigation on State<_SideExploration> {
   ///
   /// [action] is the icon, label and callback of the contextual button; [extra]
   /// sits next to the observe button.
-  Widget _hud({required bool short, required String alarm, required String hint, required VoidCallback observe, (IconData, String, VoidCallback)? action, List<Widget> extra = const []}) => SafeArea(
+  Widget _hud({
+    required bool short,
+    required String alarm,
+    required String pickup,
+    required String hint,
+    required VoidCallback observe,
+    (IconData, String, VoidCallback)? action,
+    List<Widget> extra = const [],
+  }) => SafeArea(
     child: Padding(
       padding: EdgeInsets.all(short ? 6 : 10),
       child: Column(
@@ -259,7 +279,12 @@ mixin _Investigation on State<_SideExploration> {
               ),
             ],
           ),
-          if (alarm.isNotEmpty) _Notice(alarm, fill: const Color(0xf2401018), live: true) else if (hint.isNotEmpty) _Notice(hint),
+          if (alarm.isNotEmpty)
+            _Notice(alarm, fill: const Color(0xf2401018), live: true)
+          else if (pickup.isNotEmpty)
+            IgnorePointer(child: _Notice(pickup, live: true))
+          else if (hint.isNotEmpty)
+            _Notice(hint),
           const Spacer(),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,

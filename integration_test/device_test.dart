@@ -68,7 +68,8 @@ void main() {
     }
     expect(s.held, 'emptyTorch');
     await tester.pump(const Duration(milliseconds: 420));
-    await tap('Continue');
+    expect(find.text('Continue'), findsNothing);
+    expect(find.text(s.story.discoveries['torch']!.text), findsOneWidget);
     await store.save(s);
     final (Session, bool) restored = await store.open(stories);
     expect(restored.$2, isTrue);

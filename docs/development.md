@@ -60,6 +60,8 @@ python tool/draw_side_rooms.py
 python tool/draw_side_rooms.py circus
 ```
 
+For a single loose prop in an outdoor set, draw the rest of the room first. Store the discovery ID and a copy of the empty set in `room.meta['pickup']` before drawing the prop. The generator saves both versions and writes `backdropsAfter`. The circus coin and the radio reel use this convention. Freddy’s alley lists both variants by hand.
+
 `--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Rebuild each affected playable character’s chapter for their hiding poses. Rebuild the circus if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
 
 The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head takes up a third: hands and crotch are around 15 px, the belt around 17 px, the shoulders around 26 px. Furniture is measured against that body:

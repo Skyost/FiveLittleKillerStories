@@ -179,8 +179,8 @@ void main() {
     }
     await tester.tap(find.text('Listen to Freddy'));
     await tester.pumpAndSettle();
-    expect(find.text(strings.camp.takeHat).hitTestable(), findsOneWidget);
-    await tester.tap(find.text(strings.camp.takeHat));
+    expect(find.text(strings.camp.enterStory['noir']!).hitTestable(), findsOneWidget);
+    await tester.tap(find.text(strings.camp.enterStory['noir']!));
     await tester.pumpAndSettle();
     expect(s.phase, Phase.explore);
     expect(find.text(s.objective).hitTestable(), findsOneWidget);
@@ -397,7 +397,8 @@ void main() {
     }
     await tester.pumpAndSettle();
     expect(s.held, 'emptyTorch');
-    await tester.tap(find.text('Continue'));
+    expect(find.text('Continue'), findsNothing);
+    expect(find.text(s.story.discoveries['torch']!.text), findsOneWidget);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();

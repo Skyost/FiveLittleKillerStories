@@ -1,4 +1,6 @@
 """Rooms of the radio tale, keyed by their stable story location."""
+import random
+
 from .tiles import FLOOR, HEIGHT, WALL_TOP, interior
 from .scenery import (
     accent,
@@ -24,36 +26,132 @@ from .scenery import (
 )
 
 
+def _far_shore(room):
+    """The opposite shore of Bluestock and a broken trail of moonlight."""
+    d = room.draw
+    c = room.tone
+    rng = random.Random(72)
+    silhouette(room, 'full_moon', 44, 44, 8)
+    d.ellipse((46, 13, 74, 41), fill=c(10))
+    for x, y, r in ((51, 24, 3), (55, 19, 2), (64, 34, 3), (69, 28, 1)):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=c(9))
+    for x, y, width in ((21, 33, 37), (38, 35, 29), (64, 39, 38), (221, 28, 40)):
+        d.line((x, y, x + width, y), fill=c(5))
+    d.polygon([(0, 40), (58, 64), (92, 48), (135, 62), (190, 43), (211, 52),
+               (261, 29), (306, 56), (338, 42), (340, 72), (0, 72)], fill=c(3))
+    d.polygon([(0, 52), (66, 66), (98, 57), (155, 67), (212, 56), (234, 60),
+               (280, 46), (334, 57), (334, 72), (0, 72)], fill=c(2))
+    for x in range(0, 341, 3):
+        h = rng.randrange(3, 10) + (9 if x < 36 or 247 < x < 288 else 0)
+        d.polygon([(x - 3, 72), (x, 72 - h), (x + 3, 72)], fill=c(1))
+    water(room, 72, FLOOR - 1, 2)
+    for x in (94, 103, 169, 178, 184, 231, 298):
+        d.rectangle((x, 67, x + 5, 71), fill=c(0))
+        d.polygon([(x - 1, 67), (x + 2, 64), (x + 6, 67)], fill=c(0))
+        d.line((x + 2, 69, x + 3, 69), fill=accent(4))
+        for y in range(73, 82, 3):
+            offset = x + rng.randrange(-1, 3)
+            d.line((offset, y, offset + 2, y), fill=accent(2 if y == 73 else 1))
+    for y in range(73, FLOOR, 2):
+        x = 60 + rng.randrange(-8, 9)
+        reach = rng.randrange(3, 12)
+        d.line((x - reach, y, x + reach, y), fill=c(rng.randrange(5, 9)))
+
+
+def _station(room):
+    """Two lit windows over the jetty, three in the water below."""
+    d = room.draw
+    c = room.tone
+    d.rectangle((330, 20, 448, FLOOR - 1), fill=c(4))
+    for y in range(22, FLOOR, 5):
+        d.line((330, y, 448, y), fill=c(3))
+    for x in (330, 392, 435):
+        d.rectangle((x, 20, x + 3, FLOOR - 1), fill=c(2))
+        d.line((x, 20, x, FLOOR - 1), fill=c(6))
+    d.polygon([(320, 22), (388, 2), (455, 22)], fill=c(2))
+    d.line((318, 22, 388, 1, 452, 21), fill=c(7), width=2)
+    d.line((320, 22, 448, 22), fill=c(0), width=3)
+    for y in (11, 14, 17):
+        d.line((379, y, 396, y), fill=c(4))
+    d.line((316, FLOOR, 330, HEIGHT), fill=c(0), width=2)
+    d.line((316, FLOOR, 321, 86, 330, 80, 361, 80, 361, 57), fill=c(1))
+    for x in (346, 372):
+        d.rectangle((x - 2, 32, x + 14, 52), fill=c(1))
+        d.rectangle((x, 34, x + 12, 50), fill=accent(3))
+        d.rectangle((x, 34, x + 12, 39), fill=accent(4))
+        d.line((x + 6, 34, x + 6, 50), fill=c(2))
+        d.line((x, 40, x + 12, 40), fill=c(2))
+        d.line((x - 3, 52, x + 15, 52), fill=c(8))
+    # Inverted panes break up in the ripples. Only the third has an occupant.
+    for index, x in enumerate((346, 372, 398)):
+        for y in range(120, HEIGHT):
+            row = y - 120
+            if row in (3, 14, 20):
+                continue
+            left = x + (0, 1, 0, -2, 0, 2)[row % 6]
+            for dx in range(13):
+                if index == 2:
+                    shadow = (dx - 6)**2 + (row - 10)**2 < 13 or (row < 8 and 2 <= dx <= 9)
+                    mic = dx == 11 and row < 11 or dx == 10 and 8 <= row <= 10
+                    if shadow or mic:
+                        continue
+                elif dx == 6 or row == 12:
+                    continue
+                d.point((left + dx, y), fill=accent((2 if index == 2 else 1) + (row % 4 == 0)))
+    door(room, 1, 412, 'hatch')
+    light(room, 358, 42, 40)
+    spot(room, 'window', 372, 26, (342, 30, 388, 53, 341, 119, 415, 144))
+
+
 def radio_pier():
     room = plan(outdoors(448, 'boards'), 40, weather='spray')
     d = room.draw
-    water(room, 72, FLOOR - 1, 2)
-    silhouette(room, 'full_moon', 60, 44, 8)
-    # The station on stilts, its reflection with one window too many.
-    d.rectangle((330, 20, 448, FLOOR - 1), fill=room_tone(room, 4))
-    d.polygon([(320, 22), (388, 2), (448, 22)], fill=room_tone(room, 2))
-    for x in (346, 372):
-        d.rectangle((x, 34, x + 12, 50), fill=accent(2))
-    d.line((384, 2, 384, 0), fill=room_tone(room, 7))
-    door(room, 1, 412, 'hatch')
-    # Spool in its crate, the tide plate on a post, the white buoy.
+    c = room.tone
+    _far_shore(room)
+    # Mooring rope, planks and wet pilings.
+    for x in range(8, 330, 80):
+        if x < 248:
+            d.line((x, 86, x + 23, 94, x + 47, 96, x + 80, 86), fill=c(6))
+        d.rectangle((x - 3, 82, x + 3, 111), fill=c(2), outline=c(1))
+        d.line((x - 3, 82, x + 3, 82), fill=c(7))
+        for y in (86, 88, 90):
+            d.line((x - 3, y, x + 3, y), fill=c(6))
+    for x in range(0, room.width, 14):
+        d.line((x + 1, 112, x + 12, 112), fill=c(7))
+        d.point((x + 2, 114), fill=c(1))
+    _station(room)
+    # The metal reel on its crate, with three spokes and a hollow hub.
     crate(room, 48, 28, 18)
-    d.ellipse((54, FLOOR - 26, 66, FLOOR - 16), fill=room_tone(room, 8))
-    spot(room, 'spool', 60, 80)
-    d.rectangle((138, 50, 142, FLOOR - 1), fill=room_tone(room, 5))
-    d.rectangle((126, 46, 154, 62), fill=room_tone(room, 8))
-    for y in (50, 54, 58):
-        d.line((130, y, 150, y), fill=room_tone(room, 3))
-    spot(room, 'plate', 140, 38)
+    # The enamel plate lists the three channels in calling order.
+    d.rectangle((138, 50, 142, FLOOR - 1), fill=c(5))
+    d.line((138, 60, 138, FLOOR - 1), fill=c(7))
+    d.rectangle((124, 44, 156, 66), fill=c(9), outline=c(3))
+    d.rectangle((126, 46, 154, 64), outline=c(6))
+    for y, digits, end in ((47, '111001111100111', 148), (53, '101101111001001', 143), (59, '111100111101111', 151)):
+        for i, bit in enumerate(digits):
+            if bit == '1':
+                d.point((129 + i % 3, y + i // 3), fill=c(1))
+        d.line((135, y + 2, end, y + 2), fill=c(3))
+    spot(room, 'plate', 140, 38, (124, 44, 156, 66))
     with hide(room, 222, 44, 'duck') as front:
         crate(front, 196, 26, 22)
         crate(front, 222, 22, 16)
-    d.ellipse((282, 86, 304, 108), fill=room_tone(room, 10))
-    d.rectangle((282, 95, 304, 98), fill=accent(2))
-    spot(room, 'buoy', 293, 76)
-    d.line((316, FLOOR, 330, HEIGHT), fill=room_tone(room, 1))
-    light(room, 358, 42, 40)
-    spot(room, 'window', 372, 26, (342, 30, 388, 52))
+    # Five knife marks cut into the buoy's orange band.
+    d.ellipse((288, 81, 298, 91), outline=c(9), width=2)
+    d.ellipse((281, 86, 305, 111), fill=c(8), outline=c(1))
+    d.ellipse((282, 86, 302, 106), fill=c(10))
+    d.ellipse((287, 88, 294, 91), fill=c(11))
+    d.rectangle((282, 95, 304, 101), fill=accent(2))
+    for x in range(287, 302, 3):
+        d.line((x, 96, x - 1, 100), fill=accent(0))
+    spot(room, 'buoy', 293, 75, (281, 81, 306, 112))
+    room.meta['pickup'] = ('spool', room.image.copy())
+    d.ellipse((53, 80, 67, 94), fill=c(8), outline=c(11))
+    for x, y in ((60, 83), (56, 89), (64, 89)):
+        d.ellipse((x - 1, y - 1, x + 1, y + 1), fill=c(2))
+    d.rectangle((59, 86, 61, 88), fill=c(11))
+    d.point((60, 87), fill=c(1))
+    spot(room, 'spool', 60, 74)
     return room
 
 

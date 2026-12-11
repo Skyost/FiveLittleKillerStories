@@ -2,7 +2,7 @@
   "licenses": "Licences",
   "loadingLicenses": "Reading licences",
   "audio": "Ambience and sound effects",
-  "markers": "Markers in the sets",
+  "markers": "Diamonds over objects",
   "chase": "Hunt while exploring",
   "chaseDescription": "The monster looks for you at certain moments of the tale.",
   "licensesFailed": "The licences couldn’t be read. Close this panel to try again.",

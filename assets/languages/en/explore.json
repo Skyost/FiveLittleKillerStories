@@ -17,7 +17,7 @@
   "getCloser": "Get closer to examine this.",
   "hide": "Hide",
   "leaveHiding": "Come out of hiding",
-  "footsteps": "Footsteps approaching. Hide.",
+  "footsteps": "Footsteps approaching. Hide or get out.",
   "hidden": "You hold your breath.",
   "spotted": "The figure saw where you’re hiding. It’s coming for you.",
   "caught": "The figure grabs you. You come to somewhere else.",
@@ -54,5 +54,9 @@
     "forest": "The Shadow’s footsteps fade toward the river. The trail is clear.",
     "circus": "The laughter dies in the aisles. The great clown is waiting for you at the circle of the last laugh.",
     "radio": "The hiss stops in the loudspeakers. The station corridors fall silent."
-  }
+  },
+  "footstepsFlee": "Footsteps approaching. Nowhere to hide. Get out!",
+  "prowlerFlee": "Someone’s here. Run for the exit!",
+  "keyInBag": "The bedroom key is in your bag.",
+  "useKey": "Use the key"
 }

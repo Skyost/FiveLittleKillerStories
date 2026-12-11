@@ -54,11 +54,11 @@
     },
     "lieutenant": {
       "name": "Talk to the lieutenant",
-      "text": "The lieutenant is guarding the door of number 17. “A tram’s come off the rails somewhere on the line and my radio’s soaked. Get me the exact stop from dispatch and I’m off.”"
+      "text": "The lieutenant caught a few words from the driver before his radio died. “I came off the rails where the photographer gets off.” Dispatch needs the location of Rose’s stop."
     },
     "ticket": {
       "name": "The wet ticket",
-      "text": "The punch has pierced three shapes: an elm, a bridge, a bell. On the back, in Rose’s neat hand: “the last stop before the depot”."
+      "text": "Three shapes punched out of the card. An elm, a bridge, a bell. On the back, in Rose’s neat hand, “I get off at the last stop before the depot.”"
     },
     "show": {
       "name": "Present the evidence",
@@ -79,7 +79,7 @@
       "name": "Call dispatch",
       "target": "The telephone",
       "text": "“Bells market hall, got it.” Through the window, you watch the lieutenant head off down the line. He’s left the door of number 17 open.",
-      "hint": "The lieutenant is waiting for a stop. Compare Rose’s ticket with the map on the wall."
+      "hint": "Rose wrote her stop on the back of the ticket. The tram map hangs on the office wall."
     },
     "torch": {
       "name": "The empty torch",
@@ -240,7 +240,7 @@
     "lieutenant": {
       "name": "The lieutenant",
       "aside": "Dispatch still owes me a radio that works in the rain.",
-      "greeting": "A tram’s come off the rails, I don’t know at which stop, and my radio’s soaked. Call dispatch from your office. Once I’ve got the address, I’ll leave number 17 to you."
+      "greeting": "The driver said he came off the rails where the photographer gets off. Then the rain did my radio in. Where did Rose get off, Freddy? Ring dispatch from your office. Get me the address and number 17’s yours."
     },
     "rose": {
       "name": "Rose",
@@ -281,7 +281,7 @@
       ]
     },
     "phone": {
-      "prompt": "Dispatch knows the stops by their buildings. Which one stands by the last stop before the depot?",
+      "prompt": "“Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?”",
       "labels": [
         "Theatre",
         "Market hall",

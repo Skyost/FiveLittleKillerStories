@@ -1,17 +1,17 @@
 {
   "rooms": [
     {
-      "width": 448, "backdrop": "noir-alley", "spawn": 226, "weather": "rain", "ambience": ["lightning"],
+      "width": 448, "backdrop": "noir-alley", "backdropsAfter": {"ticket": "noir-alley-without-ticket"}, "spawn": 226, "weather": "rain", "ambience": ["lightning"],
       "doors": {"1": {"x": 60}, "2": {"x": 392}},
       "spots": {"ticket": [210, 104]},
       "residents": {"blanc": [104, 0, 1], "lieutenant": [330, 0, 3]},
-      "hides": [[226, 0, 34], [318, 0, 30]],
+      "hides": [[226, 0, 34], [290, 0, 30]],
       "lights": [[90, 70, 34], [370, 70, 34], [233, 62, 46]]
     },
     {
       "width": 320, "backdrop": "noir-office", "backdropsAfter": {"clip": "noir-office-unclipped", "class": "noir-office-empty-frame"}, "spawn": 70, "ambience": ["motes"],
       "doors": {"0": {"x": 30}},
-      "spots": {"map": [116, 42, 92, 48, 140, 80], "clip": [182, 63], "phone": [195, 79], "torch": [227, 81], "class": [163, 38, 154, 45, 179, 69], "umbrella": [303, 65, 290, 69, 314, 112]},
+      "spots": {"map": [116, 42, 92, 48, 140, 80], "clip": [188, 51, 178, 57, 187, 69], "phone": [195, 79], "torch": [227, 81], "class": [163, 38, 154, 45, 179, 69], "umbrella": [303, 65, 290, 69, 314, 112]},
       "hides": [[70, 0, 30]],
       "lights": [[236, 51, 40]]
     },

@@ -175,14 +175,18 @@ class StageSpot {
     : x = (data[0] as num).toDouble(),
       y = (data.length > 1 ? data[1] as num : Stage.floor - 40).toDouble(),
       extra = data.length == 3 ? data[2] as int : 0,
-      _object = data.length == 6
-          ? Rect.fromLTRB(
-              (data[2] as num).toDouble(),
-              (data[3] as num).toDouble(),
-              (data[4] as num).toDouble(),
-              (data[5] as num).toDouble(),
-            )
-          : null;
+      _object = data.length >= 6 ? _bounds(data, 2) : null,
+      reflection = data.length == 10 ? _bounds(data, 6) : null;
+
+  static Rect _bounds(List<dynamic> data, int start) => Rect.fromLTRB(
+    (data[start] as num).toDouble(),
+    (data[start + 1] as num).toDouble(),
+    (data[start + 2] as num).toDouble(),
+    (data[start + 3] as num).toDouble(),
+  );
+
+  /// Optional second touch area for a reflection separated from its object.
+  final Rect? reflection;
 
   final Rect? _object;
 

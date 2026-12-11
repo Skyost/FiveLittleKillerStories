@@ -124,7 +124,7 @@ class Session extends ChangeNotifier {
   bool sound = true;
 
   /// Persisted hotspot visibility preference.
-  bool markers = true;
+  bool markers = false;
 
   /// Persisted preference for the killer prowling rooms during exploration.
   bool chase = true;
@@ -273,6 +273,17 @@ class Session extends ChangeNotifier {
     return strings.bag.cannotCombine;
   }
 
+  /// Only obvious key matches can be offered. Leave tool puzzles to the player.
+  bool canOfferTool(Discovery action) =>
+      action.offerTool &&
+      action.tools.length == 1 &&
+      action.tools.single != held &&
+      bag.contains(action.tools.single) &&
+      action.needs.every(seen.contains) &&
+      !seen.contains(action.id) &&
+      place.actions.contains(action) &&
+      place.world.distance(cell, place.world.targets[action.id]!) <= 1;
+
   /// Explains which prerequisite is missing.
   String blocked(Discovery action) {
     if (place.actions.contains(action) && place.world.distance(cell, place.world.targets[action.id]!) > 1) {
@@ -281,7 +292,9 @@ class Session extends ChangeNotifier {
     if (seen.contains(action.id)) {
       return '';
     }
-    // The scene gives the same clue whether or not its solution is already in the bag.
+    if (canOfferTool(action)) {
+      return strings.explore.keyInBag;
+    }
     final bool needsTool = action.tools.isNotEmpty && !action.tools.contains(held);
     if (needsTool || !action.needs.every(seen.contains)) {
       return action.hint.isEmpty ? strings.explore.missingClue : action.hint;
@@ -585,7 +598,7 @@ class Session extends ChangeNotifier {
     s.started = data['started'] != false;
     s.won = data['won'] == true;
     s.sound = data['sound'] != false;
-    s.markers = data['markers'] != false;
+    s.markers = data['markers'] == true;
     // Saves from before prowling killers existed simply keep them on.
     s.chase = data['chase'] != false;
     return s;

@@ -5,9 +5,7 @@
   "morningRoad": "La route du matin",
   "revisit": "Revoir les récits",
   "sixthStory": "La sixième histoire",
-  "stirEmbers": "Raviver les braises",
   "voiceOnLine": "La voix au bout du fil",
-  "enterStory": "Entrer dans l’histoire",
   "toldBy": "Raconté par ${who}",
   "taleEnding": "Fin du récit ${chapter}",
   "keptMemento": "Souvenir gardé : ${memento}",
@@ -205,5 +203,13 @@
     }
   },
   "cluesFound": "Détails troublants relevés : ${found} sur ${total}",
-  "takeHat": "Prendre le chapeau"
+  "rejoinGroup": "Retrouver les autres",
+  "enterStory(map)": {
+    "noir": "Prendre le chapeau",
+    "stage": "Répondre à l’appel",
+    "forest": "Suivre les balises",
+    "circus": "Enfiler les souliers rouges",
+    "radio": "Prendre la veille",
+    "dawn": "Raviver les braises"
+  }
 }

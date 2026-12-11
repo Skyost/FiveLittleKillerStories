@@ -31,8 +31,86 @@ from .scenery import (
 )
 
 
+def _ticket_booth(room):
+    """A brass till and a string puppet in the two panes of a travelling booth."""
+    d = room.draw
+    c = room.tone
+    blue = (100, 177, 204, 255)
+    d.rectangle((149, 40, 249, 111), fill=c(2))
+    for x in range(150, 247, 6):
+        d.rectangle((x, 43, x + 4, 109), fill=accent(1))
+        d.line((x, 48, x, 109), fill=accent(2))
+    d.rectangle((158, 47, 242, 89), fill=c(0), outline=c(8))
+    # Gathered curtains and the worn counter.
+    for x, side in ((159, 1), (241, -1)):
+        d.polygon([(x, 48), (x + side * 16, 48), (x + side * 4, 72),
+                   (x + side * 8, 88), (x, 88)], fill=accent(1))
+        for dx in (5, 11):
+            d.line((x + side * dx, 48, x + side * 2, 72), fill=accent(2))
+        d.line((x, 71, x + side * 4, 71), fill=c(9))
+    d.rectangle((154, 89, 245, 93), fill=c(4), outline=c(2))
+    d.line((154, 89, 245, 89), fill=c(10))
+    for x in (154, 208):
+        d.rectangle((x, 96, x + 36, 106), fill=accent(0), outline=c(8))
+        for offset in (-1, 1):
+            d.line((x + 18 + offset * 4, 101, x + 18 + offset * 13, 101), fill=c(7))
+        d.polygon([(x + 15, 101), (x + 18, 98), (x + 21, 101), (x + 18, 104)], fill=c(9))
+
+    # Ivory keys, number drum, drawer and crank.
+    d.rounded_rectangle((183, 60, 201, 72), 3, fill=c(8), outline=c(5))
+    d.rectangle((186, 62, 198, 67), fill=c(1))
+    for x in (188, 193):
+        d.rectangle((x, 63, x + 3, 66), outline=c(10))
+    d.polygon([(180, 69), (203, 69), (207, 79), (176, 79)], fill=c(6))
+    for row in range(3):
+        for x in range(181 - row, 202 + row, 4):
+            d.line((x, 70 + row * 3, x + 1, 70 + row * 3), fill=c(11))
+    d.rectangle((175, 79, 208, 88), fill=c(5), outline=c(9))
+    d.rectangle((178, 81, 205, 86), fill=c(3), outline=c(7))
+    d.line((188, 83, 195, 83), fill=c(10))
+    d.line((207, 76, 212, 76, 212, 68), fill=c(8))
+    d.ellipse((211, 66, 214, 69), fill=accent(3))
+    spot(room, 'till', 192, 53, (170, 57, 215, 91))
+
+    # A jointed little auguste. The strings cross at the left wrist.
+    d.line((216, 50, 237, 54), fill=c(8))
+    for x, hand in ((217, 218), (227, 227), (235, 236)):
+        d.line((x, 52, hand, 72 if hand != 227 else 59), fill=c(5))
+    d.rectangle((223, 57, 231, 61), fill=c(4), outline=c(7))
+    d.line((221, 61, 233, 61), fill=c(9))
+    d.ellipse((222, 62, 232, 71), fill=c(10))
+    for x in (225, 229):
+        d.line((x, 64, x, 65), fill=c(0))
+    d.line((225, 69, 229, 69), fill=c(2))
+    d.rectangle((226, 66, 228, 67), fill=accent(2))
+    d.line((218, 72, 221, 76, 227, 73, 232, 76, 236, 72), fill=accent(2), width=2)
+    d.rectangle((224, 72, 230, 80), fill=accent(2))
+    for y in (74, 77):
+        d.point((227, y), fill=c(11))
+    for x, foot in ((225, 222), (229, 232)):
+        d.line((x, 81, foot, 86), fill=c(9), width=2)
+        d.line((foot - 1, 87, foot + 2, 87), fill=accent(3), width=2)
+    spot(room, 'puppet', 227, 55, (216, 56, 240, 88))
+
+    # Striped canvas, scallops and blue glass bulbs.
+    d.line((199, 13, 199, 22), fill=c(9))
+    d.polygon([(200, 13), (211, 16), (200, 18)], fill=accent(2))
+    for i in range(9):
+        x = 145 + i * 12
+        fabric, shade = (accent(2), accent(1)) if i % 2 == 0 else (c(10), c(8))
+        d.polygon([(199, 20), (x, 41), (x + 12, 41)], fill=fabric)
+        d.pieslice((x, 35, x + 11, 48), 0, 180, fill=shade)
+        d.line((x, 41, x + 11, 41), fill=c(9))
+        d.ellipse((x + 4, 43, x + 7, 46), fill=blue)
+        d.point((x + 5, 44), fill=c(11))
+    for y in range(53, 89, 9):
+        for x in (153, 245):
+            d.ellipse((x - 1, y - 1, x + 1, y + 1), fill=blue)
+    light(room, 194, 64, 40)
+
+
 def circus_box():
-    room = plan(outdoors(448, 'earth'), 224)
+    room = plan(outdoors(448, 'earth'), 148)
     d = room.draw
     for x in range(-20, room.width, 160):
         silhouette(room, 'thicket', x, FLOOR - 14, 1)
@@ -44,38 +122,35 @@ def circus_box():
     d.polygon([(330, 20), (340, 23), (330, 26)], fill=accent(2))
     # The caravan on the left, its door open.
     d.rounded_rectangle((8, 40, 96, FLOOR - 10), 10, fill=room_tone(room, 5))
-    d.rectangle((8, 70, 96, 72), fill=accent(2))
+    for y in range(48, 96, 5):
+        d.line((9, y, 95, y), fill=room_tone(room, 4))
+    d.rounded_rectangle((6, 39, 98, 53), 7, fill=room_tone(room, 3), outline=room_tone(room, 7))
+    for x in (14, 74):
+        d.rectangle((x, 58, x + 16, 77), fill=room_tone(room, 2), outline=room_tone(room, 8))
+        for i in (2, 9):
+            d.rectangle((x + i, 60, x + i + 5, 73), fill=room_tone(room, 6))
+        d.line((x, 66, x + 16, 66), fill=room_tone(room, 2))
+    d.rectangle((8, 81, 96, 83), fill=accent(2))
+    d.line((8, 85, 96, 85), fill=room_tone(room, 8))
     for x in (20, 82):
         d.ellipse((x - 8, FLOOR - 18, x + 8, FLOOR - 2), fill=room_tone(room, 2))
         d.ellipse((x - 2, FLOOR - 12, x + 2, FLOOR - 8), fill=room_tone(room, 7))
     door(room, 1, 54, 'panel')
     # Box office with blue bulbs, the puppet in its window and the faded bill.
     poster(room, 108, 46, 132, 80, 9, accent(2))
-    spot(room, 'poster', 120, 40)
-    d.rectangle((150, 40, 238, FLOOR - 1), fill=room_tone(room, 6))
-    d.polygon([(144, 40), (194, 22), (244, 40)], fill=accent(1))
-    d.rectangle((166, 56, 222, 86), fill=room_tone(room, 1))
-    d.ellipse((188, 66, 200, 78), fill=room_tone(room, 9))
-    d.rectangle((190, 78, 198, 86), fill=accent(2))
-    d.rectangle((160, 86, 228, 90), fill=room_tone(room, 8))
-    bulbs(room, 150, 238, 40, 0, 8)
-    spot(room, 'till', 194, 52, (160, 56, 228, 90))
-    d.ellipse((176, FLOOR - 5, 182, FLOOR - 1), fill=accent(3))
-    spot(room, 'coin', 179, 96)
-    light(room, 194, 64, 40)
+    spot(room, 'poster', 120, 40, (108, 46, 132, 80))
+    _ticket_booth(room)
     bulbs(room, 240, 448, 24, 14, 12)
     with hide(room, 278, 40, 'duck') as front:
         front.stamp('barrel', 262, bottom=FLOOR)
         front.stamp('barrel_open', 284, bottom=FLOOR)
     door(room, 2, 400, 'flap')
-    # A puppet hung by its strings on the corner of the booth.
-    d.line((236, 66, 236, 74), fill=room_tone(room, 9))
-    d.ellipse((234, 74, 238, 78), fill=room_tone(room, 10))
-    d.rectangle((234, 78, 238, 86), fill=accent(2))
-    d.line((234, 86, 233, 92), fill=room_tone(room, 8))
-    d.line((238, 86, 239, 92), fill=room_tone(room, 8))
-    spot(room, 'puppet', 236, 62, (228, 66, 244, 94))
     resident(room, 'prompter', 340, 3)
+    room.meta['pickup'] = ('coin', room.image.copy())
+    d.ellipse((175, 107, 184, 112), fill=room.tone(10), outline=room.tone(8))
+    d.line((178, 109, 181, 109), fill=room.tone(1))
+    d.line((177, 107, 182, 107), fill=room.tone(11))
+    spot(room, 'coin', 179, 100)
     return room
 
 

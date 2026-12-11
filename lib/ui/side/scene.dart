@@ -70,11 +70,10 @@ class _SideScene extends StatelessWidget {
       final double camera = (x - view / 2).clamp(0, math.max(0, room.width - view)).toDouble();
       final _Lens lens = _Lens(scale, camera, (box.maxHeight - Stage.height * scale) / 2, viewport: box.biggest);
       final Place place = s.place;
-      // A latch and the opening behind it can share the same drawing.
-      // Once unlocked, a touch on that drawing should take the passage.
-      final Set<String> openLocks = {
+      // A lock painted on a door shares one hit area and one focus stop with it.
+      final Map<int, String> locks = {
         for (final entry in room.doors.entries)
-          if (s.accessible(entry.key) && room.spots[s.story.rooms[entry.key].gate]?.x == entry.value.x) s.story.rooms[entry.key].gate,
+          if (room.spots[s.story.rooms[entry.key].gate]?.x == entry.value.x) entry.key: s.story.rooms[entry.key].gate,
       };
 
       return ColoredBox(
@@ -109,8 +108,7 @@ class _SideScene extends StatelessWidget {
                   builder: (tick) => Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      for (final Resident person in place.residents.where((r) => _present(s, r) && room.residents.containsKey(r.sprite)))
-                        ..._witness(lens, person, room.residents[person.sprite]!, tick),
+                      for (final Resident person in place.residents.where((r) => _present(s, r) && room.residents.containsKey(r.sprite))) _witness(lens, person, room.residents[person.sprite]!, tick),
                       if (hidingFigure case final Widget figure)
                         lens.place(x - 24, Stage.floor - 45, 48, 48, IgnorePointer(child: figure), key: const ValueKey('side-player'))
                       else
@@ -149,10 +147,19 @@ class _SideScene extends StatelessWidget {
                     child: _SceneClock(builder: (tick) => CustomPaint(painter: _Ambience(room, lens, tick, room.lightsOn(s.seen).toList()))),
                   ),
                 ),
-              for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value),
+              for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value, locks[e.key]),
               for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
-              for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !openLocks.contains(a.id) && visible(a)))
+              for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !locks.containsValue(a.id) && visible(a))) ...[
                 _spot(lens, a, room.spots[a.id]!),
+                if (room.spots[a.id]!.reflection case final Rect reflection)
+                  lens.place(
+                    reflection.left,
+                    reflection.top,
+                    reflection.width,
+                    reflection.height,
+                    ExcludeFocus(child: ExcludeSemantics(child: _SceneTarget(_caption(a, room.spots[a.id]!), () => approach(a)))),
+                  ),
+              ],
               Positioned.fill(
                 child: IgnorePointer(
                   child: _SceneClock(builder: (tick) => CustomPaint(painter: _SideWeather(room, lens, tick, steps))),
@@ -165,7 +172,7 @@ class _SideScene extends StatelessWidget {
     },
   );
 
-  Widget _door(_Lens lens, int destination, StageDoor door) {
+  Widget _door(_Lens lens, int destination, StageDoor door, String? lock) {
     final bool open = s.accessible(destination);
     final String name = s.story.rooms[destination].name;
     final bool edge = door.kind == DoorKind.edge;
@@ -175,20 +182,29 @@ class _SideScene extends StatelessWidget {
       1 => room.width - 22.0,
       _ => door.x - 14,
     };
+    Rect hit = Rect.fromLTWH(left, edge ? 60 : 56, edge ? 22 : 28, Stage.floor - (edge ? 60 : 56));
+    if (lock != null) {
+      final StageSpot spot = room.spots[lock]!;
+      hit = hit.expandToInclude(spot.hitBox);
+      final Discovery action = s.story.discoveries[lock]!;
+      if (!open && visible(action)) {
+        return _spot(lens, action, spot, area: hit);
+      }
+    }
     final int direction = switch (door.kind) {
       DoorKind.back || DoorKind.up => 2,
       DoorKind.down => 0,
       DoorKind.edge => outward < 0 ? 3 : 1,
     };
     return lens.place(
-      left,
-      edge ? 60 : 56,
-      edge ? 22 : 28,
-      Stage.floor - (edge ? 60 : 56),
+      hit.left,
+      hit.top,
+      hit.width,
+      hit.height,
       _SceneTarget(
         open ? strings.explore.passage(destination: name) : strings.explore.locked,
         () => enter(destination),
-        child: s.markers && open
+        child: open
             ? Align(
                 alignment: edge ? Alignment.center : (door.kind == DoorKind.down ? const Alignment(0, .7) : Alignment.topCenter),
                 child: FractionallySizedBox(
@@ -203,9 +219,9 @@ class _SideScene extends StatelessWidget {
   }
 
   /// A hiding place: its hit area, and corner marks that appear when the
-  /// player comes near or when someone is coming.
+  /// player comes near during a hunt or when someone is coming.
   Widget _refuge(_Lens lens, StageSpot refuge) {
-    final bool shown = s.markers && (alert || (refuge.x - x).abs() < 64) && hidden != refuge;
+    final bool shown = (alert || s.haunted && (refuge.x - x).abs() < 64) && hidden != refuge;
     return lens.place(
       refuge.x - refuge.extra / 2,
       Stage.floor - 34,
@@ -219,25 +235,27 @@ class _SideScene extends StatelessWidget {
     );
   }
 
-  Widget _spot(_Lens lens, Discovery a, StageSpot spot) {
+  String _caption(Discovery action, StageSpot spot) => '${lit(spot.x, spot.y) ? action.target : strings.explore.inTheDark}\n${strings.guide.inspectTitle}';
+
+  Widget _spot(_Lens lens, Discovery a, StageSpot spot, {Rect? area}) {
     final int index = numbered.indexOf(a);
-    final Rect hit = spot.hitBox;
+    final Rect hit = area ?? spot.hitBox;
     return lens.place(
       hit.left,
       hit.top,
       hit.width,
       hit.height,
       _SceneTarget(
-        '${lit(spot.x, spot.y) ? a.target : strings.explore.inTheDark}\n${strings.guide.inspectTitle}',
+        _caption(a, spot),
         () => approach(a),
         child: s.markers
             ? Stack(
                 children: [
                   Positioned(
-                    left: (spot.x - 4.5 - hit.left) * lens.scale,
-                    top: (spot.y - 4.5 - hit.top) * lens.scale,
-                    width: 9 * lens.scale,
-                    height: 9 * lens.scale,
+                    left: (spot.x - 3 - hit.left) * lens.scale,
+                    top: (spot.y - 3 - hit.top) * lens.scale,
+                    width: 6 * lens.scale,
+                    height: 6 * lens.scale,
                     child: _Hotspot(seen: s.seen.contains(a.id), number: index >= 0 && index < _digitKeys.length ? index + 1 : null),
                   ),
                 ],
@@ -248,22 +266,33 @@ class _SideScene extends StatelessWidget {
     );
   }
 
-  List<Widget> _witness(_Lens lens, Resident person, StageSpot spot, int tick) {
+  Widget _witness(_Lens lens, Resident person, StageSpot spot, int tick) {
     final bool talking = speaking == person;
     final bool attentive = talking || (x - spot.x).abs() < 48;
     final Discovery action = _conversation(s, person);
-    return [
-      lens.figure(
-        spot.x,
-        _SceneTarget(
-          '${person.name}\n${strings.explore.speak}',
-          () => approach(action),
-          child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
+    final bool bubble = talking || !s.seen.contains(action.id);
+    // Keep the bubble and the person in one pointer and keyboard target.
+    final double headroom = bubble ? 9 : 0;
+    return lens.place(
+      spot.x - 16,
+      Stage.floor - 45 - headroom,
+      32,
+      48 + headroom,
+      _SceneTarget(
+        '${person.name}\n${strings.explore.speak}',
+        () => approach(action),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              top: headroom * lens.scale,
+              child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
+            ),
+            if (bubble) Positioned(left: 18 * lens.scale, top: 0, width: 9 * lens.scale, height: 7 * lens.scale, child: const _SpeechMark()),
+          ],
         ),
-        key: ValueKey('side-witness-${person.sprite}'),
       ),
-      if (talking || s.markers && !s.seen.contains(action.id)) lens.place(spot.x + 2, Stage.floor - 54, 9, 7, const _SpeechMark()),
-    ];
+      key: ValueKey('side-witness-${person.sprite}'),
+    );
   }
 }
 
@@ -559,6 +588,22 @@ class _SideWeather extends CustomPainter {
       return;
     }
     final double centre = room.threshold(door, 10);
+    // Carry the footfalls to the edge of a narrow view when the door is off screen.
+    final double source = lens.at(centre, 0).dx;
+    if (source < 0 || source > size.width) {
+      final Alignment side = source < 0 ? Alignment.centerLeft : Alignment.centerRight;
+      final Rect bounds = Offset.zero & size;
+      final Gradient warning = LinearGradient(
+        begin: side,
+        end: -side,
+        colors: [
+          _blood.withValues(alpha: .18 + .09 * math.cos(tick * math.pi * .4)),
+          _blood.withValues(alpha: 0),
+        ],
+        stops: const [0, .18],
+      );
+      canvas.drawRect(bounds, Paint()..shader = warning.createShader(bounds));
+    }
     final Paint dust = Paint()..color = _quiet.withValues(alpha: .7);
     for (int i = 0; i < 9; i++) {
       final double fall = (tick * 1.6 + i * 9) % 50;

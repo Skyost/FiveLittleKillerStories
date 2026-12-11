@@ -162,11 +162,7 @@ class _Translations$camp$en extends Translations$camp$fr {
   @override
   String get sixthStory => 'The sixth story';
   @override
-  String get stirEmbers => 'Stir the embers';
-  @override
   String get voiceOnLine => 'The voice on the line';
-  @override
-  String get enterStory => 'Step into the story';
   @override
   String toldBy({required Object who}) => 'Told by ${who}';
   @override
@@ -285,7 +281,16 @@ class _Translations$camp$en extends Translations$camp$fr {
   @override
   String cluesFound({required Object found, required Object total}) => 'Unsettling details found: ${found} of ${total}';
   @override
-  String get takeHat => 'Take the hat';
+  String get rejoinGroup => 'Rejoin the others';
+  @override
+  Map<String, String> get enterStory => {
+    'noir': 'Take the hat',
+    'stage': 'Answer the call',
+    'forest': 'Follow the trail markers',
+    'circus': 'Step into the red shoes',
+    'radio': 'Take the night shift',
+    'dawn': 'Stir the embers',
+  };
 }
 
 // Path: chapters
@@ -677,7 +682,7 @@ class _Translations$explore$en extends Translations$explore$fr {
   @override
   String get leaveHiding => 'Come out of hiding';
   @override
-  String get footsteps => 'Footsteps approaching. Hide.';
+  String get footsteps => 'Footsteps approaching. Hide or get out.';
   @override
   String get hidden => 'You hold your breath.';
   @override
@@ -740,6 +745,14 @@ class _Translations$explore$en extends Translations$explore$fr {
     'circus': 'The laughter dies in the aisles. The great clown is waiting for you at the circle of the last laugh.',
     'radio': 'The hiss stops in the loudspeakers. The station corridors fall silent.',
   };
+  @override
+  String get footstepsFlee => 'Footsteps approaching. Nowhere to hide. Get out!';
+  @override
+  String get prowlerFlee => 'Someone’s here. Run for the exit!';
+  @override
+  String get keyInBag => 'The bedroom key is in your bag.';
+  @override
+  String get useKey => 'Use the key';
 }
 
 // Path: guide
@@ -787,7 +800,7 @@ class _Translations$guide$en extends Translations$guide$fr {
   String get lantern =>
       'Some rooms are pitch dark. You can only see under the lamps and in the glow of your lantern. It burns down as you walk and refills under a lamp. Turned off, it hides you from the monster, but you can only find things by feel.';
   @override
-  String get reachKey => 'go to a marker';
+  String get reachKey => 'reach a numbered clue';
   @override
   String get lake => 'A vigil at Bluestock Lake';
   @override
@@ -799,8 +812,7 @@ class _Translations$guide$en extends Translations$guide$fr {
   @override
   String get journal => 'The notebook keeps your observations and your objective. Every mechanism can be retried as often as you need. A personal keepsake is hidden in each tale.';
   @override
-  String get inspect =>
-      'Touch an object or a character to walk over to it. The amber diamonds help you spot clues. With the eye, you can examine your surroundings or walk to another corner of the room.';
+  String get inspect => 'Tap an object or a person to walk over to them. Tap the eye to search nearby. You can also turn on diamonds in Settings.';
   @override
   String get walk =>
       'Touch the ground to walk. At the fire, touch a friend to join them. In the tales, a door or the edge of the set leads to the next place. When it’s quiet, “Places” lets you retrace your steps.';
@@ -812,12 +824,14 @@ class _Translations$guide$en extends Translations$guide$fr {
   @override
   String get walkKeyboard => 'Walk with the arrow keys. At the fire, walk up to a friend to talk. In the tales, doors connect the rooms. When it’s quiet, “Places” lets you retrace your steps.';
   @override
-  String get inspectKeyboard => 'Walk up to an object or a character and press E. The amber diamonds mark clues. The eye also lets you examine your surroundings.';
+  String get inspectKeyboard => 'Walk up and press E to examine an object or talk. Use the eye to search nearby. Turn on diamonds in Settings to see clue numbers.';
   @override
   String get principleTitle => 'The idea';
   @override
   String get principle =>
       'Around the fire, five friends each tell a killer story. Each storyteller lends you their part: you explore their tale, solve its puzzles and face its monster. Between tales, talk to the others. The unsettling details you notice in the stories open up new questions.';
+  @override
+  String get escapeKey => 'Esc';
 }
 
 // Path: journal
@@ -1016,7 +1030,7 @@ class _Translations$settings$en extends Translations$settings$fr {
   @override
   String get audio => 'Ambience and sound effects';
   @override
-  String get markers => 'Markers in the sets';
+  String get markers => 'Diamonds over objects';
   @override
   String get chase => 'Hunt while exploring';
   @override
@@ -1503,7 +1517,7 @@ class _Translations$stories$circus$en extends Translations$stories$circus$fr wit
   String get time => 'Dead of night';
   @override
   String get opening =>
-      'Michael rolls a coin across his knuckles. “A clown taught me that. What he did best was give change to someone who hadn’t paid.” The coin drops. When you pick it up, your fingers feel sawdust.\n\nIn his story, you’re Michael, hired as the little auguste in a travelling circus. The troupe’s big clown smiles on every poster, and nobody has ever seen his real face. Tonight the ring is deserted, the director’s caravan is empty, and someone is laughing inside the prop chest.\n\nFind out what that smile is hiding.';
+      'Michael rolls a coin across his knuckles. “A clown taught me that. His best trick was giving change to someone who hadn’t paid.”\n\nThe coin drops into the sawdust and rolls under the till at the circus. You look down. Your boots have turned into enormous red shoes.\n\n“Michael! We’re waiting for our little auguste!”\n\nThe ring is deserted. The big clown grins down at you from every poster. You work with him every night and you still have no idea what he looks like under the greasepaint. Someone is laughing inside the prop chest.';
   @override
   String get ending =>
       'The last mask falls. The clown has your face, on a sad day. You give him back his real nose. The laughter goes on, even when the big top folds up over you like a music box.\n\nMichael’s coin has landed on its edge between two stones. Adrian picks it up before you can. In his palm, it casts no shadow.';
@@ -1709,7 +1723,7 @@ class _Translations$stories$forest$en extends Translations$stories$forest$fr wit
   String get time => 'Nightfall';
   @override
   String get opening =>
-      'Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nIn his story, you’re Jason, son of the Bluestock forest ranger. One night of flooding, your mother went out to check the trail markers and never came back. Since then, a hooded figure has been prowling between the trees: the Shadow.\n\nAt the trailhead, her shoes are waiting for you, neatly paired and dry. Across the river, a voice that sounds like hers is calling the dog you had as a child. Follow her markers to her.';
+      'Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nYour mother’s shoes are waiting at the trailhead, neatly paired and dry. You last saw them the night of the flood, when she went out to check the markers. They’re still looking for the Bluestock ranger.\n\nAcross the river, the Shadow pulls up its hood. Someone calls the dog you had as a child. You know your mother’s voice. Then she calls your name.\n\n“Jason?”';
   @override
   String get ending =>
       'At the water’s edge, by the alder, you find your mother. She hasn’t aged. You reach for her sleeve and your hand goes straight through it. On the far bank, a child wearing your shoes shouts “Mum!” The Shadow pulls its hood down over you both.\n\nJason puts another log on the fire. The wind smells of mud. On Adrian’s bag, someone has drawn the three trail markers, in the right order.';
@@ -2067,7 +2081,7 @@ class _Translations$stories$stage$en extends Translations$stories$stage$fr with 
   String get time => 'Dusk';
   @override
   String get opening =>
-      'Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\nIn his story, you’re Billy, understudy for the part of the Moon in an old theatre. Lise, who played the Moon, vanished on opening night, just before her entrance. Since then, people say a masked spectator steals the parts of the actors he chooses. Tonight the house is empty, and he’s already bowing from the back row.\n\nFind out what happened to Lise before the Mask takes your place.';
+      'Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\n“Billy! Two minutes to curtain.”\n\nSomeone drops the Moon’s costume into your arms. You’re Lise’s understudy. On opening night she vanished just before her entrance. Ever since, the actors have been whispering a warning. If the Mask takes a bow for you, he’s chosen your part to steal.\n\nIn the back row of the empty house, a masked spectator stands and bows.';
   @override
   String get ending =>
       'The mask bows to you. On the other side of the curtain, a packed house rises. You want to step down and take your bow. Your shoes are painted on the boards. When the curtain falls, the painter erases your silhouette.\n\nBilly stays standing at the edge of the fire. “Where were you all when I broke my leg?” Freddy remembers the cast. Adrian remembers the number of steps. Billy had never told him.';
@@ -4345,7 +4359,7 @@ class _Translations$stories$noir$discoveries$lieutenant$en extends Translations$
   @override
   String get name => 'Talk to the lieutenant';
   @override
-  String get text => 'The lieutenant is guarding the door of number 17. “A tram’s come off the rails somewhere on the line and my radio’s soaked. Get me the exact stop from dispatch and I’m off.”';
+  String get text => 'The lieutenant caught a few words from the driver before his radio died. “I came off the rails where the photographer gets off.” Dispatch needs the location of Rose’s stop.';
 }
 
 // Path: stories.noir.discoveries.ticket
@@ -4358,7 +4372,7 @@ class _Translations$stories$noir$discoveries$ticket$en extends Translations$stor
   @override
   String get name => 'The wet ticket';
   @override
-  String get text => 'The punch has pierced three shapes: an elm, a bridge, a bell. On the back, in Rose’s neat hand: “the last stop before the depot”.';
+  String get text => 'Three shapes punched out of the card. An elm, a bridge, a bell. On the back, in Rose’s neat hand, “I get off at the last stop before the depot.”';
 }
 
 // Path: stories.noir.discoveries.show
@@ -4420,7 +4434,7 @@ class _Translations$stories$noir$discoveries$phone$en extends Translations$stori
   @override
   String get text => '“Bells market hall, got it.” Through the window, you watch the lieutenant head off down the line. He’s left the door of number 17 open.';
   @override
-  String get hint => 'The lieutenant is waiting for a stop. Compare Rose’s ticket with the map on the wall.';
+  String get hint => 'Rose wrote her stop on the back of the ticket. The tram map hangs on the office wall.';
 }
 
 // Path: stories.noir.discoveries.torch
@@ -4916,7 +4930,8 @@ class _Translations$stories$noir$witnesses$lieutenant$en extends Translations$st
   @override
   String get aside => 'Dispatch still owes me a radio that works in the rain.';
   @override
-  String get greeting => 'A tram’s come off the rails, I don’t know at which stop, and my radio’s soaked. Call dispatch from your office. Once I’ve got the address, I’ll leave number 17 to you.';
+  String get greeting =>
+      'The driver said he came off the rails where the photographer gets off. Then the rain did my radio in. Where did Rose get off, Freddy? Ring dispatch from your office. Get me the address and number 17’s yours.';
 }
 
 // Path: stories.noir.witnesses.rose
@@ -5003,7 +5018,7 @@ class _Translations$stories$noir$puzzles$phone$en extends Translations$stories$n
 
   // Translations
   @override
-  String get prompt => 'Dispatch knows the stops by their buildings. Which one stands by the last stop before the depot?';
+  String get prompt => '“Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?”';
   @override
   List<String> get labels => [
     'Theatre',

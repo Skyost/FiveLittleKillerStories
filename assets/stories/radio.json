@@ -11,7 +11,8 @@
         },
         {
           "id": "spool",
-          "item": "emptyReel"
+          "item": "emptyReel",
+          "brief": true
         },
         {
           "id": "buoy"
@@ -64,7 +65,8 @@
       "actions": [
         {
           "id": "tape",
-          "item": "lakeTape"
+          "item": "lakeTape",
+          "brief": true
         },
         {
           "id": "switch",
@@ -473,7 +475,8 @@
         },
         {
           "id": "jack",
-          "item": "switchboardPlug"
+          "item": "switchboardPlug",
+          "brief": true
         }
       ],
       "world": {

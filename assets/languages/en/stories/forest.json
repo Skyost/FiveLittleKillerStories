@@ -2,7 +2,7 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Nightfall",
-  "opening": "Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nIn his story, you’re Jason, son of the Bluestock forest ranger. One night of flooding, your mother went out to check the trail markers and never came back. Since then, a hooded figure has been prowling between the trees: the Shadow.\n\nAt the trailhead, her shoes are waiting for you, neatly paired and dry. Across the river, a voice that sounds like hers is calling the dog you had as a child. Follow her markers to her.",
+  "opening": "Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nYour mother’s shoes are waiting at the trailhead, neatly paired and dry. You last saw them the night of the flood, when she went out to check the markers. They’re still looking for the Bluestock ranger.\n\nAcross the river, the Shadow pulls up its hood. Someone calls the dog you had as a child. You know your mother’s voice. Then she calls your name.\n\n“Jason?”",
   "ending": "At the water’s edge, by the alder, you find your mother. She hasn’t aged. You reach for her sleeve and your hand goes straight through it. On the far bank, a child wearing your shoes shouts “Mum!” The Shadow pulls its hood down over you both.\n\nJason puts another log on the fire. The wind smells of mud. On Adrian’s bag, someone has drawn the three trail markers, in the right order.",
   "memento": "The map of the long way",
   "rooms(map,fallback,interface=RoomText)": {

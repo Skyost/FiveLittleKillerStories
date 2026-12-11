@@ -2,7 +2,7 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Nuit noire",
-  "opening": "Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe. Quand tu la ramasses, tes doigts sentent de la sciure.\n\nDans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires.\n\nDécouvre ce que cache ce sourire.",
+  "opening": "Michael fait rouler un sou sur ses jointures. « Un clown m’a appris ça. Sa spécialité, c’était de rendre la monnaie à quelqu’un qui n’avait rien payé. »\n\nLe sou tombe dans la sciure et roule sous la caisse du cirque. À la place de tes bottes, deux immenses souliers rouges.\n\n« Michael ! On attend le petit Auguste ! »\n\nLa piste est déserte. Sur chaque affiche, le grand clown te sourit. Tu travailles avec lui tous les soirs et tu ne sais toujours pas quelle tête il a sous le blanc. Quelqu’un rit dans la caisse aux accessoires.",
   "ending": "Le dernier masque tombe. Le clown a ton visage, un jour de chagrin. Tu lui rends son vrai nez. Le rire continue, même quand le chapiteau se replie sur vous comme une boîte à musique.\n\nLa pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.",
   "memento": "La photo sans sourire",
   "rooms(map,fallback,interface=RoomText)": {

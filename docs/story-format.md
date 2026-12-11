@@ -60,6 +60,8 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `needs` | Discoveries required first. The translation’s `hint` explains what is missing |
 | `tool` / `tools` | An item key, or several accepted ones, to hold in hand |
 | `item` | The item key received |
+| `brief` | Show the first discovery as a short notice while walking. Use only for simple pickups. The notebook and subsequent inspections keep the full text |
+| `offerTool` | Offer to take a single matching key from the bag when the player reaches the lock and all other prerequisites are met. Leave unset for deduction puzzles |
 | `puzzle` | A mechanism to solve, see below |
 | `clue` | An optional unsettling detail, kept between tales |
 | `cameo` | The tale’s optional meeting with the Prompter, kept between tales. It is not a clue and does not change the ending |
@@ -122,9 +124,11 @@ Rooms are listed in the same order as in the tale file. Positions are pixels fro
 | `ambience` | Small animations drawn over the room: `motes` (dust in each lamp’s glow), `moths` (around the first lamp), `sparks` (crackling at the lamps), `leaves`, `fireflies`, `drips`, `confetti`, `petals`, `stars`, `birds` and `lightning` |
 | `dark`, `litBy` | Whether only lamps and the lantern show the room, and the discovery that brings the light back |
 | `doors` | Keyed by the index of the room they lead to. `kind` is `back` (default), `edge`, `up` or `down` |
-| `spots` | Keyed by discovery: `[x, markerRow]`, optionally followed by the left, top, right and bottom of the painted object |
+| `spots` | Keyed by discovery: `[x, markerRow]`, optionally followed by the left, top, right and bottom of the painted object. A further four coordinates give a separate touch area for a reflection |
 | `residents` | Keyed by sprite: `[x, row, facing]`, facing 1 for right and 3 for left |
 | `hides` | `[x, row, width]` of each hiding place |
 | `lights` | `[x, y, radius, tint, offAfter]`: tint `warm`, `cold` or `red`, and the discovery that turns the light off |
+
+When a destination’s `gate` is painted at the same x coordinate as its door, the two share a single focus stop and hit area. The lock responds until the gate opens, then the whole area takes the passage.
 
 For five of the six tales, the stage file is written by the private room generators; see the [development guide](development.md#changing-a-set). Freddy’s `noir.json` is maintained by hand.

@@ -2,7 +2,9 @@
 
 The tales are cutaway sets. Rooms are 144 pixels tall and the characters’ feet rest on row 112. The camera follows the player horizontally. The same backdrop is used for exploration and for the thumbnail in the “Places” menu. Changes caused by a discovery, such as Rose’s shutters closing, are described in the tale’s stage file.
 
-Freddy’s office has three versions of the class photograph. Removing the red clip leaves the print in its mount. Taking the print leaves the backing exposed. Rose’s copy shows the sixth child that is missing from Freddy’s print, and the smallest portrait on the landing has the matching sailor collar.
+The ticket in the gutter, the coin below the circus till and the metal reel on the pier each have a second version of the set after collection. The booth’s blue bulbs frame the jointed puppet and the brass register. The station has two windows on its facade and a third in the water, where the boy speaks into a microphone. Both the facade and the reflection lead to the same observation.
+
+Freddy’s office has three versions of the class photograph. Removing the red clip leaves the print in its mount. Taking the print leaves the backing exposed. Rose’s copy shows the fifth child that is missing from Freddy’s print, and the smallest portrait on the landing has the matching sailor collar.
 
 | Shipped asset | Origin and use |
 | --- | --- |

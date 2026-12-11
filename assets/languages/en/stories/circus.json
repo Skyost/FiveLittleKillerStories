@@ -2,7 +2,7 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Dead of night",
-  "opening": "Michael rolls a coin across his knuckles. “A clown taught me that. What he did best was give change to someone who hadn’t paid.” The coin drops. When you pick it up, your fingers feel sawdust.\n\nIn his story, you’re Michael, hired as the little auguste in a travelling circus. The troupe’s big clown smiles on every poster, and nobody has ever seen his real face. Tonight the ring is deserted, the director’s caravan is empty, and someone is laughing inside the prop chest.\n\nFind out what that smile is hiding.",
+  "opening": "Michael rolls a coin across his knuckles. “A clown taught me that. His best trick was giving change to someone who hadn’t paid.”\n\nThe coin drops into the sawdust and rolls under the till at the circus. You look down. Your boots have turned into enormous red shoes.\n\n“Michael! We’re waiting for our little auguste!”\n\nThe ring is deserted. The big clown grins down at you from every poster. You work with him every night and you still have no idea what he looks like under the greasepaint. Someone is laughing inside the prop chest.",
   "ending": "The last mask falls. The clown has your face, on a sad day. You give him back his real nose. The laughter goes on, even when the big top folds up over you like a music box.\n\nMichael’s coin has landed on its edge between two stones. Adrian picks it up before you can. In his palm, it casts no shadow.",
   "memento": "The photo without a smile",
   "rooms(map,fallback,interface=RoomText)": {

@@ -63,7 +63,7 @@ def facade(room, x0, x1, roof, tone=3, windows=(), door_gap=()):
     d.line((x0, FLOOR - 7, x1, FLOOR - 7), fill=room.tone(tone + 3))
 
 
-def alley():
+def alley(ticket=True):
     room = Room(448, outdoor=True)
     d = room.draw
     for y in range(0, 70):
@@ -98,9 +98,12 @@ def alley():
                 ('line', (151, 91, 160, 85), 7), ('line', (162, 85, 165, 91), 5),
                 ('line', (162, 94, 157, 108), 7), ('line', (157, 108, 154, 106), 7)])
     with room.foreground('duck') as front:
-        front.stamp('bin_full', 300)
-        front.stamp('bin', 316)
-    draw(room, [('rect', (206, FLOOR + 2, 213, FLOOR + 5), 10), ('line', (207, FLOOR + 3, 211, FLOOR + 3), 6)])
+        front.stamp('bin_full', 272)
+        front.stamp('bin', 288)
+    if ticket:
+        draw(room, [('rect', (205, 114, 215, 119), 1), ('rect', (205, 113, 214, 118), 11),
+                    ('line', (207, 114, 207, 117), 7), ('line', (209, 115, 212, 115), 4),
+                    ('line', (211, 117, 212, 117), 6)])
     return room
 
 
@@ -433,6 +436,6 @@ def studio():
     return room
 
 
-ROOMS = {'alley': alley, 'office': office, 'office-unclipped': lambda: office('unclipped'), 'office-empty-frame': lambda: office('removed'),
+ROOMS = {'alley': alley, 'alley-without-ticket': lambda: alley(False), 'office': office, 'office-unclipped': lambda: office('unclipped'), 'office-empty-frame': lambda: office('removed'),
          'kitchen': kitchen, 'bedroom': bedroom, 'bedroom-closed': lambda: bedroom(True), 'landing': landing, 'bathroom': bathroom, 'depot': depot,
          'darkroom': darkroom, 'junction': junction, 'studio': studio}

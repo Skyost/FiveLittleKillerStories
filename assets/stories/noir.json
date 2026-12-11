@@ -124,7 +124,8 @@
         },
         {
           "id": "torch",
-          "item": "emptyTorch"
+          "item": "emptyTorch",
+          "brief": true
         },
         {
           "id": "clip",
@@ -185,7 +186,8 @@
       "actions": [
         {
           "id": "cell",
-          "item": "battery"
+          "item": "battery",
+          "brief": true
         },
         {
           "id": "key",
@@ -196,7 +198,8 @@
         },
         {
           "id": "door",
-          "tool": "bedroomKey"
+          "tool": "bedroomKey",
+          "offerTool": true
         },
         {
           "id": "crockery",
@@ -249,7 +252,8 @@
       "actions": [
         {
           "id": "uv",
-          "item": "uvLamp"
+          "item": "uvLamp",
+          "brief": true
         },
         {
           "id": "shutters"

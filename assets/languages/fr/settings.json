@@ -2,7 +2,7 @@
   "licenses": "Licences",
   "loadingLicenses": "Lecture des licences",
   "audio": "Ambiances et bruitages",
-  "markers": "Repères dans les décors",
+  "markers": "Losanges sur les objets",
   "chase": "Traque pendant l’exploration",
   "chaseDescription": "Le monstre te cherche à certains moments du récit.",
   "licensesFailed": "La lecture des licences a échoué. Ferme ce panneau pour réessayer.",

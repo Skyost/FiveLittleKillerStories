@@ -5,9 +5,7 @@
   "morningRoad": "The morning road",
   "revisit": "Revisit the tales",
   "sixthStory": "The sixth story",
-  "stirEmbers": "Stir the embers",
   "voiceOnLine": "The voice on the line",
-  "enterStory": "Step into the story",
   "toldBy": "Told by ${who}",
   "taleEnding": "End of tale ${chapter}",
   "keptMemento": "Keepsake kept: ${memento}",
@@ -205,5 +203,13 @@
     }
   },
   "cluesFound": "Unsettling details found: ${found} of ${total}",
-  "takeHat": "Take the hat"
+  "rejoinGroup": "Rejoin the others",
+  "enterStory(map)": {
+    "noir": "Take the hat",
+    "stage": "Answer the call",
+    "forest": "Follow the trail markers",
+    "circus": "Step into the red shoes",
+    "radio": "Take the night shift",
+    "dawn": "Stir the embers"
+  }
 }

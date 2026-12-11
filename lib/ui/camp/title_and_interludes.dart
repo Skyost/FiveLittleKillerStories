@@ -297,11 +297,7 @@ class _Interlude extends StatelessWidget {
     final List<Widget> buttons = switch (p) {
       Phase.opening => [
         _Button(
-          last
-              ? strings.camp.stirEmbers
-              : s.chapter == 0
-              ? strings.camp.takeHat
-              : strings.camp.enterStory,
+          strings.camp.enterStory[s.story.id]!,
           Icons.arrow_forward,
           s.begin,
           primary: true,
@@ -309,7 +305,7 @@ class _Interlude extends StatelessWidget {
         ),
       ],
       Phase.closing => [
-        _Button(s.isLastTale ? strings.camp.relight : strings.camp.listen(who: s.stories[s.chapter + 1].who), Icons.local_fire_department_outlined, s.next, primary: true, autofocus: true),
+        _Button(s.isLastTale ? strings.camp.relight : strings.camp.rejoinGroup, Icons.local_fire_department_outlined, s.next, primary: true, autofocus: true),
         if (s.chapter == 0) _Button(strings.common.stories, Icons.auto_stories_outlined, library),
       ],
       Phase.fireside =>

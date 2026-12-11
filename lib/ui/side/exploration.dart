@@ -96,6 +96,15 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   /// Written warning, the visual twin of every sound of the prowler.
   String alarm = '';
   Timer? hush;
+  String _pickup = '';
+  Timer? _putAway;
+
+  @override
+  void _announcePickup(String text) {
+    _putAway?.cancel();
+    setState(() => _pickup = text);
+    _putAway = Timer(const Duration(seconds: 6), () => setState(() => _pickup = ''));
+  }
 
   /// Waits for the prowler's next visit, or for a panel to close.
   Timer? prowl;
@@ -104,6 +113,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    FocusManager.instance.addEarlyKeyEventHandler(_escape);
     _arrive();
     _schedule(prowler.firstVisit());
   }
@@ -203,8 +213,10 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   void dispose() {
     _pendingSave?.cancel();
     WidgetsBinding.instance.removeObserver(this);
+    FocusManager.instance.removeEarlyKeyEventHandler(_escape);
     hush?.cancel();
     prowl?.cancel();
+    _putAway?.cancel();
     motion.dispose();
     _coverMotion.dispose();
     banner.dispose();
@@ -649,6 +661,8 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     }
   }
 
+  String get _intruder => room.hides.isEmpty ? strings.explore.prowlerFlee : strings.explore.sideProwler;
+
   /// Moves the prowler on and turns what it does into sounds and warnings.
   /// Returns whether the scene changed.
   bool _prowl(double dt) {
@@ -661,12 +675,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
           cue('step-${s.place.surface}-${prowler.footfall}');
         case ProwlEvent.entered:
           cue('passage');
-          _say(prowler.threat == Threat.hunting ? strings.explore.sideProwler : strings.explore.hidden, keep: true);
+          _say(prowler.threat == Threat.hunting ? _intruder : strings.explore.hidden, keep: true);
           if (!MediaQuery.disableAnimationsOf(context)) {
             dread.repeat(reverse: true);
           }
         case ProwlEvent.sought:
-          _say(strings.explore.sideProwler, keep: true);
+          _say(_intruder, keep: true);
         case ProwlEvent.left:
           _gone(strings.explore.passedBy);
         case ProwlEvent.caught:
@@ -678,8 +692,19 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
 
   /// Footsteps behind the door farthest from the player.
   void _knock() {
-    prowler.knock(room, x);
-    _say(strings.explore.footsteps, keep: true);
+    // Give the player time to reach an open exit even from the far end of a room.
+    double escapeTime = 0;
+    if (room.hides.isEmpty) {
+      double distance = room.width.toDouble();
+      for (final MapEntry<int, StageDoor> entry in room.doors.entries) {
+        if (s.accessible(entry.key)) {
+          distance = math.min(distance, (room.inside(entry.value) - x).abs());
+        }
+      }
+      escapeTime = distance / pace + 1.5;
+    }
+    prowler.knock(room, x, escapeTime: escapeTime);
+    _say(room.hides.isEmpty ? strings.explore.footstepsFlee : strings.explore.footsteps, keep: true);
     _wake();
   }
 
@@ -703,6 +728,17 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     _remember();
     _flush();
     _gone(strings.explore.caught);
+  }
+
+  // Tooltips consume Escape before ordinary shortcuts. Let a single press
+  // open the menu while hovering a prop, leaving modal routes in charge when open.
+  KeyEventResult _escape(KeyEvent event) {
+    if (event is! KeyDownEvent || event.logicalKey != LogicalKeyboardKey.escape || !_calm) {
+      return KeyEventResult.ignored;
+    }
+    Tooltip.dismissAllToolTips();
+    unawaited(_menu());
+    return KeyEventResult.handled;
   }
 
   KeyEventResult _key(FocusNode _, KeyEvent event) {
@@ -828,6 +864,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
             _hud(
               short: short,
               alarm: alarm,
+              pickup: _pickup,
               hint: teach
                   ? lesson
                   : _dark && !short && !lantern.tried && lantern.lit && lantern.oil > .85

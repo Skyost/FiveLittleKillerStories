@@ -129,10 +129,10 @@ class Prowler {
   int rest() => 28 + _fate.nextInt(16);
 
   /// Footsteps start behind the door of [room] farthest from [player].
-  void knock(StageRoom room, double player) {
+  void knock(StageRoom room, double player, {double escapeTime = 0}) {
     lair = room.doors.values.reduce((a, b) => (a.x - player).abs() >= (b.x - player).abs() ? a : b);
     threat = Threat.steps;
-    _countdown = 4.5;
+    _countdown = escapeTime > 4.5 ? escapeTime : 4.5;
   }
 
   /// Ends the visit.

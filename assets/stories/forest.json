@@ -11,14 +11,16 @@
         },
         {
           "id": "ribbon",
-          "item": "redRibbon"
+          "item": "redRibbon",
+          "brief": true
         },
         {
           "id": "boots"
         },
         {
           "id": "clapper",
-          "item": "bellClapper"
+          "item": "bellClapper",
+          "brief": true
         },
         {
           "id": "fish",
@@ -67,7 +69,8 @@
       "actions": [
         {
           "id": "compass",
-          "item": "crackedCompass"
+          "item": "crackedCompass",
+          "brief": true
         },
         {
           "id": "ledger"
@@ -583,7 +586,8 @@
         },
         {
           "id": "strap",
-          "item": "leatherStrap"
+          "item": "leatherStrap",
+          "brief": true
         }
       ],
       "world": {

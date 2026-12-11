@@ -54,11 +54,11 @@
     },
     "lieutenant": {
       "name": "Parler au lieutenant",
-      "text": "Le lieutenant garde la porte du 17. « Un tram a déraillé quelque part sur la ligne et ma radio a pris l’eau. Trouve-moi l’arrêt exact par le central, et j’y vais. »"
+      "text": "Avant de tomber en panne, la radio du lieutenant a transmis quelques mots du conducteur. « J’ai déraillé là où descend la photographe. » Il faut situer l’arrêt de Rose pour le central."
     },
     "ticket": {
       "name": "Le billet mouillé",
-      "text": "Le composteur a percé trois dessins : un orme, un pont, une cloche. Au dos, de l’écriture fine de Rose : « le dernier arrêt avant le dépôt »."
+      "text": "Trois poinçons dans le carton. Un orme, un pont, une cloche. Au dos, tu reconnais l’écriture de Rose. « Je descends au dernier arrêt avant le dépôt. »"
     },
     "show": {
       "name": "Présenter la preuve",
@@ -79,7 +79,7 @@
       "name": "Appeler le central",
       "target": "Le téléphone",
       "text": "« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.",
-      "hint": "Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur."
+      "hint": "Au dos du billet, Rose a noté où elle descendait. Le plan du tram est au mur du bureau."
     },
     "torch": {
       "name": "La torche vide",
@@ -240,7 +240,7 @@
     "lieutenant": {
       "name": "Le lieutenant",
       "aside": "Le central me doit toujours une radio qui marche sous la pluie.",
-      "greeting": "Un tram a déraillé, je ne sais pas à quel arrêt, et ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que j’ai l’adresse, je laisse le 17."
+      "greeting": "Le conducteur m’a dit qu’il avait déraillé là où descend la photographe. Et là, ma fichue radio prend l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’adresse, je te laisse le 17."
     },
     "rose": {
       "name": "Rose",
@@ -281,7 +281,7 @@
       ]
     },
     "phone": {
-      "prompt": "Le central repère les arrêts par leur bâtiment. Lequel borde le dernier arrêt avant le dépôt ?",
+      "prompt": "« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »",
       "labels": [
         "Théâtre",
         "Halle",

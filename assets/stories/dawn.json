@@ -7,11 +7,13 @@
       "actions": [
         {
           "id": "lamp",
-          "item": "emptyTorch"
+          "item": "emptyTorch",
+          "brief": true
         },
         {
           "id": "cell",
-          "item": "battery"
+          "item": "battery",
+          "brief": true
         },
         {
           "id": "page",

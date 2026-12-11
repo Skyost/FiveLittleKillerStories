@@ -45,6 +45,12 @@ void main() {
     expect(hall.walkable(2), 10);
   });
 
+  test('A long route out of an exposed room extends the warning', () {
+    final prowler = Prowler()..knock(hall, 60, escapeTime: 7);
+    expect(play(prowler, 6, player: 60), isNot(contains(ProwlEvent.entered)));
+    expect(play(prowler, 1.1, player: 60), contains(ProwlEvent.entered));
+  });
+
   test('The prowler knocks at the farthest door, comes in and catches a player in the open', () {
     final prowler = Prowler(math.Random(1));
     prowler.knock(hall, 350);

@@ -135,13 +135,69 @@ void main() {
     expect(s.cell, map, reason: 'only an investigation moves the player');
   });
 
-  Future<void> tapClue(WidgetTester tester, Session session, double x, double y) async {
+  Future<void> tapClue(WidgetTester tester, Session session, double x, double y, {String? pickup}) async {
     final Rect rect = backdrop(tester);
-    final double scale = rect.width / stages['noir']!.rooms[session.room].width;
+    final double scale = rect.width / stages[session.story.id]!.rooms[session.room].width;
     await tester.tapAt(rect.topLeft + Offset(x, y) * scale);
-    await pumpUntil(tester, () => find.byType(Dialog).evaluate().isNotEmpty);
+    await pumpUntil(tester, () => pickup == null ? find.byType(Dialog).evaluate().isNotEmpty : session.seen.contains(pickup));
     await tester.pumpAndSettle();
   }
+
+  test('Only simple pickups skip their first note and only single keys can be offered', () {
+    for (final Story story in stories) {
+      expect(strings.camp.enterStory, contains(story.id));
+      for (final Discovery action in story.discoveries.values) {
+        if (action.brief) {
+          expect(action.item, isNotEmpty);
+          expect(action.clue || action.secret || action.cameo || action.finish || action.escape, isFalse);
+          expect(action.puzzle, isNull);
+          expect(story.rooms.any((r) => r.gate == action.id || r.residents.any((p) => p.speaksFor(action.id))), isFalse);
+        }
+        if (action.offerTool) {
+          expect(action.tools, hasLength(1));
+          expect(story.rooms.any((r) => r.gate == action.id), isTrue);
+        }
+      }
+    }
+  });
+
+  for (final (chapter, item, point) in [
+    (0, 'ticket', const Offset(210, 115)),
+    (3, 'coin', const Offset(179, 110)),
+    (4, 'spool', const Offset(60, 87)),
+  ]) {
+    testWidgets('The painted $item stays gone after picking it up and resuming', (tester) async {
+      final s = Session(stories)
+        ..chapter = chapter
+        ..unlocked = chapter;
+      s.cell = s.place.world.spawn;
+      await resume(tester, s, size: const Size(390, 844));
+      final String before = paintedRoom(tester);
+      await tapClue(tester, s, point.dx, point.dy, pickup: item == 'ticket' ? null : item);
+      expect(s.seen, contains(item));
+      final String after = paintedRoom(tester);
+      expect(after, isNot(before));
+      await tester.pumpWidget(const SizedBox());
+      await resume(tester, Session.decode(stories, s.encode()));
+      expect(paintedRoom(tester), after);
+    });
+  }
+
+  testWidgets('The third window can be examined in the water without blocking the door', (tester) async {
+    final s = Session(stories)
+      ..chapter = 4
+      ..unlocked = 4
+      ..sideX = 380;
+    s.cell = s.place.world.spawn;
+    await resume(tester, s);
+    await tapClue(tester, s, 402, 128);
+    expect(s.seen, contains('window'));
+    await tester.tap(find.text(strings.common.proceed));
+    await tester.pumpAndSettle();
+    final Rect rect = backdrop(tester);
+    await tester.tapAt(rect.topLeft + const Offset(412, 88) * (rect.width / 448));
+    await pumpUntil(tester, () => s.room == 1);
+  });
 
   testWidgets('The painted telephone and timer can be touched with all markers off', (tester) async {
     final Session s = noir(room: 1, seen: ['ticket', 'lieutenant', 'map'])..markers = false;
@@ -152,7 +208,14 @@ void main() {
     final Session kitchen = noir(room: 2, seen: ['phone'])..markers = false;
     kitchen.cell = kitchen.place.world.targets['letter']!;
     await resume(tester, kitchen);
+    await tapClue(tester, kitchen, 236, 88, pickup: 'cell');
+    expect(find.byType(Dialog), findsNothing);
+    final String text = kitchen.story.discoveries['cell']!.text;
+    expect(find.text(text), findsOneWidget);
+    await tester.pump(const Duration(seconds: 7));
+    expect(find.text(text), findsNothing);
     await tapClue(tester, kitchen, 236, 88);
+    expect(find.text(text), findsOneWidget);
     expect(kitchen.seen, contains('cell'));
   });
 
@@ -173,6 +236,112 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await resume(tester, Session.decode(stories, s.encode()));
     expect(paintedRoom(tester), endsWith('noir-office-empty-frame.png'));
+  });
+
+  test('Object diamonds are opt-in, including older saves without a preference', () {
+    final Session s = noir();
+    expect(s.markers, isFalse);
+    s.settings(hotspots: true);
+    expect(Session.decode(stories, s.encode()).markers, isTrue);
+    expect(Session.decode(stories, s.encode().replaceFirst('"markers":true,', '')).markers, isFalse);
+    s.settings(hotspots: false);
+    expect(Session.decode(stories, s.encode()).markers, isFalse);
+  });
+
+  testWidgets('Escape opens the menu and dismisses it without leaving the investigation', (tester) async {
+    final Session s = noir();
+    await resume(tester, s);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.common.settings), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+    expect(s.phase, Phase.explore);
+  });
+
+  testWidgets('Escape opens the menu on the first press while hovering an object', (tester) async {
+    final Session s = noir();
+    await resume(tester, s);
+    final TestGesture mouse = await tester.createGesture(kind: ui.PointerDeviceKind.mouse);
+    await mouse.addPointer();
+    await mouse.moveTo(tester.getCenter(find.byKey(const ValueKey('side-object-ticket'))));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    final String caption = '${s.story.discoveries['ticket']!.target}\n${strings.guide.inspectTitle}';
+    expect(find.text(caption), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text(caption), findsNothing);
+    expect(find.text(strings.common.settings), findsOneWidget);
+    await mouse.removePointer();
+  });
+
+  testWidgets('An unread speech bubble is part of the witness target with diamonds off', (tester) async {
+    final Session s = noir(seen: ['ticket'])..sideX = 247;
+    await resume(tester, s);
+    await tapClue(tester, s, 336, 61);
+    expect(s.seen, contains('lieutenant'));
+    expect(find.descendant(of: find.byType(Dialog), matching: find.text(s.place.residents.last.name)), findsOneWidget);
+  });
+
+  testWidgets('Tapping the lieutenant below the speech bubble never ducks behind the bins', (tester) async {
+    final Session s = noir(seen: ['ticket'])..sideX = 247;
+    await resume(tester, s);
+    await tapClue(tester, s, 330, 87);
+    expect(s.seen, contains('lieutenant'));
+    await tester.tap(find.text(strings.common.proceed));
+    await tester.pumpAndSettle();
+    final Rect rect = backdrop(tester);
+    await tester.tapAt(rect.topLeft + const Offset(290, 98) * (rect.width / 448));
+    await pumpUntil(tester, () => find.text(strings.explore.hidden).evaluate().isNotEmpty);
+  });
+
+  for (final (room, column, tool, found, lock) in [
+    (2, 320.0, 'bedroomKey', ['phone', 'key'], 'door'),
+    (4, 216.0, 'redPaperClip', ['phone', 'door', 'clip', 'breaker'], 'latch'),
+  ]) {
+    testWidgets('The lower half of the door operates the $lock and the marker then opens the passage', (tester) async {
+      final Session s = noir(room: room, seen: found)
+        ..sideX = column - 45
+        ..equip(tool)
+        ..markers = room == 4;
+      await resume(tester, s);
+      await tapClue(tester, s, column, 98);
+      expect(s.seen, contains(lock));
+      await tester.tap(find.text(strings.common.proceed));
+      await tester.pumpAndSettle();
+      final Rect rect = backdrop(tester);
+      await tester.tapAt(rect.topLeft + Offset(column, 52) * (rect.width / stages['noir']!.rooms[room].width));
+      await pumpUntil(tester, () => s.room == room + 1);
+    });
+  }
+
+  testWidgets('The bedroom key can be used from the bag, or left there without losing the held item', (tester) async {
+    final Session s = noir(room: 2, seen: ['phone', 'key', 'cell'])
+      ..sideX = 320
+      ..equip('battery');
+    await resume(tester, s);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.explore.keyInBag), findsOneWidget);
+    await tester.tap(find.text(strings.common.cancel));
+    await tester.pumpAndSettle();
+    expect(s.held, 'battery');
+    expect(s.seen, isNot(contains('door')));
+    await tapClue(tester, s, 320, 92);
+    await tester.tap(find.text(strings.explore.useKey));
+    await tester.pumpAndSettle();
+    expect(s.held, 'bedroomKey');
+    expect(s.seen, contains('door'));
+  });
+
+  testWidgets('The landing tells the player to leave instead of looking for cover', (tester) async {
+    final Session s = noir(room: 4, seen: ['ticket', 'door', 'breaker', 'latch', 'badge'], chase: true)..sideX = 152;
+    await resume(tester, s);
+    await pumpUntil(tester, () => find.text(strings.explore.footstepsFlee).evaluate().isNotEmpty, step: const Duration(milliseconds: 250));
+    expect(find.text(strings.explore.footsteps), findsNothing);
+    await pumpUntil(tester, () => find.text(strings.explore.prowlerFlee).evaluate().isNotEmpty);
   });
 
   testWidgets('Touching the same latch after unlocking the door enters the bedroom', (tester) async {

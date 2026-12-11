@@ -54,7 +54,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       await button('Look around');
     }
     await tap(target);
-    for (int tick = 0; tick < 90 && s.phase == Phase.explore && find.byType(Dialog).evaluate().isEmpty; tick++) {
+    for (int tick = 0; tick < 90 && s.phase == Phase.explore && !s.seen.contains(id) && find.byType(Dialog).evaluate().isEmpty; tick++) {
       await tester.pump(const Duration(milliseconds: 90));
     }
     await tester.pumpAndSettle();
@@ -69,13 +69,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
     if (chapter < 5) {
       await button('Listen to ${story.who}');
     }
-    await button(
-      chapter == 5
-          ? 'Stir the embers'
-          : chapter == 0
-          ? 'Take the hat'
-          : 'Step into the story',
-    );
+    await button(const ['Take the hat', 'Answer the call', 'Follow the trail markers', 'Step into the red shoes', 'Take the night shift', 'Stir the embers'][chapter]);
     final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/exploration/rooms/'));
     if (chapter < 5) {
       expect(sideRoom, findsOneWidget, reason: story.id);
@@ -126,7 +120,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       if (s.phase == Phase.fireside) {
         await button('Ask Billy why he’s holding him back');
         await button('Back to the cutting lathe');
-      } else if (!a.finish) {
+      } else if (!a.finish && !a.brief) {
         await button('Continue');
         if (a.cameo) {
           expect(find.text('THE PROMPTER’S PAGE'), findsOneWidget, reason: 'the prompter shows his notebook after speaking');
@@ -149,7 +143,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         c.act(move);
       }
       await button('See how the tale ends');
-      await button(chapter == 4 ? 'Relight the fire' : 'Listen to ${stories[chapter + 1].who}');
+      await button(chapter == 4 ? 'Relight the fire' : 'Rejoin the others');
     }
   }
   expect(find.textContaining('I heard you, Adrian'), findsOneWidget, reason: 'every clue was found on the way');

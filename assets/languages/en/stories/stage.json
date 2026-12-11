@@ -2,7 +2,7 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Dusk",
-  "opening": "Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\nIn his story, you’re Billy, understudy for the part of the Moon in an old theatre. Lise, who played the Moon, vanished on opening night, just before her entrance. Since then, people say a masked spectator steals the parts of the actors he chooses. Tonight the house is empty, and he’s already bowing from the back row.\n\nFind out what happened to Lise before the Mask takes your place.",
+  "opening": "Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\n“Billy! Two minutes to curtain.”\n\nSomeone drops the Moon’s costume into your arms. You’re Lise’s understudy. On opening night she vanished just before her entrance. Ever since, the actors have been whispering a warning. If the Mask takes a bow for you, he’s chosen your part to steal.\n\nIn the back row of the empty house, a masked spectator stands and bows.",
   "ending": "The mask bows to you. On the other side of the curtain, a packed house rises. You want to step down and take your bow. Your shoes are painted on the boards. When the curtain falls, the painter erases your silhouette.\n\nBilly stays standing at the edge of the fire. “Where were you all when I broke my leg?” Freddy remembers the cast. Adrian remembers the number of steps. Billy had never told him.",
   "memento": "The paper flower",
   "rooms(map,fallback,interface=RoomText)": {

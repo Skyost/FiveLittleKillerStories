@@ -12,7 +12,8 @@
         },
         {
           "id": "stub",
-          "item": "sunHalfTicket"
+          "item": "sunHalfTicket",
+          "brief": true
         },
         {
           "id": "voice"
@@ -33,7 +34,8 @@
         },
         {
           "id": "bouquet",
-          "item": "bouquetWithoutCard"
+          "item": "bouquetWithoutCard",
+          "brief": true
         },
         {
           "id": "cloak",
@@ -113,7 +115,8 @@
         },
         {
           "id": "chalk",
-          "item": "stageWhite"
+          "item": "stageWhite",
+          "brief": true
         },
         {
           "id": "hem",
@@ -309,7 +312,8 @@
       "actions": [
         {
           "id": "reed",
-          "item": "mute"
+          "item": "mute",
+          "brief": true
         },
         {
           "id": "piano",

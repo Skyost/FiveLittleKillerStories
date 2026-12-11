@@ -15,7 +15,8 @@
         },
         {
           "id": "coin",
-          "item": "holedSou"
+          "item": "holedSou",
+          "brief": true
         },
         {
           "id": "till",
@@ -88,7 +89,8 @@
       "actions": [
         {
           "id": "thread",
-          "item": "blueThread"
+          "item": "blueThread",
+          "brief": true
         },
         {
           "id": "diary",
@@ -104,7 +106,8 @@
         },
         {
           "id": "frame",
-          "item": "emptyFrame"
+          "item": "emptyFrame",
+          "brief": true
         }
       ],
       "world": {

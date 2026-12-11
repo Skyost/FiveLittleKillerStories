@@ -9,12 +9,13 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 | Action | Keyboard | Touch or mouse |
 | --- | --- | --- |
 | Walk | Hold ← → (or A D, Q D). At the fire, the four arrows, WASD or ZQSD | Touch the floor |
-| Examine, talk, use the object in hand | E near the target, or 1 to 5 to walk to a listed marker | Touch the character or object, or open the eye to pick a target nearby |
+| Examine, talk, use the object in hand | E near the target, or 1 to 5 to approach a numbered object | Touch the character or object, or open the eye to pick a target nearby |
 | Go through a door | E, ↑, W or Z in front of a door marked with an amber chevron, or walk past an opening at the end of the room | Touch the door |
 | Travel to a place already visited | M | “Places” |
 | Hide | ↓, S or H near a wardrobe, armchair, curtain, bush or crates | The “Hide” button |
 | Lantern, in dark rooms | F or L | The lantern button |
 | Open the bag, hold or combine objects | I | The bag button, then “Combine” |
+| Open the exploration menu or close a panel | Esc | Menu or the panel’s close button |
 | Read the notebook | J | The place name at the top left |
 | Act during a confrontation | 1 to 5, arrows and Space | The panel buttons |
 | Work a mechanism | Tab, then Enter or Space; arrows for a route | Touch its keys, dials, lamps, points, vanes or holes |
@@ -22,6 +23,10 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
 
 Rest the mouse over a friend, witness, object, door or hiding place to see what you can do there. The same caption appears when you reach it with Tab. Enter or Space activates the focused target. The lantern shows how much oil remains and the item in your hand opens the bag.
+
+A locked door and its lock respond to the same action. When you have the bedroom key in your bag, the door offers to use it. If you cancel, you keep holding your current item. For other tools, choose what to hold yourself.
+
+Picking up an ordinary supply shows a short message while you keep moving. Examine the object again or read the notebook to revisit the full observation. Important clues, conversations and mechanisms still pause the action.
 
 ## Mechanisms
 
@@ -31,7 +36,7 @@ A mechanism gives way as soon as it is set right: there is nothing to confirm. S
 
 At a key moment of each tale, its monster starts looking for you, but only in the places where it makes sense and where no witness is present. A sentence announces it, and the notebook shows “Someone’s looking for you” and where, for as long as it lasts.
 
-Footsteps approach first behind the furthest door. The message “Footsteps approaching”, dust falling from the ceiling, light flickering under the door and lamps wavering are their visual equivalent. You have a few seconds to hide or leave the room. Hidden, you let the figure search and leave, as long as it didn’t see you hide; if it did, it pulls you out. Out in the open, it grabs you and you come to somewhere else, away from it, without losing anything. The edge of the screen turns red while it is there.
+Footsteps approach first behind the furthest door. The message “Footsteps approaching”, dust falling from the ceiling, light flickering under the door and lamps wavering are their visual equivalent. If the door is off screen, a red glow marks its direction. You have a few seconds to hide or leave the room. When there is nowhere to hide, the warning says to leave and allows enough time to walk to the nearest open exit. Hidden, you let the figure search and leave, as long as it didn’t see you hide; if it did, it pulls you out. Out in the open, it grabs you and you come to somewhere else, away from it, without losing anything. The edge of the screen turns red while it is there.
 
 The hiding gesture depends on the place. Freddy can pull a wardrobe door shut or get down on his elbows beneath the bed. The same hide control brings you back out, and walking also leaves cover. With reduced motion, the game goes straight to the sheltered pose.
 
@@ -47,9 +52,9 @@ Each confrontation is played from the side, in the room where the tale ends: the
 
 ## Progress, keepsakes and clues
 
-The current objective is shown at the top left, and the number of objectives done appears after the first step. Amber diamonds mark what is left to examine; the settings can hide them.
+The current objective is shown at the top left, and the number of objectives done appears after the first step. Object diamonds are off by default. Turn on “Diamonds over objects” in Settings to see them and, with a keyboard, their shortcut numbers. The game remembers your choice. Exit arrows and conversation bubbles work either way. Tapping the bubble talks to the witness. During a hunt, nearby hiding places show corner marks. When footsteps start, all hiding places show them. The eye lets you search nearby without revealing the whole room.
 
-After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
+Choose “Rejoin the others” at the end of a tale to speak to friends before the next storyteller starts. After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
 

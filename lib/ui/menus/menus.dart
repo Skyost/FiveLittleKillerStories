@@ -64,7 +64,7 @@ Future<void> _guide(BuildContext context) => _sheet<void>(
           Icons.directions_walk,
           strings.guide.walkTitle,
           _hasKeyboard(context) ? strings.guide.walkKeyboard : strings.guide.walk,
-          keys: [('← →', strings.guide.walkKey), (strings.guide.walkKeys, strings.guide.walkKey), ('M', strings.guide.locationsKey)],
+          keys: [('← →', strings.guide.walkKey), (strings.guide.walkKeys, strings.guide.walkKey), ('M', strings.guide.locationsKey), (strings.guide.escapeKey, strings.common.menu)],
         ),
         _Lesson(
           Icons.search,

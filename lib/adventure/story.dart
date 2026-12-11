@@ -131,6 +131,8 @@ class Discovery {
       item = data['item'] as String? ?? '',
       hint = copy.hint ?? '',
       puzzle = data['puzzle'] == null ? null : Puzzle(data['puzzle'] as RecordData, puzzleText!),
+      brief = data['brief'] == true,
+      offerTool = data['offerTool'] == true,
       secret = data['secret'] == true,
       clue = data['clue'] == true,
       cameo = data['cameo'] == true,
@@ -154,6 +156,12 @@ class Discovery {
 
   /// Any one of these objects can be held to complete the interaction.
   final List<String> tools;
+
+  /// Give a short pickup notice on first inspection, keeping the full journal entry.
+  final bool brief;
+
+  /// Allow a matching key to be taken straight from the bag at this lock.
+  final bool offerTool;
 
   /// Object received upon success.
   final String item;

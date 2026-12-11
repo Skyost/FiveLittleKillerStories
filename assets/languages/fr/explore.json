@@ -17,7 +17,7 @@
   "getCloser": "Approche-toi de cet élément pour l’examiner.",
   "hide": "Se cacher",
   "leaveHiding": "Sortir de la cachette",
-  "footsteps": "Des pas approchent. Cache-toi.",
+  "footsteps": "Des pas approchent. Cache-toi ou sors.",
   "hidden": "Tu retiens ton souffle.",
   "spotted": "La silhouette a vu où tu te caches. Elle vient te chercher.",
   "caught": "La silhouette te saisit. Tu reprends tes esprits à l’écart.",
@@ -54,5 +54,9 @@
     "forest": "Les pas de l’Ombre s’éloignent vers la rivière. Le sentier est libre.",
     "circus": "Le rire s’éteint dans les allées. Le grand clown t’attend au cercle du dernier rire.",
     "radio": "Le souffle cesse dans les haut-parleurs. Les couloirs de la station se taisent."
-  }
+  },
+  "footstepsFlee": "Des pas approchent. Aucune cachette ici. Sors vite !",
+  "prowlerFlee": "Quelqu’un est entré. Cours vers la sortie !",
+  "keyInBag": "La clé de la chambre est dans ton sac.",
+  "useKey": "Utiliser la clé"
 }

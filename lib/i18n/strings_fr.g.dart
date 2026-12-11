@@ -163,14 +163,8 @@ class Translations$camp$fr {
   /// fr: 'La sixième histoire'
   String get sixthStory => 'La sixième histoire';
 
-  /// fr: 'Raviver les braises'
-  String get stirEmbers => 'Raviver les braises';
-
   /// fr: 'La voix au bout du fil'
   String get voiceOnLine => 'La voix au bout du fil';
-
-  /// fr: 'Entrer dans l’histoire'
-  String get enterStory => 'Entrer dans l’histoire';
 
   /// fr: 'Raconté par ${who}'
   String toldBy({required Object who}) => 'Raconté par ${who}';
@@ -305,8 +299,17 @@ class Translations$camp$fr {
   /// fr: 'Détails troublants relevés : ${found} sur ${total}'
   String cluesFound({required Object found, required Object total}) => 'Détails troublants relevés : ${found} sur ${total}';
 
-  /// fr: 'Prendre le chapeau'
-  String get takeHat => 'Prendre le chapeau';
+  /// fr: 'Retrouver les autres'
+  String get rejoinGroup => 'Retrouver les autres';
+
+  Map<String, String> get enterStory => {
+    'noir': 'Prendre le chapeau',
+    'stage': 'Répondre à l’appel',
+    'forest': 'Suivre les balises',
+    'circus': 'Enfiler les souliers rouges',
+    'radio': 'Prendre la veille',
+    'dawn': 'Raviver les braises',
+  };
 }
 
 // Path: chapters
@@ -845,8 +848,8 @@ class Translations$explore$fr {
   /// fr: 'Sortir de la cachette'
   String get leaveHiding => 'Sortir de la cachette';
 
-  /// fr: 'Des pas approchent. Cache-toi.'
-  String get footsteps => 'Des pas approchent. Cache-toi.';
+  /// fr: 'Des pas approchent. Cache-toi ou sors.'
+  String get footsteps => 'Des pas approchent. Cache-toi ou sors.';
 
   /// fr: 'Tu retiens ton souffle.'
   String get hidden => 'Tu retiens ton souffle.';
@@ -931,6 +934,18 @@ class Translations$explore$fr {
     'circus': 'Le rire s’éteint dans les allées. Le grand clown t’attend au cercle du dernier rire.',
     'radio': 'Le souffle cesse dans les haut-parleurs. Les couloirs de la station se taisent.',
   };
+
+  /// fr: 'Des pas approchent. Aucune cachette ici. Sors vite !'
+  String get footstepsFlee => 'Des pas approchent. Aucune cachette ici. Sors vite !';
+
+  /// fr: 'Quelqu’un est entré. Cours vers la sortie !'
+  String get prowlerFlee => 'Quelqu’un est entré. Cours vers la sortie !';
+
+  /// fr: 'La clé de la chambre est dans ton sac.'
+  String get keyInBag => 'La clé de la chambre est dans ton sac.';
+
+  /// fr: 'Utiliser la clé'
+  String get useKey => 'Utiliser la clé';
 }
 
 // Path: guide
@@ -996,8 +1011,8 @@ class Translations$guide$fr {
   String get lantern =>
       'Certaines pièces sont plongées dans le noir. Tu n’y vois que sous les lampes et dans le halo de ta lanterne. Elle s’use quand tu marches et se remplit sous une lampe. Éteinte, elle te cache du monstre, mais tu ne trouves plus les objets qu’à tâtons.';
 
-  /// fr: 'rejoindre un repère'
-  String get reachKey => 'rejoindre un repère';
+  /// fr: 'rejoindre un indice numéroté'
+  String get reachKey => 'rejoindre un indice numéroté';
 
   /// fr: 'Veillée au lac de Bluestock'
   String get lake => 'Veillée au lac de Bluestock';
@@ -1014,9 +1029,8 @@ class Translations$guide$fr {
   /// fr: 'Le carnet garde tes observations et ton objectif. Chaque mécanisme peut être repris autant que nécessaire. Un souvenir personnel se cache dans chaque récit.'
   String get journal => 'Le carnet garde tes observations et ton objectif. Chaque mécanisme peut être repris autant que nécessaire. Un souvenir personnel se cache dans chaque récit.';
 
-  /// fr: 'Touche un objet ou un personnage pour le rejoindre. Les losanges ambrés t’aident à repérer les indices. Avec l’œil, tu peux examiner les alentours ou marcher vers un autre coin de la pièce.'
-  String get inspect =>
-      'Touche un objet ou un personnage pour le rejoindre. Les losanges ambrés t’aident à repérer les indices. Avec l’œil, tu peux examiner les alentours ou marcher vers un autre coin de la pièce.';
+  /// fr: 'Touche un objet ou un personnage pour le rejoindre. Touche l’œil pour fouiller les alentours. Tu peux aussi activer les losanges dans les réglages.'
+  String get inspect => 'Touche un objet ou un personnage pour le rejoindre. Touche l’œil pour fouiller les alentours. Tu peux aussi activer les losanges dans les réglages.';
 
   /// fr: 'Touche le sol pour marcher. Au feu, touche un ami pour le rejoindre. Dans les récits, une porte ou le bord du décor mène au lieu voisin. Au calme, « Lieux » permet de revenir sur tes pas.'
   String get walk =>
@@ -1032,8 +1046,9 @@ class Translations$guide$fr {
   /// fr: 'Marche avec les flèches. Au feu, approche un ami pour lui parler. Dans les récits, les portes relient les pièces. Au calme, « Lieux » permet de revenir sur tes pas.'
   String get walkKeyboard => 'Marche avec les flèches. Au feu, approche un ami pour lui parler. Dans les récits, les portes relient les pièces. Au calme, « Lieux » permet de revenir sur tes pas.';
 
-  /// fr: 'Approche un objet ou un personnage et appuie sur E. Les losanges ambrés signalent des indices. L’œil permet aussi d’examiner les alentours.'
-  String get inspectKeyboard => 'Approche un objet ou un personnage et appuie sur E. Les losanges ambrés signalent des indices. L’œil permet aussi d’examiner les alentours.';
+  /// fr: 'Approche-toi et appuie sur E pour examiner un objet ou parler. L’œil permet de fouiller les alentours. Active les losanges dans les réglages pour voir les numéros des indices.'
+  String get inspectKeyboard =>
+      'Approche-toi et appuie sur E pour examiner un objet ou parler. L’œil permet de fouiller les alentours. Active les losanges dans les réglages pour voir les numéros des indices.';
 
   /// fr: 'Le principe'
   String get principleTitle => 'Le principe';
@@ -1041,6 +1056,9 @@ class Translations$guide$fr {
   /// fr: 'Autour du feu, cinq amis racontent chacun une histoire de tueur. Chaque conteur te prête son rôle : tu explores son récit, résous ses énigmes et affrontes son monstre. Entre deux récits, parle aux autres. Les détails troublants relevés dans les histoires t’ouvrent de nouvelles questions.'
   String get principle =>
       'Autour du feu, cinq amis racontent chacun une histoire de tueur. Chaque conteur te prête son rôle : tu explores son récit, résous ses énigmes et affrontes son monstre. Entre deux récits, parle aux autres. Les détails troublants relevés dans les histoires t’ouvrent de nouvelles questions.';
+
+  /// fr: 'Échap'
+  String get escapeKey => 'Échap';
 }
 
 // Path: journal
@@ -1295,8 +1313,8 @@ class Translations$settings$fr {
   /// fr: 'Ambiances et bruitages'
   String get audio => 'Ambiances et bruitages';
 
-  /// fr: 'Repères dans les décors'
-  String get markers => 'Repères dans les décors';
+  /// fr: 'Losanges sur les objets'
+  String get markers => 'Losanges sur les objets';
 
   /// fr: 'Traque pendant l’exploration'
   String get chase => 'Traque pendant l’exploration';
@@ -1944,10 +1962,10 @@ class Translations$stories$circus$fr with StoryText {
   @override
   String get time => 'Nuit noire';
 
-  /// fr: 'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe. Quand tu la ramasses, tes doigts sentent de la sciure. Dans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires. Découvre ce que cache ce sourire.'
+  /// fr: 'Michael fait rouler un sou sur ses jointures. « Un clown m’a appris ça. Sa spécialité, c’était de rendre la monnaie à quelqu’un qui n’avait rien payé. » Le sou tombe dans la sciure et roule sous la caisse du cirque. À la place de tes bottes, deux immenses souliers rouges. « Michael ! On attend le petit Auguste ! » La piste est déserte. Sur chaque affiche, le grand clown te sourit. Tu travailles avec lui tous les soirs et tu ne sais toujours pas quelle tête il a sous le blanc. Quelqu’un rit dans la caisse aux accessoires.'
   @override
   String get opening =>
-      'Michael fait rouler une pièce sur ses jointures. « Un clown m’a appris ça. Ce qu’il savait le mieux faire, c’était rendre la monnaie à quelqu’un qui n’avait rien payé. » La pièce tombe. Quand tu la ramasses, tes doigts sentent de la sciure.\n\nDans son histoire, tu es Michael, engagé comme petit Auguste dans un cirque de passage. Le grand clown de la troupe sourit sur toutes les affiches, et personne n’a jamais vu son vrai visage. Ce soir, la piste est déserte, la roulotte du directeur est vide, et quelqu’un rit dans la caisse aux accessoires.\n\nDécouvre ce que cache ce sourire.';
+      'Michael fait rouler un sou sur ses jointures. « Un clown m’a appris ça. Sa spécialité, c’était de rendre la monnaie à quelqu’un qui n’avait rien payé. »\n\nLe sou tombe dans la sciure et roule sous la caisse du cirque. À la place de tes bottes, deux immenses souliers rouges.\n\n« Michael ! On attend le petit Auguste ! »\n\nLa piste est déserte. Sur chaque affiche, le grand clown te sourit. Tu travailles avec lui tous les soirs et tu ne sais toujours pas quelle tête il a sous le blanc. Quelqu’un rit dans la caisse aux accessoires.';
 
   /// fr: 'Le dernier masque tombe. Le clown a ton visage, un jour de chagrin. Tu lui rends son vrai nez. Le rire continue, même quand le chapiteau se replie sur vous comme une boîte à musique. La pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.'
   @override
@@ -2177,10 +2195,10 @@ class Translations$stories$forest$fr with StoryText {
   @override
   String get time => 'Première nuit';
 
-  /// fr: 'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. » Dans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever les balises et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre. Au départ du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de ton enfance. Suis ses balises jusqu’à elle.'
+  /// fr: 'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. » Les chaussures de ta mère t’attendent au départ du sentier, bien rangées et sèches. Tu les as vues pour la dernière fois le soir de la crue, quand elle est partie relever les balises. À Bluestock, on cherche encore la garde forestière. Sur l’autre rive, l’Ombre rabat sa capuche. Quelqu’un appelle le chien de ton enfance. Tu reconnais la voix de ta mère. Puis elle appelle ton nom. « Jason ? »'
   @override
   String get opening =>
-      'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »\n\nDans son histoire, tu es Jason, le fils de la garde forestière de Bluestock. Un soir de crue, ta mère est partie relever les balises et n’est jamais revenue. Depuis, une silhouette encapuchonnée rôde entre les arbres : l’Ombre.\n\nAu départ du sentier, ses chaussures t’attendent, bien rangées et sèches. De l’autre côté de la rivière, une voix qui ressemble à la sienne appelle le chien de ton enfance. Suis ses balises jusqu’à elle.';
+      'Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »\n\nLes chaussures de ta mère t’attendent au départ du sentier, bien rangées et sèches. Tu les as vues pour la dernière fois le soir de la crue, quand elle est partie relever les balises. À Bluestock, on cherche encore la garde forestière.\n\nSur l’autre rive, l’Ombre rabat sa capuche. Quelqu’un appelle le chien de ton enfance. Tu reconnais la voix de ta mère. Puis elle appelle ton nom.\n\n« Jason ? »';
 
   /// fr: 'Au bord de l’eau, près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Sur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! ». L’Ombre rabat son capuchon sur vous deux. Jason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.'
   @override
@@ -2574,10 +2592,10 @@ class Translations$stories$stage$fr with StoryText {
   @override
   String get time => 'Crépuscule';
 
-  /// fr: 'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes. Dans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang. Découvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.'
+  /// fr: 'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes. « Billy ! En scène dans deux minutes. » On te met dans les bras le costume de la Lune. Tu es la doublure de Lise. Le soir de la première, elle a disparu juste avant son entrée. Depuis, les comédiens se passent le mot. Si le Masque te salue, c’est qu’il a choisi de te voler ton rôle. Au dernier rang de la salle vide, un spectateur masqué se lève et s’incline.'
   @override
   String get opening =>
-      'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\nDans son histoire, tu es Billy, doublure du rôle de la Lune dans un vieux théâtre. Lise, qui jouait la Lune, a disparu un soir de première, juste avant son entrée. Depuis, on raconte qu’un spectateur masqué vole le rôle des comédiens qu’il a choisis. Ce soir, la salle est vide, et il salue déjà depuis le dernier rang.\n\nDécouvre ce qui est arrivé à Lise avant que le Masque ne prenne ta place.';
+      'Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\n« Billy ! En scène dans deux minutes. »\n\nOn te met dans les bras le costume de la Lune. Tu es la doublure de Lise. Le soir de la première, elle a disparu juste avant son entrée. Depuis, les comédiens se passent le mot. Si le Masque te salue, c’est qu’il a choisi de te voler ton rôle.\n\nAu dernier rang de la salle vide, un spectateur masqué se lève et s’incline.';
 
   /// fr: 'Le masque te fait une révérence. De l’autre côté du rideau, une salle comble se lève. Tu veux descendre saluer. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette. Billy reste debout au bord du feu. « Vous étiez où, vous, quand j’ai cassé ma jambe ? » Freddy se souvient du plâtre. Adrian se souvient du nombre de marches. Billy ne le lui avait jamais dit.'
   @override
@@ -5548,9 +5566,10 @@ class Translations$stories$noir$discoveries$lieutenant$fr with DiscoveryText {
   @override
   String get name => 'Parler au lieutenant';
 
-  /// fr: 'Le lieutenant garde la porte du 17. « Un tram a déraillé quelque part sur la ligne et ma radio a pris l’eau. Trouve-moi l’arrêt exact par le central, et j’y vais. »'
+  /// fr: 'Avant de tomber en panne, la radio du lieutenant a transmis quelques mots du conducteur. « J’ai déraillé là où descend la photographe. » Il faut situer l’arrêt de Rose pour le central.'
   @override
-  String get text => 'Le lieutenant garde la porte du 17. « Un tram a déraillé quelque part sur la ligne et ma radio a pris l’eau. Trouve-moi l’arrêt exact par le central, et j’y vais. »';
+  String get text =>
+      'Avant de tomber en panne, la radio du lieutenant a transmis quelques mots du conducteur. « J’ai déraillé là où descend la photographe. » Il faut situer l’arrêt de Rose pour le central.';
 }
 
 // Path: stories.noir.discoveries.ticket
@@ -5565,9 +5584,9 @@ class Translations$stories$noir$discoveries$ticket$fr with DiscoveryText {
   @override
   String get name => 'Le billet mouillé';
 
-  /// fr: 'Le composteur a percé trois dessins : un orme, un pont, une cloche. Au dos, de l’écriture fine de Rose : « le dernier arrêt avant le dépôt ».'
+  /// fr: 'Trois poinçons dans le carton. Un orme, un pont, une cloche. Au dos, tu reconnais l’écriture de Rose. « Je descends au dernier arrêt avant le dépôt. »'
   @override
-  String get text => 'Le composteur a percé trois dessins : un orme, un pont, une cloche. Au dos, de l’écriture fine de Rose : « le dernier arrêt avant le dépôt ».';
+  String get text => 'Trois poinçons dans le carton. Un orme, un pont, une cloche. Au dos, tu reconnais l’écriture de Rose. « Je descends au dernier arrêt avant le dépôt. »';
 }
 
 // Path: stories.noir.discoveries.show
@@ -5653,9 +5672,9 @@ class Translations$stories$noir$discoveries$phone$fr with DiscoveryText {
   @override
   String get text => '« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.';
 
-  /// fr: 'Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur.'
+  /// fr: 'Au dos du billet, Rose a noté où elle descendait. Le plan du tram est au mur du bureau.'
   @override
-  String? get hint => 'Le lieutenant attend un arrêt. Compare le billet de Rose au plan du mur.';
+  String? get hint => 'Au dos du billet, Rose a noté où elle descendait. Le plan du tram est au mur du bureau.';
 }
 
 // Path: stories.noir.discoveries.torch
@@ -6331,9 +6350,10 @@ class Translations$stories$noir$witnesses$lieutenant$fr with WitnessText {
   @override
   String get aside => 'Le central me doit toujours une radio qui marche sous la pluie.';
 
-  /// fr: 'Un tram a déraillé, je ne sais pas à quel arrêt, et ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que j’ai l’adresse, je laisse le 17.'
+  /// fr: 'Le conducteur m’a dit qu’il avait déraillé là où descend la photographe. Et là, ma fichue radio prend l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’adresse, je te laisse le 17.'
   @override
-  String get greeting => 'Un tram a déraillé, je ne sais pas à quel arrêt, et ma radio a pris l’eau. Appelle le central depuis ton bureau. Dès que j’ai l’adresse, je laisse le 17.';
+  String get greeting =>
+      'Le conducteur m’a dit qu’il avait déraillé là où descend la photographe. Et là, ma fichue radio prend l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’adresse, je te laisse le 17.';
 }
 
 // Path: stories.noir.witnesses.rose
@@ -6438,9 +6458,9 @@ class Translations$stories$noir$puzzles$phone$fr with PuzzleText {
 
   // Translations
 
-  /// fr: 'Le central repère les arrêts par leur bâtiment. Lequel borde le dernier arrêt avant le dépôt ?'
+  /// fr: '« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »'
   @override
-  String get prompt => 'Le central repère les arrêts par leur bâtiment. Lequel borde le dernier arrêt avant le dépôt ?';
+  String get prompt => '« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »';
 
   @override
   List<String> get labels => [

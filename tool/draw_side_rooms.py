@@ -55,8 +55,13 @@ def build_chapter(chapter):
         backdrop = f'{chapter}-{location}'
         room.image.save(tiles.OUT / f'{backdrop}.png', optimize=True)
         room.meta['backdrop'] = backdrop
+        if 'pickup' in room.meta:
+            action, empty_set = room.meta['pickup']
+            alternate = f'{backdrop}-without-{action}'
+            empty_set.save(tiles.OUT / f'{alternate}.png', optimize=True)
+            room.meta['backdropsAfter'] = {action: alternate}
         room.meta['ambience'] = chapter_art.AMBIENCE.get(location, [])
-        fields = ('width', 'backdrop', 'spawn', 'weather', 'ambience', 'dark', 'litBy',
+        fields = ('width', 'backdrop', 'backdropsAfter', 'spawn', 'weather', 'ambience', 'dark', 'litBy',
                   'doors', 'spots', 'residents', 'hides', 'lights')
         placements.append({k: room.meta[k] for k in fields if k in room.meta and room.meta[k] not in ({}, [])})
     hiding.write_sheet(chapter, cover_rooms, cover_sheet)

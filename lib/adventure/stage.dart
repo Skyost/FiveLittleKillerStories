@@ -7,10 +7,11 @@ import 'package:flutter/services.dart';
 /// asset bundle at startup, before a player can enter that chapter.
 Future<Map<String, Stage>> loadStages([AssetBundle? bundle]) async {
   final AssetBundle source = bundle ?? rootBundle;
+  final RecordData motion = jsonDecode(await source.loadString('assets/exploration/motion/sets.json')) as RecordData;
   final List<MapEntry<String, Stage>> entries = await Future.wait(
     chapterIds.map((id) async {
       final String raw = await source.loadString('assets/exploration/stages/$id.json');
-      return MapEntry(id, Stage(jsonDecode(raw) as RecordData));
+      return MapEntry(id, Stage(jsonDecode(raw) as RecordData, motion: motion));
     }),
   );
   return Map.fromEntries(entries);
@@ -20,7 +21,7 @@ Future<Map<String, Stage>> loadStages([AssetBundle? bundle]) async {
 /// seen from the side. Positions are pixels along the room, from its left.
 class Stage {
   /// Reads one room per location of the tale, in the same order.
-  Stage(RecordData data) : rooms = [for (final room in data['rooms'] as List<dynamic>) StageRoom(room as RecordData)];
+  Stage(RecordData data, {RecordData motion = const {}}) : rooms = [for (final room in data['rooms'] as List<dynamic>) StageRoom(room as RecordData, motion: motion)];
 
   /// Rows of every backdrop.
   static const int height = 144;
@@ -33,6 +34,76 @@ class Stage {
 
   /// Hiding places in the order their two directional strips are painted.
   late final List<StageSpot> hidingPlaces = [for (final room in rooms) ...room.hides];
+}
+
+/// A painted patch of the set. All timing uses the scene clock's eighths of a second.
+class SceneryStrip {
+  /// Reads a cutout and its cues from the set generator.
+  SceneryStrip(RecordData data)
+    : name = data['name'] as String,
+      bounds = Rect.fromLTWH((data['x'] as num).toDouble(), (data['y'] as num).toDouble(), (data['width'] as num).toDouble(), (data['height'] as num).toDouble()),
+      frames = data['frames'] as int,
+      _delay = data['delay'] as int? ?? 0,
+      _gap = data['gap'] as int? ?? 0,
+      _hold = data['hold'] as int? ?? 1,
+      _once = data['once'] == true,
+      _stay = data['stay'] == true,
+      _revisit = data['revisit'] == true,
+      trigger = data['trigger'] as String?,
+      after = data['after'] as String?,
+      until = data['until'] as String?;
+
+  /// Strip file stem, unique across the tales.
+  final String name;
+
+  /// Horizontal atlas in the shipped bundle.
+  String get asset => 'assets/exploration/motion/$name.png';
+
+  /// Rectangle in the room’s pixel grid.
+  final Rect bounds;
+
+  /// Number of cels.
+  final int frames;
+  final int _delay;
+  final int _gap;
+  final int _hold;
+  final bool _once;
+  final bool _stay;
+  final bool _revisit;
+
+  /// Stop ticking after the last change for a one-off event.
+  int? get lastTick => _once ? _delay + frames * _hold : null;
+
+  /// Play only just after reading this discovery.
+  final String? trigger;
+
+  /// Start when this discovery is in the notebook.
+  final String? after;
+
+  /// Stop when this discovery is in the notebook.
+  final String? until;
+
+  /// Whether this performance belongs to the current visit.
+  bool active(Set<String> seen, Set<String> reactions, {required bool revisiting}) =>
+      (after == null || seen.contains(after)) &&
+      !seen.contains(until) &&
+      (trigger == null || reactions.contains(trigger)) &&
+      (!_revisit || revisiting) &&
+      !(_once && !_revisit && trigger == null && revisiting);
+
+  /// No cel during a rest means the original backdrop shows through.
+  int? frameAt(int tick) {
+    final int elapsed = tick - _delay;
+    if (elapsed < 0) {
+      return null;
+    }
+    final int duration = frames * _hold;
+    if (_once && elapsed >= duration) {
+      return _stay ? frames - 1 : null;
+    }
+    final int position = elapsed % (duration + _gap);
+    return position < duration ? position ~/ _hold : null;
+  }
 }
 
 /// How a figure leaves a room through a door.
@@ -53,8 +124,9 @@ enum DoorKind {
 /// One side-view room.
 class StageRoom {
   /// Reads the backdrop size and every placement.
-  StageRoom(RecordData data)
-    : width = data['width'] as int,
+  StageRoom(RecordData data, {RecordData motion = const {}})
+    : strips = [for (final entry in motion[data['backdrop']] as List<dynamic>? ?? const []) SceneryStrip(entry as RecordData)],
+      width = data['width'] as int,
       backdrop = data['backdrop'] as String,
       backdropsAfter = Map<String, String>.from(data['backdropsAfter'] as RecordData? ?? {}),
       spawn = (data['spawn'] as num).toDouble(),
@@ -64,12 +136,19 @@ class StageRoom {
       litBy = data['litBy'] as String? ?? '',
       doors = {
         for (final MapEntry<String, dynamic> e in (data['doors'] as RecordData? ?? {}).entries)
-          int.parse(e.key): StageDoor((e.value as RecordData)['x'] as num, DoorKind.values.byName((e.value as RecordData)['kind'] as String? ?? 'back')),
+          int.parse(e.key): StageDoor(
+            (e.value as RecordData)['x'] as num,
+            DoorKind.values.byName((e.value as RecordData)['kind'] as String? ?? 'back'),
+            style: (e.value as RecordData)['style'] as String? ?? 'panel',
+          ),
       },
       spots = {for (final MapEntry<String, dynamic> e in (data['spots'] as RecordData? ?? {}).entries) e.key: StageSpot(e.value as List<dynamic>)},
       residents = {for (final MapEntry<String, dynamic> e in (data['residents'] as RecordData? ?? {}).entries) e.key: StageSpot(e.value as List<dynamic>)},
       hides = [for (final h in data['hides'] as List<dynamic>? ?? []) StageSpot(h as List<dynamic>)],
       lights = [for (final l in data['lights'] as List<dynamic>? ?? []) StageLight(l as List<dynamic>)];
+
+  /// Animated parts of the illustration, ordered from back to front.
+  final List<SceneryStrip> strips;
 
   /// Pixels from the left wall to the right wall.
   final int width;
@@ -157,10 +236,13 @@ class StageRoom {
 /// A door along the floor.
 class StageDoor {
   /// Places the door at [x].
-  StageDoor(num x, this.kind) : x = x.toDouble();
+  StageDoor(num x, this.kind, {this.style = 'panel'}) : x = x.toDouble();
 
   /// Middle of the opening.
   final double x;
+
+  /// The painted door, curtain or open arch at this threshold.
+  final String style;
 
   /// How it is crossed.
   final DoorKind kind;

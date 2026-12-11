@@ -1,10 +1,10 @@
 {
   "rooms": [
-    {"width": 448, "backdrop": "dawn-ashes", "spawn": 40, "weather": "ash", "doors": {"1": {"x": 420}}, "spots": {"lamp": [104, 92], "embers": [226, 92], "page": [283, 60], "cell": [369, 94]}, "hides": [[170, 0, 44]], "lights": [[226, 100, 60]]},
-    {"width": 384, "backdrop": "dawn-costumes", "spawn": 40, "ambience": ["motes"], "doors": {"0": {"x": 28}, "2": {"x": 380, "kind": "edge"}}, "spots": {"play": [200, 30], "map": [300, 60, 290, 68, 312, 104]}, "hides": [[98, 0, 44]], "lights": [[200, 48, 50]]},
+    {"width": 448, "backdrop": "dawn-ashes", "spawn": 40, "weather": "ash", "doors": {"1": {"x": 420, "style": "flap"}}, "spots": {"lamp": [104, 92], "embers": [226, 92], "page": [283, 60], "cell": [369, 94]}, "hides": [[170, 0, 44]], "lights": [[226, 100, 60]]},
+    {"width": 384, "backdrop": "dawn-costumes", "spawn": 40, "ambience": ["motes"], "doors": {"0": {"x": 28, "style": "flap"}, "2": {"x": 380, "kind": "edge"}}, "spots": {"play": [200, 30], "map": [300, 60, 290, 68, 312, 104]}, "hides": [[98, 0, 44]], "lights": [[200, 48, 50]]},
     {"width": 448, "backdrop": "dawn-trail", "spawn": 30, "weather": "fog", "ambience": ["leaves"], "doors": {"1": {"x": 4, "kind": "edge"}, "3": {"x": 444, "kind": "edge"}}, "spots": {"cross": [236, 62]}, "hides": [[166, 0, 40]]},
-    {"width": 352, "backdrop": "dawn-mirrors", "spawn": 40, "ambience": ["motes"], "doors": {"2": {"x": 28}, "4": {"x": 318}}, "spots": {"reflection": [100, 32], "wheel": [260, 32]}, "hides": [[184, 0, 40]], "lights": [[260, 60, 44]]},
-    {"width": 384, "backdrop": "dawn-rescue", "spawn": 40, "ambience": ["sparks"], "doors": {"3": {"x": 28}, "5": {"x": 368}}, "spots": {"label": [99, 36], "radio": [204, 56], "exit": [268, 70]}, "hides": [[222, 0, 40]], "lights": [[204, 70, 50]]},
+    {"width": 352, "backdrop": "dawn-mirrors", "spawn": 40, "ambience": ["motes"], "doors": {"2": {"x": 28}, "4": {"x": 318, "style": "arch"}}, "spots": {"reflection": [100, 32], "wheel": [260, 32]}, "hides": [[184, 0, 40]], "lights": [[260, 60, 44]]},
+    {"width": 384, "backdrop": "dawn-rescue", "spawn": 40, "ambience": ["sparks"], "doors": {"3": {"x": 28}, "5": {"x": 368, "style": "glass"}}, "spots": {"label": [99, 36], "radio": [204, 56], "exit": [268, 70]}, "hides": [[222, 0, 40]], "lights": [[204, 70, 50]]},
     {"width": 448, "backdrop": "dawn-road", "spawn": 30, "weather": "clear", "ambience": ["birds"], "doors": {"4": {"x": 4, "kind": "edge"}}, "spots": {"bus": [314, 46, 296, 51, 447, 108]}, "residents": {"driver": [270, 0, 3], "prompter": [180, 0, 1]}, "lights": [[300, 92, 40]]}
   ]
 }

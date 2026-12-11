@@ -73,6 +73,121 @@ void main() {
     expect(done(), isTrue, reason: '$reason ${find.byType(Text).evaluate().map((e) => (e.widget as Text).data).join(' | ')}');
   }
 
+  test('One-off performances follow a visit or a discovery and settle back into the set', () {
+    final Map<String, SceneryStrip> strips = {
+      for (final Stage stage in stages.values)
+        for (final StageRoom room in stage.rooms)
+          for (final SceneryStrip strip in room.strips) strip.name: strip,
+    };
+    final SceneryStrip watcher = strips['watcher']!;
+    expect(watcher.active({}, {}, revisiting: false), isTrue);
+    expect(watcher.active({}, {}, revisiting: true), isFalse);
+    expect([42, 43, 46, 47, 180].map(watcher.frameAt), [null, 0, 3, null, null]);
+    final SceneryStrip portrait = strips['portrait']!;
+    expect(portrait.active({}, {}, revisiting: false), isFalse);
+    expect(portrait.active({}, {}, revisiting: true), isTrue);
+    expect(portrait.frameAt(portrait.lastTick!), portrait.frames - 1);
+    final SceneryStrip receiver = strips['receiver']!;
+    expect(receiver.active({}, {}, revisiting: false), isFalse);
+    expect(receiver.active({'map'}, {}, revisiting: true), isTrue);
+    expect(receiver.active({'map', 'phone'}, {}, revisiting: true), isFalse);
+    expect([25, 26, 34, 149].map(receiver.frameAt), [null, 0, null, 0]);
+  });
+
+  Finder motion(String name) => find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName == 'assets/exploration/motion/$name.png');
+
+  testWidgets('A quiet moment, a pickup and a move to reduced motion never lose or duplicate the ticket', (tester) async {
+    final Session s = noir()..sideX = 220;
+    await resume(tester, s);
+    expect(motion('puddles'), findsNothing);
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await tester.pump();
+    expect(motion('puddles'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 6));
+    expect(motion('gestures'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 205));
+    expect(s.seen, isNot(contains('ticket')));
+    expect(motion('gestures'), findsOneWidget);
+    final Positioned sheet = tester.widget<Positioned>(find.descendant(of: find.byKey(const ValueKey('side-player')), matching: find.byType(Positioned)).last);
+    expect(-sheet.left! / (sheet.width! / 20), closeTo(6, .001));
+    expect(motion('pickups'), findsNothing);
+    await tester.pump(const Duration(milliseconds: 45));
+    expect(motion('pickups'), findsOneWidget);
+    expect(paintedRoom(tester), endsWith('without-ticket.png'));
+    expect(s.seen, isNot(contains('ticket')), reason: 'the save should still be safe to resume');
+    reduceMotion(tester);
+    await tester.pumpAndSettle();
+    expect(s.seen, contains('ticket'));
+    expect(paintedRoom(tester), endsWith('without-ticket.png'));
+    expect(motion('puddles'), findsNothing);
+    expect(motion('gestures'), findsNothing);
+    expect(find.byType(Dialog), findsOneWidget);
+  });
+
+  testWidgets('The actor walks through the open leaf before committing the new room', (tester) async {
+    final Session s = noir()..sideX = 60;
+    await resume(tester, s);
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 260));
+    expect(find.byKey(const ValueKey('opening-door')), findsOneWidget);
+    expect(s.room, 0);
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
+    expect(s.room, 1);
+    expect(find.byKey(const ValueKey('opening-door')), findsNothing);
+    expect(feet(tester, s), closeTo(30, 1));
+  });
+
+  testWidgets('A held arrow carries all four running poses through the warning with a continuous camera', (tester) async {
+    final Session s = noir(room: 4, seen: ['ticket', 'door', 'breaker', 'latch', 'badge'], chase: true)..sideX = 152;
+    await resume(tester, s, size: const Size(390, 844));
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await pumpUntil(tester, () => find.text(strings.explore.footstepsFlee).evaluate().isNotEmpty, step: const Duration(milliseconds: 250));
+    final double start = feet(tester, s);
+    double previous = backdrop(tester).left;
+    final Set<int> frames = {};
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+    for (int i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 25));
+      final Rect room = backdrop(tester);
+      expect(previous - room.left, inInclusiveRange(0, 2 * room.width / stages['noir']!.rooms[4].width));
+      previous = room.left;
+      final Positioned sheet = tester.widget<Positioned>(find.descendant(of: find.byKey(const ValueKey('side-player')), matching: find.byType(Positioned)).last);
+      frames.add((-sheet.left! / (sheet.width! / 20)).round());
+    }
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(frames, containsAll([11, 12, 13, 14]));
+    expect(feet(tester, s) - start, closeTo(54 * 1.32 * .75, 3));
+    expect(motion('gestures'), findsNothing);
+  });
+
+  testWidgets('The puppet carries on speaking only after the player closes the first note', (tester) async {
+    final Session s = Session(stories)
+      ..chapter = 3
+      ..sideX = 217;
+    await resume(tester, s);
+    tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await pumpUntil(tester, () => find.byType(Dialog).evaluate().isNotEmpty);
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(s.seen, contains('puppet'));
+    expect(motion('murmur'), findsNothing);
+    await tester.tap(find.text(strings.common.proceed));
+    await pumpUntil(tester, () => motion('murmur').evaluate().isNotEmpty);
+    await tester.pump(const Duration(milliseconds: 2300));
+    await tester.pump();
+    expect(motion('murmur'), findsNothing);
+  });
+
   test('Every object, witness and passage of every tale has its place along the side-view floor', () {
     expect(stages.keys, unorderedEquals(chapterIds));
     for (final Story story in stories) {

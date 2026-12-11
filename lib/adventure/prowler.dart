@@ -118,6 +118,14 @@ class Prowler {
 
   double _countdown = 0;
   double _inRoom = 0;
+  StageSpot? _refuge;
+  double _pause = 0;
+
+  /// How far the handle has turned during the last second of footsteps.
+  double get doorPressure => threat == Threat.steps ? (1 - _countdown).clamp(0, 1).toDouble() : 0;
+
+  /// The searcher pauses to look behind one actual piece of furniture.
+  bool get inspecting => threat == Threat.searching && _pause > 0;
 
   /// Whether the prowler is in the room.
   bool get present => threat == Threat.hunting || threat == Threat.searching;
@@ -131,6 +139,8 @@ class Prowler {
   /// Footsteps start behind the door of [room] farthest from [player].
   void knock(StageRoom room, double player, {double escapeTime = 0}) {
     lair = room.doors.values.reduce((a, b) => (a.x - player).abs() >= (b.x - player).abs() ? a : b);
+    _pause = 0;
+    _refuge = null;
     threat = Threat.steps;
     _countdown = escapeTime > 4.5 ? escapeTime : 4.5;
   }
@@ -172,6 +182,10 @@ class Prowler {
         x = room.threshold(lair!, 6);
         facing = x < player ? 1 : 3;
         _inRoom = 0;
+        final List<StageSpot> nearby = room.hides.where((h) => (h.x - x).abs() < 166).toList();
+        if (nearby.isNotEmpty) {
+          _refuge = nearby[_fate.nextInt(nearby.length)];
+        }
         threat = hidden ? Threat.searching : Threat.hunting;
         return [...events, ProwlEvent.entered];
       case Threat.hunting:
@@ -189,6 +203,21 @@ class Prowler {
           events.add(ProwlEvent.sought);
         }
         final bool leaving = _inRoom > 14 || threat == Threat.searching && _inRoom > 9;
+        if (threat == Threat.searching && !leaving) {
+          if (_pause > 0) {
+            _pause -= dt;
+            return events;
+          }
+          if (_refuge case final StageSpot refuge) {
+            final double distance = refuge.x - x;
+            if (distance.abs() <= 16) {
+              facing = distance < 0 ? 3 : 1;
+              _pause = .85;
+              _refuge = null;
+              return events;
+            }
+          }
+        }
         // Hunting walks at the player when it can see them; otherwise it
         // sweeps the room, past the hiding place and back.
         final bool tracking = threat == Threat.hunting && (exposed || spotted && hidden || (x - player).abs() < 30);
@@ -199,7 +228,7 @@ class Prowler {
             : threat == Threat.hunting
             // Blind in the dark, it paces the room at random rather than at the player.
             ? room.width * (_inRoom % 8 < 4 ? .3 : .7)
-            : (_inRoom % 6 < 3 ? player + 40 : player - 40).clamp(10, room.width - 10).toDouble();
+            : _refuge?.x ?? (_inRoom % 6 < 3 ? player + 40 : player - 40).clamp(10, room.width - 10).toDouble();
         final double speed = tracking && !leaving ? 36 : 22;
         final double gap = target - x;
         if (gap.abs() > 1) {

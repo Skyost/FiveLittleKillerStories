@@ -210,6 +210,7 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
           final Widget world = _CampWorld(
             s.chapter,
             speaker: roaming || destinationPerson != null ? null : selected,
+            reply: answered?.key,
             onPerson: _talk,
             onGround: _go,
             walk: gait,

@@ -123,7 +123,7 @@ Rooms are listed in the same order as in the tale file. Positions are pixels fro
 | `weather` | `rain`, `fog`, `spray`, `ash`, or `clear` (or nothing) |
 | `ambience` | Small animations drawn over the room: `motes` (dust in each lamp’s glow), `moths` (around the first lamp), `sparks` (crackling at the lamps), `leaves`, `fireflies`, `drips`, `confetti`, `petals`, `stars`, `birds` and `lightning` |
 | `dark`, `litBy` | Whether only lamps and the lantern show the room, and the discovery that brings the light back |
-| `doors` | Keyed by the index of the room they lead to. `kind` is `back` (default), `edge`, `up` or `down` |
+| `doors` | Keyed by the index of the room they lead to. `kind` is `back` (default), `edge`, `up` or `down`. A back door’s `style` can be `panel` (default), `glass`, `hatch`, `velvet`, `flap` or `arch`. It determines how the opening and handle move |
 | `spots` | Keyed by discovery: `[x, markerRow]`, optionally followed by the left, top, right and bottom of the painted object. A further four coordinates give a separate touch area for a reflection |
 | `residents` | Keyed by sprite: `[x, row, facing]`, facing 1 for right and 3 for left |
 | `hides` | `[x, row, width]` of each hiding place |
@@ -131,4 +131,8 @@ Rooms are listed in the same order as in the tale file. Positions are pixels fro
 
 When a destination’s `gate` is painted at the same x coordinate as its door, the two share a single focus stop and hit area. The lock responds until the gate opens, then the whole area takes the passage.
 
-For five of the six tales, the stage file is written by the private room generators; see the [development guide](development.md#changing-a-set). Freddy’s `noir.json` is maintained by hand.
+The generated file `assets/exploration/motion/sets.json` lists the moving parts of each backdrop in paint order. Each entry names a horizontal PNG strip and gives its rectangle (`x`, `y`, `width`, `height`) and number of `frames`. The scene clock counts eighths of a second. `delay` precedes the first frame, `hold` sets the duration of each frame and `gap` separates loops. A strip marked `once` ends on the original artwork unless `stay` keeps the last frame.
+
+`after` and `until` refer to discoveries in the current tale. A `trigger` plays the strip after the first reading of that discovery closes. A `revisit` requires a return to the room. One-off strips without either condition play on the first visit only. The game tracks these visits in memory and clears them for a new campaign or chapter replay.
+
+For five of the six tales, the stage file is written by the room generators; see the [development guide](development.md#changing-a-set). Freddy’s `noir.json` is maintained by hand.

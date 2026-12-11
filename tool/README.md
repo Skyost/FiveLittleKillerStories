@@ -7,10 +7,12 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_people.py` | Seated and standing campers, the forest shadow, witness portraits and Freddy’s hat handoff | `assets/figures/`, `assets/portraits/`, and the two handoff sheets in `assets/camp/` |
 | `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/exploration/actors/` |
 | `python tool/draw_side_rooms.py --all` | The backdrops and hiding poses of all six tales, the five generated stage layouts, Jason’s board floor and the circus photo proofs | `assets/exploration/rooms/`, `assets/exploration/covers/`, `assets/exploration/stages/` (except `noir.json`), `assets/puzzles/` |
+| `python tool/draw_performances.py` | Playable gestures, running, working witnesses and Jason feeding the fire | `assets/exploration/motion/{gestures,work,firewood}.png` |
+| `python tool/draw_set_motion.py` | Moving scenery, its timing and the three loose pickups, from the finished rooms | Other strips and `sets.json` in `assets/exploration/motion/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
 | `python tool/draw_app_icon.py` | The camp’s flame animation and the application icons | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire, plus `assets/camp/flame.png` |
 | `python tool/draw_camp_motion.py` | The map of the clearing’s pines and lake for the wind shader | `assets/camp/clearing-motion.png` |
-| `python tool/draw_foley.py` | Two footsteps per surface, discovery and doorway sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
+| `python tool/draw_foley.py` | Two footsteps per surface, discovery, doorway and telephone sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
 | `python tool/music/render.py --soundfont /path/to/FluidR3_GM.sf2` | The six instrumental tale scores from the MIDI files in `tool/music/` | `assets/audio/{noir,stage,forest,circus,radio,dawn}.mp3` |
 
 ## Setup
@@ -27,7 +29,7 @@ On Windows, activate the environment in PowerShell with `.\.venv\Scripts\Activat
 
 ## Changing a character
 
-Start with `PEOPLE` in [people_art.py](people_art.py). It defines the palette, clothing, hair and props shared by the camp and side-view sprites. For a costume change, run both art commands. For a change to the side-view walk alone, run the side-view generator.
+Start with `PEOPLE` in [people_art.py](people_art.py). It defines the palette, clothing, hair and props shared by the camp and side-view sprites. For a costume change, run `draw_people.py`, `draw_side_people.py` and `draw_performances.py` in that order. For a change to the side-view walk alone, run the side-view generator.
 
 The camp uses eight 48 × 56 frames per direction. Camp and side-view figures use the same head and clothing drawings at the same pixel scale. The extra space in the camp cells accommodates bent knees and hand-held props. Dialogue portraits use six front-facing poses at close-up scale. Side-view actors use ten 32 × 48 frames per direction, with the four walking poses in columns 6–9 (counting from zero). The camp generator reads the stories in [assets/stories/](../assets/stories/) to select witnesses who speak in a field note.
 
@@ -62,6 +64,8 @@ Each tale has a module in [side/](side/). Its `ROOMS` table maps the place IDs o
 For Freddy’s tale, edit the drawing in [noir.py](side/noir.py) and the interactive positions in [noir.json](../assets/exploration/stages/noir.json), which is maintained by hand. In the other modules, `AMBIENCE` lists the small animations of each room (see the [stage format](../docs/story-format.md)). For the other tales, set each prop, witness and doorway in its room function: rebuilding writes the PNGs under `assets/exploration/rooms/` and the matching JSON under `assets/exploration/stages/`. The room order comes from [assets/stories/](../assets/stories/) and is used in saved games, so keep it.
 
 Pass chapter IDs to rebuild only those tales, for example `python tool/draw_side_rooms.py stage circus`. The IDs are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`; with no argument, Freddy’s tale is rebuilt. Rebuilding `circus` composes the three photo proofs from `assets/exploration/actors/`, so run `python tool/draw_side_people.py` first after a costume change.
+
+Finish with `python tool/draw_set_motion.py` after rebuilding the backdrops. Coordinates in that script are in room pixels, with an exclusive right and bottom edge. Align the hand positions in `lib/ui/side/performance.dart` with the gesture sheet if the pickup poses change.
 
 ## Changing a bag icon
 

@@ -16,9 +16,20 @@ Discovery _conversation(Session s, Resident person) {
 }
 
 class _SideExploration extends StatefulWidget {
-  const _SideExploration({super.key, required this.cue, required this.s, required this.stage, required this.lantern, required this.savePosition, required this.home, required this.settings});
+  const _SideExploration({
+    super.key,
+    required this.visited,
+    required this.cue,
+    required this.s,
+    required this.stage,
+    required this.lantern,
+    required this.savePosition,
+    required this.home,
+    required this.settings,
+  });
   final ValueChanged<String> cue;
   final Session s;
+  final Set<String> visited;
   final Stage stage;
   final Lantern lantern;
   final VoidCallback savePosition;
@@ -29,6 +40,8 @@ class _SideExploration extends StatefulWidget {
 }
 
 class _SideExplorationState extends State<_SideExploration> with TickerProviderStateMixin, WidgetsBindingObserver, _Investigation {
+  late final bool _revisiting;
+  final Set<String> _reactions = {};
   StageRoom get room => widget.stage.rooms[s.room];
 
   /// Pixels per second along the floor.
@@ -45,6 +58,13 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
 
   /// The red heartbeat at the edges of the screen while the prowler hunts.
   late final AnimationController dread = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
+
+  late final AnimationController _gesture = AnimationController(vsync: this)..addListener(() => setState(() {}));
+  _Gesture? _playing;
+  String? _lifting;
+  StageDoor? _opening;
+  bool get _busy => _playing != null;
+  bool get _running => prowler.threat == Threat.hunting || prowler.threat == Threat.steps;
 
   /// Feet of the player along the floor.
   double x = 0;
@@ -114,6 +134,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     FocusManager.instance.addEarlyKeyEventHandler(_escape);
+    _revisiting = !widget.visited.add(room.backdrop);
     _arrive();
     _schedule(prowler.firstVisit());
   }
@@ -201,6 +222,16 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     if (room.hides.isNotEmpty) {
       unawaited(precacheImage(AssetImage('assets/exploration/covers/${s.story.id}.png'), context));
     }
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      unawaited(precacheImage(const AssetImage('assets/exploration/motion/gestures.png'), context));
+      for (final String prop in room.backdropsAfter.keys.where(_looseProps.contains)) {
+        unawaited(precacheImage(const AssetImage('assets/exploration/motion/pickups.png'), context));
+        unawaited(precacheImage(AssetImage(room.image({prop})), context));
+      }
+    }
+    if (MediaQuery.disableAnimationsOf(context) && _gesture.isAnimating) {
+      _gesture.value = 1;
+    }
     if (MediaQuery.disableAnimationsOf(context) && _coverMotion.isAnimating) {
       _coverMotion.value = hidden == null ? 0 : 1;
     }
@@ -218,6 +249,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     prowl?.cancel();
     _putAway?.cancel();
     motion.dispose();
+    _gesture.dispose();
     _coverMotion.dispose();
     banner.dispose();
     dread.dispose();
@@ -242,7 +274,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   }
 
   /// Nothing moves while a panel, a device or a conversation holds the player.
-  bool get _calm => (ModalRoute.of(context)?.isCurrent ?? true) && speaking == null;
+  bool get _calm => (ModalRoute.of(context)?.isCurrent ?? true) && speaking == null && !_busy;
 
   @override
   void didUpdateWidget(_SideExploration oldWidget) {
@@ -306,6 +338,10 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     if (!mounted) {
       return;
     }
+    if (_busy) {
+      motion.stop();
+      return;
+    }
     if (!_calm) {
       // Everything waits behind a panel; the prowler resumes once it closes.
       held.clear();
@@ -317,7 +353,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       return;
     }
     final bool moved = _walk(dt);
-    final bool menaced = _prowl(dt);
+    final bool menaced = !_busy && _prowl(dt);
     final bool burning = _fuel(dt, moved);
     if (moved || menaced || burning) {
       setState(() {});
@@ -347,6 +383,9 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   void _toggleLamp() {
     setState(lantern.toggle);
     cue('passage');
+    if (_shining && hidden == null && held.isEmpty && goal == null && !MediaQuery.disableAnimationsOf(context)) {
+      unawaited(_perform(_Gesture.lamp));
+    }
   }
 
   /// Advances the player, then acts on arrival. Returns whether anything changed.
@@ -366,7 +405,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       return false;
     }
     final int direction = held.isNotEmpty ? held.last : (target! - x).sign.toInt();
-    final double step = pace * dt;
+    final double step = pace * (_running ? 1.32 : 1) * dt;
     double next = x + direction * step;
     if (target != null && held.isEmpty && (target - x).abs() <= step) {
       next = target;
@@ -446,7 +485,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     return spot.y >= Stage.floor - 18 ? 10 : 0;
   }
 
-  double _standingPlace(Discovery a, StageSpot spot) => spot.x + (x < spot.x ? -1 : 1) * _standOff(a, spot);
+  double _standingPlace(Discovery a, StageSpot spot) {
+    // Let an outstretched hand meet the object, without obscuring it.
+    final bool handling = !a.finish && !a.escape && !s.seen.contains(a.id) && !MediaQuery.disableAnimationsOf(context);
+    final double distance = math.max(_standOff(a, spot), handling ? 10.0 : 0.0);
+    return spot.x + (x < spot.x ? -1 : 1) * distance;
+  }
 
   void _approach(Discovery a) {
     final StageSpot? spot = _spotOf(a);
@@ -529,9 +573,52 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     );
   }
 
-  void _enter(int destination) {
+  Future<void> _perform(_Gesture gesture, {StageDoor? door, String? lifting}) async {
+    _stop();
+    _playing = gesture;
+    _lifting = lifting;
+    _opening = door;
+    _gesture.duration = Duration(milliseconds: gesture.duration);
+    try {
+      await _gesture.forward(from: 0).orCancel;
+    } on TickerCanceled {
+      // Changing accessibility settings can finish an action immediately.
+    } finally {
+      if (mounted) {
+        setState(() {
+          _playing = null;
+          _lifting = null;
+          _opening = null;
+        });
+        if (held.isNotEmpty || prowler.threat != Threat.quiet || _refilling) {
+          _wake();
+        }
+      }
+    }
+  }
+
+  @override
+  Future<void> _handleProp(Discovery action) {
+    final StageSpot spot = room.spots[action.id]!;
+    if (action.offerTool || action.id == 'latch') {
+      return _perform(_Gesture.unlock);
+    }
+    if (action.clue) {
+      return _perform(_Gesture.startle);
+    }
+    final _Gesture gesture = spot.y >= Stage.floor - 18
+        ? _Gesture.gather
+        : spot.y < 60
+        ? _Gesture.high
+        : _Gesture.reach;
+    final bool loose = room.backdropsAfter.containsKey(action.id) && _looseProps.contains(action.id);
+    return _perform(gesture, lifting: loose ? action.id : null);
+  }
+
+  Future<void> _enter(int destination) async {
     final StageDoor door = room.doors[destination]!;
-    if ((room.inside(door) - x).abs() > reach) {
+    final bool openLeaf = door.kind == DoorKind.back && s.accessible(destination) && !MediaQuery.disableAnimationsOf(context);
+    if ((room.inside(door) - x).abs() > (openLeaf ? 1 : reach)) {
       _go(room.inside(door), door: destination);
       return;
     }
@@ -546,6 +633,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       goal = null;
       _wake();
       return;
+    }
+    if (openLeaf) {
+      await _perform(_Gesture.enter, door: door);
+      if (!mounted) {
+        return;
+      }
     }
     _cross(destination);
   }
@@ -582,7 +675,11 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     s.stand(s.place.world.targets[a.id]!, atX: x);
     _flush();
     try {
+      final bool newDiscovery = !s.seen.contains(a.id);
       await _examine(a, person);
+      if (mounted && newDiscovery && s.seen.contains(a.id)) {
+        _reactions.add(a.id);
+      }
     } finally {
       if (mounted) {
         setState(() => speaking = null);
@@ -753,8 +850,13 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
         crossing = null;
         hideAt = null;
         held.add(direction);
-        _wake();
+        if (!_busy) {
+          _wake();
+        }
       }
+      return KeyEventResult.handled;
+    }
+    if (_busy) {
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.keyF || key == LogicalKeyboardKey.keyL) {
@@ -814,88 +916,105 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
             _stop();
           }
         },
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            _SideScene(
-              s: s,
-              room: room,
-              x: _visibleX,
-              facing: facing,
-              pose: walking && hidden == null ? 6 + (walked ~/ 6) % 4 : -1,
-              hidden: hidden,
-              hidingFigure: _cover != null && (hidden != null || !_coverMotion.isDismissed)
-                  ? _Actor.hiding(
-                      s.story.id,
-                      widget.stage.hidingPlaces.indexOf(_cover!) * 2 + (_enterFromRight ? 1 : 0),
-                      (_coverMotion.value * 6).floor(),
-                      rows: widget.stage.hidingPlaces.length * 2,
-                    )
-                  : null,
-              speaking: speaking,
-              visible: _findable,
-              lit: _lit,
-              darkness: _dark ? (halo: _halo, oil: lantern.oil) : null,
-              alert: alert,
-              numbered: keyboard ? listed : const [],
-              prowler: prowler.present ? (Duel.values[s.chapter].prowler, prowler.x, prowler.facing, 6 + (prowler.walked ~/ 6) % 4, _lit(prowler.x, Stage.floor - 26)) : null,
-              steps: prowler.threat == Threat.steps ? prowler.lair : null,
-              approach: _approach,
-              enter: _enter,
-              hide: (refuge) => hidden == refuge ? _toggleHide() : _hide(refuge),
-              walk: _go,
-            ),
-            if (prowler.present)
-              IgnorePointer(
-                child: AnimatedBuilder(
-                  animation: dread,
-                  builder: (context, _) => DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: RadialGradient(
-                        radius: .95,
-                        colors: [const Color(0x00600a14), Color.fromRGBO(120, 10, 22, (prowler.threat == Threat.searching ? .14 : .28) + .2 * dread.value)],
-                        stops: const [.55, 1],
+        child: AbsorbPointer(
+          absorbing: _busy,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              _SideScene(
+                s: s,
+                room: room,
+                x: _visibleX,
+                facing: facing,
+                revisiting: _revisiting,
+                reactions: _reactions,
+                ring: () {
+                  if (_calm && !alert) {
+                    cue('telephone');
+                  }
+                },
+                gesture: _playing,
+                carried: _gesture.value >= .5 ? _lifting : null,
+                progress: _gesture.value,
+                opening: _opening,
+                running: _running,
+                inspecting: prowler.inspecting,
+                doorPressure: prowler.doorPressure,
+                pose: walking && hidden == null ? 6 + (walked ~/ 6) % 4 : -1,
+                hidden: hidden,
+                hidingFigure: _cover != null && (hidden != null || !_coverMotion.isDismissed)
+                    ? _Actor.hiding(
+                        s.story.id,
+                        widget.stage.hidingPlaces.indexOf(_cover!) * 2 + (_enterFromRight ? 1 : 0),
+                        (_coverMotion.value * 6).floor(),
+                        rows: widget.stage.hidingPlaces.length * 2,
+                      )
+                    : null,
+                speaking: speaking,
+                visible: _findable,
+                lit: _lit,
+                darkness: _dark ? (halo: _halo, oil: lantern.oil) : null,
+                alert: alert,
+                numbered: keyboard ? listed : const [],
+                prowler: prowler.present ? (Duel.values[s.chapter].prowler, prowler.x, prowler.facing, 6 + (prowler.walked ~/ 6) % 4, _lit(prowler.x, Stage.floor - 26)) : null,
+                steps: prowler.threat == Threat.steps ? prowler.lair : null,
+                approach: _approach,
+                enter: _enter,
+                hide: (refuge) => hidden == refuge ? _toggleHide() : _hide(refuge),
+                walk: _go,
+              ),
+              if (prowler.present)
+                IgnorePointer(
+                  child: AnimatedBuilder(
+                    animation: dread,
+                    builder: (context, _) => DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          radius: .95,
+                          colors: [const Color(0x00600a14), Color.fromRGBO(120, 10, 22, (prowler.threat == Threat.searching ? .14 : .28) + .2 * dread.value)],
+                          stops: const [.55, 1],
+                        ),
                       ),
                     ),
                   ),
                 ),
+              _banner(banner, short),
+              _hud(
+                short: short,
+                alarm: alarm,
+                pickup: _pickup,
+                hint: teach
+                    ? lesson
+                    : _dark && !short && !lantern.tried && lantern.lit && lantern.oil > .85
+                    ? (keyboard ? strings.explore.darkKeyboardHint : strings.explore.darkTouchHint)
+                    : '',
+                observe: _observe,
+                extra: [
+                  if (_dark) ...[
+                    const SizedBox(width: 6),
+                    _Frame(
+                      child: _LanternGauge(oil: lantern.oil, lit: lantern.lit, toggle: _toggleLamp),
+                    ),
+                  ],
+                  if (hidden != null || refuge != null) ...[
+                    const SizedBox(width: 6),
+                    _Frame(
+                      child: _Tool(hidden != null ? strings.explore.leaveHiding : strings.explore.hide, hidden != null ? Icons.visibility : Icons.visibility_off_outlined, _toggleHide),
+                    ),
+                  ],
+                ],
+                action: closest != null
+                    ? (_residentFor(s.place, closest.id) != null ? Icons.chat_bubble_outline : Icons.search, closest.name, _interact)
+                    : doorway != null
+                    ? (
+                        s.accessible(doorway) ? Icons.directions_walk : Icons.lock_outline,
+                        s.accessible(doorway) ? s.story.rooms[doorway].name : strings.explore.locked,
+                        _interact,
+                      )
+                    : null,
               ),
-            _banner(banner, short),
-            _hud(
-              short: short,
-              alarm: alarm,
-              pickup: _pickup,
-              hint: teach
-                  ? lesson
-                  : _dark && !short && !lantern.tried && lantern.lit && lantern.oil > .85
-                  ? (keyboard ? strings.explore.darkKeyboardHint : strings.explore.darkTouchHint)
-                  : '',
-              observe: _observe,
-              extra: [
-                if (_dark) ...[
-                  const SizedBox(width: 6),
-                  _Frame(
-                    child: _LanternGauge(oil: lantern.oil, lit: lantern.lit, toggle: _toggleLamp),
-                  ),
-                ],
-                if (hidden != null || refuge != null) ...[
-                  const SizedBox(width: 6),
-                  _Frame(
-                    child: _Tool(hidden != null ? strings.explore.leaveHiding : strings.explore.hide, hidden != null ? Icons.visibility : Icons.visibility_off_outlined, _toggleHide),
-                  ),
-                ],
-              ],
-              action: closest != null
-                  ? (_residentFor(s.place, closest.id) != null ? Icons.chat_bubble_outline : Icons.search, closest.name, _interact)
-                  : doorway != null
-                  ? (
-                      s.accessible(doorway) ? Icons.directions_walk : Icons.lock_outline,
-                      s.accessible(doorway) ? s.story.rooms[doorway].name : strings.explore.locked,
-                      _interact,
-                    )
-                  : null,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

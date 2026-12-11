@@ -55,6 +55,7 @@ class _CampWorld extends StatelessWidget {
   const _CampWorld(
     this.chapter, {
     this.speaker,
+    this.reply,
     this.onPerson,
     this.onGround,
     this.walk,
@@ -77,6 +78,7 @@ class _CampWorld extends StatelessWidget {
   final bool fallen;
   final bool hatOff;
   final int? speaker;
+  final String? reply;
   final ValueChanged<int>? onPerson;
   final ValueChanged<int>? onGround;
   final AnimationController? walk;
@@ -85,6 +87,35 @@ class _CampWorld extends StatelessWidget {
   final int direction;
   final int stride;
   final bool onFoot;
+
+  // They lean closer as the fire dies. The logs and walking grid stay put.
+  Offset _seat(int i) {
+    final Offset seat = _seats[i];
+    if (fallen) {
+      return seat;
+    }
+    final Offset closer = Offset.lerp(seat, _hearth, chapter * .017)!;
+    return Offset(closer.dx.roundToDouble(), closer.dy.roundToDouble());
+  }
+
+  Widget _seated(int i, int tick, int toss) {
+    if (i == 2 && toss >= 0 && toss < 10) {
+      return _Actor.scenery('firewood', const [0, 1, 1, 2, 3, 3, 4, 4, 5, 0][toss], columns: 6);
+    }
+    final int focus = speaker ?? (tick ~/ 50) % 5;
+    final bool talking = focus == i;
+    final int beat = tick - (i * 3 % 7) - 1;
+    final bool still = i == 4 && !talking && chapter >= 4;
+    final bool reacts = !still && !talking && reply != null && beat >= 0 && beat < 8;
+    final bool listening = !still && !talking && beat >= 0 && beat % 50 < (speaker == null ? 16 : 33);
+    final int facing = _look(_seats[i], listening ? _seats[focus] : _hearth);
+    final int pose = still
+        ? (tick % 91 == 76 ? 1 : 0)
+        : reacts
+        ? const [1, 2, 2, 0, 3, 0, 2, 0][beat]
+        : _expression(i == 4 && !talking ? tick ~/ (1 + chapter) : tick, i, speaking: talking);
+    return hatOff && i == 0 ? _Actor.campStrip('freddy-bareheaded', pose, columns: 6) : _Actor.topDown(chapterIds[i], facing, pose);
+  }
 
   /// A storyteller slumped off their log, or Adrian on his feet.
   Widget _fall(int i, int tick) {
@@ -157,22 +188,20 @@ class _CampWorld extends StatelessWidget {
                       ),
               ),
               _SceneClock(
+                key: ValueKey((speaker, reply)),
                 builder: (tick) {
+                  final int toss = fallen || speaker == 2 ? -1 : tick % 139 - 54;
                   Widget cast() {
                     final pictures = <(double, Widget)>[];
                     for (int i = 0; i < 6; i++) {
                       if (i == _playerSeat && onFoot) {
                         continue;
                       }
-                      final Offset seat = _seats[i];
+                      final Offset seat = _seat(i);
                       if (fallen) {
                         pictures.add((seat.dy, _fall(i, tick)));
                         continue;
                       }
-                      final int focus = speaker ?? (tick ~/ 50) % 5;
-                      // The hips stay planted across the log, looking into the circle.
-                      final int facing = _look(seat, _hearth);
-                      final int pose = _expression(tick, i, speaking: focus == i);
                       pictures.add((
                         seat.dy,
                         Positioned(
@@ -181,7 +210,7 @@ class _CampWorld extends StatelessWidget {
                           top: seat.dy - 44,
                           width: 48,
                           height: 56,
-                          child: IgnorePointer(child: hatOff && i == 0 ? _Actor.campStrip('freddy-bareheaded', pose, columns: 6) : _Actor.topDown(chapterIds[i], facing, pose)),
+                          child: IgnorePointer(child: _seated(i, tick, toss)),
                         ),
                       ));
                     }
@@ -200,7 +229,15 @@ class _CampWorld extends StatelessWidget {
                       ));
                     }
                     pictures.sort((a, b) => a.$1.compareTo(b.$1));
-                    return Stack(children: [for (final picture in pictures) picture.$2]);
+                    return Stack(
+                      children: [
+                        for (final picture in pictures) picture.$2,
+                        if (toss >= 6 && toss < 18)
+                          Positioned.fill(
+                            child: IgnorePointer(child: CustomPaint(painter: _Twig(_seat(2), toss - 5))),
+                          ),
+                      ],
+                    );
                   }
 
                   return onFoot ? AnimatedBuilder(animation: walk!, builder: (_, _) => cast()) : cast();
@@ -210,14 +247,14 @@ class _CampWorld extends StatelessWidget {
                 child: fallen ? const ColoredBox(color: Color(0x40112236)) : _SceneClock(builder: (tick) => CustomPaint(painter: _Nightfall(tick, chapter))),
               ),
               for (final int friend in pending)
-                if (friend != speaker) Positioned(left: _seats[friend].dx + 5, top: _seats[friend].dy - 40, width: 13, height: 10, child: const _SpeechMark(pending: true)),
-              if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: _seats[speaker!].dx + 5, top: _seats[speaker!].dy - 40, width: 13, height: 10, child: const _SpeechMark()),
+                if (friend != speaker) Positioned(left: _seat(friend).dx + 5, top: _seat(friend).dy - 40, width: 13, height: 10, child: const _SpeechMark(pending: true)),
+              if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: _seat(speaker!).dx + 5, top: _seat(speaker!).dy - 40, width: 13, height: 10, child: const _SpeechMark()),
               if (onPerson != null)
                 for (int i = 0; i < 6; i++)
                   if (i != 5 || !onFoot)
                     Positioned(
-                      left: _seats[i].dx - 19,
-                      top: _seats[i].dy - 42,
+                      left: _seat(i).dx - 19,
+                      top: _seat(i).dy - 42,
                       width: 38,
                       height: 45,
                       child: _SceneTarget(i == _playerSeat ? strings.camp.yourSeat : strings.camp.speak(who: _campers[i]), () => onPerson!(i), paintScale: paintScale),
@@ -228,6 +265,36 @@ class _CampWorld extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The release point is Jason's palm in the fourth firewood pose.
+class _Twig extends CustomPainter {
+  const _Twig(this.seat, this.tick);
+  final Offset seat;
+  final int tick;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint ink = Paint()..isAntiAlias = false;
+    final Offset flame = _hearth - const Offset(0, 8);
+    if (tick <= 5) {
+      final double t = tick / 5;
+      final Offset centre = Offset.lerp(seat - const Offset(15, 18), flame, t)! - Offset(0, 48 * t * (1 - t));
+      canvas.translate(centre.dx.roundToDouble(), centre.dy.roundToDouble());
+      canvas.rotate(.35 - t * math.pi);
+      canvas.drawRect(const Rect.fromLTWH(-6, -1, 12, 2), ink..color = const Color(0xffc68a53));
+      canvas.drawRect(const Rect.fromLTWH(-3, -4, 1, 4), ink..color = const Color(0xffe7ae6e));
+    } else {
+      final int age = tick - 5;
+      for (int i = -2; i <= 2; i++) {
+        final Offset spark = flame + Offset((i * age).toDouble(), age * (age / 3 - 5 + i.abs()));
+        canvas.drawRect(spark & const Size(1.5, 2), ink..color = _lampLight.withValues(alpha: 1 - age / 8));
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Twig old) => tick != old.tick || seat != old.seat;
 }
 
 class _LastEmbers extends CustomPainter {

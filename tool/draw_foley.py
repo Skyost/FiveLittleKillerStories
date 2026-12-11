@@ -52,6 +52,20 @@ def detail(name):
                    + min(second * 160, 1) * .12 * sin(2 * pi * 880 * second) * exp(-second * 20))
 
 
+def telephone():
+    """Two short bursts of a clapper alternating between two small bells."""
+    for i in range(RATE):
+        t = i / RATE
+        sample = 0
+        for strike in range(8):
+            elapsed = t - (strike // 4 * .5 + strike % 4 * .074)
+            if elapsed >= 0:
+                phase = 2 * pi * (912 if strike % 2 else 1080) * elapsed
+                sample += min(1, elapsed * 600) * exp(-elapsed * 21) * (
+                    .105 * sin(phase) + .038 * sin(phase * 2.67) + .02 * sin(phase * 4.12))
+        yield sample
+
+
 def callsign(marks):
     """Key the coastal receiver's carrier with a quiet gap between marks."""
     for mark in marks:
@@ -75,5 +89,6 @@ if __name__ == '__main__':
             write(f'step-{material}-{foot}', steps(material, foot))
     for sound in ['finding', 'passage']:
         write(sound, detail(sound))
+    write('telephone', telephone())
     for station, marks in enumerate(receiver['grid']):
         write(f'callsign-{station}', callsign(marks))

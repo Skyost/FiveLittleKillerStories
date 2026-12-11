@@ -14,7 +14,7 @@ import 'package:five_little_killer_stories/i18n/strings.g.dart';
 import 'package:five_little_killer_stories/platform/language.dart';
 import 'package:five_little_killer_stories/platform/soundscape.dart';
 import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry, listEquals, setEquals, visibleForTesting;
-import 'package:flutter/scheduler.dart' show Ticker;
+import 'package:flutter/scheduler.dart' show Ticker, TickerCanceled;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +40,7 @@ part 'puzzles/devices.dart';
 part 'puzzles/machines.dart';
 part 'side/exploration.dart';
 part 'side/scene.dart';
+part 'side/performance.dart';
 
 /// Flutter entry point, with injectable local storage and sound for playtests.
 class GameApp extends StatefulWidget {
@@ -81,6 +82,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   final _keyboard = ValueNotifier<bool?>(null);
   final _navigator = GlobalKey<NavigatorState>();
 
+  final Set<String> _visitedSets = {};
   Lantern _lantern = Lantern();
   String? _lanternStory;
   late AppLocale? _language = widget.language;
@@ -168,6 +170,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
         prologue = true;
       });
       _lantern = Lantern();
+      _visitedSets.clear();
       s.startNewGame();
     }
   }
@@ -214,6 +217,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
     }
     started = true;
     _lantern = Lantern();
+    _visitedSets.clear();
     s.replay(choice);
     _enter();
   }
@@ -233,6 +237,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
     return switch (s.phase) {
       Phase.opening when !s.isDawn => _CampVisit(cue: _cue, key: ValueKey(s.chapter), s: s, home: _home, library: _library),
       Phase.explore => _SideExploration(
+        visited: _visitedSets,
         cue: _cue,
         key: ValueKey('side-${s.story.id}-${s.room}'),
         s: s,

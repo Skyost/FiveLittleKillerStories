@@ -26,6 +26,8 @@ Rest the mouse over a friend, witness, object, door or hiding place to see what 
 
 A locked door and its lock respond to the same action. When you have the bedroom key in your bag, the door offers to use it. If you cancel, you keep holding your current item. For other tools, choose what to hold yourself.
 
+The friends turn towards the speaker at the fire. In a tale, standing still for a few seconds gives each storyteller time for a personal gesture. Some details in the scenery react to what you have just read or change when you come back. You can solve every puzzle with the system’s reduced motion setting on. It skips these effects and makes pickups and door crossings immediate once you reach them.
+
 Picking up an ordinary supply shows a short message while you keep moving. Examine the object again or read the notebook to revisit the full observation. Important clues, conversations and mechanisms still pause the action.
 
 ## Mechanisms
@@ -37,6 +39,8 @@ A mechanism gives way as soon as it is set right: there is nothing to confirm. S
 At a key moment of each tale, its monster starts looking for you, but only in the places where it makes sense and where no witness is present. A sentence announces it, and the notebook shows “Someone’s looking for you” and where, for as long as it lasts.
 
 Footsteps approach first behind the furthest door. The message “Footsteps approaching”, dust falling from the ceiling, light flickering under the door and lamps wavering are their visual equivalent. If the door is off screen, a red glow marks its direction. You have a few seconds to hide or leave the room. When there is nowhere to hide, the warning says to leave and allows enough time to walk to the nearest open exit. Hidden, you let the figure search and leave, as long as it didn’t see you hide; if it did, it pulls you out. Out in the open, it grabs you and you come to somewhere else, away from it, without losing anything. The edge of the screen turns red while it is there.
+
+You run automatically during the warning and the chase. Watch for a turning door handle just before the figure enters. It can stop to inspect the furniture while you hide. Stay in cover until it leaves.
 
 The hiding gesture depends on the place. Freddy can pull a wardrobe door shut or get down on his elbows beneath the bed. The same hide control brings you back out, and walking also leaves cover. With reduced motion, the game goes straight to the sheltered pose.
 

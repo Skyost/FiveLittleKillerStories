@@ -10,6 +10,16 @@ class _SideScene extends StatelessWidget {
     required this.x,
     required this.facing,
     required this.pose,
+    required this.gesture,
+    required this.carried,
+    required this.revisiting,
+    required this.reactions,
+    required this.ring,
+    required this.progress,
+    required this.opening,
+    required this.running,
+    required this.inspecting,
+    required this.doorPressure,
     required this.hidden,
     required this.hidingFigure,
     required this.speaking,
@@ -32,6 +42,16 @@ class _SideScene extends StatelessWidget {
 
   /// Frame of the walk cycle, or -1 at rest.
   final int pose;
+  final _Gesture? gesture;
+  final String? carried;
+  final bool revisiting;
+  final Set<String> reactions;
+  final VoidCallback ring;
+  final double progress;
+  final StageDoor? opening;
+  final bool running;
+  final bool inspecting;
+  final double doorPressure;
   final StageSpot? hidden;
   final Widget? hidingFigure;
   final Resident? speaking;
@@ -70,6 +90,7 @@ class _SideScene extends StatelessWidget {
       final double camera = (x - view / 2).clamp(0, math.max(0, room.width - view)).toDouble();
       final _Lens lens = _Lens(scale, camera, (box.maxHeight - Stage.height * scale) / 2, viewport: box.biggest);
       final Place place = s.place;
+      final bool animate = !MediaQuery.disableAnimationsOf(context);
       // A lock painted on a door shares one hit area and one focus stop with it.
       final Map<int, String> locks = {
         for (final entry in room.doors.entries)
@@ -84,7 +105,43 @@ class _SideScene extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.hardEdge,
             children: [
-              lens.place(0, 0, room.width.toDouble(), Stage.height.toDouble(), _Art(room.image(s.seen), fit: BoxFit.fill), key: const ValueKey('side-backdrop')),
+              lens.place(
+                0,
+                0,
+                room.width.toDouble(),
+                Stage.height.toDouble(),
+                _Art(room.image(carried == null ? s.seen : {...s.seen, carried!}), fit: BoxFit.fill),
+                key: const ValueKey('side-backdrop'),
+              ),
+              if (animate) ...[
+                for (final SceneryStrip strip in room.strips)
+                  if (strip.active(s.seen, reactions, revisiting: revisiting))
+                    lens.place(
+                      strip.bounds.left,
+                      strip.bounds.top,
+                      strip.bounds.width,
+                      strip.bounds.height,
+                      IgnorePointer(
+                        child: _SceneClock(
+                          lastTick: strip.lastTick,
+                          onTick: strip.name == 'receiver' && strip.bounds.center.dx >= camera && strip.bounds.center.dx <= camera + view
+                              ? (tick) {
+                                  if (strip.frameAt(tick) == 0) {
+                                    ring();
+                                  }
+                                }
+                              : null,
+                          builder: (tick) {
+                            final int? column = strip.frameAt(tick);
+                            return column == null ? const SizedBox.shrink() : _Actor.scenery(strip.name, column, columns: strip.frames);
+                          },
+                        ),
+                      ),
+                      key: ValueKey('set-${strip.name}'),
+                    ),
+                if (_mirrorPanes[room.backdrop] case final List<Rect> panes) Positioned.fill(child: IgnorePointer(child: _MirrorEcho(lens, panes, s.story.id, x, facing, pose, hidden != null))),
+              ],
+              if (opening case final StageDoor door) _swingDoor(lens, room, s.seen, door, progress),
               Positioned.fill(
                 child: IgnorePointer(
                   child: _SceneClock(
@@ -112,15 +169,12 @@ class _SideScene extends StatelessWidget {
                       if (hidingFigure case final Widget figure)
                         lens.place(x - 24, Stage.floor - 45, 48, 48, IgnorePointer(child: figure), key: const ValueKey('side-player'))
                       else
-                        lens.figure(
-                          x,
-                          IgnorePointer(child: _Actor.side(s.story.id, facing, pose >= 0 ? pose : (tick % 37 == 0 ? 1 : (tick ~/ 5 % 3 == 0 ? 2 : 0)))),
-                          key: const ValueKey('side-player'),
-                        ),
+                        _player(lens, tick, animate),
+                      if (carried case final String prop) _inHand(lens, prop, gesture!.frame(progress), x, facing),
                       if (prowler case (final String sprite, final double at, final int heading, final int frame, _))
                         lens.figure(
                           at,
-                          IgnorePointer(child: _ProwlerFigure(sprite, heading, frame)),
+                          IgnorePointer(child: _ProwlerFigure(sprite, heading, frame, inspecting: inspecting && animate)),
                           key: const ValueKey('side-prowler'),
                         ),
                     ],
@@ -140,7 +194,11 @@ class _SideScene extends StatelessWidget {
                 ),
               // Out of every light, the prowler is a shape one can barely make out.
               if ((darkness, prowler) case (_?, (final String sprite, final double at, final int heading, final int frame, false)))
-                lens.figure(at, IgnorePointer(child: _ProwlerFigure(sprite, heading, frame, unseen: true)), key: const ValueKey('side-prowler-unseen')),
+                lens.figure(
+                  at,
+                  IgnorePointer(child: _ProwlerFigure(sprite, heading, frame, unseen: true, inspecting: inspecting && animate)),
+                  key: const ValueKey('side-prowler-unseen'),
+                ),
               if (room.ambience.isNotEmpty)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -162,7 +220,7 @@ class _SideScene extends StatelessWidget {
               ],
               Positioned.fill(
                 child: IgnorePointer(
-                  child: _SceneClock(builder: (tick) => CustomPaint(painter: _SideWeather(room, lens, tick, steps))),
+                  child: _SceneClock(builder: (tick) => CustomPaint(painter: _SideWeather(room, lens, tick, steps, animate ? doorPressure : 0))),
                 ),
               ),
             ],
@@ -171,6 +229,69 @@ class _SideScene extends StatelessWidget {
       );
     },
   );
+
+  Widget _player(_Lens lens, int tick, bool animate) {
+    const Key player = ValueKey('side-player');
+    final bool litLamp = (darkness?.halo ?? 0) > 0;
+    final bool left = facing == 3;
+    if (gesture == _Gesture.enter) {
+      final double step = ((progress - .32) / .68).clamp(0, 1);
+      return lens.place(
+        x - 16 + 3 * step,
+        Stage.floor - 45 + step * 3,
+        32 - step * 6,
+        48 - step * 9,
+        IgnorePointer(
+          child: Opacity(opacity: (1 - (step - .55) * 2.3).clamp(0, 1), child: _Actor.side(s.story.id, 2, 6 + (step * 4).floor() % 4)),
+        ),
+        key: player,
+      );
+    }
+    final int? frame = gesture?.frame(progress) ?? (animate && pose >= 6 && running ? 11 + pose - 6 : null);
+    if (frame != null) {
+      final double shift = gesture == _Gesture.startle ? (left ? 1 : -1) * (4 * math.sin(progress * math.pi)).roundToDouble() : 0;
+      return lens.place(
+        x - 24 + shift,
+        Stage.floor - 45,
+        48,
+        48,
+        IgnorePointer(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Transform.flip(flipX: left, child: _Actor.gesture(s.chapter, frame)),
+              if (gesture == null)
+                FractionallySizedBox(
+                  widthFactor: 2 / 3,
+                  child: CustomPaint(painter: _BreathAndLamp(tick, facing, pose, lamp: litLamp, breath: true)),
+                ),
+            ],
+          ),
+        ),
+        key: player,
+      );
+    }
+    if (pose < 0 && animate && !alert && speaking == null && !litLamp) {
+      return lens.place(x - 24, Stage.floor - 45, 48, 48, IgnorePointer(child: _RestingActor(s.chapter, facing)), key: player);
+    }
+    final int rest = tick % 37 == 0 && tick > 0 ? 1 : (tick ~/ (alert ? 2 : 5) % 3 == 0 ? 2 : 0);
+    return lens.figure(
+      x,
+      IgnorePointer(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _Actor.side(s.story.id, facing, pose >= 0 ? pose : rest),
+            if (litLamp || alert && animate)
+              CustomPaint(
+                painter: _BreathAndLamp(tick, facing, pose, lamp: litLamp, breath: alert && animate),
+              ),
+          ],
+        ),
+      ),
+      key: player,
+    );
+  }
 
   Widget _door(_Lens lens, int destination, StageDoor door, String? lock) {
     final bool open = s.accessible(destination);
@@ -270,6 +391,10 @@ class _SideScene extends StatelessWidget {
     final bool talking = speaking == person;
     final bool attentive = talking || (x - spot.x).abs() < 48;
     final Discovery action = _conversation(s, person);
+    final int worker = const ['prompter', 'seam', 'rose', 'lieutenant'].indexOf(person.sprite);
+    final int beat = (tick + person.poseOffset) % (worker == 1 ? 14 : 54);
+    final bool working = tick > 0 && worker >= 0 && beat < 10 && (!talking || worker == 1);
+    final int direction = attentive ? (x > spot.x ? 1 : 3) : spot.extra;
     final bool bubble = talking || !s.seen.contains(action.id);
     // Keep the bubble and the person in one pointer and keyboard target.
     final double headroom = bubble ? 9 : 0;
@@ -282,10 +407,17 @@ class _SideScene extends StatelessWidget {
         '${person.name}\n${strings.explore.speak}',
         () => approach(action),
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
             Positioned.fill(
               top: headroom * lens.scale,
-              child: _Actor.side(person.sprite, attentive ? (x > spot.x ? 1 : 3) : spot.extra, _expression(tick, person.poseOffset, speaking: talking)),
+              child: working
+                  ? OverflowBox(
+                      maxWidth: 48 * lens.scale,
+                      minWidth: 48 * lens.scale,
+                      child: Transform.flip(flipX: direction == 3, child: _Actor.work(worker, _idleArc[beat])),
+                    )
+                  : _Actor.side(person.sprite, direction, _expression(tick, person.poseOffset, speaking: talking)),
             ),
             if (bubble) Positioned(left: 18 * lens.scale, top: 0, width: 9 * lens.scale, height: 7 * lens.scale, child: const _SpeechMark()),
           ],
@@ -518,7 +650,7 @@ class _Ambience extends CustomPainter {
       }
     }
     if (kinds.contains('lightning')) {
-      final int beat = tick % 137;
+      final int beat = (tick + 94) % 137;
       if (beat == 0 || beat == 3) {
         canvas.drawRect(Offset.zero & size, Paint()..color = _mist.withValues(alpha: beat == 0 ? .28 : .16));
       }
@@ -533,7 +665,8 @@ class _Ambience extends CustomPainter {
 /// Rain outside, and the visual twin of approaching footsteps: dust shaken
 /// from the ceiling and a light flickering under the door.
 class _SideWeather extends CustomPainter {
-  const _SideWeather(this.room, this.lens, this.tick, this.steps);
+  const _SideWeather(this.room, this.lens, this.tick, this.steps, this.pressure);
+  final double pressure;
   final StageRoom room;
   final _Lens lens;
   final int tick;
@@ -611,6 +744,28 @@ class _SideWeather extends CustomPainter {
       canvas.drawRect(Rect.fromLTWH(lens.at(dx, 0).dx, lens.at(0, 32 + fall).dy, u, u), dust);
     }
     if (door.kind != DoorKind.edge) {
+      if (pressure > 0 && door.kind == DoorKind.back && !const ['flap', 'velvet', 'arch'].contains(door.style)) {
+        final double handleY = door.style == 'hatch'
+            ? 93
+            : door.style == 'glass'
+            ? 95
+            : 89;
+        final double dip = (pressure * 4).roundToDouble();
+        canvas.drawLine(
+          lens.at(door.x + 8, handleY),
+          lens.at(door.x + 3, handleY + dip),
+          Paint()
+            ..color = _ink
+            ..strokeWidth = 3 * u,
+        );
+        canvas.drawLine(
+          lens.at(door.x + 8, handleY - 1),
+          lens.at(door.x + 3, handleY + dip - 1),
+          Paint()
+            ..color = _lampLight
+            ..strokeWidth = u,
+        );
+      }
       // Light under the door, cut by the shadow of feet that come and go.
       final double feet = (tick % 8) / 8;
       final Paint glow = Paint()..color = _lampLight.withValues(alpha: .75);
@@ -621,7 +776,7 @@ class _SideWeather extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SideWeather old) => tick != old.tick || steps != old.steps || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
+  bool shouldRepaint(_SideWeather old) => tick != old.tick || pressure != old.pressure || steps != old.steps || lens.camera != old.lens.camera || lens.scale != old.lens.scale;
 }
 
 /// The dark of an unlit room, with holes for its lamps and the lantern.
@@ -765,7 +920,8 @@ class _Gauge extends CustomPainter {
 /// clothes, darkened, with a thin pale rim so that it still reads against a
 /// dark doorway. Out of every light, only that rim is left to guess at.
 class _ProwlerFigure extends StatelessWidget {
-  const _ProwlerFigure(this.sprite, this.heading, this.frame, {this.unseen = false});
+  const _ProwlerFigure(this.sprite, this.heading, this.frame, {this.unseen = false, this.inspecting = false});
+  final bool inspecting;
   final String sprite;
   final int heading;
   final int frame;
@@ -787,13 +943,18 @@ class _ProwlerFigure extends StatelessWidget {
     builder: (context, box) {
       // One room pixel: the figure is 32 room pixels wide.
       final double u = box.maxWidth / 32;
-      Widget cut(Color color) => ColorFiltered(colorFilter: ColorFilter.mode(color, BlendMode.srcATop), child: _Actor.side(sprite, heading, frame));
-      return Stack(
-        clipBehavior: Clip.none,
-        children: [
-          for (final Offset step in const [Offset(-1, 0), Offset(1, 0), Offset(0, -1)]) Transform.translate(offset: step * u, child: cut(unseen ? _dimRim : _rim)),
-          if (unseen) cut(_unlit) else ColorFiltered(colorFilter: sprite == 'radio' ? _ghost : _shade, child: _Actor.side(sprite, heading, frame)),
-        ],
+      final int pose = inspecting ? 4 : frame;
+      Widget cut(Color color) => ColorFiltered(colorFilter: ColorFilter.mode(color, BlendMode.srcATop), child: _Actor.side(sprite, heading, pose));
+      return Transform.rotate(
+        alignment: Alignment.bottomCenter,
+        angle: inspecting ? (heading == 1 ? .17 : -.17) : 0,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (final Offset step in const [Offset(-1, 0), Offset(1, 0), Offset(0, -1)]) Transform.translate(offset: step * u, child: cut(unseen ? _dimRim : _rim)),
+            if (unseen) cut(_unlit) else ColorFiltered(colorFilter: sprite == 'radio' ? _ghost : _shade, child: _Actor.side(sprite, heading, pose)),
+          ],
+        ),
       );
     },
   );

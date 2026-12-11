@@ -19,6 +19,9 @@ mixin _Investigation on State<_SideExploration> {
   /// Lets exploration continue while the pickup text is visible.
   void _announcePickup(String text);
 
+  /// Plays the first inspection after any requirements and choices have succeeded.
+  Future<void> _handleProp(Discovery action);
+
   /// Reacts when [found] begins or ends the killer's hunt.
   void _huntTurned(Discovery found);
 
@@ -81,6 +84,12 @@ mixin _Investigation on State<_SideExploration> {
     if (a.puzzle != null) {
       final bool? result = await _sheet<bool>(context, a.name, _Device(a.puzzle!, s, cue));
       if (result != true || !mounted) {
+        return;
+      }
+    }
+    if (person == null && !a.finish && !a.escape && !MediaQuery.disableAnimationsOf(context)) {
+      await _handleProp(a);
+      if (!mounted) {
         return;
       }
     }

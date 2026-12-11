@@ -1,0 +1,343 @@
+{
+  "noir-alley": [
+    {
+      "name": "watcher",
+      "x": 287,
+      "y": 37,
+      "width": 10,
+      "height": 18,
+      "frames": 4,
+      "once": true,
+      "delay": 43
+    },
+    {
+      "name": "puddles",
+      "x": 78,
+      "y": 123,
+      "width": 296,
+      "height": 17,
+      "frames": 8
+    }
+  ],
+  "noir-office": [
+    {
+      "name": "receiver",
+      "x": 185,
+      "y": 78,
+      "width": 18,
+      "height": 9,
+      "frames": 8,
+      "delay": 26,
+      "gap": 115,
+      "after": "map",
+      "until": "phone"
+    }
+  ],
+  "noir-bedroom": [
+    {
+      "name": "tram",
+      "x": 193,
+      "y": 47,
+      "width": 19,
+      "height": 23,
+      "frames": 20,
+      "delay": 23,
+      "gap": 89,
+      "until": "shutters"
+    },
+    {
+      "name": "drying",
+      "x": 80,
+      "y": 40,
+      "width": 94,
+      "height": 24,
+      "frames": 8,
+      "hold": 3
+    }
+  ],
+  "noir-landing": [
+    {
+      "name": "portrait",
+      "x": 145,
+      "y": 57,
+      "width": 17,
+      "height": 17,
+      "frames": 4,
+      "revisit": true,
+      "once": true,
+      "delay": 7,
+      "hold": 2,
+      "stay": true
+    }
+  ],
+  "stage-stage": [
+    {
+      "name": "velvet",
+      "x": 395,
+      "y": 24,
+      "width": 22,
+      "height": 81,
+      "frames": 8,
+      "hold": 3
+    }
+  ],
+  "stage-flyLoft": [
+    {
+      "name": "spots",
+      "x": 207,
+      "y": 43,
+      "width": 51,
+      "height": 29,
+      "frames": 8,
+      "hold": 3
+    }
+  ],
+  "stage-pit": [
+    {
+      "name": "piano",
+      "x": 113,
+      "y": 95,
+      "width": 15,
+      "height": 8,
+      "frames": 8,
+      "gap": 39,
+      "delay": 12
+    }
+  ],
+  "stage-seamstress": [
+    {
+      "name": "thimble",
+      "x": 235,
+      "y": 98,
+      "width": 16,
+      "height": 10,
+      "frames": 8,
+      "hold": 2
+    }
+  ],
+  "stage-modelShop": [
+    {
+      "name": "seat",
+      "x": 182,
+      "y": 78,
+      "width": 7,
+      "height": 11,
+      "frames": 7,
+      "trigger": "model",
+      "once": true,
+      "delay": 5,
+      "stay": true
+    }
+  ],
+  "forest-trailhead": [
+    {
+      "name": "birch",
+      "x": 66,
+      "y": 15,
+      "width": 60,
+      "height": 39,
+      "frames": 8,
+      "hold": 3
+    },
+    {
+      "name": "ribbon",
+      "x": 215,
+      "y": 44,
+      "width": 53,
+      "height": 25,
+      "frames": 8,
+      "hold": 2,
+      "until": "ribbon"
+    }
+  ],
+  "forest-ford": [
+    {
+      "name": "ford",
+      "x": 160,
+      "y": 83,
+      "width": 210,
+      "height": 28,
+      "frames": 8
+    }
+  ],
+  "forest-quay": [
+    {
+      "name": "ferry",
+      "x": 164,
+      "y": 54,
+      "width": 141,
+      "height": 56,
+      "frames": 8,
+      "hold": 3
+    }
+  ],
+  "forest-windStation": [
+    {
+      "name": "anemometer",
+      "x": 161,
+      "y": 41,
+      "width": 29,
+      "height": 19,
+      "frames": 12
+    }
+  ],
+  "circus-boxOffice": [
+    {
+      "name": "bulbs",
+      "x": 148,
+      "y": 42,
+      "width": 103,
+      "height": 6,
+      "frames": 8,
+      "delay": 15,
+      "gap": 30
+    },
+    {
+      "name": "murmur",
+      "x": 219,
+      "y": 55,
+      "width": 17,
+      "height": 29,
+      "frames": 16,
+      "trigger": "puppet",
+      "once": true
+    }
+  ],
+  "circus-workshop": [
+    {
+      "name": "crank",
+      "x": 216,
+      "y": 79,
+      "width": 13,
+      "height": 21,
+      "frames": 8,
+      "after": "box"
+    },
+    {
+      "name": "automaton",
+      "x": 299,
+      "y": 71,
+      "width": 15,
+      "height": 15,
+      "frames": 8,
+      "hold": 2,
+      "gap": 50
+    }
+  ],
+  "circus-organ": [
+    {
+      "name": "bellows",
+      "x": 267,
+      "y": 70,
+      "width": 38,
+      "height": 42,
+      "frames": 8,
+      "hold": 2
+    }
+  ],
+  "radio-pier": [
+    {
+      "name": "windows",
+      "x": 340,
+      "y": 119,
+      "width": 77,
+      "height": 25,
+      "frames": 8
+    },
+    {
+      "name": "boy",
+      "x": 393,
+      "y": 119,
+      "width": 23,
+      "height": 25,
+      "frames": 10,
+      "trigger": "window",
+      "once": true,
+      "delay": 3,
+      "hold": 2
+    }
+  ],
+  "radio-booth": [
+    {
+      "name": "indicators",
+      "x": 155,
+      "y": 45,
+      "width": 45,
+      "height": 11,
+      "frames": 8,
+      "hold": 2,
+      "after": "switch"
+    },
+    {
+      "name": "meter",
+      "x": 224,
+      "y": 67,
+      "width": 25,
+      "height": 14,
+      "frames": 8,
+      "after": "switch"
+    },
+    {
+      "name": "reels",
+      "x": 214,
+      "y": 82,
+      "width": 48,
+      "height": 12,
+      "frames": 8,
+      "after": "deck"
+    }
+  ],
+  "radio-cuttingRoom": [
+    {
+      "name": "record",
+      "x": 158,
+      "y": 87,
+      "width": 53,
+      "height": 8,
+      "frames": 12,
+      "until": "wax"
+    }
+  ],
+  "radio-hydrophone": [
+    {
+      "name": "trace",
+      "x": 121,
+      "y": 67,
+      "width": 41,
+      "height": 27,
+      "frames": 8
+    }
+  ],
+  "dawn-ashes": [
+    {
+      "name": "coals",
+      "x": 207,
+      "y": 104,
+      "width": 40,
+      "height": 11,
+      "frames": 8,
+      "hold": 3
+    }
+  ],
+  "dawn-trail": [
+    {
+      "name": "pennant",
+      "x": 201,
+      "y": 65,
+      "width": 20,
+      "height": 15,
+      "frames": 8,
+      "hold": 2
+    }
+  ],
+  "dawn-mirrors": [
+    {
+      "name": "coin",
+      "x": 147,
+      "y": 103,
+      "width": 12,
+      "height": 12,
+      "frames": 8
+    }
+  ]
+}

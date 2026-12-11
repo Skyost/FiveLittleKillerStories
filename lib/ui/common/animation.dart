@@ -2,8 +2,10 @@ part of '../game_app.dart';
 
 /// Pixel performances change at eight frames a second. Only the changing layer rebuilds.
 class _SceneClock extends StatefulWidget {
-  const _SceneClock({required this.builder});
+  const _SceneClock({super.key, required this.builder, this.lastTick, this.onTick});
   final Widget Function(int tick) builder;
+  final int? lastTick;
+  final ValueChanged<int>? onTick;
   @override
   State<_SceneClock> createState() => _SceneClockState();
 }
@@ -13,6 +15,10 @@ class _SceneClockState extends State<_SceneClock> with SingleTickerProviderState
     final int next = elapsed.inMilliseconds ~/ 125;
     if (tick != next) {
       setState(() => tick = next);
+      widget.onTick?.call(next);
+      if (widget.lastTick case final int end when next >= end) {
+        clock.stop();
+      }
     }
   });
   int tick = 0;
@@ -22,7 +28,7 @@ class _SceneClockState extends State<_SceneClock> with SingleTickerProviderState
     if (MediaQuery.disableAnimationsOf(context) || !TickerMode.valuesOf(context).enabled) {
       clock.stop();
       tick = 0;
-    } else if (!clock.isActive) {
+    } else if (!clock.isActive && (widget.lastTick == null || tick < widget.lastTick!)) {
       clock.start();
     }
   }

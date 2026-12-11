@@ -52,6 +52,8 @@ void main() {
     expect(hiding, findsNothing);
     await audio.cue('finding');
     expect(audio.effectFailure, isEmpty);
+    await audio.cue('telephone');
+    expect(audio.effectFailure, isEmpty);
     await tap('Look around');
     for (int step = 0; step < s.place.actions.length && find.text('The empty torch').evaluate().isEmpty; step++) {
       await tap('Search further right');

@@ -146,6 +146,12 @@ void main() {
     for (final frames in poses) {
       expect(frames.length, greaterThan(2));
     }
+    final Finder firewood = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.endsWith('/firewood.png'));
+    expect(firewood, findsNothing);
+    await tester.pump(const Duration(milliseconds: 2750));
+    expect(find.descendant(of: find.byKey(const ValueKey('seat-2')), matching: firewood), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    expect(firewood, findsNothing);
     await tester.tap(find.byTooltip('Next person'));
     await tester.pump();
     expect(find.text('Listen to Freddy'), findsNothing);

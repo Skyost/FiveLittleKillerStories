@@ -47,7 +47,7 @@ At the cutting lathe, the engineer’s answer interrupts the broadcast. The `fir
 
 The monster doesn’t prowl from the start. In `assets/stories/<tale>.json`, the `hunt` object gives the discovery that alerts it (`from`), the one after which it gives up (`until`) and the places it may enter (`rooms`). It never enters a room where a witness is present, nor the confrontation room. The sentences that announce the start and the end of the hunt are under `explore.huntStart` and `explore.huntEnd` in the translations. The first one also names the places concerned: the notebook repeats it under “Someone’s looking for you” for as long as the hunt lasts. These states are derived from discoveries, so no save changes. The sixth tale has no hunt.
 
-The monster keeps its storyteller’s costume, darkened like a silhouette against the light. Out of any light, only its outline shows.
+The monster keeps its storyteller’s costume, darkened like a silhouette against the light. Out of any light, only its outline shows. The player runs at 1.32 times walking speed during the warning and active pursuit. Footsteps and stride frames still follow distance travelled. During a search, the prowler can pause for 850 ms at a nearby hiding place. Whether the prowler saw the player hide remains the deciding factor.
 
 ## Changing a set
 
@@ -60,9 +60,11 @@ python tool/draw_side_rooms.py
 python tool/draw_side_rooms.py circus
 ```
 
+After the room images are up to date, run `python tool/draw_set_motion.py`. Each `@strip` in that script gives the backdrop, crop, frame count and timing. Keep the crop clear of changing evidence or tie its lifetime to the discovery that changes it. Verify the scene with reduced motion, when only the original room is visible. The [stage format](story-format.md#stage-file) describes the timing fields.
+
 For a single loose prop in an outdoor set, draw the rest of the room first. Store the discovery ID and a copy of the empty set in `room.meta['pickup']` before drawing the prop. The generator saves both versions and writes `backdropsAfter`. The circus coin and the radio reel use this convention. Freddy’s alley lists both variants by hand.
 
-`--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Rebuild each affected playable character’s chapter for their hiding poses. Rebuild the circus if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
+`--all` rebuilds all six chapters. After a costume change, run `python tool/draw_people.py` for the portraits and the campfire, then `python tool/draw_side_people.py` for the side-view characters. Run `python tool/draw_performances.py` for gestures, working witnesses and Jason’s firewood. Rebuild each affected playable character’s chapter for their hiding poses. Rebuild the circus if the change affects the characters on the negative. Sound effects are rebuilt with `python tool/draw_foley.py`. The public generators are described in [tool/README.md](../tool/README.md).
 
 The floor is at row 112 (`FLOOR`). A character is 43 px tall, but the big head takes up a third: hands and crotch are around 15 px, the belt around 17 px, the shoulders around 26 px. Furniture is measured against that body:
 

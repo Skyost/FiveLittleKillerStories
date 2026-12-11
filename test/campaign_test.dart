@@ -66,6 +66,10 @@ void main() {
       'assets/figures/shadow.png',
       'assets/exploration/rooms/forest-floor.png',
       'assets/exploration/actors/blanc-camera.png',
+      'assets/exploration/motion/gestures.png',
+      'assets/exploration/motion/work.png',
+      'assets/exploration/motion/firewood.png',
+      'assets/exploration/motion/pickups.png',
     };
     for (final Story story in stories) {
       final Stage stage = stages[story.id]!;
@@ -80,6 +84,18 @@ void main() {
       ]);
       for (final StageRoom room in stage.rooms) {
         expected.add(room.image());
+        for (final SceneryStrip strip in room.strips) {
+          expect(expected.add(strip.asset), isTrue, reason: strip.name);
+          final ByteData png = await rootBundle.load(strip.asset);
+          expect((png.getUint32(16), png.getUint32(20)), (strip.bounds.width * strip.frames, strip.bounds.height), reason: strip.name);
+          expect(strip.bounds.left, greaterThanOrEqualTo(0));
+          expect(strip.bounds.top, greaterThanOrEqualTo(0));
+          expect(strip.bounds.right, lessThanOrEqualTo(room.width));
+          expect(strip.bounds.bottom, lessThanOrEqualTo(Stage.height));
+          for (final String id in [strip.trigger, strip.after, strip.until].nonNulls) {
+            expect(story.discoveries, contains(id), reason: strip.name);
+          }
+        }
         for (final String change in room.backdropsAfter.keys) {
           expected.add(room.image({change}));
         }

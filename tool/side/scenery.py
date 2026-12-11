@@ -177,6 +177,8 @@ def door(room, to, x, style='panel', kind='back'):
                     d.point((gx + 1, gy + 1), fill=room_tone(room, 8))
             d.rectangle((x + 6, top + 28, x + 8, top + 30), fill=accent(3))
         room.meta['doors'][str(to)] = {'x': x}
+        if style != 'panel':
+            room.meta['doors'][str(to)]['style'] = style
     elif kind == 'up':
         hole = 0 if not room.outdoor else 20
         d.rectangle((x - 13, 0, x + 13, WALL_TOP - 1), fill=room_tone(room, 0))

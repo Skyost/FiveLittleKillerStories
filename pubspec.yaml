@@ -38,6 +38,7 @@ flutter:
     - assets/exploration/rooms/
     - assets/exploration/actors/
     - assets/exploration/covers/
+    - assets/exploration/motion/
     - assets/exploration/stages/
     - assets/puzzles/
     - assets/items/

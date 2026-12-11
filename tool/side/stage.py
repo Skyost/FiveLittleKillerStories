@@ -297,6 +297,11 @@ def stage_model():
             d.rectangle((gx, gy, gx + 13, gy + 6), fill=room_tone(room, 3 + (gx + gy) % 3))
     d.rectangle((140, 66, 148, 90), fill=accent(1))
     d.rectangle((188, 66, 196, 90), fill=accent(1))
+    # The last seat folds up after the player studies the model.
+    for x in range(150, 187, 8):
+        d.rectangle((x, 78, x + 6, 86), fill='#491b34', outline='#171420')
+        d.rectangle((x, 86, x + 6, 88), fill='#aa4350', outline='#692339')
+        d.line((x, 86, x + 6, 86), fill='#daa06c')
     hanging_lamp(room, 168, 52, 3)
     spot(room, 'model', 168, 54, (136, 60, 201, 92))
     light(room, 168, 62, 40)

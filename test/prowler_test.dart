@@ -51,6 +51,42 @@ void main() {
     expect(play(prowler, 1.1, player: 60), contains(ProwlEvent.entered));
   });
 
+  test('The handle turns just before entry and the search stops at a real hiding place', () {
+    final StageRoom bedroom = StageRoom({
+      'width': 400,
+      'backdrop': 'bedroom',
+      'spawn': 200,
+      'doors': {
+        '1': {'x': 60},
+      },
+      'hides': [
+        [105, 0, 40],
+      ],
+    });
+    final prowler = Prowler(math.Random(1))..knock(bedroom, 350);
+    void step() => prowler.advance(.05, bedroom, player: 350, hidden: true, exposed: false);
+    expect(prowler.doorPressure, 0);
+    for (int i = 0; i < 80; i++) {
+      step();
+    }
+    expect(prowler.doorPressure, closeTo(.5, .001));
+    for (int i = 0; i < 80 && !prowler.inspecting; i++) {
+      step();
+    }
+    expect(prowler.inspecting, isTrue);
+    expect(prowler.doorPressure, 0);
+    final double pause = prowler.x;
+    expect(pause, closeTo(bedroom.hides.single.x, 16));
+    for (int i = 0; i < 10; i++) {
+      step();
+    }
+    expect(prowler.x, pause);
+    for (int i = 0; i < 15; i++) {
+      step();
+    }
+    expect(prowler.x, greaterThan(pause));
+  });
+
   test('The prowler knocks at the farthest door, comes in and catches a player in the open', () {
     final prowler = Prowler(math.Random(1));
     prowler.knock(hall, 350);

@@ -1146,7 +1146,7 @@ class _Translations$staging$en extends Translations$staging$fr {
     'noir_latch': 'It slides!',
     'noir_badge': 'Blanc’s badge. One point’s broken off.',
     'noir_mirror': 'Blanc circled 6:11. “Before the whistle.”',
-    'noir_jar': 'Rose wants four measures in A.',
+    'noir_jar': 'Rose wants four units in A.',
     'noir_bath': 'Another row of windows… I’ll keep the plate.',
     'noir_caption': 'A little hand on the back window. “Try again with the plate.”',
     'noir_dispatch': 'The tram’s back at the depot. The way to the studio is clear.',
@@ -1174,7 +1174,7 @@ class _Translations$staging$en extends Translations$staging$fr {
     'forest_lure': 'The Shadow turns to the river.',
     'forest_depth': 'The flood came up to my chest.',
     'forest_level': 'The trail colours are still on the float.',
-    'forest_seed': 'In order, alder, birch, cedar.',
+    'forest_seed': 'In order: alder, birch, cedar.',
     'forest_plant': 'The path to the shelter is dry.',
     'circus_till': '“Stay after the last show.”',
     'circus_palette': 'Moon wears a tear, Sun a crown, Rain a spiral.',
@@ -1183,21 +1183,21 @@ class _Translations$staging$en extends Translations$staging$fr {
     'circus_strip': 'Two tears, a spiral, a crown.',
     'circus_box': 'The hall of mirrors opens.',
     'circus_nose': 'A name inside the red nose. Émile.',
-    'circus_name': '“Let me finish my act.”',
+    'circus_name': '“I’m finishing my act.”',
     'circus_ticket': 'Blue for costumes, yellow for stands, red for the organ.',
     'circus_pipes': 'On the departure music, “For the little one.”',
     'circus_song': 'A negative in the organ crate!',
     'circus_silks': 'Organ first, then costumes, then stands.',
     'circus_wagons': 'The train’s heading for the terminus.',
-    'radio_buoy': 'Five notches. “They never read the names back.”',
-    'radio_switch': 'The last voice came from the archives. I’ll take the lead.',
+    'radio_buoy': 'Five notches. “One of the names never went out on air.”',
+    'radio_switch': 'The last voice came from the archives. I’ll take the cord.',
     'radio_headset': 'Red thread on the headset. The plug’s been cut off.',
     'radio_catalog': 'Lake, drawer 3. Rain, 1. Wind, 7.',
     'radio_cabinet': 'The night watch manual!',
     'radio_tune': 'The studio lights come on.',
     'radio_mic': '“This is Radio Bluestock…” The mast hatch is open.',
     'radio_patch': 'A light underwater.',
-    'radio_pulse': 'One second, four, six, ten.',
+    'radio_pulse': 'Pulses at 1, 4, 6 and 10 seconds.',
     'radio_pulsecode': 'The mail drawers just sprang open.',
     'dawn_embers': 'A word drops out each time.',
     'dawn_play': 'The shadow points to Jason’s trail.',
@@ -5480,7 +5480,7 @@ class _Translations$stories$radio$discoveries$buoy$en extends Translations$stori
   @override
   String get name => 'The white buoy';
   @override
-  String get text => 'The buoy has five notches. Underneath, someone has written: “We never called the names back.”';
+  String get text => 'The buoy has five notches. Underneath, someone has written: “One of the names never went out on air.”';
 }
 
 // Path: stories.radio.discoveries.window

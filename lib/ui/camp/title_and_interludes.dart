@@ -192,20 +192,21 @@ class _Interlude extends StatelessWidget {
     if (p == Phase.opening || p == Phase.closing) {
       return _StoryScene(key: ValueKey((p, s.chapter)), s: s, home: home, library: library, cue: cue);
     }
+    if (p == Phase.choice) {
+      return _DawnChoice(s, home, cue);
+    }
     final String kicker = switch (p) {
       Phase.fireside => strings.camp.byTheFire,
-      Phase.choice || Phase.trapped => strings.camp.sixthTime(time: s.story.time),
+      Phase.trapped => strings.camp.sixthTime(time: s.story.time),
       _ => strings.camp.epilogue,
     };
     final String heading = switch (p) {
       Phase.fireside => strings.broadcast.title,
-      Phase.choice => strings.camp.voiceOnLine,
       Phase.trapped => strings.camp.sixthStory,
       _ => strings.camp.morningRoad,
     };
     final String body = switch (p) {
       Phase.fireside => s.radioWitness == null ? strings.broadcast.interruption : s.radioWitness!.testimony,
-      Phase.choice => strings.endings.radioCall + (s.understood ? strings.endings.understood : ''),
       Phase.trapped => strings.endings.trapped,
       _ => s.story.ending + (s.memories.length == 5 ? strings.endings.reflections : '') + (s.understood ? strings.endings.farewell : ''),
     };
@@ -217,10 +218,6 @@ class _Interlude extends StatelessWidget {
                 _Button(strings.broadcast.askBilly, Icons.hearing, () => s.hearWitness(RadioWitness.billy)),
               ]
             : [_Button(strings.broadcast.resume, Icons.radio_outlined, s.resumeBroadcast, primary: true, autofocus: true)],
-      Phase.choice => [
-        _Button(strings.endings.followHeadlights, Icons.wb_twilight, () => s.answer(followRoad: true), primary: true),
-        _Button(strings.endings.answer, Icons.mic_none, () => s.answer(followRoad: false)),
-      ],
       Phase.trapped => [_Button(strings.endings.returnToRadio, Icons.replay, s.retry, primary: true, autofocus: true)],
       _ => [
         _Button(strings.common.credits, Icons.movie_outlined, () => _credits(context), primary: true),
@@ -240,7 +237,7 @@ class _Interlude extends StatelessWidget {
       ),
       panel: _NarrationPanel(
         key: ValueKey((p, s.radioWitness)),
-        choices: p == Phase.choice || p == Phase.fireside && s.radioWitness == null,
+        choices: p == Phase.fireside && s.radioWitness == null,
         buttons: buttons,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,10 +251,6 @@ class _Interlude extends StatelessWidget {
                 Text(strings.explore.quotation(speech: engineer.greeting), style: _prose(16.5)),
                 const SizedBox(height: 12),
               ],
-            if (p == Phase.choice) ...[
-              Text(s.story.transition.text, style: _prose(16.5)),
-              const SizedBox(height: 12),
-            ],
             Text(body, style: _prose(16.5)),
           ],
         ),

@@ -100,6 +100,15 @@ def scene_cue(name):
                 a = t - hit
                 if a >= 0:
                     sample += (sin(2 * pi * 1840 * a) + .5 * sin(2 * pi * 3235 * a)) * .14 * exp(-29 * a - 2 * hit)
+        elif name == 'brakes':
+            # A tram wheel slowing under a sustained squeal.
+            speed = max(0, 1 - t * .58)
+            sample = .19 * low + .07 * sin(2 * pi * (910 - 60 * t) * t) * speed
+            sample += (low + .15 * noise) * (.5 + .5 * sin(2 * pi * (7 - t * 1.65) * t)) ** 7 * speed
+        elif name == 'replay-step':
+            sample = (.5 * low + .075 * noise + .23 * sin(2 * pi * 156 * t)) * exp(-16 * t)
+            if t > .09:
+                sample += .13 * sin(2 * pi * 93 * t) * exp(-20 * (t - .09))
         elif name == 'wind':
             sample = low * (.3 + .24 * sin(t * 3.14 - .8)) + .019 * sin(2 * pi * (205 + 4 * t) * t)
         else:
@@ -122,5 +131,5 @@ if __name__ == '__main__':
     write('telephone', telephone())
     for station, marks in enumerate(receiver['grid']):
         write(f'callsign-{station}', callsign(marks))
-    for effect in ('drop', 'clap', 'wind', 'coin', 'static'):
+    for effect in ('drop', 'clap', 'wind', 'coin', 'static', 'brakes', 'replay-step'):
         write(effect, scene_cue(effect))

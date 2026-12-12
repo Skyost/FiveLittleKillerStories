@@ -381,12 +381,15 @@ void main() {
     }
 
     await enter();
-    // The rules come first; a gesture key does nothing until Enter starts the duel.
-    expect(find.text(s.encounter.rules), findsOneWidget);
+    // Reading the rules is optional and its panel owns the keys.
+    expect(find.text('Begin'), findsNothing);
+    await tester.tap(find.byTooltip(strings.encounter.rulesButton));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(s.encounter.rules), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
     expect(s.encounter.lastAction, 1);
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.tap(find.text(strings.common.proceed));
     await tester.pumpAndSettle();
     expect(find.text(s.encounter.rules), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);

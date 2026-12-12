@@ -66,7 +66,7 @@ class _RestingActor extends StatelessWidget {
 
 /// The leaf uses the exact texture of this room. Cloth parts from the centre,
 /// wood swings about the left jamb, and a bare arch stays open.
-Widget _swingDoor(_Lens lens, StageRoom room, Set<String> seen, StageDoor door, double progress) {
+Widget _swingDoor(_Lens lens, StageRoom room, Set<String> seen, StageDoor door, double progress, {Key key = const ValueKey('opening-door')}) {
   final bool cloth = door.style == 'velvet' || door.style == 'flap';
   final double t = (progress / .58).clamp(0, 1);
   final double width = cloth ? 32 : 22;
@@ -120,7 +120,7 @@ Widget _swingDoor(_Lens lens, StageRoom room, Set<String> seen, StageDoor door, 
               ),
             ),
     ),
-    key: const ValueKey('opening-door'),
+    key: key,
   );
 }
 
@@ -233,10 +233,16 @@ class _MirrorEchoState extends State<_MirrorEcho> with SingleTickerProviderState
   late _Reflection next = widget.sample;
   late final Ticker _clock = createTicker(_sample);
   int previous = 0;
+  int stops = 0;
+  int? stoppedAt;
+  bool get onStage => widget.name == 'stage';
 
   @override
   void didUpdateWidget(_MirrorEcho oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.pose >= 0 || widget.hidden) {
+      stoppedAt = null;
+    }
     if (!_clock.isActive && widget.sample != image) {
       previous = 0;
       _clock.start();
@@ -250,10 +256,37 @@ class _MirrorEchoState extends State<_MirrorEcho> with SingleTickerProviderState
     }
     previous = tick;
     setState(() {
+      final _Reflection live = widget.sample;
+      if (onStage && next.pose >= 0 && live.pose < 0 && !live.hidden && live.x >= 190 && live.x <= 322) {
+        stops++;
+        stoppedAt = tick;
+      }
       image = next;
-      next = widget.sample;
+      next = live;
+      if (onStage && !live.hidden) {
+        final int sign = live.facing == 3 ? -1 : 1;
+        if (stoppedAt case final int start) {
+          // Continue alone, turn towards the player, then freeze.
+          final int age = tick - start;
+          final double offset = (age * 5.0).clamp(0, 16);
+          image = (
+            x: (live.x + sign * offset).clamp(191, 322),
+            facing: age < 5 ? live.facing : 2,
+            pose: age < 4
+                ? 6 + age
+                : age < 7
+                ? 4
+                : 0,
+            hidden: false,
+          );
+        } else if (live.pose >= 0 && stops > 0) {
+          image = (x: live.x + sign * 12, facing: live.facing, pose: 6 + (live.pose - 5) % 4, hidden: false);
+        } else if (live.pose >= 0 && (live.x < 220 || live.x > 302)) {
+          image = live;
+        }
+      }
     });
-    if (image == next) {
+    if (stoppedAt == null && image == next || stoppedAt != null && tick - stoppedAt! >= 8) {
       _clock.stop();
     }
   }

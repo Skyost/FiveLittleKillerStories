@@ -5,9 +5,10 @@ enum _Shot { opening, crossing, restore, closing, road, trapped }
 /// A short performance can be replayed or left immediately. Its clock
 /// never advances the campaign. The final pose stays until the player acts.
 class _Film extends StatefulWidget {
-  const _Film({super.key, required this.chapter, required this.shot, required this.cue});
+  const _Film({super.key, required this.chapter, required this.shot, required this.cue, this.onCut});
   final int chapter;
   final _Shot shot;
+  final VoidCallback? onCut;
   final ValueChanged<String> cue;
 
   @override
@@ -16,6 +17,10 @@ class _Film extends StatefulWidget {
 
 class _FilmState extends State<_Film> {
   bool sounded = false;
+  bool cut = false;
+  static const _openings = [80, 62, 82, 60, 92];
+  static const _closings = [84, 98, 76, 80, 92];
+  static const _reveals = [57, 66, 71, 60, 86];
   static const _entrySounds = [(23, 'drop'), (3, 'clap'), (2, 'wind'), (22, 'coin'), (1, 'static')];
   @override
   Widget build(BuildContext context) {
@@ -23,14 +28,33 @@ class _FilmState extends State<_Film> {
     final int chapter = widget.chapter;
     final (int, String)? sound = switch (shot) {
       _Shot.opening => _entrySounds[chapter],
-      _Shot.closing => (29, 'passage'),
-      _Shot.crossing => (7, 'passage'),
+      _Shot.closing => (39, 'passage'),
+      _Shot.crossing => (10, chapter == 0 ? 'brakes' : 'passage'),
+      _Shot.restore => (12, const ['brakes', 'clap', 'wind', 'coin', 'static'][chapter]),
       _ => null,
     };
     final bool still = MediaQuery.disableAnimationsOf(context);
+    final int length = switch (shot) {
+      _Shot.opening => _openings[chapter],
+      _Shot.closing => _closings[chapter],
+      _Shot.restore => _reveals[chapter],
+      _Shot.crossing => 66,
+      _Shot.road => 72,
+      _Shot.trapped => 60,
+    };
     return _SceneClock(
-      lastTick: 48,
+      lastTick: length,
       onTick: (tick) {
+        final double at = switch (shot) {
+          _Shot.closing => .68,
+          _Shot.opening => chapter == 4 ? .65 : .42,
+          _Shot.crossing => .85,
+          _ => .74,
+        };
+        if (!cut && tick >= at * length) {
+          cut = true;
+          widget.onCut?.call();
+        }
         // A slow frame can pass the cue's exact tick.
         if (!sounded && sound != null && tick >= sound.$1) {
           sounded = true;
@@ -38,10 +62,10 @@ class _FilmState extends State<_Film> {
         }
       },
       builder: (tick) {
-        final double t = still ? 1 : (tick / 48).clamp(0, 1);
+        final double t = still ? 1 : (tick / length).clamp(0, 1);
         if (shot == _Shot.closing && t >= .68) {
           return _CampShot(
-            child: _CampWorld(chapter, hatOff: chapter == 0, fallen: chapter == 4, speaker: chapter == 4 ? null : chapter),
+            child: _CampWorld(chapter, returning: true, cue: widget.cue, hatOff: chapter == 0, fallen: chapter == 4, speaker: chapter == 4 ? null : chapter),
           );
         }
         return _Tableau(chapter: chapter, shot: shot, time: t);
@@ -64,6 +88,7 @@ class _StoryScene extends StatefulWidget {
 
 class _StorySceneState extends State<_StoryScene> {
   int take = 0;
+  bool second = false;
   int? checked;
   bool witnessed = false;
   final ScrollController subtitles = ScrollController();
@@ -101,6 +126,12 @@ class _StorySceneState extends State<_StoryScene> {
         : opening
         ? s.story.opening
         : s.story.ending;
+    final List<String> beats = caption.split('\n\n');
+    final String dialogue = !replayable || beats.length == 1
+        ? caption
+        : second
+        ? beats.skip(1).join('\n')
+        : beats.first;
     final String label = opening
         ? strings.camp.enterStory[s.story.id]!
         : s.isLastTale
@@ -130,7 +161,18 @@ class _StorySceneState extends State<_StoryScene> {
                         ),
                       ),
                       if (!opening && s.chapter == 0) _Tool(strings.common.stories, Icons.auto_stories_outlined, widget.library),
-                      if (replayable) _Tool(strings.explore.replayScene, Icons.replay, () => setState(() => take++)) else const SizedBox(width: 48),
+                      if (replayable) _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(context, s.story.title, caption)),
+                      if (replayable)
+                        _Tool(
+                          strings.explore.replayScene,
+                          Icons.replay,
+                          () => setState(() {
+                            take++;
+                            second = false;
+                          }),
+                        )
+                      else
+                        const SizedBox(width: 48),
                     ],
                   ),
                 ),
@@ -143,7 +185,18 @@ class _StorySceneState extends State<_StoryScene> {
                           child: _CampWorld(s.chapter, fallen: true, checking: checked, onCheck: _check),
                         )
                       else
-                        _Film(key: ValueKey(take), chapter: s.chapter, shot: opening ? _Shot.opening : _Shot.closing, cue: widget.cue),
+                        _Film(
+                          key: ValueKey(take),
+                          chapter: s.chapter,
+                          shot: opening ? _Shot.opening : _Shot.closing,
+                          cue: widget.cue,
+                          onCut: () {
+                            if (subtitles.hasClients) {
+                              subtitles.jumpTo(0);
+                            }
+                            setState(() => second = true);
+                          },
+                        ),
                       const _Veil(vertical: true, colors: [Color(0x72060b10), Color(0x00060b10), Color(0x00060b10), _ink], stops: [0, .12, .8, 1]),
                     ],
                   ),
@@ -168,8 +221,11 @@ class _StorySceneState extends State<_StoryScene> {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(caption.replaceAll('\n\n', '\n'), style: _prose(short ? 16 : 19).copyWith(height: 1.26), textAlign: TextAlign.center),
-                                    if (!opening) ...[
+                                    Semantics(
+                                      liveRegion: true,
+                                      child: Text(dialogue.replaceAll('\n\n', '\n'), style: _prose(short ? 16 : 19).copyWith(height: 1.26), textAlign: TextAlign.center),
+                                    ),
+                                    if (!opening && (!replayable || second)) ...[
                                       const SizedBox(height: 6),
                                       Text(
                                         [
@@ -216,6 +272,8 @@ bool _hasScene(Session s, String id) => !s.isDawn && (id == 'threshold' || id ==
 /// ordinary door usable, and travelling uses the same gate as the map.
 Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action, ValueChanged<String> cue, (String, VoidCallback)? passage) async {
   int take = 0;
+  bool revealed = false;
+  final bool walk = action.id == 'threshold' && passage != null;
   final bool? travel = await showDialog<bool>(
     context: context,
     builder: (ctx) => Dialog.fullscreen(
@@ -232,35 +290,56 @@ Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action,
                       Expanded(
                         child: Text(action.name, style: _display(23), textAlign: TextAlign.center),
                       ),
-                      if (!MediaQuery.disableAnimationsOf(context)) _Tool(strings.explore.replayScene, Icons.replay, () => rebuild(() => take++)),
+                      _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(ctx, action.name, action.text)),
+                      if (!MediaQuery.disableAnimationsOf(context))
+                        _Tool(
+                          strings.explore.replayScene,
+                          Icons.replay,
+                          () => rebuild(() {
+                            take++;
+                            revealed = false;
+                          }),
+                        ),
                       _Tool(strings.common.close, Icons.close, () => Navigator.pop(ctx)),
                     ],
                   ),
                 ),
-                Expanded(
-                  child: _Film(key: ValueKey(take), chapter: chapter, shot: action.id == 'threshold' ? _Shot.crossing : _Shot.restore, cue: cue),
-                ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: box.maxHeight * .54, maxWidth: 760),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      children: [
-                        Text(action.text, style: _prose(box.maxHeight < 460 ? 16 : 19), textAlign: TextAlign.center),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 6,
-                          alignment: WrapAlignment.center,
-                          children: [
-                            _Button(strings.common.proceed, Icons.arrow_forward, () => Navigator.pop(ctx, false), primary: true, autofocus: true),
-                            if (passage != null) _Button(passage.$1, Icons.directions_walk, () => Navigator.pop(ctx, true)),
-                          ],
-                        ),
-                      ],
+                if (walk)
+                  Expanded(
+                    child: _WalkOn(key: ValueKey(take), cue: cue, chapter: chapter, caption: action.text, confirm: (_) => Navigator.pop(ctx, true), skip: () => Navigator.pop(ctx, false)),
+                  )
+                else ...[
+                  Expanded(
+                    child: _Film(key: ValueKey(take), chapter: chapter, shot: action.id == 'threshold' ? _Shot.crossing : _Shot.restore, cue: cue, onCut: () => rebuild(() => revealed = true)),
+                  ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: box.maxHeight * .54, maxWidth: 760),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        children: [
+                          if (revealed || MediaQuery.disableAnimationsOf(context))
+                            Semantics(
+                              liveRegion: true,
+                              child: Text(action.text, style: _prose(box.maxHeight < 460 ? 16 : 19), textAlign: TextAlign.center),
+                            )
+                          else
+                            const SizedBox(height: 32),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 6,
+                            alignment: WrapAlignment.center,
+                            children: [
+                              _Button(strings.common.proceed, Icons.arrow_forward, () => Navigator.pop(ctx, false), primary: true, autofocus: true),
+                              if (passage != null) _Button(passage.$1, Icons.directions_walk, () => Navigator.pop(ctx, true)),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),

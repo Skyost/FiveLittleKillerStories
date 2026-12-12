@@ -10,7 +10,7 @@
 | The bag, the notebook, travelling and dialogues | `lib/ui/investigation/` |
 | The guide, credits, settings, licences and tale selection | `lib/ui/menus/`. The title screen and the final scene share the credits in `assets/languages/<locale>/credits.json`. The credits link to the same licence notices as the settings. |
 | A mechanism | Its rules in `lib/adventure/mechanism.dart`, with a `PuzzleKind` type, its panel in `lib/ui/puzzles/devices.dart` and its controls in `lib/ui/puzzles/controls.dart` |
-| A confrontation | Its rules and data in `Duel` and `Confrontation` (`lib/adventure/confrontation.dart`), its presentation in `lib/ui/duel/`. The full rules are shown on the arena before the first move |
+| A confrontation | Its rules and data in `Duel` and `Confrontation` (`lib/adventure/confrontation.dart`), its presentation in `lib/ui/duel/`. Help holds the full exchange and rules while the arena accepts the first move immediately |
 | The campfire and its seated characters, the prologue of a new game and the tale openings | `lib/ui/camp/`. The prologue texts are under `prologue` in the translations. Each opening says who the player is, what happened and what they are looking for |
 | Reading a save, the language preference or native sound | `lib/platform/campaign_store.dart`, `lib/platform/language.dart` and `lib/platform/soundscape.dart` |
 
@@ -18,9 +18,11 @@
 
 ### Playing a scene
 
-The walk from the bus uses the existing clearing and its empty sixth seat. `lib/ui/camp/cinema.dart` runs each six-second scene on the eight-frame clock. A shot never advances the campaign. Starting a tale, rejoining the fire and taking a newly opened passage are player actions. The dawn check is local to the opening, so reopening that checkpoint lets the player choose any friend again.
+The walk from the bus uses the existing clearing and its empty sixth seat. `lib/ui/camp/cinema.dart` times the individual cuts and subtitles on the eight-frame clock. The five first crossings are reversible in `walk_on.dart`. The two sides of the radio room at dawn share those controls. Letting go, reversing direction and replaying from the notebook must never commit a decision. Starting a tale, rejoining the fire and taking a newly opened passage are player actions. The dawn check is local to the opening, so reopening that checkpoint lets the player choose any friend again.
 
 In the first five tales, the published discovery IDs `threshold` and `restore` select the crossing and the revelation. The discovery is saved before the scene. The notebook uses the same shot without a travel callback. The first call to dispatch still requires the ticket, map and lieutenant. Its objective and hint follow the evidence in the save, independently of discovery order.
+
+Use `staging.lines` in the translations for a short observation that leaves the player in control. Keys pair the tale and discovery IDs with an underscore. The original discovery text stays in the notebook. Use `brief` for straightforward pickups that need no alternate line. `side/consequences.dart` draws a discovery’s immediate effects and their lasting states on the same set. `side/omens.dart` follows movement in room coordinates. It drops the echoes when a hunt begins. None of these effects owns campaign state.
 
 After changing a vignette, run `python tool/draw_performances.py`. After changing a sound, run `python tool/draw_foley.py`. Check the opening, the final pose with reduced motion, replay, skipping and the direct passage button in both orientations.
 

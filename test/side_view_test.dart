@@ -404,11 +404,10 @@ void main() {
       ..markers = false;
     await resume(tester, s);
     expect(paintedRoom(tester), endsWith('noir-office.png'));
-    await tapClue(tester, s, 183, 64);
+    await tapClue(tester, s, 183, 64, pickup: 'clip');
     expect(s.held, 'redPaperClip');
     expect(paintedRoom(tester), endsWith('noir-office-unclipped.png'));
-    await tester.tap(find.text(strings.common.proceed));
-    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
     await tapClue(tester, s, 166, 54);
     expect(s.held, 'holedClassPhoto');
     expect(paintedRoom(tester), endsWith('noir-office-empty-frame.png'));
@@ -486,9 +485,9 @@ void main() {
         ..equip(tool)
         ..markers = room == 4;
       await resume(tester, s);
-      await tapClue(tester, s, column, 98);
+      await tapClue(tester, s, column, 98, pickup: lock);
       expect(s.seen, contains(lock));
-      await tester.tap(find.text(strings.common.proceed));
+      expect(find.byType(Dialog), findsNothing);
       await tester.pumpAndSettle();
       final Rect rect = backdrop(tester);
       await tester.tapAt(rect.topLeft + Offset(column, 52) * (rect.width / stages['noir']!.rooms[room].width));
@@ -578,12 +577,10 @@ void main() {
     final Session s = noir();
     await resume(tester, s);
     await tester.tap(find.byKey(const ValueKey('side-witness-blanc')));
-    await pumpUntil(tester, () => find.byType(Dialog).evaluate().isNotEmpty);
+    await pumpUntil(tester, () => s.seen.contains('blanc'));
     await tester.pumpAndSettle();
-    expect(s.seen, contains('blanc'));
-    expect(find.descendant(of: find.byType(Dialog), matching: find.text(s.place.residents.first.name)), findsOneWidget);
-    await tester.tap(find.text('Continue'));
-    await tester.pumpAndSettle();
+    expect(find.textContaining(s.place.residents.first.greeting), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
 
     // The office door: a tap walks to it and opens it.
     await tester.tap(find.bySemanticsLabel(strings.explore.passage(destination: s.story.rooms[1].name)));
@@ -921,7 +918,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nearby-caption')));
     await tester.pumpAndSettle();
     expect(s.seen, contains('caption'));
-    await tester.tap(find.text(strings.common.proceed));
+    expect(find.text(strings.staging.lines['noir_caption']!), findsOneWidget);
     await tester.pumpAndSettle();
     expect(marker(story.discoveries['caption']!.name), findsOneWidget, reason: 'the lantern now reaches it');
     expect(oil(tester), isNot(strings.explore.lanternLeft(percent: 100)), reason: 'walking in the dark burns oil');
@@ -1029,15 +1026,17 @@ void main() {
     await resume(tester, s, phase: Phase.choice, size: const Size(844, 390));
     final Finder answer = find.text(strings.endings.answer);
     expect(find.text(s.story.transition.text), findsOneWidget);
-    expect(tester.getTopLeft(find.text(s.story.transition.text)).dy, lessThan(tester.getTopLeft(answer).dy));
-    expect(answer.hitTestable(), findsNothing);
-    for (int i = 0; i < 3 && answer.hitTestable().evaluate().isEmpty; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
-      await tester.pumpAndSettle();
-    }
+    expect(answer, findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.endings.followHeadlights).hitTestable(), findsOneWidget);
+    expect(s.phase, Phase.choice);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(find.textContaining(strings.endings.radioCall.split('\n\n').first), findsOneWidget);
     expect(answer.hitTestable(), findsOneWidget);
     expect(s.phase, Phase.choice);
-    await tester.tap(answer);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
     await tester.pumpAndSettle();
     expect(s.phase, Phase.trapped);
   });
@@ -1058,10 +1057,6 @@ void main() {
         await tester.ensureVisible(find.text('Return to the fire'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Return to the fire'));
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Begin'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Begin'));
         await tester.pumpAndSettle();
         expect(find.byKey(const ValueKey('duel-backdrop')), chapter == 2 ? findsNothing : findsOneWidget, reason: '$chapter at $size');
         if (chapter != 2) {

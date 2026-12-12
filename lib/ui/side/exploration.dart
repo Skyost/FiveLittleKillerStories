@@ -118,12 +118,25 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   Timer? hush;
   String _pickup = '';
   Timer? _putAway;
+  Resident? _passing;
+  int? _destination;
 
   @override
-  void _announcePickup(String text) {
+  void _announcePickup(String text, {Resident? speaker, int? destination}) {
     _putAway?.cancel();
-    setState(() => _pickup = text);
-    _putAway = Timer(const Duration(seconds: 6), () => setState(() => _pickup = ''));
+    setState(() {
+      _pickup = text;
+      _passing = speaker;
+      _destination = destination;
+    });
+    _putAway = Timer(
+      Duration(seconds: math.max(6, text.length ~/ 12)),
+      () => setState(() {
+        _pickup = '';
+        _passing = null;
+        _destination = null;
+      }),
+    );
   }
 
   /// Waits for the prowler's next visit, or for a panel to close.
@@ -941,7 +954,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                         rows: widget.stage.hidingPlaces.length * 2,
                       )
                     : null,
-                speaking: speaking,
+                speaking: speaking ?? _passing,
+                cue: (sound) {
+                  if (_calm && !alert) {
+                    cue(sound);
+                  }
+                },
                 visible: _findable,
                 lit: _lit,
                 darkness: _dark ? (halo: _halo, oil: lantern.oil) : null,
@@ -974,6 +992,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                 short: short,
                 alarm: alarm,
                 pickup: _pickup,
+                destination: _destination,
                 hint: teach
                     ? lesson
                     : called

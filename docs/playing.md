@@ -8,7 +8,9 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 
 On the forest road, hold ↑ or → to approach the empty log. Tap the clearing or press Enter to walk the whole way. You can also skip the arrival. Once seated, listen to Freddy. You play each storyteller’s part, and the fire is where you return even if their story ends badly.
 
-The short scenes have subtitles. Use the main action whenever you are ready or the replay arrow to watch again. Reduced motion goes straight to the still view. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
+The book button shows the full scene if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
+
+When the past opens up, hold a direction or use the arrows on the screen. Release the key or tap the moving scene to stop. You can also drag the scene back and forth. At the far end press E or choose “Cross over”. Leaving the scene early keeps the passage open. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
 
 Turn Rose’s tram ticket over to read her note. When you put it away, the lieutenant calls you over if you haven’t spoken yet. You can break off the walk and come back later. The notebook keeps both sides of the ticket, the tram map and the other tales’ illustrated clues alongside their transcriptions. You can consult them while solving a puzzle.
 
@@ -36,7 +38,9 @@ A locked door and its lock respond to the same action. When you have the bedroom
 
 The friends turn towards the speaker at the fire. In a tale, standing still for a few seconds gives each storyteller time for a personal gesture. Some details in the scenery react to what you have just read or change when you come back. You can solve every puzzle with the system’s reduced motion setting on. It skips these effects and makes pickups and door crossings immediate once you reach them.
 
-Picking up an ordinary supply shows a short message while you keep moving. Examine the object again or read the notebook to revisit the full observation. Important clues, conversations and mechanisms still pause the action.
+You can keep walking through a brief exchange or watch what happens when you unlock a passage. Examine the object again or read the notebook to revisit the full observation. Interviews, documents and mechanisms pause the action.
+
+Turn the class photo over, compare the three negatives by time or turn the wax disc. You can fit the loose portrait to the class photo when you have both pieces. This also works through “Combine” in the bag. Handling a copy in the notebook leaves the bag alone.
 
 ## Mechanisms
 
@@ -60,7 +64,7 @@ Some rooms are pitch dark. You only see what the lamps and your lantern light up
 
 ## Confrontations
 
-Each confrontation opens with the last lines of the scene and the rules. Page Up and Page Down scroll long passages. In the briefing you can also use Up and Down. Choose “Begin” or press Enter or Space when you are ready.
+The controls work as soon as the antagonist appears. The question mark shows the full exchange and rules. If your first gesture would end the attempt, you get one rehearsal of that gesture. After a win you can go straight to the ending or let the scene play out. With reduced motion, choose when to continue.
 
 Play continues from the side in the alley with Blanc, on stage with the Mask, in the ring with Émile and at the mast with the voice. The forest keeps its grid board over the clearing. Time only moves when you act. A failed confrontation starts over on the spot.
 
@@ -76,7 +80,7 @@ Choose “Rejoin the others” at the end of a tale to speak to friends before t
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
 
-At dawn, select a friend on the moss or choose a name to try to wake them. Continue to hear the radio, visit the others in any order or go for help. At the radio, scroll to the end of the call to choose your answer.
+At dawn, select a friend on the moss or choose a name to try to wake them. Continue to hear the radio, visit the others in any order or go for help. At the radio, walk left towards the microphone or right towards the headlights. You can change direction before confirming with E or the action button. Use the book to reread the entire call.
 
 ## Language
 

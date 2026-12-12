@@ -3,7 +3,9 @@ part of '../game_app.dart';
 /// Use the same 144-row sets and foot line as the playable rooms. A
 /// portrait crop can be as narrow as the space between the two leads.
 class _Tableau extends StatelessWidget {
-  const _Tableau({required this.chapter, required this.shot, required this.time});
+  const _Tableau({required this.chapter, required this.shot, required this.time, this.walking = true, this.facing = 1});
+  final bool walking;
+  final int facing;
   final int chapter;
   final _Shot shot;
   final double time;
@@ -27,7 +29,7 @@ class _Tableau extends StatelessWidget {
       _Shot.road => 'dawn-road',
       _Shot.trapped => 'dawn-rescue',
     };
-    final double entry = _part(t, .22, .73);
+    final double entry = crossing ? _part(t, 0, .7) : _part(t, .22, .73);
     final double pan = arriving
         ? (1 - entry) * .16
         : crossing
@@ -74,8 +76,27 @@ class _Tableau extends StatelessWidget {
         ],
         if (arriving && chapter == 3) actor('circus', -64 + 48 * entry, facing: 1, pose: entry == 1 ? 4 : stride),
         if (arriving && chapter == 4) actor('dawn', -20, facing: 1, pose: t < .67 ? 4 : 5),
-        if (crossing) actor(chapterIds[chapter], -54 + 54 * entry, facing: 1, pose: entry == 1 ? 0 : stride, opacity: _part(t, .2, .54)),
-        if (crossing && chapter == 0) actor('rose', 27, facing: 3, pose: 3),
+        if (crossing && chapter == 0 && t < .51)
+          Positioned(
+            left: 19 - 250 * _part(t, .2, .51),
+            top: 35,
+            width: 250,
+            height: 72,
+            child: const CustomPaint(painter: _Tram()),
+          ),
+        if (crossing) actor(chapterIds[chapter], -25 + 25 * entry, facing: facing, pose: !walking || entry == 1 ? (t > .86 ? 5 : 0) : 6 + (entry * 12).floor() % 4),
+        if (crossing && chapter == 0 && t > .48)
+          actor(
+            'rose',
+            46 - 21 * _part(t, .48, .76),
+            facing: t < .73 ? 2 : 3,
+            pose: t < .74
+                ? stride
+                : t > .85
+                ? 3
+                : 0,
+            opacity: _part(t, .48, .64),
+          ),
         if (reveal && chapter == 0) ...[
           actor('rose', 18, facing: 3, pose: t < .55 ? 0 : 4),
           actor('radio', -36 + 42 * entry, height: 33, facing: 1, pose: entry == 1 ? 0 : stride, opacity: entry),
@@ -91,7 +112,14 @@ class _Tableau extends StatelessWidget {
         if (reveal && chapter == 4) actor('radio', -15, height: 34, pose: 3, opacity: entry),
         if (leaving && chapter == 0) ...[
           actor('noir', -22, pose: t < .42 ? 4 : 5, facing: 1),
-          actor('blanc-camera', 19, pose: 4, facing: 3),
+          actor('lieutenant', 19, pose: t < .42 ? 0 : 4, facing: 3),
+          Positioned(
+            left: 127 + 21 * _part(t, .13, .48),
+            top: 83,
+            width: 15,
+            height: 12,
+            child: const CustomPaint(painter: _SchoolPortrait(false, true, 1)),
+          ),
         ],
         if (leaving && chapter == 1) ...[
           actor('stage', -17, pose: 4, opacity: 1 - _part(t, .58, .88)),
@@ -127,6 +155,20 @@ class _Tableau extends StatelessWidget {
         if (arriving && chapter == 1 && t < .29) guest(3, const [0, 1, 2, 3, 0, 1, 2, 3, 2, 1, 0, 0, 0, 0][(t * 48).round().clamp(0, 13)], 0, scale: 1.75, feet: 124, opacity: 1 - _part(t, .19, .28)),
       ],
     );
+    // Cut to the listener or the decisive detail, keeping both figures
+    // inside a narrow portrait crop. The zoom is independent of the walk.
+    final (double zoom, double focusX, double focusY) = switch (shot) {
+      _Shot.crossing when chapter == 0 && t > .76 && t < .92 => (2.18, 170.0, 79.0),
+      _Shot.crossing when t < .22 => (1.28 - .28 * t / .22, 119.0, 86.0),
+      _Shot.opening when chapter == 4 && t < .36 => (1.9, 144.0, 45.0),
+      _Shot.opening when chapter == 0 && t > .63 => (1.30, 154.0, 85.0),
+      _Shot.opening when chapter == 2 && t > .52 && t < .78 => (1.65, 161.0, 76.0),
+      _Shot.opening when chapter == 3 && t < .36 => (1.75, 115.0, 79.0),
+      _Shot.restore when t > .44 && t < .90 => (chapter == 2 ? 1.26 : 1.55, 144.0, chapter == 2 ? 72.0 : 82.0),
+      _Shot.closing when t > .29 && t < .76 => (1.56, 145.0, 85.0),
+      _Shot.trapped when t > .42 => (1.42, 144.0, 77.0),
+      _ => (1.0, 144.0, 72.0),
+    };
     return ClipRect(
       child: LayoutBuilder(
         builder: (context, box) =>
@@ -142,7 +184,11 @@ class _Tableau extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.cover,
                       alignment: Alignment(0, chapter == 4 ? 0 : .46),
-                      child: SizedBox(width: 288, height: 144, child: set),
+                      child: SizedBox(
+                        width: 288,
+                        height: 144,
+                        child: Transform.scale(scale: zoom, alignment: Alignment((focusX - 144) / 65, (focusY - 72) / 34), child: set),
+                      ),
                     ),
                   ),
                 ),
@@ -200,7 +246,7 @@ class _Effects extends CustomPainter {
     }
 
     void printFrame(double open) {
-      final double w = 35 + 120 * open;
+      final double w = 44 + 112 * open;
       box(0, 0, 144 - w, 144, _ink);
       box(144 + w, 0, 144 - w, 144, _ink);
       for (final double x in [144 - w - 6, 144 + w + 2]) {
@@ -296,6 +342,9 @@ class _Effects extends CustomPainter {
       switch (chapter) {
         case 0:
           printFrame(open);
+          if (t < .21) {
+            rain();
+          }
         case 1:
           curtain(1 - open, const Color(0xff562440));
         case 2:
@@ -330,7 +379,6 @@ class _Effects extends CustomPainter {
     } else if (shot == _Shot.closing) {
       if (chapter == 0) {
         rain();
-        box(0, 0, 288, 144, _paper.withValues(alpha: .84 * math.max(0, 1 - (t - .54).abs() * 6)));
       } else if (chapter == 1) {
         curtain(_part(t, .63, .96), const Color(0xff632446));
       } else if (chapter == 2) {
@@ -354,4 +402,31 @@ class _Effects extends CustomPainter {
 
   @override
   bool shouldRepaint(_Effects oldDelegate) => oldDelegate.t != t || oldDelegate.chapter != chapter || oldDelegate.shot != shot;
+}
+
+class _Tram extends CustomPainter {
+  const _Tram();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint ink = Paint()..isAntiAlias = false;
+    void box(double x, double y, double w, double h, Color c) => canvas.drawRect(Rect.fromLTWH(x, y, w, h), ink..color = c);
+    box(1, 6, 248, 57, _panel);
+    box(6, 2, 238, 5, _line);
+    box(2, 42, 247, 16, _wine);
+    box(2, 42, 247, 2, _ember);
+    for (int i = 0; i < 8; i++) {
+      final double x = 9 + i * 30;
+      box(x, 12, 22, 25, _ink);
+      box(x + 1, 13, 20, 20, _blueInk);
+      box(x + 1, 13, 20, 3, _rim);
+      box(x + 3, 17, 1, 16, _quiet);
+    }
+    for (final x in [20.0, 42.0, 206.0, 228.0]) {
+      canvas.drawCircle(Offset(x, 64), 7, ink..color = _night);
+      box(x - 2, 62, 4, 4, _rim);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Tram oldDelegate) => false;
 }

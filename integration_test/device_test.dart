@@ -56,6 +56,9 @@ void main() {
     await audio.cue('finding');
     expect(audio.effectFailure, isEmpty);
     await audio.cue('telephone');
+    await audio.cue('brakes');
+    expect(audio.effectFailure, isEmpty);
+    await audio.cue('replay-step');
     expect(audio.effectFailure, isEmpty);
     await walkNear(tester, s, stages[s.story.id]!.rooms[s.room], 'torch');
     await tap('Look around');

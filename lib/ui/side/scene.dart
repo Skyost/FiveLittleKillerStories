@@ -15,6 +15,7 @@ class _SideScene extends StatelessWidget {
     required this.revisiting,
     required this.reactions,
     required this.ring,
+    required this.cue,
     required this.progress,
     required this.opening,
     required this.running,
@@ -47,6 +48,7 @@ class _SideScene extends StatelessWidget {
   final bool revisiting;
   final Set<String> reactions;
   final VoidCallback ring;
+  final ValueChanged<String> cue;
   final double progress;
   final StageDoor? opening;
   final bool running;
@@ -113,9 +115,16 @@ class _SideScene extends StatelessWidget {
                 _Art(room.image(carried == null ? s.seen : {...s.seen, carried!}), fit: BoxFit.fill),
                 key: const ValueKey('side-backdrop'),
               ),
+              Positioned.fill(child: IgnorePointer(child: _Aftermath(this, lens))),
               if (animate) ...[
+                if (!alert && hidden == null && const {'forest-trailhead', 'forest-grove', 'radio-booth', 'radio-studio'}.contains(room.backdrop))
+                  Positioned.fill(child: IgnorePointer(child: _FootstepEcho(this, lens))),
+                if (room.backdrop == 'circus-ring')
+                  Positioned.fill(
+                    child: IgnorePointer(child: CustomPaint(painter: _Audience(lens, x, facing))),
+                  ),
                 for (final SceneryStrip strip in room.strips)
-                  if ((strip.name != 'receiver' || s.readyToCall) && strip.active(s.seen, reactions, revisiting: revisiting))
+                  if ((strip.name != 'piano' || !s.seen.contains('piano')) && (strip.name != 'receiver' || s.readyToCall) && strip.active(s.seen, reactions, revisiting: revisiting))
                     lens.place(
                       strip.bounds.left,
                       strip.bounds.top,
@@ -205,6 +214,7 @@ class _SideScene extends StatelessWidget {
                     child: _SceneClock(builder: (tick) => CustomPaint(painter: _Ambience(room, lens, tick, room.lightsOn(s.seen).toList()))),
                   ),
                 ),
+              if (animate && room.backdrop == 'noir-office' && reactions.contains('phone')) Positioned.fill(child: IgnorePointer(child: _Dispatch(cue))),
               for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value, locks[e.key]),
               for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
               for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !locks.containsValue(a.id) && visible(a))) ...[
@@ -360,7 +370,8 @@ class _SideScene extends StatelessWidget {
 
   Widget _spot(_Lens lens, Discovery a, StageSpot spot, {Rect? area}) {
     final int index = numbered.indexOf(a);
-    final Rect hit = area ?? spot.hitBox;
+    final bool loose = room.backdrop == 'noir-office' && a.id == 'class' && s.seen.contains('clip');
+    final Rect hit = loose ? spot.hitBox.expandToInclude(const Rect.fromLTRB(157, 61, 187, 82)) : area ?? spot.hitBox;
     return lens.place(
       hit.left,
       hit.top,
@@ -394,12 +405,24 @@ class _SideScene extends StatelessWidget {
     final int worker = const ['prompter', 'seam', 'rose', 'lieutenant'].indexOf(person.sprite);
     final int beat = (tick + person.poseOffset) % (worker == 1 ? 14 : 54);
     final bool working = tick > 0 && worker >= 0 && beat < 10 && (!talking || worker == 1);
-    final int direction = attentive ? (x > spot.x ? 1 : 3) : spot.extra;
+    final bool evasive = person.sprite == 'blanc' && talking && tick % 24 < 11;
+    final bool pacing = person.sprite == 'lieutenant' || person.sprite == 'usher' || person.sprite == 'driver' || person.sprite == 'rose';
+    final int step = (tick + person.poseOffset) % 76;
+    final double distance = (x - spot.x).abs();
+    final bool moving = pacing && !talking && tick > 0 && step < 16 && distance > 36;
+    final double stroll = moving ? math.min(step, 16 - step) * 1.5 * _part(distance, 36, 68) : 0;
+    final int direction = evasive
+        ? 2
+        : attentive
+        ? (x > spot.x ? 1 : 3)
+        : moving
+        ? (step < 8 ? 1 : 3)
+        : spot.extra;
     final bool bubble = talking || !s.seen.contains(action.id);
     // Keep the bubble and the person in one pointer and keyboard target.
     final double headroom = bubble ? 9 : 0;
     return lens.place(
-      spot.x - 16,
+      spot.x - 16 + stroll,
       Stage.floor - 45 - headroom,
       32,
       48 + headroom,
@@ -411,14 +434,22 @@ class _SideScene extends StatelessWidget {
           children: [
             Positioned.fill(
               top: headroom * lens.scale,
-              child: working
+              child: working && !moving
                   ? OverflowBox(
                       maxWidth: 48 * lens.scale,
                       minWidth: 48 * lens.scale,
                       child: Transform.flip(flipX: direction == 3, child: _Actor.work(worker, _idleArc[beat])),
                     )
-                  : _Actor.side(person.sprite, direction, _expression(tick, person.poseOffset, speaking: talking)),
+                  : _Actor.side(person.sprite, direction, moving ? 6 + (step ~/ 2) % 4 : _expression(tick, person.poseOffset, speaking: talking)),
             ),
+            if (talking && person.sprite == 'blanc' && tick % 24 < 10)
+              Positioned(
+                left: (14 + tick % 24 * .65) * lens.scale,
+                top: (headroom + 20 + tick % 24) * lens.scale,
+                width: 7 * lens.scale,
+                height: 7 * lens.scale,
+                child: _Art(itemIcon('cutOutFace')),
+              ),
             if (bubble) Positioned(left: 18 * lens.scale, top: 0, width: 9 * lens.scale, height: 7 * lens.scale, child: const _SpeechMark()),
           ],
         ),

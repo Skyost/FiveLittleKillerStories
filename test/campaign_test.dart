@@ -552,10 +552,10 @@ void main() {
       final c = Confrontation(i);
       <List<int>>[
         [0, 0, 0],
-        [0],
+        [0, 0],
         [0, 0, 0, 1, 1, 1],
-        [0],
-        [0],
+        [0, 0],
+        [0, 0],
       ][i].forEach(c.act);
       expect(c.caught, isTrue, reason: 'chapter $i at ${c.hiker}/${c.shadow}');
       c.reset();
@@ -574,9 +574,14 @@ void main() {
     expect(restored.encounter.score, 0);
     expect(restored.seen, contains('stub'));
     restored.playEncounter(0);
-    final Session failed = Session.decode(stories, restored.encode());
+    final Session practice = Session.decode(stories, restored.encode());
+    expect(practice.encounter.caught, isFalse);
+    expect(practice.encounter.turn, 0);
+    expect(practice.encounter.feedback, isNotEmpty);
+    practice.playEncounter(0);
+    final Session failed = Session.decode(stories, practice.encode());
     expect(failed.encounter.caught, isTrue);
-    expect(failed.encounter.feedback, restored.encounter.feedback);
+    expect(failed.encounter.feedback, practice.encounter.feedback);
     failed.retryEncounter();
     expect(Session.decode(stories, failed.encode()).encounter.caught, isFalse);
     final RecordData broken = jsonDecode(failed.encode()) as RecordData;

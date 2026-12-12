@@ -236,6 +236,12 @@ class Confrontation {
   }
 
   void _lose(_EncounterCue reason) {
+    // Give the player one safe rehearsal on the opening beat. The cue
+    // doubles as the checkpoint, so reloading cannot restore that chance.
+    if (turn == 0 && _cue == _EncounterCue.none) {
+      _cue = _EncounterCue.rehearse;
+      return;
+    }
     caught = true;
     _cue = reason;
   }
@@ -371,6 +377,7 @@ class Confrontation {
 // Save the gesture outcome independently of the language in which it was played.
 enum _EncounterCue {
   none,
+  rehearse,
   exposed,
   nextPorch,
   escapedFlash,
@@ -394,6 +401,7 @@ enum _EncounterCue {
 
   String message(Translations copy, int echo) => switch (this) {
     _EncounterCue.none => '',
+    _EncounterCue.rehearse => copy.staging.tryAgain,
     _EncounterCue.exposed => copy.response.exposed,
     _EncounterCue.nextPorch => copy.response.nextPorch,
     _EncounterCue.escapedFlash => copy.response.escapedFlash,

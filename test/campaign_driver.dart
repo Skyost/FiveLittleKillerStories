@@ -7,6 +7,7 @@ import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
 import 'package:five_little_killer_stories/adventure/story.dart';
 import 'package:five_little_killer_stories/ui/game_app.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,7 +114,12 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         expect(find.textContaining(s.place.residents.singleWhere((r) => r.action == id).greeting), findsOneWidget);
         await button('Ask Billy why he’s holding him back');
         await button('Back to the cutting lathe');
-      } else if (!a.finish && !a.brief) {
+      } else if (id == 'threshold') {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        await button('Cross over');
+        expect(s.place.gate, 'threshold');
+      } else if (!a.finish && find.byType(Dialog).evaluate().isNotEmpty) {
         await button('Continue');
         if (a.cameo) {
           expect(find.text('THE PROMPTER’S PAGE'), findsOneWidget, reason: 'the prompter shows his notebook after speaking');
@@ -122,11 +128,12 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       }
     }
     if (chapter < 5) {
-      expect(find.text(story.transition.text), findsOneWidget);
+      await button('Confrontation rules');
+      expect(find.textContaining(story.transition.text), findsOneWidget);
       if (story.challenger case final Resident challenger) {
         expect(find.textContaining(challenger.greeting), findsOneWidget);
       }
-      await button('Begin');
+      await button('Continue');
       final c = Confrontation(chapter);
       final List<int> moves = [
         [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
@@ -143,11 +150,18 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       await button(chapter == 4 ? 'Call out to the others' : 'Rejoin the others');
     }
   }
-  expect(find.text(stories.last.transition.text), findsOneWidget);
+  expect(find.textContaining(stories.last.transition.text), findsOneWidget);
+  await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+  await tester.pumpAndSettle();
   expect(find.textContaining('I heard you, Adrian'), findsOneWidget, reason: 'every clue was found on the way');
+  await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+  await tester.pumpAndSettle();
+  expect(s.phase, Phase.choice);
   await button('Tell the ending into the microphone');
   expect(s.phase, Phase.trapped);
   await button('Go back to the radio');
+  await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+  await tester.pumpAndSettle();
   await button('Follow the headlights');
   expect(s.followedPrompter, isTrue);
   for (final id in ['prompter', 'driver', 'bus']) {
@@ -156,7 +170,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       await button('Continue');
       expect(find.text(s.story.discoveries['prompter']!.text), findsOneWidget, reason: 'the last page of his notebook');
     }
-    if (id != 'bus') {
+    if (id == 'prompter') {
       await button('Continue');
     }
   }

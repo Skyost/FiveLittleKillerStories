@@ -66,6 +66,8 @@ class _CampWorld extends StatelessWidget {
     this.stride = 0,
     this.fallen = false,
     this.hatOff = false,
+    this.returning = false,
+    this.cue,
     this.vacant = false,
     this.checking,
     this.onCheck,
@@ -80,6 +82,11 @@ class _CampWorld extends StatelessWidget {
   /// stands among them, his finger on the transmit button.
   final bool fallen;
   final bool hatOff;
+  final bool returning;
+  final ValueChanged<String>? cue;
+  int get completed => returning ? chapter + 1 : chapter;
+  int get coinHolder => completed >= 4 ? 4 : 3;
+
   final bool vacant;
   final int? checking;
   final ValueChanged<int>? onCheck;
@@ -112,15 +119,22 @@ class _CampWorld extends StatelessWidget {
     final int focus = speaker ?? (tick ~/ 50) % 5;
     final bool talking = focus == i;
     final int beat = tick - (i * 3 % 7) - 1;
-    final bool still = i == 4 && !talking && chapter >= 4;
+    final bool still = !talking && (i == 4 && chapter >= 4 || chapter >= 3 && i < chapter && i.isEven);
     final bool reacts = !still && !talking && reply != null && beat >= 0 && beat < 8;
     final bool listening = !still && !talking && beat >= 0 && beat % 50 < (speaker == null ? 16 : 33);
     final int facing = _look(_seats[i], listening ? _seats[focus] : _hearth);
-    final int pose = still
+    final int pose = i == coinHolder && tick % 46 < 12
+        ? (tick % 46 < 5 ? 4 : 5)
+        : still
         ? (tick % 91 == 76 ? 1 : 0)
         : reacts
         ? const [1, 2, 2, 0, 3, 0, 2, 0][beat]
         : _expression(i == 4 && !talking ? tick ~/ (1 + chapter) : tick, i, speaking: talking);
+    if (i == 4 && !talking && completed > 0 && completed < 4 && tick % 55 > 35) {
+      // Adrian borrows the last teller's gestures a beat late.
+      final int source = completed - 1;
+      return _Actor.topDown('radio', facing, _expression(tick - 3, source, speaking: focus == source));
+    }
     return hatOff && i == 0 ? _Actor.campStrip('freddy-bareheaded', pose, columns: 6) : _Actor.topDown(chapterIds[i], facing, pose);
   }
 
@@ -208,6 +222,14 @@ class _CampWorld extends StatelessWidget {
               ),
               _SceneClock(
                 key: ValueKey((speaker, reply, checking)),
+                onTick: (tick) {
+                  if (!fallen && tick == 10 && completed >= 1) {
+                    cue?.call('drop');
+                  }
+                  if (!fallen && tick == 58 && completed >= 4) {
+                    cue?.call('coin');
+                  }
+                },
                 builder: (tick) {
                   final int toss = fallen || speaker == 2 ? -1 : tick % 139 - 54;
                   Widget cast() {
@@ -219,6 +241,23 @@ class _CampWorld extends StatelessWidget {
                       final Offset seat = _seat(i);
                       if (fallen) {
                         pictures.add((seat.dy, _fall(i, tick)));
+                        continue;
+                      }
+                      if (i == 1 && completed >= 2 && tick % 140 >= 40 && tick % 140 < 66 && speaker != 1 && !onFoot) {
+                        final int beat = tick % 140 - 40;
+                        final int step = beat < 13 ? beat : 25 - beat;
+                        final double d = step * 1.12;
+                        final bool limp = step % 7 >= 4;
+                        pictures.add((
+                          seat.dy + d,
+                          _GroundFigure(
+                            key: const ValueKey('billy-limp'),
+                            feet: seat + Offset(-d, d + (limp ? 2 : 0)),
+                            world: _campGround,
+                            px: 1,
+                            child: IgnorePointer(child: _Actor.topDown('stand-stage', beat < 13 ? 3 : 1, limp ? 7 : 6)),
+                          ),
+                        ));
                         continue;
                       }
                       pictures.add((
@@ -250,7 +289,23 @@ class _CampWorld extends StatelessWidget {
                     pictures.sort((a, b) => a.$1.compareTo(b.$1));
                     return Stack(
                       children: [
+                        if (!fallen && completed >= 3 && tick % 123 >= 24 && tick % 123 < 44)
+                          Positioned(
+                            left: 297 + (tick % 123 - 24) * 2,
+                            top: 116,
+                            width: 28,
+                            height: 36,
+                            child: IgnorePointer(
+                              child: Opacity(opacity: .55 * math.sin(math.pi * (tick % 123 - 24) / 20), child: _Actor.topDown('shadow', 1, 6 + tick % 2)),
+                            ),
+                          ),
                         for (final picture in pictures) picture.$2,
+                        if (!fallen && !vacant)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(key: ValueKey('coin-seat-$coinHolder'), painter: _Traces(completed, tick, _seat(0), _seat(coinHolder), _seat(4))),
+                            ),
+                          ),
                         if (toss >= 6 && toss < 18)
                           Positioned.fill(
                             child: IgnorePointer(child: CustomPaint(painter: _Twig(_seat(2), toss - 5))),

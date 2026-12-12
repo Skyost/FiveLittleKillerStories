@@ -60,6 +60,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final Translations$rails$fr rails = Translations$rails$fr.internal(_root);
   late final Translations$response$fr response = Translations$response$fr.internal(_root);
   late final Translations$settings$fr settings = Translations$settings$fr.internal(_root);
+  late final Translations$staging$fr staging = Translations$staging$fr.internal(_root);
   late final Translations$stories$fr stories = Translations$stories$fr.internal(_root);
   late final Translations$title$fr title = Translations$title$fr.internal(_root);
   late final Translations$travel$fr travel = Translations$travel$fr.internal(_root);
@@ -1391,6 +1392,138 @@ class Translations$settings$fr {
 
   /// fr: 'Comme l’appareil (${language})'
   String deviceLanguage({required Object language}) => 'Comme l’appareil (${language})';
+}
+
+// Path: staging
+class Translations$staging$fr {
+  Translations$staging$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'S’arrêter'
+  String get stop => 'S’arrêter';
+
+  /// fr: 'Retourner la photo'
+  String get turn => 'Retourner la photo';
+
+  /// fr: 'Superposer le portrait'
+  String get fit => 'Superposer le portrait';
+
+  /// fr: 'Soulever le portrait'
+  String get lift => 'Soulever le portrait';
+
+  /// fr: 'Faire tourner le disque'
+  String get wind => 'Faire tourner le disque';
+
+  /// fr: 'Avancer'
+  String get advance => 'Avancer';
+
+  /// fr: 'Reculer'
+  String get retreat => 'Reculer';
+
+  /// fr: 'Traverser'
+  String get cross => 'Traverser';
+
+  /// fr: 'Marche vers le micro ou vers les phares.'
+  String get walk => 'Marche vers le micro ou vers les phares.';
+
+  /// fr: 'Relire la scène'
+  String get recall => 'Relire la scène';
+
+  /// fr: 'Essaie encore. Le premier geste est sans risque.'
+  String get tryAgain => 'Essaie encore. Le premier geste est sans risque.';
+
+  /// fr: '« Rose… ? »'
+  String get rose => '« Rose… ? »';
+
+  Map<String, String> get lines => {
+    'noir_phone': '« Halle des Cloches, bien reçu. Le 17 est ouvert. »',
+    'noir_clip': 'La photo glisse…',
+    'noir_key': 'Sur l’enveloppe de la clé, « Pour celui qui recommence ».',
+    'noir_letter': '« Fermer les volets. Le jour efface mon encre. »',
+    'noir_door': 'Cette odeur de produits photo…',
+    'noir_shutters': 'Quatre points sur le papier.',
+    'noir_foot': 'Les traces continuent sur le palier.',
+    'noir_breaker': 'La lumière revient.',
+    'noir_latch': 'Ça coulisse !',
+    'noir_badge': 'L’insigne de Blanc. Il manque une pointe.',
+    'noir_mirror': 'Blanc a entouré 18 h 11. « Avant le sifflet. »',
+    'noir_jar': 'Rose veut quatre mesures dans A.',
+    'noir_bath': 'Une autre rangée de fenêtres… Je garde la plaque.',
+    'noir_caption': 'Une petite main sur la vitre arrière. « À refaire avec la plaque. »',
+    'noir_dispatch': 'Le tram rentre au dépôt. L’atelier est libre.',
+    'noir_camera': 'Le col tombe exactement en face.',
+    'noir_chair': '« Pour Adrian, quand il voudra bien rester assis. »',
+    'stage_bell': '« Levez le rideau ! »',
+    'stage_moon': 'La lune… L’autre moitié du billet !',
+    'stage_lift': '« Doublure ? Vas-y, je te descends l’échelle. »',
+    'stage_marks': 'Lune, rang 2. Oiseau, rang 5. Roi, rang 3.',
+    'stage_score': '« Au salut, seul le centre reste allumé. »',
+    'stage_diagram': '« Répétition dans le noir complet. »',
+    'stage_practice': 'Là, l’escalier de la fosse !',
+    'stage_piano': 'Qui monte saluer ?',
+    'stage_tribute': '« C’est la place de Lise. »',
+    'stage_model': 'Une porte, entre les deux ombres.',
+    'stage_cast': 'Lune d’argent. Oiseau d’or. Roi de cuivre.',
+    'stage_coat': 'Les pas de Lise, cousus dans la doublure !',
+    'stage_cue': 'La porte du studio s’entrouvre.',
+    'forest_boots': 'Les semelles de maman sont sèches.',
+    'forest_drawer': 'Au nord, le chemin du gué.',
+    'forest_cross': 'Sur l’îlot… On dirait le bras de maman.',
+    'forest_whistle': 'Mon écho répond avant que j’aie fini.',
+    'forest_call': 'Les geais s’envolent de la vigie.',
+    'forest_bearings': 'L’échelle est là, entre les branches.',
+    'forest_lure': 'L’Ombre regarde la rivière.',
+    'forest_depth': 'La crue montait jusqu’à ma poitrine.',
+    'forest_level': 'Le flotteur a gardé les couleurs des balises.',
+    'forest_seed': 'Dans l’ordre, aulne, bouleau, cèdre.',
+    'forest_plant': 'L’allée du refuge est au sec.',
+    'circus_till': '« Reste après la dernière. »',
+    'circus_palette': 'Lune porte une larme, Soleil une couronne, Pluie une spirale.',
+    'circus_pendulum': 'Les tabourets tournent !',
+    'circus_rehearse': 'Une trappe sous la piste…',
+    'circus_strip': 'Deux larmes, une spirale, une couronne.',
+    'circus_box': 'La galerie des glaces s’ouvre.',
+    'circus_nose': 'Dans le nez rouge, un nom. Émile.',
+    'circus_name': '« Je termine mon numéro. »',
+    'circus_ticket': 'Bleu pour les costumes, jaune pour les gradins, rouge pour l’orgue.',
+    'circus_pipes': 'Sur la partition du départ, « Pour le petit ».',
+    'circus_song': 'Un négatif dans la caisse de l’orgue !',
+    'circus_silks': 'D’abord l’orgue, puis les costumes et les gradins.',
+    'circus_wagons': 'Le train file vers le terminus.',
+    'radio_buoy': 'Cinq encoches. « On n’a jamais rappelé les prénoms. »',
+    'radio_switch': 'La dernière voix vient des archives. Je prends le cordon.',
+    'radio_headset': 'Du fil rouge sur le casque. La fiche a été coupée.',
+    'radio_catalog': 'Lac, casier 3. Pluie, 1. Vent, 7.',
+    'radio_cabinet': 'Le manuel de veille !',
+    'radio_tune': 'Le studio s’allume.',
+    'radio_mic': '« Ici Radio Bluestock… » La trappe du mât est ouverte.',
+    'radio_patch': 'Une lumière sous l’eau.',
+    'radio_pulse': 'Une seconde, quatre, six, dix.',
+    'radio_pulsecode': 'Les tiroirs du courrier viennent de s’ouvrir.',
+    'dawn_embers': 'À chaque fois, il manque un mot.',
+    'dawn_play': 'L’ombre montre le sentier de Jason.',
+    'dawn_cross': 'La roulotte de Michael !',
+    'dawn_wheel': 'Le sou de Michael. Pile.',
+  };
+
+  /// fr: '« Écoute les intervalles, du centre vers le bord. »'
+  String get grooves => '« Écoute les intervalles, du centre vers le bord. »';
+
+  Map<String, String> get challenge => {
+    'noir': '« J’ai tué Rose pour effacer ce tirage, Freddy. »',
+    'stage': '« Billy, montre-moi ton reflet. »',
+    'forest': 'La cloche de maman… L’Ombre revient !',
+    'circus': '« Aide-moi, Michael. Tant qu’une balle vole, ils croient que je souris. »',
+    'radio': 'Mes lèvres bougent. Les siennes aussi.',
+  };
+  List<String> get times => [
+    '18 h 11',
+    '18 h 12',
+    '18 h 13',
+  ];
 }
 
 // Path: stories

@@ -61,7 +61,7 @@ Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) =
           children: [
             if (_hasScene(s, id))
               TextButton.icon(icon: const Icon(Icons.replay), label: Text(strings.explore.replayScene), onPressed: () => _showDiscovery(context, s.chapter, s.story.discoveries[id]!, cue, null)),
-            if (_document(s.story.id, id) case final Widget document) Padding(padding: const EdgeInsets.only(bottom: 14), child: document),
+            if (_document(s, id, cue) case final Widget document) Padding(padding: const EdgeInsets.only(bottom: 14), child: document),
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Text(s.story.discoveries[id]!.text, style: _prose(16)),

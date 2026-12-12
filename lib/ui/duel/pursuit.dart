@@ -91,7 +91,7 @@ class _Pursuit extends StatelessWidget {
     final String instruction = switch (c.duel) {
       Duel.noir => strings.encounter.noirHint,
       Duel.stage => strings.encounter.stageHint,
-      Duel.forest => strings.encounter.forestHint,
+      Duel.forest => c.turn == 0 && c.feedback.isEmpty ? '${strings.staging.challenge[s.story.id]} ${strings.encounter.forestHint}' : strings.encounter.forestHint,
       Duel.circus => strings.encounter.circusHint,
       Duel.radio => strings.encounter.radioHint,
     };
@@ -112,211 +112,219 @@ class _Pursuit extends StatelessWidget {
     return Focus(
       autofocus: true,
       onKeyEvent: _key,
-      child: _Briefing(
-        // A duel resumed from a checkpoint or retried after a fall goes straight on.
-        active: c.turn == 0 && c.feedback.isEmpty && !c.caught,
-        title: c.title,
-        story: s.story,
-        rules: c.rules,
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final double reserve = (box.maxHeight * .27).clamp(150, 215);
-            final StageRoom finale = _finale;
-            final bool forest = c.duel == Duel.forest;
-            final double side = math.max(150, math.min(box.maxWidth - 28, box.maxHeight - reserve - 74));
-            final Rect arena = !forest ? Offset.zero & box.biggest : Rect.fromLTWH((box.maxWidth - side) / 2, 66 + math.max(0, (box.maxHeight - reserve - 74 - side) / 2), side, side);
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                if (forest) _ForestBoard(c: c, arena: arena, backdrop: finale.image(s.seen)) else _SideArena(s: s, c: c, arena: arena, controls: reserve, room: finale, act: _act),
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: _Frame(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(10, 5, 12, 7),
-                                    child: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          strings.encounter.chapter(chapter: _romans[c.chapter]),
-                                          style: _label(color: _blood, size: 12),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(c.title, style: _display(22), maxLines: 1, overflow: TextOverflow.ellipsis),
-                                        const SizedBox(height: 5),
-                                        _Beats(done: math.min(c.score, c.goal), total: c.goal, width: math.min(120, 14.0 * c.goal)),
-                                      ],
-                                    ),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final double reserve = (box.maxHeight * .27).clamp(150, 215);
+          final StageRoom finale = _finale;
+          final bool forest = c.duel == Duel.forest;
+          final double side = math.max(150, math.min(box.maxWidth - 28, box.maxHeight - reserve - 74));
+          final Rect arena = !forest ? Offset.zero & box.biggest : Rect.fromLTWH((box.maxWidth - side) / 2, 66 + math.max(0, (box.maxHeight - reserve - 74 - side) / 2), side, side);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              if (forest) _ForestBoard(c: c, arena: arena, backdrop: finale.image(s.seen)) else _SideArena(s: s, c: c, arena: arena, controls: reserve, room: finale, act: _act),
+              if (c.turn == 0 && !c.caught && c.feedback.isEmpty) Positioned.fill(child: IgnorePointer(child: _Challenge(s.story, c.duel, this.cue, reserve))),
+              if (c.won && !MediaQuery.disableAnimationsOf(context))
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: _SceneClock(
+                      lastTick: 14,
+                      onTick: (tick) {
+                        if (tick >= 14 && (ModalRoute.of(context)?.isCurrent ?? true)) {
+                          s.endEncounter();
+                        }
+                      },
+                      builder: (tick) => ColoredBox(color: _ink.withValues(alpha: _part(tick.toDouble(), 6, 14))),
+                    ),
+                  ),
+                ),
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: _Frame(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(10, 5, 12, 7),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        strings.encounter.chapter(chapter: _romans[c.chapter]),
+                                        style: _label(color: _blood, size: 12),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(c.title, style: _display(22), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                      const SizedBox(height: 5),
+                                      _Beats(done: math.min(c.score, c.goal), total: c.goal, width: math.min(120, 14.0 * c.goal)),
+                                    ],
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 6),
-                            _Frame(child: _Tool(strings.encounter.rulesButton, Icons.help_outline, () => _note(context, c.title, c.rules, tag: strings.encounter.rulesTitle))),
-                          ],
-                        ),
-                        const Spacer(),
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: 720, maxHeight: reserve),
-                            child: _Frame(
-                              fill: c.caught ? const Color(0xf2361a1f) : _panelFill,
-                              child: SingleChildScrollView(
-                                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if (cue.isNotEmpty || c.caught || c.won) ...[
-                                      Text(
-                                        (c.won
-                                                ? strings.encounter.clear
-                                                : c.caught
-                                                ? strings.encounter.caught
-                                                : cue)
-                                            .toUpperCase(),
-                                        style: _label(color: c.caught || danger ? _blood : _ember),
-                                      ),
-                                      const SizedBox(height: 6),
-                                    ],
-                                    Semantics(liveRegion: true, child: Text(c.feedback.isEmpty ? instruction : c.feedback, style: _prose(16))),
-                                    const SizedBox(height: 10),
-                                    Wrap(spacing: 8, runSpacing: 8, children: buttons),
+                          ),
+                          const SizedBox(width: 6),
+                          _Frame(
+                            child: _Tool(
+                              strings.encounter.rulesButton,
+                              Icons.help_outline,
+                              () => _note(
+                                context,
+                                c.title,
+                                [
+                                  s.story.transition.text,
+                                  if (s.story.challenger case final Resident speaker) strings.explore.quotation(speech: speaker.greeting),
+                                  c.rules,
+                                ].join('\n\n'),
+                                tag: strings.encounter.rulesTitle,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: 720, maxHeight: reserve),
+                          child: _Frame(
+                            fill: c.caught ? const Color(0xf2361a1f) : _panelFill,
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (cue.isNotEmpty || c.caught || c.won) ...[
+                                    Text(
+                                      (c.won
+                                              ? strings.encounter.clear
+                                              : c.caught
+                                              ? strings.encounter.caught
+                                              : cue)
+                                          .toUpperCase(),
+                                      style: _label(color: c.caught || danger ? _blood : _ember),
+                                    ),
+                                    const SizedBox(height: 6),
                                   ],
-                                ),
+                                  Semantics(
+                                    liveRegion: true,
+                                    child: Text(
+                                      c.feedback.isEmpty
+                                          ? instruction
+                                          : c.turn == 0 && !c.caught
+                                          ? '${c.feedback} $instruction'
+                                          : c.feedback,
+                                      style: _prose(16),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  Wrap(spacing: 8, runSpacing: 8, children: buttons),
+                                ],
                               ),
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// Lays the rules of a duel over its arena until the player starts. The
-/// short reminder in the panel takes over once they have read them.
-class _Briefing extends StatefulWidget {
-  const _Briefing({required this.active, required this.title, required this.story, required this.rules, required this.child});
-
-  /// Whether the duel is at its very start, before any gesture.
-  final bool active;
-  final String title;
+/// The first beat belongs to the player. The antagonist speaks in the room
+/// while the controls are already live. Help keeps the full scene and rules.
+class _Challenge extends StatelessWidget {
+  const _Challenge(this.story, this.duel, this.cue, this.reserve);
   final Story story;
-  final String rules;
-  final Widget child;
+  final Duel duel;
+  final ValueChanged<String> cue;
+  final double reserve;
   @override
-  State<_Briefing> createState() => _BriefingState();
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return _SceneClock(
+      lastTick: 57,
+      onTick: (tick) {
+        if (tick == 3) {
+          cue(const ['passage', 'clap', 'wind', 'coin', 'static'][duel.index]);
+        }
+      },
+      builder: (tick) {
+        final String? line = strings.staging.challenge[story.id];
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            if (!still && tick < 10) CustomPaint(painter: _Interrupt(duel, tick)),
+            if (line != null && duel != Duel.forest && (still || tick < 57))
+              Positioned(
+                top: 88,
+                left: 12,
+                right: 12,
+                bottom: reserve + 12,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 580),
+                    child: SingleChildScrollView(child: _Notice(line, live: true)),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }
 
-class _BriefingState extends State<_Briefing> {
-  late bool open = widget.active;
-
-  /// Taken from the duel, which already holds the focus when the card appears.
-  final FocusNode _card = FocusNode(debugLabel: 'duel rules');
-  final ScrollController _scroll = ScrollController();
-
+class _Interrupt extends CustomPainter {
+  const _Interrupt(this.duel, this.tick);
+  final Duel duel;
+  final int tick;
   @override
-  void initState() {
-    super.initState();
-    if (open) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _card.requestFocus());
+  void paint(Canvas canvas, Size size) {
+    final double t = tick / 10;
+    final Paint ink = Paint();
+    if (duel == Duel.noir) {
+      canvas.drawRect(Offset.zero & size, ink..color = _paper.withValues(alpha: .5 * math.sin(math.pi * t)));
+      for (int i = 0; i < 80; i++) {
+        final Offset drop = Offset((i * 97) % size.width, (i * 71 + math.min(2, tick) * 7) % size.height);
+        canvas.drawLine(
+          drop,
+          drop + const Offset(-3, 12),
+          ink
+            ..color = _moonLight
+            ..strokeWidth = 1.5,
+        );
+      }
+    } else if (duel == Duel.radio) {
+      for (int i = 0; i < 38; i++) {
+        canvas.drawRect(Rect.fromLTWH(0, (i * 127 + tick * 65) % size.height, size.width, 4), ink..color = _moonLight.withValues(alpha: .4 * (1 - t)));
+      }
+    } else {
+      final double edge = size.width * (1 - t) * .5;
+      ink.color = duel == Duel.forest ? _evergreen : _wine;
+      for (int i = 0; i < 2; i++) {
+        canvas.drawRect(Rect.fromLTWH(i == 0 ? 0 : size.width - edge, 0, edge, size.height), ink);
+      }
     }
   }
 
   @override
-  void dispose() {
-    _card.dispose();
-    _scroll.dispose();
-    super.dispose();
-  }
-
-  void _start() {
-    // Hands the keys back to the duel, which held them before the card.
-    Focus.maybeOf(context)?.requestFocus();
-    setState(() => open = false);
-  }
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      widget.child,
-      if (open)
-        // Swallows the duel shortcuts while the rules are up: Enter or Space starts.
-        Focus(
-          focusNode: _card,
-          onKeyEvent: (_, event) {
-            final LogicalKeyboardKey key = event.logicalKey;
-            if (event is KeyDownEvent && (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space)) {
-              _start();
-            } else {
-              _scrollProse(_scroll, event);
-            }
-            return KeyEventResult.handled;
-          },
-          child: ColoredBox(
-            color: const Color(0xb3070d12),
-            child: SafeArea(
-              child: Center(
-                child: SingleChildScrollView(
-                  controller: _scroll,
-                  padding: const EdgeInsets.all(16),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).height < 500 ? 700 : 520),
-                    child: _Frame(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(widget.title, style: _display(30)),
-                            const SizedBox(height: 8),
-                            Text(widget.story.transition.text, style: _prose(17)),
-                            if (widget.story.challenger case final Resident speaker) ...[
-                              const SizedBox(height: 6),
-                              Text(
-                                strings.explore.quotation(speech: speaker.greeting),
-                                style: _prose(17, color: _ember),
-                              ),
-                            ],
-                            const _Ornament(),
-                            Text(strings.encounter.rulesTitle.toUpperCase(), style: _label(color: _blood)),
-                            const SizedBox(height: 4),
-                            Text(widget.rules, style: _prose(17)),
-                            const SizedBox(height: 16),
-                            _Button(strings.encounter.start, Icons.play_arrow_rounded, _start, primary: true),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-    ],
-  );
+  bool shouldRepaint(_Interrupt oldDelegate) => oldDelegate.tick != tick;
 }

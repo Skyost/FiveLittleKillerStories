@@ -1,7 +1,22 @@
 part of '../game_app.dart';
 
 /// The notebook keeps the accessible account as well as the original prop.
-Widget? _document(String story, String id) => switch ((story, id)) {
+Widget? _document(Session s, String id, ValueChanged<String> cue, {bool handle = false}) => switch ((s.story.id, id)) {
+  ('noir', 'class' || 'frames' || 'camera') => _ClassPrint(
+    complete: s.crafted.contains('wholeClassPhoto') || id == 'camera',
+    assemble: handle
+        ? () {
+            if (s.bag.contains('holedClassPhoto') && s.bag.contains('cutOutFace')) {
+              s.combine('holedClassPhoto', 'cutOutFace');
+            }
+          }
+        : null,
+    canFit: (id == 'frames' || s.seen.contains('frames')) && (id == 'class' || s.seen.contains('class')),
+    faceOnly: id == 'frames' && !s.seen.contains('class'),
+    cue: cue,
+  ),
+  ('noir', 'negatives') => _ContactSheet(cue),
+  ('radio', 'wax') => _WaxDisc(cue),
   ('noir', 'ticket') => const _Ticket(),
   ('noir', 'map') => const _TramLine(),
   ('stage', 'bill') => _Broadside(strings.explore.cast, const [Icons.wb_twilight, Icons.workspace_premium, Icons.nightlight], _wine),

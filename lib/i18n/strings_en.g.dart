@@ -80,6 +80,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$settings$en settings = _Translations$settings$en._(_root);
   @override
+  late final _Translations$staging$en staging = _Translations$staging$en._(_root);
+  @override
   late final _Translations$stories$en stories = _Translations$stories$en._(_root);
   @override
   late final _Translations$title$en title = _Translations$title$en._(_root);
@@ -1094,6 +1096,126 @@ class _Translations$settings$en extends Translations$settings$fr {
   String get language => 'Language';
   @override
   String deviceLanguage({required Object language}) => 'Same as device (${language})';
+}
+
+// Path: staging
+class _Translations$staging$en extends Translations$staging$fr {
+  _Translations$staging$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get stop => 'Stop walking';
+  @override
+  String get turn => 'Turn the photo over';
+  @override
+  String get fit => 'Fit the portrait';
+  @override
+  String get lift => 'Lift the portrait';
+  @override
+  String get wind => 'Turn the disc';
+  @override
+  String get advance => 'Walk forward';
+  @override
+  String get retreat => 'Step back';
+  @override
+  String get cross => 'Cross over';
+  @override
+  String get walk => 'Walk to the microphone or the headlights.';
+  @override
+  String get recall => 'Read the scene';
+  @override
+  String get tryAgain => 'Try again. The first move is safe.';
+  @override
+  String get rose => '“Rose…?”';
+  @override
+  Map<String, String> get lines => {
+    'noir_phone': '“Bells market hall, copy that. No. 17 is open.”',
+    'noir_clip': 'The photo’s slipping…',
+    'noir_key': 'On the key’s envelope, “For whoever starts again.”',
+    'noir_letter': '“Close the shutters. Daylight fades my ink.”',
+    'noir_door': 'That smell of darkroom chemicals…',
+    'noir_shutters': 'Four dots on the paper.',
+    'noir_foot': 'The prints lead out onto the landing.',
+    'noir_breaker': 'The lights are back.',
+    'noir_latch': 'It slides!',
+    'noir_badge': 'Blanc’s badge. One point’s broken off.',
+    'noir_mirror': 'Blanc circled 6:11. “Before the whistle.”',
+    'noir_jar': 'Rose wants four measures in A.',
+    'noir_bath': 'Another row of windows… I’ll keep the plate.',
+    'noir_caption': 'A little hand on the back window. “Try again with the plate.”',
+    'noir_dispatch': 'The tram’s back at the depot. The way to the studio is clear.',
+    'noir_camera': 'The collar lines up perfectly.',
+    'noir_chair': '“For Adrian, when he learns to sit still.”',
+    'stage_bell': '“Curtain up!”',
+    'stage_moon': 'The moon… The other half of the ticket!',
+    'stage_lift': '“Understudy? I’ll let the ladder down.”',
+    'stage_marks': 'Moon, row 2. Bird, row 5. King, row 3.',
+    'stage_score': '“For the bow, leave only the centre lit.”',
+    'stage_diagram': '“Rehearse in total darkness.”',
+    'stage_practice': 'There! Steps down to the pit.',
+    'stage_piano': 'Who’s coming up to take a bow?',
+    'stage_tribute': '“That’s Lise’s spot.”',
+    'stage_model': 'A door between the shadows.',
+    'stage_cast': 'Silver Moon. Gold Bird. Copper King.',
+    'stage_coat': 'Lise’s steps, sewn into the lining!',
+    'stage_cue': 'The studio door swings ajar.',
+    'forest_boots': 'Mum’s soles are dry.',
+    'forest_drawer': 'North, the path to the ford.',
+    'forest_cross': 'On the island… That looks like Mum’s arm.',
+    'forest_whistle': 'My echo answers before I finish.',
+    'forest_call': 'The jays scatter above the lookout.',
+    'forest_bearings': 'There’s the ladder, between the branches.',
+    'forest_lure': 'The Shadow turns to the river.',
+    'forest_depth': 'The flood came up to my chest.',
+    'forest_level': 'The trail colours are still on the float.',
+    'forest_seed': 'In order, alder, birch, cedar.',
+    'forest_plant': 'The path to the shelter is dry.',
+    'circus_till': '“Stay after the last show.”',
+    'circus_palette': 'Moon wears a tear, Sun a crown, Rain a spiral.',
+    'circus_pendulum': 'The stools are turning!',
+    'circus_rehearse': 'A trapdoor under the ring…',
+    'circus_strip': 'Two tears, a spiral, a crown.',
+    'circus_box': 'The hall of mirrors opens.',
+    'circus_nose': 'A name inside the red nose. Émile.',
+    'circus_name': '“Let me finish my act.”',
+    'circus_ticket': 'Blue for costumes, yellow for stands, red for the organ.',
+    'circus_pipes': 'On the departure music, “For the little one.”',
+    'circus_song': 'A negative in the organ crate!',
+    'circus_silks': 'Organ first, then costumes, then stands.',
+    'circus_wagons': 'The train’s heading for the terminus.',
+    'radio_buoy': 'Five notches. “They never read the names back.”',
+    'radio_switch': 'The last voice came from the archives. I’ll take the lead.',
+    'radio_headset': 'Red thread on the headset. The plug’s been cut off.',
+    'radio_catalog': 'Lake, drawer 3. Rain, 1. Wind, 7.',
+    'radio_cabinet': 'The night watch manual!',
+    'radio_tune': 'The studio lights come on.',
+    'radio_mic': '“This is Radio Bluestock…” The mast hatch is open.',
+    'radio_patch': 'A light underwater.',
+    'radio_pulse': 'One second, four, six, ten.',
+    'radio_pulsecode': 'The mail drawers just sprang open.',
+    'dawn_embers': 'A word drops out each time.',
+    'dawn_play': 'The shadow points to Jason’s trail.',
+    'dawn_cross': 'Michael’s caravan!',
+    'dawn_wheel': 'Michael’s coin. Tails.',
+  };
+  @override
+  String get grooves => '“Listen to the gaps, from the centre out.”';
+  @override
+  Map<String, String> get challenge => {
+    'noir': '“I killed Rose to get rid of that print, Freddy.”',
+    'stage': '“Show me your reflection, Billy.”',
+    'forest': 'Mum’s bell… The Shadow’s coming back!',
+    'circus': '“Help me, Michael. Keep a ball in the air and they’ll think I’m smiling.”',
+    'radio': 'My lips move. So do his.',
+  };
+  @override
+  List<String> get times => [
+    '6:11',
+    '6:12',
+    '6:13',
+  ];
 }
 
 // Path: stories

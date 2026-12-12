@@ -18,7 +18,7 @@ mixin _Investigation on State<_SideExploration> {
   bool _teachCombination = false;
 
   /// Lets exploration continue while the pickup text is visible.
-  void _announcePickup(String text);
+  void _announcePickup(String text, {Resident? speaker, int? destination});
 
   /// Plays the first inspection after any requirements and choices have succeeded.
   Future<void> _handleProp(Discovery action);
@@ -56,9 +56,13 @@ mixin _Investigation on State<_SideExploration> {
     }
   }
 
+  // These short exchanges can follow the player. Interviews, instructions
+  // from the lieutenant and the Prompter's interruptions hold the floor.
+  static const _inPassing = {'blanc', 'voice', 'tailor', 'driver'};
+
   /// Opens a discovery: its missing clue, its puzzle, then its account.
   Future<void> _examine(Discovery a, Resident? person) async {
-    final Widget? document = _document(s.story.id, a.id);
+    final Widget? document = _document(s, a.id, cue, handle: true);
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
     final String blocked = s.blocked(a);
     if (blocked.isNotEmpty) {
@@ -91,7 +95,9 @@ mixin _Investigation on State<_SideExploration> {
     if (a.item.isNotEmpty || a.puzzle != null || a.secret || a.clue || a.cameo) {
       cue('finding');
     }
-    s.discover(a, solved: a.puzzle != null);
+    if (!s.discover(a, solved: a.puzzle != null)) {
+      return;
+    }
     if (a.brief) {
       _announcePickup(a.text);
     } else if (a.opensFieldNote && s.phase == Phase.explore) {
@@ -106,7 +112,12 @@ mixin _Investigation on State<_SideExploration> {
               },
             )
           : null;
-      if (_hasScene(s, a.id)) {
+      final String? line = strings.staging.lines['${s.story.id}_${a.id}'];
+      if (line != null) {
+        _announcePickup(line, destination: passage == null ? null : unlocked);
+      } else if (person != null && _inPassing.contains(a.id)) {
+        _announcePickup(strings.explore.quotation(speech: person.greeting), speaker: person);
+      } else if (_hasScene(s, a.id)) {
         await _showDiscovery(context, s.chapter, a, cue, passage);
       } else {
         await _note(
@@ -232,6 +243,7 @@ mixin _Investigation on State<_SideExploration> {
     required bool short,
     required String alarm,
     required String pickup,
+    required int? destination,
     required String hint,
     required VoidCallback observe,
     (IconData, String, VoidCallback)? action,
@@ -295,7 +307,24 @@ mixin _Investigation on State<_SideExploration> {
           if (alarm.isNotEmpty)
             _Notice(alarm, fill: const Color(0xf2401018), live: true)
           else if (pickup.isNotEmpty)
-            IgnorePointer(child: _Notice(pickup, live: true))
+            Flexible(
+              flex: 8,
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(child: IgnorePointer(child: _Notice(pickup, live: true))),
+                    if (destination != null && _canTravel && !short)
+                      _Button(s.story.rooms[destination].name, Icons.directions_walk, () {
+                        if (_canTravel) {
+                          s.travel(destination);
+                        }
+                      }),
+                  ],
+                ),
+              ),
+            )
           else if (hint.isNotEmpty)
             _Notice(hint),
           const Spacer(),
@@ -356,6 +385,7 @@ class _Notice extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.topCenter,
+    heightFactor: 1,
     child: Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Semantics(

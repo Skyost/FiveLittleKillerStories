@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Nuit noire",
-  "opening": "« Michael ! En piste, petit Auguste ! »\n\nLe grand clown rit derrière la toile. La marionnette te barre le passage. « Même les artistes paient leur entrée. »",
-  "ending": "« Merci, petit. Tu peux arrêter de sourire. » Sous le nez rouge d’Émile, ton visage, un jour de chagrin.\n\nDans la paume d’Adrian, le sou ne projette aucune ombre.",
+  "opening": "« Michael ! En piste, petit auguste ! »\n\nDerrière la toile, le grand clown éclate de rire. Au guichet, une marionnette te barre le passage : « Même les artistes paient leur entrée. »",
+  "ending": "« Merci, petit. Tu peux arrêter de sourire. » Sous le nez rouge d’Émile, c’est ton propre visage, un jour de chagrin.\n\nAu feu, Adrian tient le sou de Michael dans sa paume. Il ne projette aucune ombre.",
   "memento": "La photo sans sourire",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -12,11 +12,11 @@
     },
     "caravan": {
       "name": "Roulotte du clown",
-      "description": "Des sourires peints sèchent sur le miroir. Le clown se maquillait toujours dos à la porte."
+      "description": "Sur le miroir, des sourires peints finissent de sécher. Le clown se maquillait toujours dos à la porte."
     },
     "ring": {
       "name": "Piste aux trois tabourets",
-      "description": "La sciure tourne lentement avec la piste. Au-dessus de trois tabourets, un pendule immobile."
+      "description": "La sciure tourne lentement avec la piste. Trois tabourets attendent sous un pendule immobile."
     },
     "workshop": {
       "name": "Atelier des automates",
@@ -50,7 +50,7 @@
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "poster": {
       "name": "Le programme délavé",
-      "text": "Sur le programme, les places se paient en figures : une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte deux lunes et une étoile."
+      "text": "Sur le programme, les places se paient en figures : une étoile vaut trois sous, une lune deux, un soleil cinq. L’entrée des artistes coûte deux lunes et une étoile."
     },
     "coin": {
       "name": "La monnaie trouée",
@@ -58,12 +58,12 @@
     },
     "till": {
       "name": "La caisse des artistes",
-      "text": "La caisse sonne et libère la porte de la piste. La marionnette murmure : « Reste après la dernière. »",
+      "text": "La caisse sonne, et la porte de la piste se déverrouille. La marionnette murmure : « Reste après la dernière. »",
       "hint": "La caisse attend le prix de l’entrée des artistes, écrit sur le programme."
     },
     "puppet": {
       "name": "La marionnette du guichet",
-      "text": "Quand tu te tais, la marionnette continue de remuer les lèvres. C’est la voix d’un garçon qui répète « À moi, à moi », sans que personne lui donne la parole."
+      "text": "Même quand tu te tais, la marionnette remue les lèvres. On entend la voix d’un garçon qui répète « À moi, à moi », sans que personne ne lui donne la parole."
     },
     "thread": {
       "name": "Le fil de marionnette",
@@ -72,35 +72,35 @@
     "diary": {
       "name": "Le dos du miroir",
       "target": "Le miroir de la roulotte",
-      "text": "Derrière le miroir, un mot du clown : « Qu’on me laisse une photo où je fais la tête. Une seule. » Sur toutes les photos de la roulotte, quelqu’un a repeint son sourire au pinceau. Tu décroches aussi un manchon de carton noir, percé d’une fente."
+      "text": "Derrière le miroir, un mot du clown : « Qu’on me laisse une photo où je fais la tête. Une seule. » Sur toutes les photos de la roulotte, quelqu’un a repeint son sourire au pinceau. Coincé derrière le miroir, tu trouves aussi un manchon de carton noir, percé d’une fente."
     },
     "photo": {
       "name": "La boîte au sol",
-      "text": "Le sou glisse dans la fente et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »",
+      "text": "Le sou glisse dans la fente de la boîte, et le double fond s’ouvre. Dedans, une seule photo : le clown sans maquillage, les sourcils froncés. Au dos : « Pour Michael. »",
       "hint": "Au fond de la fente, une languette de cuivre. Il manque un bon centimètre pour l’atteindre du bout de l’ongle."
     },
     "palette": {
       "name": "Les boîtes de fard",
-      "text": "Trois boîtes de fard, une par maquillage : Lune porte une larme, Soleil une couronne, Pluie une spirale."
+      "text": "Trois boîtes de fard, une par maquillage : Lune porte une larme, Soleil une couronne, Pluie une spirale."
     },
     "frame": {
       "name": "Le cadre doré",
-      "text": "Près du miroir, un petit cadre doré, vide. Au dos, le clown a écrit : « Pour la bonne. »"
+      "text": "Près du miroir, un petit cadre doré, vide. Au dos, le clown a écrit : « Pour la vraie photo. »"
     },
     "pendulum": {
       "name": "Le petit balancier",
-      "text": "Le sou suspendu remet le pendule en mouvement. Les tabourets se mettent à tourner.",
+      "text": "Le sou suspendu remet le pendule en marche. Les tabourets se mettent à tourner.",
       "hint": "Il ne reste qu’un crochet au bas du balancier. Quand tu tires dessus, un tabouret tourne d’un cran."
     },
     "stools": {
       "name": "Le refrain des places",
-      "text": "Sur le tambour, le refrain du numéro : « À la couronne la première révérence, à la spirale la deuxième, à la larme la dernière. »"
+      "text": "Sur la peau du tambour, le refrain du numéro : « La première révérence à la couronne, la deuxième à la spirale, la dernière à la larme. »"
     },
     "rehearse": {
       "name": "Répétition du carrousel",
       "target": "Le carrousel",
       "text": "Les trois artistes sont à leur place. Une trappe s’ouvre sous la piste, vers l’atelier.",
-      "hint": "Le refrain du tambour dit dans quel ordre saluer, les boîtes de fard qui porte quel dessin."
+      "hint": "Le refrain du tambour donne l’ordre des saluts. Les boîtes de fard disent quel artiste porte quel dessin."
     },
     "umbrella": {
       "name": "Contre la caisse aux accessoires",
@@ -108,7 +108,7 @@
     },
     "strip": {
       "name": "Le ruban perforé",
-      "text": "Le carton perforé de la boîte à musique. Au lieu de notes, quatre dessins : une larme, une larme, une spirale, une couronne."
+      "text": "Le carton perforé de la boîte à musique. À la place des notes, quatre dessins : une larme, une larme, une spirale, une couronne."
     },
     "box": {
       "name": "Remonter la boîte",
@@ -118,45 +118,45 @@
     },
     "nose": {
       "name": "Le nez de liège",
-      "text": "Un nez rouge en liège, marqué de traces de dents. À l’intérieur, une étiquette porte le vrai nom du clown : Émile."
+      "text": "Un nez rouge en liège, marqué de traces de dents. À l’intérieur, une étiquette porte le vrai nom du clown : Émile."
     },
     "threshold": {
       "name": "La tente dessinée",
-      "text": "La tente du carton perforé. C’est l’été où le cirque est venu au lac.",
+      "text": "Au bout du carton perforé, une tente est dessinée. Tu t’en approches : c’est l’été où le cirque est venu au lac.",
       "hint": "Regarde le carton perforé jusqu’au bout."
     },
     "glass": {
       "name": "Les trois reflets",
-      "text": "Dans le vrai miroir, de gauche à droite : Soleil, Lune, Pluie. Ce sont les reflets, donc dans l’ordre inverse."
+      "text": "Dans le vrai miroir, tu lis de gauche à droite : Soleil, Lune, Pluie. Mais ce miroir renvoie tout à l’envers."
     },
     "name": {
       "name": "Appeler Émile",
       "target": "Le miroir étroit",
-      "text": "Tu prononces le nom écrit dans le nez. Derrière les miroirs, une voix d’homme répond : « Je termine mon numéro. » Un passage s’ouvre vers une petite piste.",
+      "text": "Tu prononces le nom écrit dans le nez. Derrière les miroirs, une voix d’homme répond : « Je termine mon numéro. » Un passage s’ouvre vers une petite piste.",
       "hint": "Personne ne connaît le vrai nom du clown. Il le gardait sur lui, dans un accessoire."
     },
     "final": {
       "name": "Tourner la piste",
-      "text": "Les masques tournent. Le rire vient de leurs bouches peintes. Émile se place entre eux et la photo. Il te lance la première balle.",
+      "text": "La piste se met à tourner avec les masques. Leurs bouches peintes rient toutes seules. Émile se place entre eux et la photo, puis te lance la première balle.",
       "hint": "Le vrai miroir de la galerie montre les artistes à l’envers."
     },
     "gift": {
       "name": "Poser le portrait",
       "target": "La chaise au bord de la piste",
-      "text": "Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps l’épreuve : sa main, et la petite main dans la sienne. « C’est la bonne », dit-il. Puis il reprend ses balles, sans sourire.",
+      "text": "Tu poses le portrait sur la première chaise. Émile cesse de saluer. Il regarde longtemps la photo : sa main, et une petite main dans la sienne. « C’est la vraie », dit-il. Puis il reprend ses balles, sans sourire.",
       "hint": "Sur la première chaise, un rectangle de bois clair se détache dans la poussière. Émile y jette un coup d’œil après chaque salut."
     },
     "photographer": {
       "name": "Interroger le photographe",
-      "text": "Le directeur faisait repeindre les sourires sur chaque tirage. Le photographe te confie une lentille de verre : Émile gardait le reste de la visionneuse dans sa roulotte. Son négatif, lui, a voyagé caché dans la caisse de l’orgue."
+      "text": "Le photographe t’explique que le directeur faisait repeindre les sourires sur chaque tirage. Il te confie une lentille de verre : Émile gardait le reste de la visionneuse dans sa roulotte. Le négatif, lui, a voyagé caché dans la caisse de l’orgue."
     },
     "ticket": {
       "name": "Les bons de chargement",
-      "text": "Les bons de chargement : le wagon bleu pour les costumes, le jaune pour les gradins en bois, le rouge pour l’orgue."
+      "text": "Les bons de chargement : le wagon bleu pour les costumes, le jaune pour les gradins en bois, le rouge pour l’orgue."
     },
     "pipes": {
-      "name": "Les bagues de cuivre",
-      "text": "Sur le pupitre de l’orgue, la partition du départ du convoi, annotée par Émile : « Pour le petit. »"
+      "name": "La partition du départ",
+      "text": "Sur le pupitre de l’orgue, la partition jouée au départ du convoi. Émile a écrit dans la marge : « Pour le petit. »"
     },
     "song": {
       "name": "Jouer le départ du convoi",
@@ -165,8 +165,8 @@
       "hint": "La partition du départ est sur le pupitre."
     },
     "silks": {
-      "name": "Les coupons du départ",
-      "text": "Le carnet du tailleur note l’ordre de chargement, ce matin-là : l’orgue d’abord, puis les costumes, puis les gradins."
+      "name": "Le carnet du tailleur",
+      "text": "Le carnet du tailleur note l’ordre de chargement, ce matin-là : l’orgue d’abord, puis les costumes, puis les gradins."
     },
     "wagons": {
       "name": "Reformer le convoi",
@@ -176,17 +176,17 @@
     },
     "tailor": {
       "name": "Parler au tailleur",
-      "text": "« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule son mètre autour de ses doigts."
+      "text": "« Du plus lourd au plus léger. Si on charge les gradins avant l’orgue, on casse les roues. » Le tailleur enroule son mètre autour de ses doigts."
     },
     "convoy": {
       "name": "Le chargement du dernier matin",
-      "text": "« Alors c’est dans la caisse de l’orgue qu’Émile l’a caché ! Cinq places vendues, quatre gamins dans les gradins… » Le tailleur soulève la barrière de la maquette. « Le cinquième, personne n’était venu le chercher. »",
+      "text": "« Alors c’est dans la caisse de l’orgue qu’Émile avait caché un enfant ! Cinq places vendues, quatre gamins dans les gradins… » Le tailleur soulève la barrière de la maquette. « Ce cinquième-là, personne n’est jamais venu le chercher. »",
       "hint": "Le tailleur garde la maquette. Les bons de chargement et la trouvaille dans l’orgue pourraient lui rappeler le départ."
     },
     "restore": {
       "name": "Choisir une vue sur le négatif",
       "target": "Les wagons du cirque",
-      "text": "Sous la loupe, tu reconnais les doigts d’un enfant dans la main d’Émile. Son autre main retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne n’a repeint son sourire.",
+      "text": "Sous la loupe, tu reconnais une main d’enfant dans celle d’Émile. De l’autre main, il retient la porte de la roulotte. Tu tires l’épreuve. Sur le papier qui sèche, personne n’a repeint son sourire.",
       "hint": "Il faut regarder le négatif de près. Le photographe et Émile se partageaient la visionneuse."
     },
     "horse": {
@@ -199,7 +199,7 @@
     },
     "prompter": {
       "name": "Parler au souffleur",
-      "text": "Près du guichet, un petit homme en chapeau melon déchire des billets sans les vendre. Son carnet est ouvert sur le comptoir. Sur la page : « Ce soir, complet. Au premier rang : quelqu’un qui n’a pas payé. » Il souligne la ligne et te fait un clin d’œil."
+      "text": "Près du guichet, un petit homme en chapeau melon déchire des billets sans les vendre. Son carnet est ouvert sur le comptoir. Sur la page : « Ce soir, complet. Au premier rang : quelqu’un qui n’a pas payé. » Il souligne la ligne et te fait un clin d’œil."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -210,7 +210,7 @@
     },
     "photographer": {
       "name": "Le photographe",
-      "aside": "Sur la planche entière, il y a une seconde entre deux sourires. C’est celle-là que je cherche.",
+      "aside": "Sur la planche, entre deux sourires, il y a une seconde où il ne joue plus. C’est celle-là que je cherche.",
       "greeting": "Tiens le verre par le bord, Michael. Émile gardait le carton de la visionneuse, moi la lentille. Son négatif est caché dans la caisse de l’orgue."
     },
     "tailor": {
@@ -245,14 +245,14 @@
       ]
     },
     "rehearse": {
-      "prompt": "Fais tourner les trois tabourets vers la gauche, ou échange les deux premiers, pour placer les artistes dans l’ordre du refrain.",
+      "prompt": "Place les artistes dans l’ordre du refrain. Tu peux faire tourner les trois tabourets d’un cran, ou échanger les deux premiers.",
       "labels": [
-        "Tourner le plateau",
-        "Échanger les deux premières"
+        "Tourner les tabourets",
+        "Échanger les deux premiers"
       ]
     },
     "box": {
-      "prompt": "Perce le carton : une note par colonne, sur la ligne de l’artiste qui porte le dessin.",
+      "prompt": "Perce le carton : une note par colonne, sur la ligne de l’artiste qui porte le dessin.",
       "labels": [
         "Pluie",
         "Lune",
@@ -260,14 +260,14 @@
       ]
     },
     "final": {
-      "prompt": "Émile veut les artistes dans leur ordre réel, pas dans celui du miroir.",
+      "prompt": "Remets les artistes dans leur ordre réel, pas dans celui du miroir.",
       "labels": [
-        "Tourner le plateau",
-        "Échanger les deux premières"
+        "Tourner les tabourets",
+        "Échanger les deux premiers"
       ]
     },
     "photographer": {
-      "prompt": "Distingue ce qu’Émile faisait de ce que la publicité montrait.",
+      "prompt": "D’après le photographe, qu’est-ce que les affiches cachaient du vrai visage d’Émile ?",
       "labels": [
         "Pourquoi cette boîte vide ?",
         "Qui peignait les affiches ?",
@@ -276,7 +276,7 @@
       "positions": [
         "Le sourire a été ajouté après la pose",
         "Émile a peint lui-même son sourire",
-        "Le négatif a été pris pendant la chute"
+        "La photo a été prise pendant une chute"
       ],
       "replies": [
         "« J’y rangeais les bouts de tirages refusés. Émile les reprenait pour en faire de petits chevaux en papier. Un matin il les a tous distribués aux enfants. »",
@@ -285,7 +285,7 @@
       ]
     },
     "convoy": {
-      "prompt": "Le tailleur a vu partir le convoi. Rapproche son récit des bons de chargement et de ce que le photographe sait d’Émile.",
+      "prompt": "Le tailleur a vu partir le convoi. Rapproche son récit des bons de chargement et de ce que t’a dit le photographe. Que s’est-il passé ?",
       "labels": [
         "Qui a chargé l’orgue ?",
         "Pourquoi le wagon est-il resté ouvert ?",
@@ -299,11 +299,11 @@
       "replies": [
         "« Émile, tout seul. Je lui ai proposé un coup de main. Il m’a fait signe de me taire et il s’est mis à chanter une berceuse. »",
         "« J’ai vu quatre petits doigts sous le couvercle de la caisse. Émile a calé la porte du wagon pour laisser passer l’air. »",
-        "« Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins. »"
+        "« Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins. »"
       ]
     },
     "wagons": {
-      "prompt": "Un convoi arrive au terminus dans l’ordre inverse de son départ. Avec la voie de garage, forme au terminus le train dans son ordre d’arrivée.",
+      "prompt": "Au terminus, les wagons arrivent dans l’ordre inverse du chargement. Forme le train dans cet ordre d’arrivée, en t’aidant de la voie de garage.",
       "labels": [
         "Garer",
         "Envoyer au terminus",
@@ -316,7 +316,7 @@
       ]
     },
     "restore": {
-      "prompt": "Trois vues se suivent sur le négatif. Le directeur veut la photo de salut pour son affiche. Émile, lui, voulait garder celle où un enfant passe la porte. Laquelle tires-tu pour lui ?",
+      "prompt": "Le négatif contient trois vues à la suite. Le directeur voulait le salut pour son affiche. Émile, lui, voulait garder celle où un enfant passe la porte. Laquelle tires-tu ?",
       "labels": [
         "Émile devant le battant fermé",
         "Une main dans l’entrebâillement",
@@ -359,6 +359,6 @@
     "wagons": "Reconstituer le trajet du convoi.",
     "restore": "Tirer la photo qu’Émile voulait garder.",
     "gift": "Rendre à Émile la photo qu’il réclamait.",
-    "final": "Rendre leur place aux trois reflets."
+    "final": "Remettre les trois masques dans le bon ordre."
   }
 }

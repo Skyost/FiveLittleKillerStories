@@ -14,9 +14,9 @@
   "transmitted": "Un mot de ton bulletin passe sur les ondes.",
   "escapedFlash": "L’obturateur claque. Ta silhouette reste invisible.",
   "bellEcho": "L’écho de la cloche part dans la direction opposée.",
-  "maskCaught": "Le Masque prend ta place. Jardin répond à cour et cour répond à jardin.",
-  "shadowCaught": "L’Ombre a rejoint ta trace. Fais sonner la cloche pour creuser la distance.",
+  "maskCaught": "Le Masque prend ta place. Souviens-toi : jardin répond à cour, et cour à jardin.",
+  "shadowCaught": "L’Ombre te rattrape. Fais sonner la cloche pour prendre de l’avance.",
   "droppedBall": "La balle rebondit dans la sciure. Sa traînée indique de quel côté elle descend.",
-  "jammed": "La voix couvre ton appel. La première flèche du ruban annonce le prochain décalage.",
-  "exposed": "L’éclair te fixe sur le papier. Au prochain essai, fige-toi quand Blanc vise ou double son cliché."
+  "jammed": "La voix couvre ton appel. Regarde la première flèche du ruban : elle annonce le prochain décalage.",
+  "exposed": "L’éclair te fixe sur le papier. La prochaine fois, ne bouge plus quand Blanc vise ou prépare son second flash."
 }

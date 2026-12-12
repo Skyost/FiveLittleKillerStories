@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Late afternoon",
-  "opening": "“Here, detective. Three weeks without rain and my hat’s dripping.”\n\n“Freddy! Someone’s killed Rose, the photographer. She always carried a tram ticket. Can you see it?”",
-  "ending": "“I see him, Freddy. There really was a boy in the print.”\n\nBack at the fire, Adrian spins his spool of red thread. “You left out the sound it made.”",
+  "opening": "You are Freddy, detective. Three weeks without a drop of rain, and yet your hat is dripping.\n\nThe lieutenant calls to you from the alley. “Freddy! Someone’s killed Rose, the photographer. She always kept a tram ticket on her. Can you see it anywhere?”",
+  "ending": "The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\nBack at the fire, Adrian spins his spool of red thread. “You’d forgotten that sound,” he tells Freddy.",
   "memento": "Rose’s photo",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -32,7 +32,7 @@
     },
     "depot": {
       "name": "Depot · the day before",
-      "description": "It’s still daylight. The last tram rests on its chocks. At the back of the depot, Rose has set up her studio and her darkroom. She’s very much alive, writing times in a notebook."
+      "description": "It is the day before the murder, and still light. The last tram waits on its chocks. At the back of the depot, Rose has set up her studio and darkroom. She is alive, writing times in a notebook."
     },
     "darkroom": {
       "name": "Darkroom · the day before",
@@ -44,17 +44,17 @@
     },
     "studio": {
       "name": "Rose’s studio · the day before",
-      "description": "You stand behind the view camera, where the photographer stands. In front of the lens, a painted backdrop and a child’s chair."
+      "description": "You stand behind the big plate camera, where Rose would stand. In front of the lens, a painted backdrop and a child’s chair."
     }
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "blanc": {
       "name": "Talk to Blanc",
-      "text": "“Rose took pictures of every minute, even the worthless ones.” Blanc slips a small portrait into his pocket, as if you hadn’t seen a thing."
+      "text": "While he talks to you, Blanc slips a small portrait into his pocket. He thinks you didn’t see."
     },
     "lieutenant": {
       "name": "Talk to the lieutenant",
-      "text": "The lieutenant caught a few words from the driver before his radio died. “I came off the rails where the photographer gets off.” Dispatch needs the location of Rose’s stop."
+      "text": "Before it died, the lieutenant’s radio picked up a message from the tram driver: “I came off the rails at the stop where the photographer gets off.” Dispatch needs to know which stop that is before sending a team."
     },
     "ticket": {
       "name": "The wet ticket",
@@ -62,7 +62,7 @@
     },
     "show": {
       "name": "Present the evidence",
-      "text": "The badge in the last picture has a broken point. Blanc goes pale. “I killed Rose for that print. And here you are making another one.” A drop of rain hangs in midair beneath his umbrella.\n\nThe police station light shines under the seventh porch.",
+      "text": "In the last picture, the man facing Rose wears a badge with a broken point. The same as Blanc’s. Blanc goes pale. “I killed Rose to get rid of that print. And here you are making another one.” A drop of rain hangs in midair at the edge of his umbrella.\n\nAt the end of the alley, the police station lamp shines under the seventh porch.",
       "hint": "You need Blanc’s badge and the real order of the three negatives."
     },
     "alibi": {
@@ -139,7 +139,7 @@
     "keepsake": {
       "name": "The little portrait",
       "text": "Under the violet light, the little portrait of children on the wall shows one more, drawn in invisible ink. Under the five faces, a single word: “Together”.",
-      "hint": "There are two shades of white on the yellowed paper. Even up close, you can barely make out the second one."
+      "hint": "On the small portrait, one patch of paper is a slightly different white. To the naked eye, there is nothing there."
     },
     "breaker": {
       "name": "The fuse box",
@@ -159,7 +159,7 @@
     "threshold": {
       "name": "Step into the negative",
       "target": "The top of the stairs",
-      "text": "Tram brakes squeal behind the print. It’s the day before the murder. Rose is still alive.",
+      "text": "Behind the paper, a tram brakes. You step through: it is the day before the murder, and Rose is still alive.",
       "hint": "Look at the three negatives first."
     },
     "frames": {
@@ -180,7 +180,7 @@
       "text": "The conductor counted just one child. Rose kept the second ticket to prove there were two. She meant to report Blanc to the lieutenant the next day."
     },
     "clock": {
-      "name": "The depot clock",
+      "name": "The depot timetable",
       "text": "The poster for the last departure says 6:10. Rose has noted in the margin: “After the last stop, the tram must go back to the depot. Otherwise it blocks the way to the studio.”"
     },
     "spool": {
@@ -219,7 +219,7 @@
     "restore": {
       "name": "Reassemble the print",
       "target": "The plate on the easel",
-      "text": "The picture comes back together. The little boy steps off the tram and Rose takes him in her arms. In the present, the negative keeps his outline: Blanc can no longer say there was nobody there.",
+      "text": "The picture comes back together. The little boy steps off the tram and Rose takes him in her arms. From now on the boy stays on the negative: Blanc can no longer say there was nobody there.",
       "hint": "You need the plate from the darkroom, and the boy framed in the view camera."
     },
     "chair": {
@@ -244,7 +244,7 @@
     },
     "rose": {
       "name": "Rose",
-      "aside": "Hold the stubs by the edges. The ink on the number is still wet.",
+      "aside": "Hold the tickets by the edges. The number’s ink is still wet.",
       "greeting": "Blanc asked me to cut the little boy out of the picture. I said no. Tomorrow I’ll take the print and the second ticket to the lieutenant. He’ll see there were two of them."
     },
     "prompter": {
@@ -296,7 +296,7 @@
       ]
     },
     "rose": {
-      "prompt": "Rose remembers the last trip. Hear her out, then say what’s missing from the register.",
+      "prompt": "Rose remembers the last trip. Listen to her, then say what the conductor failed to record.",
       "labels": [
         "Who was in the car?",
         "Why two tickets?",
@@ -314,7 +314,7 @@
       ]
     },
     "bath": {
-      "prompt": "Put exactly four units in A, which holds five. B holds three. A measure fills up completely, and pouring stops as soon as the source is empty or the target is full.",
+      "prompt": "Put exactly four units in measure A. A holds five, B holds three. You can fill a measure to the brim, empty it, or pour one into the other until the first is empty or the second is full.",
       "labels": [
         "Fill A",
         "Fill B",

@@ -30,7 +30,7 @@
   ],
   "asides": [
     [
-      "“First time at the fire? We each tell a killer story. You get to play our part. If you die in there, we’ll keep your seat warm.”",
+      "“First campfire, huh? Everyone tells a killer story, and you get to play the hero. If you don’t make it, we’ll save your log.”",
       "“Who put my seat in a draught?” Billy shuffles up to make room. “Here. Best seat in the house.”",
       "“Keep your shoes on tonight. Chestnut burrs everywhere.” Jason shows you one stuck to his sole.",
       "“Heads, Freddy cooks breakfast. Tails, we eat it cold.” Michael flips his coin. “Same thing,” says Billy.",
@@ -54,7 +54,7 @@
       "Night has cut the lake in two. You can see the shore but no longer its reflection."
     ],
     [
-      "Freddy looks carefully under the bench. “Funny, I thought I heard a train.”",
+      "Freddy glances under the bench. “Funny. I could have sworn I heard a tram.”",
       "Billy claps softly. “Just warming my hands, Michael. You’ll have to earn the rest.”",
       "“Tomorrow I’m going back to the nursery. I need to know what grew there.”",
       "“A clown taught me this trick. He’d give change to people who hadn’t paid a penny.”",
@@ -130,7 +130,7 @@
     "stage_fall": {
       "ask": "Did anyone see Billy fall?",
       "reply": "“I was holding the curtain. Freddy and Jason were trying to make me laugh.” Michael squints. “Whoever yelled at him to watch out was out in the audience.”",
-      "note": "Michael heard someone in the audience warn Billy. On the sheet, a witness drew the fall."
+      "note": "Michael heard someone in the audience shout a warning to Billy. On the sheet hidden under the piano stool, a witness drew the fall."
     },
     "stage_role": {
       "ask": "Did you act in the troupe?",
@@ -162,7 +162,7 @@
     },
     "forest_boat": {
       "ask": "Have you ever ridden in the ferrywoman’s boat?",
-      "reply": "“I don’t like water.” Adrian looks at the lake. “She kept me once. After that, nobody did.”"
+      "reply": "“I don’t like the water.” Adrian looks at the lake. “She took me across once. After that, nobody came to fetch me.”"
     },
     "forest_seedling": {
       "ask": "Have you ever been to the nursery?",
@@ -171,7 +171,7 @@
     },
     "circus_emile": {
       "ask": "Did Émile really exist?",
-      "reply": "“Yes. He taught me this trick the summer the circus came to the lake. Watch.” Michael runs his thumb along his empty knuckles. “Ah. There’s one small thing I’ll need for the demonstration.”"
+      "reply": "“Yes. He taught me this trick when the circus came to the lake. Watch.” Michael’s thumb rolls over his knuckles with nothing to roll. “Ah. I’m missing the coin.”"
     },
     "circus_wagon": {
       "ask": "Who slept in the last wagon?",

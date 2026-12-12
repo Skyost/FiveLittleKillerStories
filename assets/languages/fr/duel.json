@@ -12,11 +12,11 @@
   "radioTitle": "Le brouillage",
   "stageTitle": "Le pas du Masque",
   "circusTitle": "Le numéro d’Émile",
-  "noirTitle": "Les flashes de Blanc",
+  "noirTitle": "Les flashs de Blanc",
   "forestTitle": "La marche de l’Ombre",
-  "stageRules": "Le Masque danse dans le miroir. Réponds à sa phrase geste par geste, en inversant jardin et cour. Garde le salut au centre.",
-  "noirRules": "Rejoins le septième porche. Blanc arme, vise, puis déclenche deux fois. Avance entre ses clichés. Quand le flash est prêt, reste immobile pour te fondre dans la photo.",
-  "radioRules": "Le signal sur le cadran suit les flèches du ruban. Corrige d’un cran dans la direction annoncée, ou maintiens le réglage pour un trait horizontal. Après 3 revient 0. Réussis six transmissions.",
-  "forestRules": "Gagne la sortie après avoir pris la cloche. Tous les deux pas, l’Ombre se rapproche d’une case par le plus court chemin. La cloche permet de détourner son attention pendant quatre déplacements.",
-  "circusRules": "Trois cercles sont tracés dans la sciure. Suis la traînée de la balle qui redescend et place-toi dans le cercle où elle va tomber. Tu as tout le temps de choisir. Enchaîne neuf prises pour terminer le numéro."
+  "stageRules": "Dans le miroir, le Masque danse une phrase. Réponds-lui geste par geste en inversant les côtés : jardin (à gauche, vu de la salle) devient cour (à droite), et inversement. Le salut, au centre, ne change pas.",
+  "noirRules": "Rejoins le septième porche. Blanc arme son appareil, vise, puis déclenche deux fois de suite. Avance pendant qu’il recharge. Quand il vise, ne bouge plus : immobile, tu te fonds dans la photo.",
+  "radioRules": "Une voix brouille ton bulletin. Le ruban annonce comment le signal va bouger : une flèche le décale d’un cran vers le haut ou vers le bas, un trait plat le laisse en place. Suis chaque flèche sur le cadran (après 3, on revient à 0). Au bout de six réglages réussis, ton bulletin passe.",
+  "forestRules": "Prends la cloche, puis gagne la sortie. Tous les deux pas, l’Ombre avance d’une case vers toi par le plus court chemin. Quand tu fais sonner la cloche, l’Ombre suit l’écho pendant quatre déplacements au lieu de te suivre.",
+  "circusRules": "Trois cercles sont tracés dans la sciure. Regarde la traînée de la balle qui redescend et place-toi dans le cercle où elle va tomber. Rien ne presse. Rattrape neuf balles pour finir le numéro."
 }

@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Dernières braises",
-  "opening": "Cette fois tu gardes ton nom. Tu es de veille à Radio Bluestock. Trois postes à appeler avant minuit. Depuis une heure, il est 23 h 59.\n\n« Je peux raconter mon histoire, cette fois ? »",
-  "ending": "« Merci de m’avoir prêté ta place. » Ta voix continue de lire la météo, seule.\n\nAdrian relâche le bouton. « C’est moi qui les ai fait taire. Je voulais qu’une fois, ils m’écoutent jusqu’au bout. »",
+  "opening": "Cette fois, c’est Adrian qui raconte, et tu gardes ton propre nom. Tu es de veille à Radio Bluestock, avec trois postes à appeler avant minuit. Mais depuis une heure, l’horloge indique 23 h 59.\n\n« Je peux raconter mon histoire, cette fois ? »",
+  "ending": "« Merci de m’avoir prêté ta place. » Dans le poste, ta voix continue toute seule de lire la météo.\n\nAu feu, Adrian relâche le bouton. « C’est moi qui les ai fait taire. Pour une fois, je voulais qu’ils m’écoutent jusqu’au bout. »",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -12,7 +12,7 @@
     },
     "booth": {
       "name": "Cabine d’écoute",
-      "description": "Le vumètre bouge avant que tu parles. Au mur, le tableau d’appel des canaux."
+      "description": "L’aiguille du vumètre bouge avant même que tu parles. Au mur, le tableau d’appel des canaux."
     },
     "archives": {
       "name": "Archives sonores",
@@ -24,7 +24,7 @@
     },
     "studio": {
       "name": "Studio vitré",
-      "description": "Deux micros pendent devant la baie vitrée. Le premier prend ta voix, le second la rend un peu plus jeune."
+      "description": "Deux micros pendent devant la baie vitrée. Le premier prend ta voix, le second te la renvoie un peu plus jeune."
     },
     "mast": {
       "name": "Mât du lac",
@@ -49,8 +49,8 @@
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "plate": {
-      "name": "La plaque des marées",
-      "text": "La plaque des canaux : la météo sur le 2, le port sur le 4, le studio sur le 6. À la fermeture, on appelle la météo, puis le port, puis le studio."
+      "name": "La plaque des canaux",
+      "text": "La plaque des canaux : la météo sur le 2, le port sur le 4, le studio sur le 6. À la fermeture, on appelle la météo, puis le port, puis le studio."
     },
     "spool": {
       "name": "La bobine vide",
@@ -58,7 +58,7 @@
     },
     "buoy": {
       "name": "La bouée blanche",
-      "text": "La bouée porte cinq encoches. Dessous, quelqu’un a écrit : « On n’a jamais rappelé les prénoms. »"
+      "text": "La bouée porte cinq encoches. Dessous, quelqu’un a écrit : « On n’a jamais rappelé les prénoms. »"
     },
     "window": {
       "name": "La fenêtre de trop",
@@ -71,41 +71,41 @@
     },
     "headset": {
       "name": "Le casque de permanence",
-      "text": "Le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net : il n’a plus de fiche."
+      "text": "Le casque de permanence. Ses coussinets ont été recousus au fil rouge, à grands points d’enfant. Son cordon a été coupé net : il n’a plus de fiche."
     },
     "switch": {
       "name": "Le tableau d’appel",
-      "text": "Les trois postes répondent, mais la dernière voix vient des archives, pas du studio. Tu débranches le cordon court resté entre deux prises hors service.",
+      "text": "Les trois postes répondent, mais la dernière voix vient des archives, pas du studio. Entre deux prises hors service, tu débranches le cordon court qui n’avait rien à faire là.",
       "hint": "La plaque du ponton donne les canaux et l’ordre d’appel."
     },
     "deck": {
       "name": "Écouter la bande",
       "target": "Le magnétophone",
-      "text": "Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.",
+      "text": "Une petite fille lit un inventaire : « Le lac avant le vent. Le vent avant la pluie. » Derrière sa voix, quelqu’un joue lentement les trois notes d’un indicatif.",
       "hint": "Les deux axes tournent à vide. Devant la tête de lecture, un mince sillon est creusé dans le métal."
     },
     "catalog": {
       "name": "Les fiches de prêt",
-      "text": "Les fiches de prêt : Lac au casier 3, Pluie au 1, Vent au 7."
+      "text": "Les fiches de prêt : Lac au casier 3, Pluie au 1, Vent au 7."
     },
     "cabinet": {
       "name": "Le meuble de diffusion",
-      "text": "Tu ouvres les casiers dans l’ordre entendu sur la bande. Le casier central libère l’ancien manuel de maintenance.",
+      "text": "Tu ouvres les casiers dans l’ordre entendu sur la bande. Le casier du milieu libère le vieux manuel de veille.",
       "hint": "La bande donne l’ordre, les fiches de prêt les numéros de casier."
     },
     "voices": {
       "name": "Le revers de la bande",
-      "text": "Au revers de la bande, quatre enfants disent leur prénom, puis un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »",
-      "hint": "Au dos de la boîte, quelqu’un a écrit « face B » de sa main d’enfant."
+      "text": "Sur l’autre face de la bande, quatre enfants disent leur prénom, puis il y a un silence. La fille ajoute : « Adrian, tu peux parler, toi aussi. »",
+      "hint": "Au dos de la boîte, quelqu’un a écrit « face B » de sa main d’enfant."
     },
     "threshold": {
       "name": "La fiche sans date",
-      "text": "« Un, deux, trois, quatre… » C’est le soir de la première émission.",
+      "text": "Une voix compte : « Un, deux, trois, quatre… » C’est le soir de la toute première émission.",
       "hint": "Ouvre d’abord le meuble de diffusion."
     },
     "manual": {
       "name": "Le manuel de veille",
-      "text": "Le manuel de veille donne le réglage de nuit : 2 · 0 · 3. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte."
+      "text": "Le manuel de veille donne le réglage de nuit : 2 · 0 · 3. À la page « Retour des archives », un dessin relie les deux prises du pupitre. Un adaptateur en laiton tient la page ouverte."
     },
     "tune": {
       "name": "Accorder la veille",
@@ -115,12 +115,12 @@
     },
     "weather": {
       "name": "Le bulletin en attente",
-      "text": "Le bulletin de nuit : « Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien a noté : « Pour le canal de nuit, oublier les signes. »"
+      "text": "Le bulletin de nuit : « Lac moins un, vent plus deux, pluie moins trois. » En marge, le technicien a noté : « Pour le canal de nuit, ne pas tenir compte des signes. »"
     },
     "mic": {
       "name": "Le micro de retour",
       "text": "Le voyant d’antenne passe au rouge. Dans le casque, la fille de l’inventaire reprend sa lecture. En haut de l’escalier, la trappe du mât se déverrouille.",
-      "hint": "Sous le lecteur, deux prises : « Retour des archives » et « Antenne ». L’une est plus large que l’autre, et la bande doit tourner."
+      "hint": "Sous le lecteur, deux prises : « Retour des archives » et « Antenne ». L’une est plus large que l’autre, et la bande doit tourner."
     },
     "chair": {
       "name": "La chaise du second micro",
@@ -129,29 +129,29 @@
     "final": {
       "name": "Régler le canal de nuit",
       "target": "Le boîtier du mât",
-      "text": "Sur le canal de nuit, tu entends ta chaise grincer. Le garçon vient de s’y asseoir. Tu commences le bulletin météo. Ses lèvres bougent en même temps que les tiennes.",
-      "hint": "Le bulletin du studio cache les trois valeurs de nuit."
+      "text": "Sur le canal de nuit, tu entends ta propre chaise grincer : le garçon vient de s’y asseoir. Tu commences le bulletin météo. Ses lèvres bougent en même temps que les tiennes.",
+      "hint": "Le bulletin du studio donne les trois valeurs de nuit."
     },
     "engineer": {
       "name": "Écouter la technicienne",
-      "text": "La voix sur la copie mêle celles de Freddy, Billy, Jason et Michael. Sur la cire originale, à l’endroit où Adrian aurait dû dire son nom, on entend quatre coups."
+      "text": "Sur la copie, les voix de Freddy, Billy, Jason et Michael se superposent. Sur la cire d’origine, à l’endroit où Adrian aurait dû dire son nom, on entend quatre coups."
     },
     "curfew": {
       "name": "L’heure de la fermeture",
-      "text": "« À minuit, l’antenne se coupait toute seule. Ça tombait juste sur son tour. » La technicienne déverrouille le standard. « Depuis, Adrian retient l’aiguille à moins une. »",
-      "hint": "La technicienne a la clé du standard. Au ponton, la plaque des marées donne l’ordre des derniers appels."
+      "text": "« À minuit, l’antenne se coupait toute seule. C’est tombé pile sur son tour. » La technicienne déverrouille le standard. « Depuis, Adrian bloque l’horloge à une minute de minuit. »",
+      "hint": "La technicienne a la clé du standard. Sur le ponton, la plaque des canaux donne l’ordre des derniers appels."
     },
     "wax": {
       "name": "Le disque de cire",
-      "text": "Au dos du disque de cire : « Écoute les intervalles, du centre vers le bord. »"
+      "text": "Au dos du disque : « Écoute les intervalles, du centre vers le bord. »"
     },
     "calls": {
       "name": "Le cahier des lignes",
-      "text": "Le cahier des lignes : la cabine sous le lac prend la petite fiche, le standard la moyenne, les archives la grosse. La dernière conversation est passée par le standard, puis les archives, puis le lac."
+      "text": "Le cahier des lignes : la cabine sous le lac prend la petite fiche, le standard la moyenne, les archives la grosse. La dernière conversation est passée par le standard, puis les archives, puis le lac."
     },
     "jack": {
       "name": "Le cordon arraché",
-      "text": "Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette, « Écoute du courrier ». Tu la dévisses."
+      "text": "Un cordon arraché pend du pupitre. Sa fiche moyenne porte une étiquette, « Écoute du courrier ». Tu la dévisses."
     },
     "patch": {
       "name": "Établir la liaison",
@@ -167,26 +167,26 @@
       "name": "Régler les intervalles",
       "target": "Les cadrans",
       "text": "Au fond du lac, une veilleuse répond. Dans la pièce voisine, les tiroirs du courrier s’ouvrent d’un coup.",
-      "hint": "Le disque de cire dit quoi mesurer, le papier de l’hydrophone donne les impulsions."
+      "hint": "Le disque de cire dit quoi mesurer. Le papier de l’hydrophone montre les impulsions."
     },
     "envelope": {
       "name": "La lettre inachevée",
-      "text": "Une lettre inachevée : « Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » Elle est adressée aux quatre autres. Au crayon, leur indicatif de veille : un bref, un long, un bref."
+      "text": "Une lettre inachevée : « Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ? » Elle est adressée aux quatre autres. Au crayon, leur indicatif de veille : un bref, un long, un bref."
     },
     "letters": {
       "name": "La case sans fond",
       "target": "Les cases du courrier",
-      "text": "Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »"
+      "text": "Sous la case d’Adrian, sur le plancher, des lettres jamais ouvertes s’entassent. Toutes sont de sa main, et adressées à lui-même : « Raconte-moi ta journée. »"
     },
     "restore": {
       "name": "Écouter les postes côtiers",
       "target": "Le récepteur mural",
-      "text": "Quatre coups enregistrés sur la cire. Au dernier, le tintement de la bague d’Adrian. Du phare, une voix d’homme répond enfin. « Adrian ? Tu es toujours là ? »\n\nUn petit garçon se penche sur ton micro. « Il m’avait entendu. »",
+      "text": "Sur la cire, quatre coups. Au dernier, le tintement de la bague d’Adrian. Du phare, une voix d’homme répond enfin : « Adrian ? Tu es toujours là ? »\n\nUn petit garçon se penche sur ton micro. « Il m’avait entendu. »",
       "hint": "Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche."
     },
     "prompter": {
       "name": "Parler au souffleur",
-      "text": "Entre deux rayonnages, un petit homme en chapeau melon range des bobines dans des boîtes étiquetées à la main : Freddy, Billy, Jason, Michael, Adrian. Une sixième boîte attend sur la table, sans étiquette. Il te regarde, regarde la boîte, et prend un crayon."
+      "text": "Entre deux rayonnages, un petit homme en chapeau melon range des bobines dans des boîtes étiquetées à la main : Freddy, Billy, Jason, Michael, Adrian. Une sixième boîte attend sur la table, sans étiquette. Il te regarde, regarde la boîte, et prend un crayon."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -197,13 +197,13 @@
     },
     "prompter": {
       "name": "Le souffleur",
-      "aside": "Adrian raconte bien, vous ne trouvez pas ? Il ne m’a jamais demandé une seule réplique.",
-      "greeting": "Je range les voix. Freddy, Billy, Jason, Michael, Adrian : une boîte chacun. Je vous cherche une boîte depuis le début de la soirée, mais vous parlez si peu."
+      "aside": "Adrian raconte bien, vous ne trouvez pas ? Il ne m’a jamais demandé une seule réplique.",
+      "greeting": "Je range les voix. Freddy, Billy, Jason, Michael, Adrian : une boîte chacun. Je vous cherche une boîte depuis le début de la soirée, mais vous parlez si peu."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "switch": {
-      "prompt": "Fais le tour d’appel de fermeture sur les canaux de la station.",
+      "prompt": "Fais l’appel de fermeture : appelle chaque poste sur son canal, dans l’ordre de la plaque.",
       "labels": [
         "2",
         "4",
@@ -212,7 +212,7 @@
       ]
     },
     "tune": {
-      "prompt": "Règle les molettes sur la valeur du manuel. Chaque molette avance d’un cran et entraîne celle de droite ; la dernière tourne seule. Après 3 revient 0.",
+      "prompt": "Règle les trois molettes sur les valeurs du manuel. Chaque molette avance d’un cran et entraîne celle de droite ; la dernière tourne seule. Après 3, on revient à 0.",
       "labels": [
         "Porteuse",
         "Retour",
@@ -226,7 +226,7 @@
       ]
     },
     "final": {
-      "prompt": "Règle les trois molettes d’après le bulletin de nuit. Elles sont couplées comme sur l’émetteur : chaque molette entraîne celle de droite, après 3 revient 0.",
+      "prompt": "Règle les trois molettes d’après le bulletin de nuit. Elles sont reliées comme sur l’émetteur : chaque molette entraîne celle de droite, et après 3, on revient à 0.",
       "labels": [
         "Lac",
         "Vent",
@@ -240,7 +240,7 @@
       ]
     },
     "engineer": {
-      "prompt": "La voix sur la copie te rappelle plusieurs personnes à la fois. Demande à la technicienne d’où elle vient.",
+      "prompt": "Sur la copie, la voix ressemble à plusieurs personnes à la fois. Demande à la technicienne d’où elle vient.",
       "labels": [
         "Qui était au micro ?",
         "Combien de prises ?",
@@ -258,7 +258,7 @@
       ]
     },
     "curfew": {
-      "prompt": "La technicienne était à la console le soir de la première émission. Rapproche son récit du tour d’appel de la plaque des marées.",
+      "prompt": "La technicienne était à la console le soir de la première émission. Rapproche son récit de l’ordre d’appel de la plaque. Pourquoi Adrian n’a-t-il pas parlé ?",
       "labels": [
         "Qui tenait le bouton d’émission ?",
         "Que reste-t-il sur la bande ?",
@@ -276,7 +276,7 @@
       ]
     },
     "patch": {
-      "prompt": "Bascule les relais : la conversation doit traverser les trois lignes dans son ordre de passage avant d’atteindre les écouteurs.",
+      "prompt": "Bascule les relais pour que la conversation passe par les trois lignes, dans l’ordre du cahier, avant d’arriver aux écouteurs.",
       "labels": [
         "Relais 1",
         "Relais 2",
@@ -290,7 +290,7 @@
       ]
     },
     "pulsecode": {
-      "prompt": "Saisis la durée, en secondes, des trois intervalles entre les impulsions, dans le sens de lecture de la cire.",
+      "prompt": "Indique la durée, en secondes, des trois silences entre les impulsions, dans le sens de lecture du disque.",
       "labels": [
         "I",
         "II",
@@ -306,7 +306,7 @@
       ]
     },
     "restore": {
-      "prompt": "Le casque capte trois postes côtiers. Écoute leur indicatif, puis rappelle le poste qui veillait pour les enfants. Le voyant répète chaque impulsion.",
+      "prompt": "Le casque capte trois postes côtiers. Écoute leur indicatif, puis rappelle celui qui veillait sur les enfants. Le voyant clignote à chaque impulsion.",
       "labels": [
         "218 kHz",
         "236 kHz",
@@ -340,11 +340,11 @@
   "objectives(map,fallback)": {
     "switch": "Appeler les trois postes avant minuit.",
     "deck": "Écouter la bande du lac.",
-    "tune": "Accorder les trois molettes de veille.",
+    "tune": "Régler les trois molettes de veille.",
     "engineer": "Retrouver l’origine de la voix qui couvre la bande.",
     "curfew": "Demander à la technicienne pourquoi Adrian a manqué son tour.",
     "patch": "Rétablir la liaison avec le lac.",
-    "pulsecode": "Mesurer les silences de la bande.",
+    "pulsecode": "Mesurer les silences entre les impulsions.",
     "restore": "Retrouver le destinataire de la première émission.",
     "final": "Passer la station sur le canal de nuit."
   }

@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Last embers",
-  "opening": "This time you keep your own name. You’re on watch at Radio Bluestock. Three stations to call before midnight. It’s been 11:59 for an hour.\n\n“Can I tell my story this time?”",
-  "ending": "“Thanks for lending me your seat.” Your voice goes on reading the weather alone.\n\nAdrian lets go of the button. “I silenced them. Just once, I wanted them to hear me out.”",
+  "opening": "This time Adrian is telling, and you keep your own name. You’re on watch at Radio Bluestock, with three stations to call before midnight. But for an hour now, the clock has read 11:59.\n\n“Can I tell my story this time?”",
+  "ending": "“Thanks for lending me your seat.” On the radio, your voice goes on reading the weather by itself.\n\nBack at the fire, Adrian lets go of the button. “I silenced them. Just once, I wanted them to hear me out.”",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -49,7 +49,7 @@
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "plate": {
-      "name": "The tide plate",
+      "name": "The channel plate",
       "text": "The channel plate: weather on 2, the harbour on 4, the studio on 6. At closing time, you call the weather, then the harbour, then the studio."
     },
     "spool": {
@@ -75,7 +75,7 @@
     },
     "switch": {
       "name": "The call board",
-      "text": "All three posts answer, but the last voice comes from the archives, not the studio. You unplug the short cord left between two dead sockets.",
+      "text": "All three stations answer, but the last voice comes from the archives, not the studio. Between two dead sockets, you unplug the short cord that had no business being there.",
       "hint": "The plate on the pier gives the channels and the calling order."
     },
     "deck": {
@@ -90,7 +90,7 @@
     },
     "cabinet": {
       "name": "The broadcast cabinet",
-      "text": "You open the drawers in the order heard on the tape. The middle drawer releases the old maintenance manual.",
+      "text": "You open the lockers in the order heard on the tape. The middle locker releases the old watch manual.",
       "hint": "The tape gives the order, the loan cards the drawer numbers."
     },
     "voices": {
@@ -100,7 +100,7 @@
     },
     "threshold": {
       "name": "The undated card",
-      "text": "“One, two, three, four…” It’s the night of the very first broadcast.",
+      "text": "A voice counts: “One, two, three, four…” It is the night of the very first broadcast.",
       "hint": "Open the broadcast cabinet first."
     },
     "manual": {
@@ -139,7 +139,7 @@
     "curfew": {
       "name": "Closing time",
       "text": "“The transmitter used to cut out automatically at midnight. Just as his turn came.” The engineer unlocks the switchboard. “Ever since then Adrian’s been holding the clock at one minute to twelve.”",
-      "hint": "The engineer has the switchboard key. The tide plate on the pier lists the last calls in order."
+      "hint": "The engineer has the switchboard key. The channel plate on the pier lists the last calls in order."
     },
     "wax": {
       "name": "The wax disc",
@@ -203,7 +203,7 @@
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "switch": {
-      "prompt": "Run the closing call round on the station’s channels.",
+      "prompt": "Make the closing calls: call each station on its channel, in the order on the plate.",
       "labels": [
         "2",
         "4",
@@ -258,7 +258,7 @@
       ]
     },
     "curfew": {
-      "prompt": "The engineer was at the desk on the night of the first broadcast. Compare her account with the calling order on the tide plate.",
+      "prompt": "The engineer was at the desk on the night of the first broadcast. Compare her account with the calling order on the plate. Why didn’t Adrian speak?",
       "labels": [
         "Who was holding the transmit button?",
         "What’s left on the tape?",

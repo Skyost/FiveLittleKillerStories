@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Nightfall",
-  "opening": "Your mother, the forest ranger, went missing the night of the flood. Her voice carries across the river.\n\n“Jason? Remember the trail markers? The map’s in my cabin.”",
-  "ending": "“Did you both get across?”\n“Yes, Mum. Adrian and me.”\n\nBack at the fire, all three trail markers are drawn on Adrian’s bag.",
+  "opening": "You are Jason. Your mother, the forest ranger, went missing the night of the flood. Tonight, her voice calls you from the far bank.\n\n“Jason? Remember the trail markers? The map’s in my cabin.”",
+  "ending": "“Did you both get across?”\n“Yes, Mum. Adrian and me.”\n\nBack at the fire, someone has drawn the three trail markers on Adrian’s bag.",
   "memento": "The map of the long way",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -78,7 +78,7 @@
     },
     "drawer": {
       "name": "The map under glass",
-      "text": "The compass stays shut. You turn the map under the glass to face north, and the way to the ford appears.",
+      "text": "The ribbon keeps the compass shut. You use it to turn the map under the glass to the north, and the way across the ford appears.",
       "hint": "The map turns under the glass. An arrow marks north on the paper, but there’s no mark on the frame."
     },
     "keepsake": {
@@ -113,8 +113,8 @@
       "hint": "Trust the lowest notches, the ones you made as a child."
     },
     "threshold": {
-      "name": "The sound of the old buoy",
-      "text": "The ferry bell answers your whistle. It’s the night of the flood.",
+      "name": "The ferry bell",
+      "text": "In the distance, the ferry bell answers your whistle. You follow the sound: it is the night of the flood.",
       "hint": "The false voice drowns everything out. Silence it first."
     },
     "scope": {
@@ -143,7 +143,7 @@
     "passenger": {
       "name": "The second child",
       "text": "“Adrian.” The ferrywoman says his name again, then frees the rope holding the gauge in place. “I left him on the quay. I thought someone would come for him.”",
-      "hint": "The ferrywoman has the gauge rope. She’s trying to remember the other boy’s name. Your mother marked your heights at the lookout."
+      "hint": "The ferrywoman is trying to remember the second child’s name. At the lookout, your mother marked your heights."
     },
     "depth": {
       "name": "The level markers",
@@ -241,7 +241,7 @@
       ]
     },
     "ferry": {
-      "prompt": "The ferrywoman made the crossing during the flood. Find out who drew the Shadow away from the children.",
+      "prompt": "The ferrywoman made the crossing during the flood. Who drew the Shadow away from the children?",
       "labels": [
         "How many vests?",
         "Where did the bell come from?",

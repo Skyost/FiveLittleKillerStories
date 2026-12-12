@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Première nuit",
-  "opening": "Ta mère, la garde forestière, a disparu la nuit de la crue. Sa voix te parvient de l’autre rive.\n\n« Jason ? Tu te souviens des balises ? La carte est dans ma cabane. »",
-  "ending": "« Vous êtes passés tous les deux ? »\n« Oui, maman. Adrian et moi. »\n\nAu feu, les trois balises du sentier sont tracées sur le sac d’Adrian.",
+  "opening": "Tu es Jason. Ta mère, la garde forestière, a disparu la nuit de la crue. Ce soir, sa voix t’appelle depuis l’autre rive.\n\n« Jason ? Tu te souviens des balises ? La carte est dans ma cabane. »",
+  "ending": "« Vous êtes passés tous les deux ? »\n« Oui, maman. Adrian et moi. »\n\nAu feu, quelqu’un a tracé les trois balises du sentier sur le sac d’Adrian.",
   "memento": "La carte du chemin long",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -24,11 +24,11 @@
     },
     "lookout": {
       "name": "Vigie des gardes",
-      "description": "Une lunette est braquée sur la clairière de l’if, en contrebas. Une échelle de corde y descend."
+      "description": "La lunette est braquée sur la clairière de l’if, en contrebas. Une échelle de corde y descend."
     },
     "hollowYew": {
       "name": "If creux",
-      "description": "Un if immense a poussé autour d’une cloche de garde. Autour de lui, la clairière où se tient l’Ombre."
+      "description": "Un if immense a poussé autour d’une cloche de garde. Tout autour, dans la clairière, se tient l’Ombre."
     },
     "quay": {
       "name": "Quai des hautes eaux · la crue",
@@ -50,7 +50,7 @@
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "sign": {
       "name": "Le panneau des balises",
-      "text": "Les initiales des balises que ta mère dessinait pour toi : A pour l’aulne au bord de l’eau, B pour le bouleau du milieu, C pour le cèdre de l’autre rive."
+      "text": "Sur le panneau, les balises que ta mère dessinait pour toi : A pour l’aulne au bord de l’eau, B pour le bouleau du milieu, C pour le cèdre de l’autre rive."
     },
     "ribbon": {
       "name": "Le ruban de balise",
@@ -66,7 +66,7 @@
     },
     "fish": {
       "name": "Le poisson du bouleau",
-      "text": "À hauteur d’enfant, quelqu’un a gravé un poisson dans l’écorce. Dessous, des bâtons comptés par cinq. Le dernier trait est seul, plus profond que les autres. Les copeaux sont encore frais."
+      "text": "À hauteur d’enfant, quelqu’un a gravé un poisson dans l’écorce. Dessous, des bâtons groupés par cinq. Le dernier trait est seul, plus profond que les autres. Les copeaux sont encore frais."
     },
     "compass": {
       "name": "Le boîtier fendu",
@@ -74,16 +74,16 @@
     },
     "ledger": {
       "name": "Le registre des crues",
-      "text": "Le registre des crues, de la main de ta mère : « Passerelle noyée : passer par les pierres. D’abord l’aulne, puis le cèdre. Ne jamais toucher le bouleau de l’îlot. »"
+      "text": "Le registre des crues, de la main de ta mère : « Passerelle noyée : passer par les pierres. D’abord l’aulne, puis le cèdre. Ne jamais toucher le bouleau de l’îlot. »"
     },
     "drawer": {
       "name": "Le plan sous verre",
-      "text": "La boussole tient fermée. Tu orientes le plan sous verre vers le nord, et le chemin du gué apparaît.",
+      "text": "Le ruban tient la boussole fermée. Tu t’en sers pour orienter le plan sous verre vers le nord, et le chemin du gué apparaît.",
       "hint": "Le plan tourne sous le verre. Une flèche indique le nord sur la feuille, mais le cadre ne porte aucun repère."
     },
     "keepsake": {
       "name": "La poche du pull",
-      "text": "Dans la poche du pull, un plan colorié intitulé « le chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours où elle partait."
+      "text": "Dans la poche du pull, un plan colorié intitulé « le chemin long ». Ta mère l’avait dessiné pour que tu ne comptes pas les jours où elle partait."
     },
     "cross": {
       "name": "Traverser les pierres",
@@ -98,7 +98,7 @@
     "bark": {
       "name": "Lire les entailles",
       "target": "Les entailles du bouleau",
-      "text": "Enfant, tu faisais toujours l’entaille la plus basse. Sur le premier arbre, elle regarde l’est, sur le deuxième le nord, sur le troisième l’ouest. Les entailles du haut sont fraîches."
+      "text": "Enfant, c’est toi qui faisais l’entaille la plus basse. Sur le premier arbre, elle est tournée vers l’est, sur le deuxième vers le nord, sur le troisième vers l’ouest. Les entailles du haut, elles, sont récentes."
     },
     "call": {
       "name": "Répondre au bois",
@@ -109,12 +109,12 @@
     "bearings": {
       "name": "Orienter les jalons",
       "target": "Les jalons",
-      "text": "Les trois jalons s’alignent sur tes entailles d’enfant. Ils montrent l’échelle de la vigie, dans les branches.",
+      "text": "Les trois jalons s’alignent sur tes entailles d’enfant et désignent l’échelle de la vigie, dans les branches.",
       "hint": "Fie-toi aux entailles du bas, celles que tu faisais enfant."
     },
     "threshold": {
-      "name": "Le son de la vieille bouée",
-      "text": "La cloche du bac répond à ton sifflet. C’est la nuit de la crue.",
+      "name": "La cloche du bac",
+      "text": "Au loin, la cloche du bac répond à ton sifflet. Tu suis le son : c’est la nuit de la crue.",
       "hint": "La fausse voix couvre tout. Fais-la taire d’abord."
     },
     "scope": {
@@ -123,12 +123,12 @@
     },
     "tally": {
       "name": "Les coches du chambranle",
-      "text": "Sur le chambranle, des tailles d’enfant. Deux s’arrêtent le même jour : la tienne, et celle d’un garçon nommé Adrian, plus petit d’une main. L’écriture de ta mère tremble sur son prénom."
+      "text": "Sur le chambranle, des tailles d’enfant. Deux s’arrêtent le même jour : la tienne, et celle d’un garçon nommé Adrian, plus petit d’une main. L’écriture de ta mère tremble sur son prénom."
     },
     "final": {
       "name": "Rejoindre la voix",
-      "text": "Tu contournes le bouleau. La cloche de ta mère se balance encore, de l’autre côté du sentier. L’Ombre revient sur ses pas.",
-      "hint": "Le chemin vu dans la lunette, et la boussole pour s’y tenir."
+      "text": "Tu contournes le bouleau. De l’autre côté du sentier, la cloche de ta mère se balance encore. L’Ombre rebrousse chemin.",
+      "hint": "Suis le chemin vu dans la lunette. La boussole t’aidera à t’y tenir."
     },
     "lure": {
       "name": "Faire sonner la cloche",
@@ -138,20 +138,20 @@
     },
     "ferry": {
       "name": "Interroger la passeuse",
-      "text": "La passeuse a ramené deux enfants. L’Ombre était dans sa barque : ta mère l’a attirée sur la rive en faisant sonner sa cloche."
+      "text": "La passeuse a ramené deux enfants. L’Ombre était montée dans sa barque : depuis la berge, ta mère l’a attirée en sonnant sa cloche."
     },
     "passenger": {
       "name": "Le second enfant",
       "text": "« Adrian. » La passeuse répète le prénom, puis dégage la corde qui retient la jauge. « Je l’ai laissé sur le quai. Je croyais que quelqu’un viendrait le chercher. »",
-      "hint": "La passeuse tient la corde de la jauge. Elle cherche le nom du second enfant. Ta mère notait vos tailles à la vigie."
+      "hint": "La passeuse cherche le nom du second enfant. À la vigie, ta mère notait vos tailles."
     },
     "depth": {
       "name": "Les repères de niveau",
-      "text": "Sur un poteau du quai, ta mère a peint la cote de la nuit : un trait à hauteur de poitrine d’enfant."
+      "text": "Sur un poteau du quai, ta mère a peint la cote de la nuit : un trait à hauteur de poitrine d’enfant."
     },
     "vest": {
       "name": "Le gilet du poteau",
-      "text": "Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. Dans le col, un prénom a été écrit au feutre, puis effacé à l’eau de Javel. On ne lit plus que la fin : « …rian »."
+      "text": "Un petit gilet de sauvetage jaune sèche sur un poteau d’amarrage. Dans le col, un prénom a été écrit au feutre, puis effacé à l’eau de Javel. On ne lit plus que la fin : « …rian »."
     },
     "level": {
       "name": "Reconstituer la cote",
@@ -161,11 +161,11 @@
     },
     "wind": {
       "name": "Le carnet des vents",
-      "text": "Le carnet de ta mère : chaque girouette de la pépinière se tourne vers le vent que préfère son arbre. Le bouleau aime le nord, l’aulne l’ouest, le cèdre l’est."
+      "text": "Le carnet de ta mère : chaque girouette de la pépinière doit regarder le vent préféré de son arbre. Le bouleau aime le nord, l’aulne l’ouest, le cèdre l’est."
     },
     "seed": {
       "name": "Les plaques de semis",
-      "text": "Les plaques des trois rangées de semis : aulne, bouleau, cèdre."
+      "text": "Les plaques des trois rangées de semis : aulne, bouleau, cèdre."
     },
     "seedling": {
       "name": "La silhouette en pousses",
@@ -175,17 +175,17 @@
       "name": "Replacer les girouettes",
       "target": "Les girouettes",
       "text": "Tu tournes chaque girouette vers le vent de son arbre. Derrière la pépinière, une allée restée hors de l’eau mène au refuge.",
-      "hint": "Le carnet de la station des vents dit où regarde chaque girouette."
+      "hint": "Le carnet de la station des vents dit vers où tourner chaque girouette."
     },
     "restore": {
       "name": "Poser le flotteur contre la vitre",
       "target": "La carte sous la vitre fendue",
-      "text": "Le bas du flotteur se pose sur la ligne d’eau. À cette hauteur, la vague gravée dans le bois rejoint un trait de crayon sur la carte : ta mère a contourné le bassin par l’if creux. Au bout du trait, elle a dessiné sa petite cloche.",
+      "text": "Tu poses le flotteur sur la ligne d’eau de la carte. À cette hauteur, la vague gravée dans le bois prolonge un trait de crayon : ta mère a contourné le bassin par l’if creux. Au bout du trait, elle a dessiné sa petite cloche.",
       "hint": "Le flotteur de la station des vents porte la même vague que la carte."
     },
     "heights": {
       "name": "Les tailles sur la porte",
-      "text": "Quand tu as enfin dépassé le premier trait de la porte, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas. »"
+      "text": "Quand tu as enfin dépassé le premier trait de la porte, ta mère a dessiné au-dessus une vague minuscule. « On grandit aussi quand on ne regarde pas. »"
     },
     "strap": {
       "name": "La lanière au clou",
@@ -193,7 +193,7 @@
     },
     "prompter": {
       "name": "Parler au souffleur",
-      "text": "Au bord du gué, un petit homme en chapeau melon a les pieds dans l’eau et les souliers secs. Il se dit garde-pêche, mais il n’a ni canne ni filet, seulement un carnet. Sur la page, il a dessiné un poisson et des bâtons : quatre, puis un cinquième plus fin. En te voyant, il en trace un sixième."
+      "text": "Au bord du gué, un petit homme en chapeau melon a les pieds dans l’eau et les souliers secs. Il se dit garde-pêche, mais il n’a ni canne ni filet, seulement un carnet. Sur la page, il a dessiné un poisson et des bâtons : quatre, puis un cinquième plus fin. En te voyant, il en trace un sixième."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -205,12 +205,12 @@
     "ferry": {
       "name": "La passeuse",
       "aside": "Ta mère vous mesurait à la vigie, tous les deux. Elle disait qu’un jour vous seriez trop grands pour passer sous la porte.",
-      "greeting": "J’ai ramené les deux petits dans ma barque. Cette chose avait grimpé avec eux. La garde a sonné sa cloche sur la berge pour l’attirer loin de nous."
+      "greeting": "J’ai ramené les deux petits dans ma barque. Cette chose était montée avec eux. Ta mère a sonné sa cloche depuis la berge pour l’attirer loin de nous."
     },
     "prompter": {
       "name": "Le souffleur",
       "aside": "Rien ne mord, ce soir. À part l’histoire.",
-      "greeting": "Garde-pêche. Si, si, regardez le chapeau. Jason raconte toujours ce passage trop vite, alors je reste au gué pour ralentir les gens. Vous comptez traverser ? Moi, je compte tout court."
+      "greeting": "Garde-pêche. Si, si, regardez le chapeau. Jason raconte toujours ce passage trop vite, alors je reste au gué pour ralentir les gens. Vous comptez traverser ? Moi, je compte tout court."
     }
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
@@ -224,7 +224,7 @@
       ]
     },
     "bearings": {
-      "prompt": "Tourne chaque jalon vers l’entaille que tu faisais enfant sur son arbre. Une corde les relie : quand l’un tourne d’un quart, ses voisins reculent d’autant.",
+      "prompt": "Tourne chaque jalon vers l’entaille que tu faisais enfant sur son arbre. Une corde les relie : quand tu en tournes un d’un quart, ses voisins reculent d’un quart.",
       "labels": [
         "Arbre 1",
         "Arbre 2",
@@ -241,7 +241,7 @@
       ]
     },
     "ferry": {
-      "prompt": "La passeuse a fait la traversée pendant la crue. Découvre qui a éloigné l’Ombre des enfants.",
+      "prompt": "La passeuse a fait la traversée pendant la crue. Qui a éloigné l’Ombre des enfants ?",
       "labels": [
         "Combien de gilets ?",
         "D’où venait la cloche ?",
@@ -294,12 +294,12 @@
   "objectives(map,fallback)": {
     "drawer": "Retrouver la piste de ta mère sur le plan de la cabane.",
     "cross": "Franchir le gué sur les pas de la garde.",
-    "call": "Dissiper la fausse voix.",
+    "call": "Faire taire la fausse voix.",
     "ferry": "Retrouver le témoin de la crue.",
     "passenger": "Identifier le second enfant avec la passeuse.",
     "level": "Relever la hauteur de l’eau.",
     "restore": "Suivre le dernier relevé de ta mère.",
     "lure": "Éloigner l’Ombre du sentier comme ta mère l’avait fait.",
-    "final": "Traverser la clairière de l’If."
+    "final": "Traverser la clairière de l’if."
   }
 }

@@ -2,7 +2,7 @@
   "title": "The Sixth Voice",
   "who": "Toi",
   "time": "Avant l’aube",
-  "opening": "Aucun des quatre ne respire. Sur la dernière page du cahier, ton nom. Adrian garde les lèvres closes. Sa voix d’enfant sort du poste.\n\n« Raconte la fin au micro. Après, je pourrai rentrer. »",
+  "opening": "Autour du feu éteint, Freddy, Billy, Jason et Michael ne respirent plus. Sur la dernière page du cahier posé près des cendres, il y a ton nom. Adrian garde les lèvres closes, mais sa voix d’enfant sort du poste de radio.\n\n« Raconte la fin au micro. Après, je pourrai rentrer. »",
   "ending": "Tu t’assieds juste derrière le chauffeur. « Oui, laissez-la allumée, s’il vous plaît. » Il bascule le petit interrupteur au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
@@ -24,7 +24,7 @@
     },
     "rescue": {
       "name": "Poste des secours",
-      "description": "Un poste de secours, comme on en trouve au bord des routes. L’antenne porte le numéro six. Adrian parle dans chaque haut-parleur. Derrière sa voix, tu entends le jour se lever."
+      "description": "Une borne de secours, comme on en trouve au bord des routes. Son antenne porte le numéro six. La voix d’Adrian sort de chaque haut-parleur. Derrière elle, tu entends le jour se lever."
     },
     "road": {
       "name": "Route du matin",
@@ -38,12 +38,12 @@
     },
     "cell": {
       "name": "Le poste de poche",
-      "text": "Sous le couvercle du récepteur, une pile de secours."
+      "text": "Sous le couvercle du poste de poche, une pile de secours."
     },
     "page": {
       "name": "Lire la dernière page",
       "target": "La page épinglée",
-      "text": "Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.",
+      "text": "Tu éclaires la dernière page par transparence. Au dos, on a recopié la consigne du salut de Billy : « Seul le centre reste allumé. » Une ligne de craie mène à une tente.",
       "hint": "Tu devines des lettres au verso. La lueur des braises passe à travers le papier, juste assez pour en lire une ou deux."
     },
     "embers": {
@@ -54,12 +54,12 @@
     "play": {
       "name": "Donner la lumière",
       "target": "Les projecteurs",
-      "text": "Il ne reste qu’une ombre sur la toile. Elle pointe vers le sentier de Jason.",
+      "text": "Il ne reste qu’une ombre sur la toile de la tente. Elle désigne le sentier de Jason.",
       "hint": "La dernière page du cahier dit quelle lampe laisser allumée."
     },
     "map": {
       "name": "La doublure du manteau",
-      "text": "Au revers d’un manteau, Jason a brodé un itinéraire : d’abord l’aulne, A, puis le bouleau, B. Le cèdre, C, est tombé dans la nuit."
+      "text": "Dans la doublure d’un manteau, Jason a brodé un itinéraire : d’abord l’aulne (A), puis le bouleau (B). Le cèdre (C) est tombé cette nuit."
     },
     "cross": {
       "name": "Suivre les balises",
@@ -69,7 +69,7 @@
     },
     "reflection": {
       "name": "Les masques dans la vitre",
-      "text": "Dans la vitre de la roulotte, les masques se reflètent dans l’ordre Lune, Pluie, Soleil. Le reflet inverse tout, comme sous le chapiteau."
+      "text": "Dans la vitre de la roulotte, les masques apparaissent dans l’ordre Lune, Pluie, Soleil. Comme sous le chapiteau, le reflet inverse tout."
     },
     "wheel": {
       "name": "Retourner les trois masques",
@@ -79,13 +79,13 @@
     },
     "label": {
       "name": "Les appels de l’aube",
-      "text": "Une consigne est punaisée au mur : « Les essais de minuit tournent encore sur deux lignes. Avant d’envoyer quelqu’un sur la route, demandez-leur ce qu’ils voient par la fenêtre. »"
+      "text": "Une consigne est punaisée au mur : « Deux lignes rediffusent encore les essais enregistrés à minuit. Avant d’envoyer quelqu’un sur la route, demandez à votre correspondant ce qu’il voit par sa fenêtre. »"
     },
     "radio": {
       "name": "Appeler le poste de garde",
       "target": "Le poste de secours",
       "text": "« Je vois ta lumière entre les pins », dit l’opératrice. Tu lui parles des quatre au bord du lac. « J’envoie les secours. Tu vois les phares du car ? Le chauffeur va t’attendre. »",
-      "hint": "Lis la consigne au mur. Une seule ligne répond en direct."
+      "hint": "La consigne au mur dit comment reconnaître la ligne qui répond en direct."
     },
     "exit": {
       "name": "Décrocher le casque",
@@ -105,7 +105,7 @@
     },
     "prompter": {
       "name": "Parler au souffleur",
-      "text": "Au bord de la route, le petit homme en chapeau melon referme son carnet pour la première fois de la nuit. Il en arrache la dernière page et te la tend : six places dessinées autour d’un feu. Cinq portent un prénom. Sur la sixième, il a écrit « présent », et l’a souligné deux fois."
+      "text": "Au bord de la route, le petit homme en chapeau melon referme son carnet pour la première fois de la nuit. Il en arrache la dernière page et te la tend : six places dessinées autour d’un feu. Cinq portent un prénom. Sur la sixième, il a écrit « présent », et l’a souligné deux fois."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
@@ -122,7 +122,7 @@
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "play": {
-      "prompt": "Rétablis l’éclairage du salut. Chaque touche inverse sa lampe et les lampes voisines.",
+      "prompt": "Rétablis l’éclairage du salut. Chaque touche allume ou éteint sa lampe et celles d’à côté.",
       "labels": [
         "Jardin",
         "Centre",
@@ -141,12 +141,12 @@
     "wheel": {
       "prompt": "Remets les masques dans leur ordre réel pour ouvrir la porte.",
       "labels": [
-        "Tourner le plateau",
-        "Échanger les deux premières"
+        "Tourner les masques",
+        "Échanger les deux premiers"
       ]
     },
     "radio": {
-      "prompt": "Deux lignes rejouent les essais de minuit. Interroge les postes, puis garde la ligne qui voit la route ce matin.",
+      "prompt": "Deux des trois lignes rediffusent des essais de minuit. Interroge chaque poste, puis garde celui qui voit la route ce matin.",
       "labels": [
         "Appeler la jetée",
         "Appeler la vigie",
@@ -177,7 +177,7 @@
     "play": "Trouver le bon éclairage.",
     "cross": "Traverser le bois.",
     "wheel": "Ouvrir la roulotte de Michael.",
-    "radio": "Entendre une voix extérieure au camp.",
+    "radio": "Joindre quelqu’un hors du camp.",
     "exit": "Choisir la voix à suivre.",
     "bus": "Rejoindre le car sur la route du matin."
   }

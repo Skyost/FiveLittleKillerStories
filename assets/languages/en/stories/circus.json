@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Dead of night",
-  "opening": "“Michael! Into the ring, little clown!”\n\nThe big clown laughs behind the canvas. A puppet blocks your way. “Even the performers have to pay to get in.”",
-  "ending": "“Thanks, kid. You can stop smiling.” Under Émile’s red nose is your own face on a sad day.\n\nIn Adrian’s palm the coin casts no shadow.",
+  "opening": "“Michael! Into the ring, little clown!”\n\nBehind the canvas, the big clown bursts out laughing. At the box office, a puppet blocks your way. “Even the performers pay to get in.”",
+  "ending": "“Thanks, kid. You can stop smiling.” Under Émile’s red nose is your own face, on a sad day.\n\nBack at the fire, Adrian holds Michael’s coin in his palm. It casts no shadow.",
   "memento": "The photo without a smile",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -85,7 +85,7 @@
     },
     "frame": {
       "name": "The gilt frame",
-      "text": "By the mirror, a small gilt frame, empty. On the back, the clown has written: “For the right one.”"
+      "text": "By the mirror, a small gilt frame, empty. On the back, the clown has written: “For the real picture.”"
     },
     "pendulum": {
       "name": "The little pendulum",
@@ -100,7 +100,7 @@
       "name": "Carousel rehearsal",
       "target": "The carousel",
       "text": "The three artists are in place. A trapdoor opens under the ring, down to the workshop.",
-      "hint": "The drum’s refrain gives the order of the bows, the make-up tins who wears which sign."
+      "hint": "The refrain on the drum gives the order of the bows. The greasepaint tins tell which artist wears which design."
     },
     "umbrella": {
       "name": "Against the props trunk",
@@ -122,12 +122,12 @@
     },
     "threshold": {
       "name": "The drawn tent",
-      "text": "The tent from the punched card. It’s the summer the circus came to the lake.",
+      "text": "At the end of the punched card, a tent is drawn. You lean closer: it is the summer the circus came to the lake.",
       "hint": "Look at the punched card right to the end."
     },
     "glass": {
       "name": "The three reflections",
-      "text": "In the real mirror, from left to right: Sun, Moon, Rain. These are reflections, so the order is reversed."
+      "text": "In the true mirror, from left to right: Sun, Moon, Rain. But this mirror shows everything the wrong way round."
     },
     "name": {
       "name": "Call Émile",
@@ -143,7 +143,7 @@
     "gift": {
       "name": "Set down the portrait",
       "target": "The chair by the ring",
-      "text": "You set the portrait on the first chair. Émile stops bowing. He looks at the print for a long time: his hand, and the small hand in it. “That’s the right one,” he says. Then he picks up his balls again, without smiling.",
+      "text": "You set the portrait on the first chair. Émile stops bowing. He looks at the picture for a long time: his hand, and a small hand in it. “That’s the real one,” he says. Then he picks up his balls again, without smiling.",
       "hint": "A rectangle of clean wood shows through the dust on the front chair. After every bow, Émile glances down at the empty spot."
     },
     "photographer": {
@@ -155,7 +155,7 @@
       "text": "The loading slips: the blue wagon for the costumes, the yellow for the wooden stands, the red for the organ."
     },
     "pipes": {
-      "name": "The brass rings",
+      "name": "The departure score",
       "text": "On the organ’s music desk, the score for the convoy’s departure, annotated by Émile: “For the little one.”"
     },
     "song": {
@@ -165,7 +165,7 @@
       "hint": "The departure score is on the music desk."
     },
     "silks": {
-      "name": "The departure remnants",
+      "name": "The tailor’s notebook",
       "text": "The tailor’s notebook records the loading order that morning: the organ first, then the costumes, then the stands."
     },
     "wagons": {
@@ -180,7 +180,7 @@
     },
     "convoy": {
       "name": "The last morning’s loading",
-      "text": "“So that’s where Émile hid him. In the organ crate! Five tickets sold, four children in the stands…” The tailor lifts the barrier on the model railway. “Nobody came to pick up the fifth.”",
+      "text": "“So that’s where Émile hid a child, in the organ crate! Five seats sold, four kids in the stands…” The tailor lifts the barrier on the model. “Nobody ever came for that fifth one.”",
       "hint": "The tailor is watching over the model railway. The loading slips and the find inside the organ might jog his memory."
     },
     "restore": {
@@ -245,9 +245,9 @@
       ]
     },
     "rehearse": {
-      "prompt": "Turn the three stools to the left, or swap the first two, to put the artists in the order of the refrain.",
+      "prompt": "Put the artists in the order of the refrain. You can turn the three stools one notch, or swap the first two.",
       "labels": [
-        "Turn the turntable",
+        "Turn the stools",
         "Swap the first two"
       ]
     },
@@ -260,14 +260,14 @@
       ]
     },
     "final": {
-      "prompt": "Émile wants the artists in their real order, not the mirror’s.",
+      "prompt": "Put the artists back in their real order, not the mirror’s.",
       "labels": [
-        "Turn the turntable",
+        "Turn the stools",
         "Swap the first two"
       ]
     },
     "photographer": {
-      "prompt": "Tell apart what Émile did from what the publicity showed.",
+      "prompt": "According to the photographer, what did the posters hide about Émile’s real face?",
       "labels": [
         "Why this empty box?",
         "Who painted the posters?",
@@ -276,7 +276,7 @@
       "positions": [
         "The smile was added after the sitting",
         "Émile painted his smile himself",
-        "The negative was taken during the fall"
+        "The picture was taken during a fall"
       ],
       "replies": [
         "“I kept the scraps of rejected prints in it. Émile took them back to make little paper horses. One morning he gave them all away to the children.”",
@@ -285,7 +285,7 @@
       ]
     },
     "convoy": {
-      "prompt": "The tailor saw the convoy leave. Compare his account with the loading slips and what the photographer knows about Émile.",
+      "prompt": "The tailor saw the convoy leave. Compare his account with the loading slips and what the photographer told you. What happened?",
       "labels": [
         "Who loaded the organ?",
         "Why did the wagon stay open?",
@@ -303,7 +303,7 @@
       ]
     },
     "wagons": {
-      "prompt": "A convoy arrives at the terminus in the reverse order of its departure. Using the siding, make up the train at the terminus in its order of arrival.",
+      "prompt": "At the terminus, the wagons arrive in the reverse of their loading order. Make up the train in that arrival order, using the siding.",
       "labels": [
         "Shunt into siding",
         "Send to the terminus",
@@ -359,6 +359,6 @@
     "wagons": "Rebuild the convoy’s journey.",
     "restore": "Print the photo Émile wanted to keep.",
     "gift": "Give Émile back the photo he was asking for.",
-    "final": "Put the three reflections back in their places."
+    "final": "Put the three masks back in the right order."
   }
 }

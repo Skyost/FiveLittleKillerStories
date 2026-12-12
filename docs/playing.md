@@ -32,7 +32,7 @@ Turn Rose’s tram ticket over to read her note. When you put it away, the lieut
 
 At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
 
-Rest the mouse over a friend, witness, object, door or hiding place to see what you can do there. The same caption appears when you reach it with Tab. Enter or Space activates the focused target. The lantern shows how much oil remains and the item in your hand opens the bag.
+Rest the mouse over a friend, witness, object, door or hiding place to see what you can do there. The same caption appears when you reach it with Tab. Enter or Space activates the focused target. The lantern shows how much charge remains and the item in your hand opens the bag.
 
 A locked door and its lock respond to the same action. When you have the bedroom key in your bag, the door offers to use it. If you cancel, you keep holding your current item. For other tools, choose what to hold yourself.
 
@@ -60,7 +60,7 @@ The hunt ends with a later discovery of the same tale. The settings can turn it 
 
 ## Dark rooms
 
-Some rooms are pitch dark. You only see what the lamps and your lantern light up; everything else is just a shape in the “Look around” list. The lantern burns down as you walk in the dark and refills as soon as you stop under a lamp. Turned off, it no longer burns down and hides you from the monster: it then wanders the room at random instead of walking toward you, unless you pass very close to it or under a lamp. Some discoveries bring the light back.
+Some rooms are pitch dark. You only see what the lamps and your lantern light up; everything else is just a shape in the “Look around” list. The lantern fades as you walk in the dark and recharges as soon as you stop under a lamp. Turned off, it no longer fades and hides you from the monster: it then wanders the room at random instead of walking toward you, unless you pass very close to it or under a lamp. Some discoveries bring the light back.
 
 ## Confrontations
 

@@ -2,8 +2,8 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Dusk",
-  "opening": "“Billy! Lise vanished on opening night. You’re her understudy. Call the three entrances to bring up the curtain. If the Mask bows to you… it’s your part he wants.”",
-  "ending": "“Go on, Lise. Take your bow.”\n\n“Six weeks in plaster for one bow,” Billy sighs.\n“You slipped on the ninth step,” says Adrian.\n“They told me nobody saw me fall.”",
+  "opening": "“Billy! Lise vanished on opening night, and you’re her understudy. Knock three times and call the entrances so we can raise the curtain. And if the Mask bows to you… he wants your part.”",
+  "ending": "“Go on, Lise. This bow is yours.”\n\n“Six weeks in plaster for one bow,” Billy sighs.\n“You slipped on the ninth step,” says Adrian.\n“They told me nobody saw me fall,” Billy murmurs.",
   "memento": "The paper flower",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -75,7 +75,7 @@
       "hint": "Before you contradict the box-office woman, hear the seamstress and read her swatch book."
     },
     "bell": {
-      "name": "The act chimes",
+      "name": "The three knocks",
       "text": "You knock three times and announce the entrances. Behind the velvet, the stage manager raises the curtain.",
       "hint": "The stage manager is waiting for the three characters underlined on the poster in the foyer."
     },
@@ -84,7 +84,7 @@
       "text": "In the costume pocket, the other half of a ticket. It shows a moon, and the torn edge looks like it matches yours."
     },
     "chalk": {
-      "name": "The greasepaint pot",
+      "name": "The pot of white",
       "text": "A pot of stage white. Actors use it to mark their places on the floor."
     },
     "hem": {
@@ -146,7 +146,7 @@
     },
     "final": {
       "name": "Take the follow spot",
-      "text": "One pool of light remains at centre stage. The Mask steps over Lise’s flowers and bows to you. In the mirror you’re already bowing back.",
+      "text": "Only one circle of light is left, in the centre. The Mask steps over Lise’s flowers and bows to you. In the mirror, your reflection is already bowing.",
       "hint": "The prompt book locked in the stage desk gives the lighting for the bow."
     },
     "tribute": {
@@ -170,7 +170,7 @@
     },
     "seam": {
       "name": "Listen to the seamstress",
-      "text": "On opening night, the seamstress could hear Lise rehearsing in her dressing room while the house already saw the Moon on stage. Someone else had taken her entrance. The sound-effects sheet is still in the booth."
+      "text": "On opening night, the seamstress could hear Lise rehearsing in her dressing room while the audience was already watching the Moon come on stage. Someone else had taken her entrance. Lise had left her sound cue sheet in the effects booth."
     },
     "lining": {
       "name": "The sewn swatch book",
@@ -260,7 +260,7 @@
       ]
     },
     "practice": {
-      "prompt": "Rehearsal: switch off all three lamps. Each key flips its lamp and the lamps next to it.",
+      "prompt": "Rehearsal: put out all three lamps. Each switch turns its own lamp and the ones beside it on or off.",
       "labels": [
         "Stage left",
         "Centre",
@@ -268,7 +268,7 @@
       ]
     },
     "final": {
-      "prompt": "The Mask steals the parts left in the shadows. Recreate the lighting from the prompt book. Each key flips its lamp and the lamps next to it.",
+      "prompt": "Set up the lighting for the bow written in the prompt book. Each switch turns its own lamp and the ones beside it on or off.",
       "labels": [
         "Stage left",
         "Centre",
@@ -320,7 +320,7 @@
       ]
     },
     "cue": {
-      "prompt": "Copy Lise’s sheet onto the cue sheet: one prop per beat.",
+      "prompt": "Copy Lise’s sheet onto the effects score: one prop per beat.",
       "labels": [
         "Sheet",
         "Sand",
@@ -366,6 +366,6 @@
     "cue": "Replay the sounds of the disappearance.",
     "restore": "Give Lise back her entrance.",
     "tribute": "Give Lise the bow that was stolen from her.",
-    "final": "Give the Mask its light."
+    "final": "Set the light for the bow."
   }
 }

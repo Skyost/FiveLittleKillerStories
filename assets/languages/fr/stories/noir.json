@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Fin d’après-midi",
-  "opening": "« Tiens, détective. Trois semaines sans pluie et mon chapeau goutte. »\n\n« Freddy ! On a tué Rose, la photographe. Elle avait toujours un billet de tram sur elle. Tu le vois ? »",
-  "ending": "« Je le vois, Freddy. Il y avait bien un garçon sur le tirage. »\n\nAu feu, Adrian fait tourner sa bobine de fil rouge. « Tu as oublié le bruit que ça faisait. »",
+  "opening": "Tu es Freddy, détective. Trois semaines sans une goutte de pluie, et pourtant ton chapeau ruisselle.\n\nLe lieutenant t’appelle depuis la ruelle : « Freddy ! On a tué Rose, la photographe. Elle gardait toujours un billet de tram sur elle. Tu le vois quelque part ? »",
+  "ending": "Le lieutenant regarde longtemps le tirage. « Tu avais raison, Freddy. Il y avait bien un garçon. »\n\nAu feu, Adrian fait tourner sa bobine de fil rouge. « Tu avais oublié ce bruit-là », dit-il à Freddy.",
   "memento": "La photo de Rose",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -12,7 +12,7 @@
     },
     "office": {
       "name": "Bureau du détective",
-      "description": "L’eau du chapeau goutte sur le sous-main. Par la fenêtre, on entend grincer les roues du tram."
+      "description": "L’eau de ton chapeau goutte sur le sous-main. Par la fenêtre, on entend grincer les roues du tram."
     },
     "kitchen": {
       "name": "Cuisine de Rose",
@@ -32,7 +32,7 @@
     },
     "depot": {
       "name": "Dépôt · la veille",
-      "description": "Il fait encore jour. Le dernier tram attend sur ses cales. Au fond du dépôt, Rose a installé son atelier et sa chambre noire. Elle est bien vivante, et note des heures dans un carnet."
+      "description": "C’est la veille du meurtre, et il fait encore jour. Le dernier tram attend sur ses cales. Au fond du dépôt, Rose a installé son atelier et sa chambre noire. Elle est bien vivante et note des horaires dans un carnet."
     },
     "darkroom": {
       "name": "Chambre noire · la veille",
@@ -44,41 +44,41 @@
     },
     "studio": {
       "name": "Atelier de Rose · la veille",
-      "description": "Tu te tiens derrière la chambre photographique, à la place du photographe. Devant l’objectif, un fond peint et une chaise d’enfant."
+      "description": "Tu te tiens derrière la grande chambre photographique, à la place de Rose. Devant l’objectif, un fond peint et une chaise d’enfant."
     }
   },
   "discoveries(map,fallback,interface=DiscoveryText)": {
     "blanc": {
       "name": "Parler à Blanc",
-      "text": "« Rose photographiait jusqu’aux minutes qui ne valent rien. » Blanc glisse un petit portrait dans sa poche, comme si tu n’avais rien vu."
+      "text": "Pendant qu’il te parle, Blanc glisse un petit portrait dans sa poche. Il croit que tu n’as rien vu."
     },
     "lieutenant": {
       "name": "Parler au lieutenant",
-      "text": "Avant de tomber en panne, la radio du lieutenant a transmis quelques mots du conducteur. « J’ai déraillé là où descend la photographe. » Il faut situer l’arrêt de Rose pour le central."
+      "text": "Avant de tomber en panne, la radio du lieutenant a capté un message du conducteur du tram : « J’ai déraillé à l’arrêt où descend la photographe. » Pour envoyer une équipe, le central doit savoir de quel arrêt il s’agit."
     },
     "ticket": {
       "name": "Le billet mouillé",
-      "text": "Trois poinçons dans le carton. Un orme, un pont, une cloche. Au dos, tu reconnais l’écriture de Rose. « Je descends au dernier arrêt avant le dépôt. »"
+      "text": "Le carton porte trois poinçons : un orme, un pont, une cloche. Au dos, de l’écriture de Rose : « Je descends au dernier arrêt avant le dépôt. »"
     },
     "show": {
       "name": "Présenter la preuve",
-      "text": "Sur le dernier cliché, il manque une pointe à l’insigne. Blanc pâlit. « J’ai tué Rose pour ce tirage. Et vous m’en faites un autre. » Une goutte s’arrête en pleine chute au bord de son parapluie.\n\nLa lumière du poste brille sous le septième porche.",
+      "text": "Sur le dernier cliché, l’homme face à Rose porte un insigne à la pointe cassée. Le même que celui de Blanc. Blanc pâlit. « J’ai tué Rose pour faire disparaître ce tirage. Et vous, vous en faites un autre. » Au bord de son parapluie, une goutte reste suspendue en l’air.\n\nAu bout de la ruelle, la lampe du poste de police brille sous le septième porche.",
       "hint": "Il te faut l’insigne de Blanc et l’ordre réel des trois négatifs."
     },
     "alibi": {
       "name": "Confronter la version de Blanc",
       "text": "« Au coup de sifflet, Rose était encore debout, Blanc. » Sa main cherche l’insigne à sa poitrine. « Des insignes comme le mien, il y en a vingt au poste. »",
-      "hint": "Avant de contredire Blanc, lis les horloges sur les négatifs du palier."
+      "hint": "Avant de contredire Blanc, lis l’heure sur les trois négatifs du palier."
     },
     "map": {
       "name": "Consulter le plan",
       "target": "Le plan du tram",
-      "text": "La ligne fait Ormes, Pont, Cloches, puis Dépôt. Au Pont se trouve le théâtre, aux Cloches la halle."
+      "text": "Sur le plan, la ligne passe par les Ormes, le Pont, les Cloches, puis le Dépôt. Le théâtre est à l’arrêt du Pont, la halle à celui des Cloches."
     },
     "phone": {
       "name": "Appeler le central",
       "target": "Le téléphone",
-      "text": "« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il a laissé la porte du 17 ouverte.",
+      "text": "« Halle des Cloches, bien reçu. » Par la fenêtre, tu vois le lieutenant partir vers la ligne. Il t’a laissé la porte du 17 ouverte.",
       "hint": "Au dos du billet, Rose a noté où elle descendait. Le plan du tram est au mur du bureau."
     },
     "torch": {
@@ -87,7 +87,7 @@
     },
     "clip": {
       "name": "Le trombone",
-      "text": "Une photo de classe tient dans le cadre au-dessus du classeur, pincée par un trombone rouge. Le visage de l’enfant tout à droite a été découpé. Tu gardes le trombone."
+      "text": "Dans le cadre au-dessus du classeur, une photo de classe est retenue par un trombone rouge. Le visage de l’enfant tout à droite a été découpé. Tu prends le trombone."
     },
     "class": {
       "name": "Le cadre au-dessus du classeur",
@@ -100,25 +100,25 @@
     },
     "cell": {
       "name": "La pile du minuteur",
-      "text": "Le minuteur s’est arrêté à 18 h 12. Tu en retires la pile."
+      "text": "Le minuteur s’est arrêté à 18 h 12. Tu récupères sa pile."
     },
     "key": {
       "name": "Ouvrir le tiroir",
       "target": "Le tiroir",
-      "text": "Dans le tiroir, une petite clé de laiton, glissée dans une enveloppe. Rose y a écrit : « Pour celui qui recommence »."
+      "text": "Dans le tiroir, une petite clé de laiton, glissée dans une enveloppe. Rose y a écrit : « Pour celui qui recommence »."
     },
     "letter": {
       "name": "Le dos du calendrier",
       "target": "Le calendrier",
-      "text": "Au dos du calendrier, un mot de Rose : « Fermer les volets avant de lire. Le jour efface mon encre. »"
+      "text": "Au dos du calendrier, un mot de Rose : « Fermer les volets avant de lire. Le jour efface mon encre. »"
     },
     "crockery": {
       "name": "Le buffet",
-      "text": "Derrière la vitre du buffet, de la vaisselle d’enfant : un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau."
+      "text": "Derrière la vitre du buffet, de la vaisselle d’enfant : un bol, une cuillère courte, un coquetier en forme de tram. Rien n’a servi depuis longtemps. Sur le bol, quelqu’un a gratté un prénom à la pointe d’un couteau."
     },
     "door": {
       "name": "La porte intérieure",
-      "text": "La clé tourne. Une odeur de révélateur passe sous la porte.",
+      "text": "La clé tourne. Une odeur de produits photo passe sous la porte.",
       "hint": "Rose ne fermait pas sa chambre sans laisser la clé quelque part dans la cuisine."
     },
     "uv": {
@@ -133,22 +133,22 @@
     "foot": {
       "name": "Éclairer le papier",
       "target": "La feuille au sol",
-      "text": "Sous la lampe, une empreinte de chaussure s’allume sur la feuille, puis une autre sur le parquet. Elles mènent à la porte de service, et de l’autre côté du palier.",
+      "text": "Sous la lampe violette, une empreinte de chaussure apparaît sur la feuille, puis d’autres sur le parquet. Elles mènent à la porte de service et continuent sur le palier.",
       "hint": "Le jour efface l’encre de Rose. Relis le mot du calendrier."
     },
     "keepsake": {
       "name": "Le petit portrait",
-      "text": "Sous la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».",
-      "hint": "Le papier jauni porte deux blancs différents. Même de près, tu distingues à peine le second."
+      "text": "À la lumière violette, le petit portrait d’enfants accroché au mur en montre un de plus, dessiné à l’encre invisible. Sous les cinq visages, un seul mot : « Ensemble ».",
+      "hint": "Sur le petit portrait, une partie du papier est d’un blanc légèrement différent. À l’œil nu, on n’y voit rien."
     },
     "breaker": {
       "name": "Le disjoncteur",
-      "text": "Le faisceau de la torche atteint le tableau. Tu relèves le disjoncteur et la lumière revient sur le palier.",
+      "text": "Le faisceau de la torche éclaire le tableau électrique. Tu relèves le disjoncteur, et la lumière revient sur le palier.",
       "hint": "Ta lanterne éclaire le bas du mur. Plus haut, les étiquettes du tableau restent dans l’ombre."
     },
     "negatives": {
       "name": "La planche de négatifs",
-      "text": "Sur les trois négatifs, on lit l’horloge de la ruelle. À 18 h 11, au coup de sifflet, Rose est debout. À 18 h 12, son parapluie tombe. À 18 h 13, le flash éclaire un homme face à elle. Son insigne brille.",
+      "text": "Trois négatifs pris dans la ruelle. On y lit l’horloge : à 18 h 11, au coup de sifflet, Rose est debout. À 18 h 12, son parapluie tombe. À 18 h 13, le flash éclaire un homme face à elle. Son insigne brille.",
       "hint": "Il fait trop sombre pour distinguer les horloges."
     },
     "latch": {
@@ -159,7 +159,7 @@
     "threshold": {
       "name": "Entrer dans le négatif",
       "target": "Le haut de l’escalier",
-      "text": "Le tram freine derrière le papier. C’est la veille du meurtre. Rose est encore en vie.",
+      "text": "Derrière le papier, un tram freine. Tu passes de l’autre côté : c’est la veille du meurtre, et Rose est encore en vie.",
       "hint": "Regarde d’abord les trois négatifs."
     },
     "frames": {
@@ -173,37 +173,37 @@
     },
     "mirror": {
       "name": "Le miroir fendu",
-      "text": "Coincé dans le cadre du miroir, un horaire de tram. Blanc a entouré 18 h 11 et écrit à côté : « avant le sifflet »."
+      "text": "Coincé dans le cadre du miroir, un horaire de tram. Blanc a entouré 18 h 11 et écrit à côté : « avant le sifflet »."
     },
     "rose": {
       "name": "Interroger Rose",
-      "text": "Le receveur n’a compté qu’un enfant. Rose a gardé le deuxième billet pour prouver qu’ils étaient deux. Elle comptait dénoncer Blanc au lieutenant le lendemain."
+      "text": "Le receveur n’a compté qu’un enfant. Rose a gardé un second billet pour prouver qu’ils étaient deux. Dès le lendemain, elle comptait dénoncer Blanc au lieutenant."
     },
     "clock": {
-      "name": "La pendule du dépôt",
-      "text": "L’affiche du dernier départ indique 18 h 10. Rose a noté en marge : « Après le dernier arrêt, le tram doit rentrer au dépôt. Sinon, il bloque le passage vers l’atelier. »"
+      "name": "L’horaire du dépôt",
+      "text": "Sur l’affiche, le dernier départ est à 18 h 10. Rose a noté dans la marge : « Après le dernier arrêt, le tram doit rentrer au dépôt. Sinon, il bloque le passage vers l’atelier. »"
     },
     "spool": {
       "name": "Sous le marchepied",
-      "text": "Une bobine de fil rouge a roulé sous le marchepied de la dernière voiture. Le fil a été coupé net, au couteau. Sur l’étiquette, une écriture d’écolier : « À rendre à A. »"
+      "text": "Une bobine de fil rouge a roulé sous le marchepied de la dernière voiture. Le fil a été coupé net, au couteau. Sur l’étiquette, une écriture d’écolier : « À rendre à A. »"
     },
     "jar": {
       "name": "Les mesures émaillées",
-      "text": "Deux mesures émaillées, A et B, sont posées près des bacs. Sur l’étiquette du bain, Rose a écrit la dose : quatre unités dans A."
+      "text": "Deux mesures émaillées, A et B, sont posées près des bacs. Sur l’étiquette du bain, Rose a écrit la dose : quatre unités dans A."
     },
     "bath": {
       "name": "Préparer le bain",
       "target": "Les bacs de développement",
-      "text": "Le bain est juste. Sur l’épreuve, une deuxième rangée de fenêtres apparaît. Tu emportes la plaque de contact qui a servi au tirage.",
+      "text": "Le bain est prêt. Sur l’épreuve, une deuxième rangée de fenêtres apparaît. Tu emportes la plaque de contact qui a servi au tirage.",
       "hint": "Les mesures émaillées et la dose sont près des bacs."
     },
     "caption": {
       "name": "Légende du tirage",
-      "text": "Une épreuve ratée est épinglée au mur : le dernier tram, et à la vitre arrière, une petite main. Dessous, Rose a écrit « À refaire avec la plaque »."
+      "text": "Une épreuve ratée est épinglée au mur : le dernier tram, et à la vitre arrière, une petite main. Dessous, Rose a écrit « À refaire avec la plaque »."
     },
     "signals": {
       "name": "Le code des cloches",
-      "text": "Chaque arrêt a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. Sur la dernière bande du jour : un long, un bref, puis deux rapprochés."
+      "text": "Chaque arrêt a sa sonnerie : un coup bref pour les Ormes, deux coups rapprochés pour le Pont, un coup long pour les Cloches. La bande du dernier trajet a enregistré un long, un bref, puis deux rapprochés."
     },
     "dispatch": {
       "name": "Corriger la feuille de marche",
@@ -213,38 +213,38 @@
     },
     "camera": {
       "name": "La chambre photographique",
-      "text": "Tu glisses la photo de classe dans le passe-vue. Sur le dépoli, Rose avait marqué une place, à droite. Le petit visage y tient exactement.",
-      "hint": "Sur le dépoli, Rose a tracé un cadre autour d’un petit col marin, à droite du groupe. L’emplacement du visage est vide."
+      "text": "Tu glisses la photo de classe dans le passe-vue. Sur le verre dépoli, Rose avait marqué une place, à droite du groupe. Le petit visage y tient exactement.",
+      "hint": "Sur le verre dépoli, Rose a tracé un cadre autour d’un petit col marin, à droite du groupe. Le visage manque."
     },
     "restore": {
       "name": "Recomposer le tirage",
       "target": "La plaque sur le chevalet",
-      "text": "L’image se recompose. Le petit garçon descend du tram et Rose le prend dans ses bras. Dans le présent, le négatif garde sa silhouette : Blanc ne pourra plus dire qu’il n’y avait personne.",
+      "text": "L’image se recompose. Le petit garçon descend du tram et Rose le prend dans ses bras. Désormais, le garçon reste sur le négatif : Blanc ne pourra plus dire qu’il n’y avait personne.",
       "hint": "Il faut la plaque de la chambre noire, et le garçon cadré dans la chambre photographique."
     },
     "chair": {
       "name": "La chaise minuscule",
-      "text": "Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé."
+      "text": "Sur le dossier de la chaise d’enfant : « Pour Adrian, quand il voudra bien rester assis ». Le coussin est encore creusé."
     },
     "prompter": {
       "name": "Parler au souffleur",
-      "text": "Sous l’auvent de l’aiguillage, un petit homme en chapeau melon suit un carnet du doigt. La pluie ne le mouille pas. Sur sa page, d’une écriture minuscule : « Ruelle des Ormes. Personnages : quatre. Présents : cinq. » Il te regarde, rature le cinq et écrit six."
+      "text": "Sous l’auvent de l’aiguillage, un petit homme en chapeau melon suit un carnet du doigt. La pluie ne le mouille pas. Sur sa page, d’une écriture minuscule : « Ruelle des Ormes. Personnages : quatre. Présents : cinq. » Il te regarde, rature le cinq et écrit six."
     }
   },
   "witnesses(map,fallback,interface=WitnessText)": {
     "blanc": {
       "name": "Blanc",
-      "aside": "Le papier boit toute cette pluie. Vous avez de quoi écrire ?",
-      "greeting": "Rose photographiait tout, même ce qui ne la regardait pas. Ce portrait ? Vous devez confondre, Freddy."
+      "aside": "Le papier boit toute cette pluie. Vous avez de quoi écrire ?",
+      "greeting": "Rose photographiait tout, même ce qui ne la regardait pas. Ce portrait ? Vous devez confondre, Freddy."
     },
     "lieutenant": {
       "name": "Le lieutenant",
       "aside": "Le central me doit toujours une radio qui marche sous la pluie.",
-      "greeting": "Le conducteur m’a dit qu’il avait déraillé là où descend la photographe. Et là, ma fichue radio prend l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’adresse, je te laisse le 17."
+      "greeting": "Le conducteur m’a dit qu’il avait déraillé à l’arrêt où descend la photographe, et là, ma fichue radio a pris l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’arrêt, je te laisse l’immeuble."
     },
     "rose": {
       "name": "Rose",
-      "aside": "Tiens les souches par les bords. L’encre du numéro est encore fraîche.",
+      "aside": "Tiens les billets par les bords. L’encre du numéro est encore fraîche.",
       "greeting": "Blanc voulait que je découpe le petit sur la photo. J’ai dit non. Demain, je porte le tirage au lieutenant, avec le deuxième billet. Il verra bien qu’ils étaient deux."
     },
     "prompter": {
@@ -275,13 +275,13 @@
         "Quelqu’un se tenait devant Rose au moment du flash."
       ],
       "replies": [
-        "« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »",
-        "« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »",
+        "« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »",
+        "« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »",
         "« Une pièce à conviction. Rose voulait porter plainte. Elle disait que je faisais disparaître des enfants de ses photos. »"
       ]
     },
     "phone": {
-      "prompt": "« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »",
+      "prompt": "« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »",
       "labels": [
         "Théâtre",
         "Halle",
@@ -290,13 +290,13 @@
       ],
       "replies": [
         "« Au Pont ? La rame a déjà dépassé le théâtre. Tu as un autre bâtiment, Freddy ? »",
-        "« Les Cloches ? Je te passe le chef de ligne. »",
+        "« La halle, aux Cloches ? Bien reçu, je préviens le chef de ligne. »",
         "« Le dépôt attend toujours la rame. Relis-moi ce qu’il y a au dos du billet. »",
         "« La mairie est sur l’autre ligne. Par où est passée la rame de Rose ? »"
       ]
     },
     "rose": {
-      "prompt": "Rose se souvient du dernier voyage. Écoute-la, puis dis ce qui manque au registre.",
+      "prompt": "Rose se souvient du dernier voyage. Écoute-la, puis dis ce que le receveur a oublié de noter.",
       "labels": [
         "Qui était dans la voiture ?",
         "Pourquoi deux billets ?",
@@ -308,13 +308,13 @@
         "Le passage du second voyageur"
       ],
       "replies": [
-        "« Deux garçons. Le plus petit tenait mon doigt. Le receveur ne l’a même pas regardé. »",
-        "« Le receveur n’a poinçonné qu’un billet. J’ai demandé une seconde souche au même numéro, pour prouver que le petit était là. »",
-        "« Le receveur. Blanc était resté sur le quai, à compter les têtes avec lui. Il en a compté une de moins. »"
+        "« Deux garçons. Le plus petit tenait mon doigt. Le receveur ne l’a même pas regardé. »",
+        "« Le receveur n’a poinçonné qu’un billet. J’ai demandé une seconde souche au même numéro, pour prouver que le petit était là. »",
+        "« Le receveur. Blanc était resté sur le quai, à compter les têtes avec lui. Il en a compté une de moins. »"
       ]
     },
     "bath": {
-      "prompt": "Mets exactement quatre unités dans A, qui en contient cinq. B en contient trois. Une mesure se remplit entièrement, et un transvasement s’arrête dès que la source est vide ou la destination pleine.",
+      "prompt": "Mets exactement quatre unités dans la mesure A. A en contient cinq, B trois. Tu peux remplir une mesure à ras bord, la vider, ou verser l’une dans l’autre jusqu’à ce que la première soit vide ou la seconde pleine.",
       "labels": [
         "Remplir A",
         "Remplir B",
@@ -325,7 +325,7 @@
       ]
     },
     "dispatch": {
-      "prompt": "Bascule les aiguilles : le dernier tram doit desservir les trois arrêts dans l’ordre de la bande, puis rentrer au dépôt.",
+      "prompt": "Bascule les aiguilles : le dernier tram doit desservir les trois arrêts dans l’ordre de la bande, puis rentrer au dépôt.",
       "labels": [
         "Aiguille 1",
         "Aiguille 2",

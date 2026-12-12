@@ -14,9 +14,9 @@
   "circusTitle": "Émile’s juggling act",
   "noirTitle": "Blanc’s flashes",
   "forestTitle": "The Shadow’s walk",
-  "stageRules": "The Mask dances in the mirror. Answer its phrase move by move, swapping stage left and stage right. Keep the bow in the centre.",
-  "noirRules": "Reach the seventh porch. Blanc winds, aims, then shoots twice. Move between his shots. When the flash is ready, stand still to blend into the photo.",
-  "radioRules": "The signal on the dial follows the arrows on the ribbon. Correct by one notch in the direction shown, or hold the setting for a flat line. After 3 comes 0. Make six transmissions.",
-  "forestRules": "Reach the exit after picking up the bell. Every two steps, the Shadow moves one square closer by the shortest path. The bell draws its attention away for four moves.",
+  "stageRules": "In the mirror, the Mask dances a phrase. Answer it move by move, swapping sides: stage left becomes stage right, and the other way round. The bow, in the centre, stays the same.",
+  "noirRules": "Reach the seventh porch. Blanc winds his camera, aims, then fires twice in a row. Move while he reloads. When he aims, stand still: if you don’t move, you blend into the picture.",
+  "radioRules": "A voice is jamming your bulletin. The ribbon shows how the signal will move: an arrow shifts it one notch up or down, a flat line leaves it where it is. Follow each arrow on the dial (after 3 comes 0). After six good settings, your bulletin gets through.",
+  "forestRules": "Take the bell, then reach the exit. Every two steps, the Shadow moves one square towards you by the shortest way. When you ring the bell, the Shadow follows the echo for four moves instead of you.",
   "circusRules": "Three circles are drawn in the sawdust. Follow the trail of the ball coming down and stand in the circle where it will land. You have all the time you need to choose. Make nine catches in a row to finish the act."
 }

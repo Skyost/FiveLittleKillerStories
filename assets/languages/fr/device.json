@@ -18,14 +18,14 @@
   "imageRestored": "L’image se recompose.",
   "routeComplete": "Le trajet est complet.",
   "responsesAgree": "Les réponses concordent.",
-  "rollPlays": "Le rouleau joue d’un trait.",
+  "rollPlays": "La mélodie se joue d’un bout à l’autre.",
   "pathFound": "Tu as trouvé le bon passage.",
   "measureTitle": "MESURE ${vessel}",
   "measureLabel": "Mesure ${vessel}",
   "advanceDial": "${label}, ${value}, avancer d’un cran",
   "checkpoints": "BALISES ${done} / ${total}",
   "incoming": "ENTRÉE · LE PREMIER WAGON EST AUX AIGUILLES",
-  "wrongDeduction": "Cette conclusion ne rend pas compte du témoignage.",
+  "wrongDeduction": "Cette conclusion ne colle pas avec le témoignage.",
   "siding": "VOIE DE GARAGE · LE DERNIER GARÉ RESSORT EN PREMIER",
   "wrong": "Le mécanisme résiste. Vérifie les indices, puis recommence.",
   "trail": "Parcours, ${done} balises sur ${total}",
@@ -38,6 +38,6 @@
   "tileBlocked": "Seuls les morceaux qui touchent la case vide peuvent glisser.",
   "falseTrail": "Cette marque appartient à la fausse piste. Tu reviens au départ.",
   "wrongRoute": "Le trajet arrive, mais ne passe pas par les bons points dans le bon ordre.",
-  "noReply": "Du souffle. Essaie un autre poste.",
-  "heardCall": "La porteuse tient. Quelqu’un répond."
+  "noReply": "Rien que du souffle. Essaie un autre poste.",
+  "heardCall": "Le signal tient. Quelqu’un répond."
 }

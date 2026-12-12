@@ -1,9 +1,9 @@
 {
   "title": "Quatre coups sur le bois",
-  "interruption": "Un coup sur le bois. Puis trois. Tu lèves les yeux de la table de gravure. Freddy est devant toi, le poing sur le rondin. Billy lui retient le poignet. « Refais-le », souffle Adrian.",
+  "interruption": "Un coup sur le bois, puis trois autres. Tu relèves la tête de la table de gravure. Freddy est là, devant toi, le poing posé sur un rondin. Billy lui retient le poignet. « Refais-le », souffle Adrian.",
   "askFreddy": "Demander à Freddy de recommencer",
   "askBilly": "Demander à Billy pourquoi il le retient",
-  "freddy": "Freddy frappe quatre fois. « Papa travaillait de nuit au phare. On frappait sur le micro pour lui dire bonsoir. » Au dernier coup, tu entends tinter une bague. Freddy te montre ses mains nues. Adrian fait tourner sa bague autour de son doigt.",
+  "freddy": "Freddy frappe quatre fois. « Papa travaillait de nuit au phare. On frappait sur le micro pour lui dire bonsoir. » Au dernier coup, une bague tinte. Pourtant, Freddy te montre ses mains : il n’en porte aucune. Adrian, lui, fait tourner la sienne autour de son doigt.",
   "billy": "Billy soulève le poignet de Freddy. « La première fois, Adrian avait frappé avec nous. Avec sa bague. Écoute le dernier coup. » Sur la cire, le petit tintement. Adrian sourit.",
   "resume": "Revenir à la table de gravure"
 }

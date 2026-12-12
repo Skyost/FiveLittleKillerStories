@@ -2,7 +2,7 @@
   "title": "The Sixth Voice",
   "who": "You",
   "time": "Before dawn",
-  "opening": "None of the four is breathing. Your name is on the last page. Adrian’s lips are still. His childhood voice comes through the radio.\n\n“Tell the ending into the mic. Then I can go home.”",
+  "opening": "Around the dead fire, Freddy, Billy, Jason and Michael are no longer breathing. On the last page of the notebook by the ashes is your name. Adrian’s lips stay closed, but his childhood voice comes out of the radio.\n\n“Tell the ending into the mic. Then I can go home.”",
   "ending": "You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
@@ -79,13 +79,13 @@
     },
     "label": {
       "name": "The dawn calls",
-      "text": "A notice is pinned to the wall: “The midnight tests are still running on two lines. Before you send anyone out on the road, ask them what they can see from their window.”"
+      "text": "A notice is pinned to the wall: “Two lines are still replaying the tests recorded at midnight. Before you send anyone out on the road, ask the person on the line what they can see from their window.”"
     },
     "radio": {
       "name": "Call the ranger post",
       "target": "The emergency radio",
       "text": "“I can see your light through the trees,” says the operator. You tell her about the four by the lake. “I’m sending help. Can you see the headlights of the bus? The driver will wait for you.”",
-      "hint": "Read the notice on the wall. Only one line answers live."
+      "hint": "The notice on the wall says how to tell which line is answering live."
     },
     "exit": {
       "name": "Take down the headset",
@@ -122,7 +122,7 @@
   },
   "puzzles(map,fallback,interface=PuzzleText)": {
     "play": {
-      "prompt": "Bring back the lighting for the bow. Each key flips its lamp and the lamps next to it.",
+      "prompt": "Bring back the lighting for the bow. Each switch turns its own lamp and the ones beside it on or off.",
       "labels": [
         "Stage left",
         "Centre",
@@ -141,12 +141,12 @@
     "wheel": {
       "prompt": "Put the masks back in their real order to open the door.",
       "labels": [
-        "Turn the turntable",
+        "Turn the masks",
         "Swap the first two"
       ]
     },
     "radio": {
-      "prompt": "Two lines are replaying the midnight tests. Question the posts, then keep the line that can see the road this morning.",
+      "prompt": "Two of the three lines are replaying midnight tests. Question each station, then keep the one that can see the road this morning.",
       "labels": [
         "Call the jetty",
         "Call the lookout",

@@ -2554,9 +2554,9 @@ class Translations$inquiry$cases$rose$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Souches 16 et 17',
-    'Deux souches n° 17',
-    'Souches 17 et 18',
+    'Souches 16 et 17',
+    'Deux souches n° 17',
+    'Souches 17 et 18',
   ];
 
   /// fr: 'Il n’a pas avancé le compteur entre les deux.'
@@ -2794,9 +2794,9 @@ class Translations$inquiry$cases$convoy$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Wagon bleu : costumes',
-    'Wagon jaune : gradins',
-    'Wagon rouge : orgue',
+    'Wagon bleu : costumes',
+    'Wagon jaune : gradins',
+    'Wagon rouge : orgue',
   ];
 
   /// fr: 'Dans celui-là, rien qui puisse jouer une berceuse.'
@@ -2874,9 +2874,9 @@ class Translations$inquiry$cases$curfew$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Météo, ligne 2',
-    'Port, ligne 4',
-    'Studio, ligne 6',
+    'Météo, ligne 2',
+    'Port, ligne 4',
+    'Studio, ligne 6',
   ];
 
   /// fr: 'Il restait encore un appel avant la coupure.'

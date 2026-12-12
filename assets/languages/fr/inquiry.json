@@ -17,9 +17,9 @@
       "opening": "Freddy ! Tu as encore mon billet ?",
       "object": "Rapprocher le billet et les souches",
       "details": [
-        "Souches 16 et 17",
-        "Deux souches n° 17",
-        "Souches 17 et 18"
+        "Souches 16 et 17",
+        "Deux souches n° 17",
+        "Souches 17 et 18"
       ],
       "refusal": "Il n’a pas avancé le compteur entre les deux.",
       "recognition": "Même numéro. Et deux petites mains qui me réclament leur billet.",
@@ -95,9 +95,9 @@
       "opening": "J’ai cousu les rideaux des trois wagons. Pourquoi ?",
       "object": "Déplier les bons de chargement",
       "details": [
-        "Wagon bleu : costumes",
-        "Wagon jaune : gradins",
-        "Wagon rouge : orgue"
+        "Wagon bleu : costumes",
+        "Wagon jaune : gradins",
+        "Wagon rouge : orgue"
       ],
       "refusal": "Dans celui-là, rien qui puisse jouer une berceuse.",
       "recognition": "La caisse bougeait toute seule. Et ces petits doigts…",
@@ -121,9 +121,9 @@
       "opening": "Je tenais la console ce soir-là. La pendule était juste.",
       "object": "Repérer le dernier appel sur la plaque",
       "details": [
-        "Météo, ligne 2",
-        "Port, ligne 4",
-        "Studio, ligne 6"
+        "Météo, ligne 2",
+        "Port, ligne 4",
+        "Studio, ligne 6"
       ],
       "refusal": "Il restait encore un appel avant la coupure.",
       "recognition": "Le studio. Le voyant rouge s’est éteint au dernier mot.",

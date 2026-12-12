@@ -2043,9 +2043,9 @@ class _Translations$inquiry$cases$rose$en extends Translations$inquiry$cases$ros
   String get object => 'Match your ticket to the stubs';
   @override
   List<String> get details => [
-    'Stubs 16 and 17',
-    'Two stubs no. 17',
-    'Stubs 17 and 18',
+    'Stubs 16 and 17',
+    'Two stubs no. 17',
+    'Stubs 17 and 18',
   ];
   @override
   String get refusal => 'He never advanced the counter between them.';
@@ -2259,9 +2259,9 @@ class _Translations$inquiry$cases$curfew$en extends Translations$inquiry$cases$c
   String get object => 'Find the last call on the plate';
   @override
   List<String> get details => [
-    'Weather, line 2',
-    'Harbour, line 4',
-    'Studio, line 6',
+    'Weather, line 2',
+    'Harbour, line 4',
+    'Studio, line 6',
   ];
   @override
   String get refusal => 'There was still a call to make before we went off air.';

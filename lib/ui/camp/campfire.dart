@@ -167,6 +167,13 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
     _go(_meeting(i), person: i);
   }
 
+  Widget _seatArrow(IconData icon, int offset) {
+    final int index = _clockwiseSeats.indexOf(selected);
+    final int seat = _clockwiseSeats[(index + offset) % _clockwiseSeats.length];
+    final String label = seat == _playerSeat ? strings.camp.yourSeat : strings.camp.join(who: _campers[seat]);
+    return _Tool(label, icon, () => _talk(seat));
+  }
+
   int get nearest {
     int index = 0;
     for (int i = 1; i < _playerSeat; i++) {
@@ -358,12 +365,8 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
                                   ],
                                 ),
                               ),
-                              _Tool(strings.camp.previous, Icons.chevron_left, () {
-                                _talk((selected + _seats.length - 1) % _seats.length);
-                              }),
-                              _Tool(strings.camp.next, Icons.chevron_right, () {
-                                _talk((selected + 1) % _seats.length);
-                              }),
+                              _seatArrow(Icons.chevron_left, -1),
+                              _seatArrow(Icons.chevron_right, 1),
                             ],
                           ),
                           if (answered?.note.isNotEmpty ?? false) ...[

@@ -187,10 +187,6 @@ class _Translations$camp$en extends Translations$camp$fr {
   @override
   String get yourSeat => 'Your seat by the fire';
   @override
-  String get next => 'Next person';
-  @override
-  String get previous => 'Previous person';
-  @override
   String join({required Object who}) => 'Join ${who}';
   @override
   String speak({required Object who}) => 'Talk to ${who}';

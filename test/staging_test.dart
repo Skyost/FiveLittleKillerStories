@@ -419,6 +419,27 @@ void main() {
   });
 
   for (final String code in ['fr', 'en']) {
+    testWidgets('Camp arrows name the adjacent seat and circle the fire in both directions ($code)', (tester) async {
+      final AppLocale original = LocaleSettings.currentLocale;
+      addTearDown(() => LocaleSettings.setLocaleSync(original));
+      LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
+      final List<Story> tales = (await tester.runAsync(loadStories))!;
+      reduceMotion(tester);
+      final s = Session(tales);
+      await start(tester, s, size: code == 'fr' ? const Size(375, 812) : const Size(844, 390));
+      final String player = strings.camp.names.last;
+      final seats = ['Freddy', 'Jason', 'Adrian', player, 'Michael', 'Billy', 'Freddy'];
+      for (final (icon, route) in [(Icons.chevron_right, seats.skip(1)), (Icons.chevron_left, seats.reversed.skip(1))]) {
+        for (final String name in route) {
+          final String label = name == player ? strings.camp.yourSeat : strings.camp.join(who: name);
+          await tester.tap(find.descendant(of: find.byTooltip(label), matching: find.byIcon(icon)));
+          await tester.pumpAndSettle();
+          expect(find.text(name), findsOneWidget);
+        }
+      }
+      expect(s.phase, Phase.opening);
+    });
+
     testWidgets('The player interrupts Adrian and the answer returns to him at the fire ($code)', (tester) async {
       final AppLocale original = LocaleSettings.currentLocale;
       addTearDown(() => LocaleSettings.setLocaleSync(original));
@@ -428,7 +449,9 @@ void main() {
       final s = Session(tales)..chapter = 3;
       s.clues.add('forest.seedling');
       await start(tester, s, size: code == 'fr' ? const Size(375, 812) : const Size(844, 390));
-      await tester.tap(find.byTooltip(strings.camp.next));
+      await tester.tap(find.byTooltip(strings.camp.yourSeat));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(strings.camp.join(who: 'Adrian')));
       await tester.pumpAndSettle();
       final Finder question = find.byKey(const ValueKey('ask-forest.seedling'));
       await tester.ensureVisible(question);

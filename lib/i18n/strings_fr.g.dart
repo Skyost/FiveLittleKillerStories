@@ -198,12 +198,6 @@ class Translations$camp$fr {
   /// fr: 'Ta place au feu'
   String get yourSeat => 'Ta place au feu';
 
-  /// fr: 'Personne suivante'
-  String get next => 'Personne suivante';
-
-  /// fr: 'Personne précédente'
-  String get previous => 'Personne précédente';
-
   /// fr: 'Rejoindre ${who}'
   String join({required Object who}) => 'Rejoindre ${who}';
 

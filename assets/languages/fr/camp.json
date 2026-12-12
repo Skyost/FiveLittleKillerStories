@@ -15,8 +15,6 @@
   "byTheFire": "Autour du feu",
   "speaking": "Prend la parole",
   "yourSeat": "Ta place au feu",
-  "next": "Personne suivante",
-  "previous": "Personne précédente",
   "join": "Rejoindre ${who}",
   "speak": "Parler à ${who}",
   "storyProgress": "${time} · récit ${chapter}",

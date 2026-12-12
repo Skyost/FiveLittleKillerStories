@@ -152,7 +152,7 @@ void main() {
     expect(find.descendant(of: find.byKey(const ValueKey('seat-2')), matching: firewood), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
     expect(firewood, findsNothing);
-    await tester.tap(find.byTooltip('Next person'));
+    await tester.tap(find.byTooltip('Join Billy'));
     await tester.pump();
     expect(find.text('Listen to Freddy'), findsNothing);
     for (int tick = 0; tick < 50 && find.text('Join Freddy').evaluate().isEmpty; tick++) {
@@ -309,10 +309,8 @@ void main() {
     await tester.pumpWidget(GameApp(stages: stages, session: s, hasSave: true));
     await tester.tap(find.text('Return to the fire'));
     await tester.pumpAndSettle();
-    for (int i = 0; i < 2; i++) {
-      await tester.tap(find.byTooltip('Next person'));
-      await tester.pumpAndSettle();
-    }
+    await tester.tap(find.byTooltip('Join Michael'));
+    await tester.pumpAndSettle();
     expect(find.text('Michael'), findsOneWidget);
     final CampTalk umbrella = s.talks(3).last;
     await tester.ensureVisible(find.text(umbrella.ask));
@@ -333,7 +331,7 @@ void main() {
     expect(pages.join(' '), umbrella.reply);
     expect(find.text('Noted in the notebook.'), findsOneWidget);
     expect(s.asked, contains('noir.umbrella'));
-    await tester.tap(find.byTooltip('Next person'));
+    await tester.tap(find.byTooltip('Join Billy'));
     await tester.pumpAndSettle();
     expect(part(), findsNothing, reason: 'another friend has their own aside');
   });

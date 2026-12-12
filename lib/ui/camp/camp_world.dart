@@ -6,6 +6,10 @@ const _hearth = Offset(402, 239);
 
 /// The sixth seat, the player's, facing the storytellers across the fire.
 const _playerSeat = 5;
+
+// Seat IDs follow the tales. The arrows follow the logs, starting at Freddy.
+const List<int> _clockwiseSeats = [0, 2, 4, _playerSeat, 3, 1];
+
 final WorldMap _campGround = _makeCampGround();
 WorldMap _makeCampGround() {
   final meadow = Path()

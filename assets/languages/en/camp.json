@@ -15,8 +15,6 @@
   "byTheFire": "Around the fire",
   "speaking": "Takes the floor",
   "yourSeat": "Your seat by the fire",
-  "next": "Next person",
-  "previous": "Previous person",
   "join": "Join ${who}",
   "speak": "Talk to ${who}",
   "storyProgress": "${time} · tale ${chapter}",

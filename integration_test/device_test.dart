@@ -31,7 +31,7 @@ void main() {
 
     await tap('New game');
     await tap('Skip the prologue');
-    await tap('Next person');
+    await tap('Join Billy');
     for (int tick = 0; tick < 45 && find.text('Billy').evaluate().isEmpty; tick++) {
       await tester.pump(const Duration(milliseconds: 125));
     }

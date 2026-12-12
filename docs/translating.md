@@ -37,8 +37,10 @@ The tale files share the `StoryText` interface declared in `slang.yaml`, so the 
 
 - **Keep every key and every `${parameter}`.** Parameters can move within the sentence.
 - **Keep list lengths.** Puzzle `labels`, `positions` and `replies`, the camp `asides` and `names` are matched by index with the rules.
+- Give each speaker a separate line. Write the words they say without surrounding quotation marks or directions. Gestures are performed in the scene. The notebook can describe what happened. Keep quotation marks when a character quotes an inscription.
+- In `staging.openingSpeakers` and `staging.closingSpeakers`, keep one name per non-empty subtitle line, in story order. An empty name marks a narrative caption. Dawn has a separate ending panel.
 - **Translate the values of `items` and `recipes`, never their keys.** Those keys are item keys stored in saves, such as `"litTorch": "Lit torch"`.
-- **Keep the leading line breaks** of the ending fragments under `endings` (`reflections`, `understood`, `farewell`): they are appended to other texts.
+- **Keep the leading line breaks** of the ending fragments under `endings` (`reflections` and `farewell`). The bus ending appends these to its last paragraph.
 - Keep the inscriptions under `explore` in sync with the corresponding discoveries in `stories/`. The journal keeps their full transcriptions. Preserve the order of the stations, landmarks, symbols and lines on each document.
 - **Keep the puzzles solvable.** Some clues spell out a rule that the player applies to the controls: the forest sign’s initials (A for the alder, B for the birch, C for the cedar), the order of words in a bulletin, the names on the greasepaint tins. If a translation changes an initial or a name, change the matching clue and control labels together.
 - **Keyboard hints** such as `guide.walkKeys` describe the default layout of the language’s keyboards (“A D” in English, “Q D” in French). Both layouts work in game.

@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Fin d’après-midi",
-  "opening": "Tu es Freddy, détective. Trois semaines sans une goutte de pluie, et pourtant ton chapeau ruisselle.\n\nLe lieutenant t’appelle depuis la ruelle : « Freddy ! On a tué Rose, la photographe. Elle gardait toujours un billet de tram sur elle. Tu le vois quelque part ? »",
-  "ending": "Le lieutenant regarde longtemps le tirage. « Tu avais raison, Freddy. Il y avait bien un garçon. »\n\n« Tu as encore la photo de classe, Freddy ? » Adrian fait tourner sa bobine de fil rouge.",
+  "opening": "Tu es Freddy, détective. Trois semaines sans une goutte de pluie, et pourtant ton chapeau ruisselle.\n\nFreddy ! On a tué Rose, la photographe. Elle gardait toujours un billet de tram sur elle. Tu le vois quelque part ?",
+  "ending": "Tu avais raison, Freddy. Il y avait bien un garçon.\n\nTu as encore la photo de classe, Freddy ?",
   "memento": "La photo de Rose",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -275,9 +275,9 @@
         "Il y avait quelqu’un face à Rose. Regardez cet insigne."
       ],
       "replies": [
-        "« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »",
-        "« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »",
-        "« Une pièce à conviction. Rose voulait porter plainte. Elle disait que je faisais disparaître des enfants de ses photos. »"
+        "Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin.",
+        "Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute.",
+        "Une pièce à conviction. Rose voulait porter plainte. Elle disait que je faisais disparaître des enfants de ses photos."
       ]
     },
     "phone": {
@@ -308,9 +308,9 @@
         "Le passage du second voyageur"
       ],
       "replies": [
-        "« Deux garçons. Le plus petit tenait mon doigt. Le receveur ne l’a même pas regardé. »",
-        "« Le receveur n’a poinçonné qu’un billet. J’ai demandé une seconde souche au même numéro, pour prouver que le petit était là. »",
-        "« Le receveur. Blanc était resté sur le quai, à compter les têtes avec lui. Il en a compté une de moins. »"
+        "Deux garçons. Le plus petit tenait mon doigt. Le receveur ne l’a même pas regardé.",
+        "Le receveur n’a poinçonné qu’un billet. J’ai demandé une seconde souche au même numéro, pour prouver que le petit était là.",
+        "Le receveur. Blanc était resté sur le quai, à compter les têtes avec lui. Il en a compté une de moins."
       ]
     },
     "bath": {

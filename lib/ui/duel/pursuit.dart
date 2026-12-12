@@ -92,7 +92,7 @@ class _Pursuit extends StatelessWidget {
     final String instruction = switch (c.duel) {
       Duel.noir => strings.encounter.noirHint,
       Duel.stage => strings.encounter.stageHint,
-      Duel.forest => c.turn == 0 && c.feedback.isEmpty ? '${strings.staging.challenge[s.story.id]} ${strings.encounter.forestHint}' : strings.encounter.forestHint,
+      Duel.forest => strings.encounter.forestHint,
       Duel.circus => strings.encounter.circusHint,
       Duel.radio => strings.encounter.radioHint,
     };
@@ -121,11 +121,23 @@ class _Pursuit extends StatelessWidget {
           final bool forest = c.duel == Duel.forest;
           final double side = math.max(150, math.min(box.maxWidth - 28, box.maxHeight - reserve - 74));
           final Rect arena = !forest ? Offset.zero & box.biggest : Rect.fromLTWH((box.maxWidth - side) / 2, 66 + math.max(0, (box.maxHeight - reserve - 74 - side) / 2), side, side);
+          // Beside a wide board Jason has room to speak. On a portrait
+          // board reserve the whole playfield for the two moving figures.
+          final bool jason = forest && c.turn == 0 && c.feedback.isEmpty;
+          final bool beside = arena.left >= 240;
           return Stack(
             fit: StackFit.expand,
             children: [
-              if (forest) _ForestBoard(c: c, arena: arena, backdrop: finale.image(s.seen)) else _SideArena(s: s, c: c, arena: arena, controls: reserve, room: finale, act: _act),
+              if (forest) _ForestBoard(c: c, arena: arena, backdrop: finale.image(s.seen)) else _SideArena(s: s, c: c, arriving: arriving, arena: arena, controls: reserve, room: finale, act: _act),
               if (c.turn == 0 && !c.caught && c.feedback.isEmpty) Positioned.fill(child: IgnorePointer(child: _Challenge(s, c.duel, this.cue, reserve, arriving ? finale : null))),
+              if (jason && beside)
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: arena.left - 4,
+                  child: IgnorePointer(child: _DuelSpeech(s, arriving, Offset(arena.left, arena.bottom - 8))),
+                ),
               if (c.won && !MediaQuery.disableAnimationsOf(context))
                 Positioned.fill(
                   child: IgnorePointer(
@@ -206,6 +218,17 @@ class _Pursuit extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  if (jason && !beside) ...[
+                                    Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(text: '${s.story.who.toUpperCase()}   ', style: _label(size: 13)),
+                                          TextSpan(text: strings.staging.challenge[s.story.id], style: _prose(16)),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                  ],
                                   if (cue.isNotEmpty || c.caught || c.won) ...[
                                     Text(
                                       (c.won
@@ -262,38 +285,20 @@ class _Challenge extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool still = MediaQuery.disableAnimationsOf(context);
     final bool cut = !still && entrance != null;
-    final int start = cut ? 9 : 0;
     return _SceneClock(
-      lastTick: 57 + start,
+      lastTick: 17,
       onTick: (tick) {
         if (tick == (cut ? 7 : 3)) {
           cue(const ['shutter', 'clap', 'wind', 'coin', 'static'][duel.index]);
         }
       },
-      builder: (tick) {
-        final String? line = strings.staging.challenge[s.story.id];
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            if (cut && tick < 11) _DuelEntrance(s, entrance!, tick, reserve),
-            if (cut && tick >= 7 && tick < 17) CustomPaint(painter: _Interrupt(duel, tick - 7)),
-            if (line != null && duel != Duel.forest && (still || tick >= start && tick < 57 + start))
-              Positioned(
-                top: 88,
-                left: 12,
-                right: 12,
-                bottom: reserve + 12,
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 580),
-                    child: SingleChildScrollView(child: _Notice(line, live: true)),
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
+      builder: (tick) => Stack(
+        fit: StackFit.expand,
+        children: [
+          if (cut && tick < 11) _DuelEntrance(s, entrance!, tick, reserve),
+          if (cut && tick >= 7 && tick < 17) CustomPaint(painter: _Interrupt(duel, tick - 7)),
+        ],
+      ),
     );
   }
 }

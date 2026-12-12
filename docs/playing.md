@@ -6,9 +6,9 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 
 ## From the last bus to the first case
 
-On the forest road, hold ↑ or → to approach the empty log. Tap the clearing or press Enter to walk the whole way. You can also skip the arrival. Once seated, listen to Freddy. You play each storyteller’s part, and the fire is where you return even if their story ends badly.
+The driver waits for you to start moving. On the forest road, hold ↑ or → to approach the empty log. Tap the clearing or press Enter to walk the whole way. You can also skip the arrival. Once seated, listen to Freddy. You play each storyteller’s part, and the fire is where you return even if their story ends badly.
 
-Some shots begin in silence. The book button shows the full scene if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
+Some shots begin in silence. Each spoken line carries the speaker’s name. The book button shows the full exchange if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
 
 Examine the depot photograph on the landing. The tram moves and the driver looks at you. When Freddy’s fingers slip through the paper, press E or choose “Step into the photograph”. With reduced motion, the scene opens at that gesture.
 
@@ -35,7 +35,7 @@ Turn Rose’s tram ticket over to read her note. When you put it away, the lieut
 | Act during a confrontation | 1 to 5, arrows and Space | The panel buttons |
 | Work a mechanism | Tab, then Enter or Space; arrows for a route | Touch its keys, dials, lamps, points, vanes or holes |
 
-At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
+At the fire, you can leave your log and walk around. Touch a friend, or press E, to talk to them. A friend across the fire can join in. If the bubble shows a down arrow, tap it, choose “Continue” or press E to hear the next line. The questions stay with the friend you approached. An amber bubble marks friends you can ask about the tale you’ve just heard. Some questions only appear if you noticed the matching detail in the tale. From your log, Enter or Space also listens to the storyteller. With a keyboard, an outline marks the focused button.
 
 Rest the mouse over a friend, witness, object, door or hiding place to see what you can do there. The same caption appears when you reach it with Tab. Enter or Space activates the focused target. The lantern shows how much charge remains and the item in your hand opens the bag.
 
@@ -57,7 +57,7 @@ Try Lise’s steps in front of the mirror, line up the two sets of height marks 
 
 During an interview, ask about the details that might explain what happened. When you have enough to go on, bring out the evidence. Select a detail, show it to the witness and tell them what you think it means. If they object, you can question them again or try another detail. The book stays open to you throughout. Leaving early lets you start the exchange again.
 
-At the cutting lathe, slide along the two recordings or choose a passage with its button. Listen to the copy and then the original in each of the three sections. Each recording also has a visible trace and a written description.
+At the cutting lathe, slide along the two recordings or choose a passage with its button. Listen to the copy and then the original in each of the three sections. Each recording also has a visible trace and a written description. When the story breaks off, watch the log and Adrian’s hand. You can replay the four knocks before choosing a witness and again after hearing their answer.
 
 A mechanism gives way as soon as it is set right. A set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like.
 

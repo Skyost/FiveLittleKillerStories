@@ -4,8 +4,9 @@ part of '../game_app.dart';
 /// the player on the left, the antagonist facing them, and what is thrown,
 /// flashed or broadcast between them.
 class _SideArena extends StatelessWidget {
-  const _SideArena({required this.controls, required this.s, required this.c, required this.arena, required this.room, required this.act});
+  const _SideArena({required this.controls, required this.s, required this.arriving, required this.c, required this.arena, required this.room, required this.act});
   final Session s;
+  final bool arriving;
   final Confrontation c;
   final Rect arena;
   final StageRoom room;
@@ -134,6 +135,8 @@ class _SideArena extends StatelessWidget {
             ),
           ),
         ),
+        if (c.turn == 0 && !c.caught && c.feedback.isEmpty)
+          Positioned.fill(child: IgnorePointer(child: _DuelSpeech(s, arriving, lens.at(spacing * (c.duel == Duel.radio ? hero : foe), _Bubble.head)))),
       ],
     );
   }
@@ -324,4 +327,22 @@ String _describeThrows(int score) {
         : strings.juggling.falling;
     return strings.juggling.flight(origin: origins[flight.from], ball: names[ball], motion: motion, destination: destinations[flight.to]);
   }).join(' ');
+}
+
+/// The taunt and the fighter use the same camera, even in a narrow arena.
+class _DuelSpeech extends StatelessWidget {
+  const _DuelSpeech(this.s, this.arriving, this.anchor);
+  final Session s;
+  final bool arriving;
+  final Offset anchor;
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final int start = arriving && !still ? 9 : 0;
+    final String name = s.story.id == 'forest' ? s.story.who : _residentFor(s.story.rooms[s.story.finale], s.story.transition.id)?.name ?? strings.staging.hero;
+    return _SceneClock(
+      lastTick: start + 57,
+      builder: (tick) => still || tick >= start && tick < start + 57 ? _Bubble(name: name, text: strings.staging.challenge[s.story.id]!, anchor: anchor) : const SizedBox.shrink(),
+    );
+  }
 }

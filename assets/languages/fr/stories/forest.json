@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Première nuit",
-  "opening": "Tu es Jason. Ta mère, la garde forestière, a disparu la nuit de la crue. Ce soir, sa voix t’appelle depuis l’autre rive.\n\n« Jason ? Tu te souviens des balises ? La carte est dans ma cabane. »",
-  "ending": "« Vous êtes passés tous les deux ? »\n« Oui, maman. Adrian et moi. »\n\nAu feu, quelqu’un a tracé les trois balises du sentier sur le sac d’Adrian.",
+  "opening": "Tu es Jason. Ta mère, la garde forestière, a disparu la nuit de la crue. Ce soir, sa voix t’appelle depuis l’autre rive.\n\nJason ? Tu te souviens des balises ? La carte est dans ma cabane.",
+  "ending": "Vous êtes passés tous les deux ?\n\nOui, maman. Adrian et moi.\n\nAdrian… Qui a dessiné les trois balises de maman sur ton sac ?",
   "memento": "La carte du chemin long",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -253,9 +253,9 @@
         "La passeuse dans la barque"
       ],
       "replies": [
-        "« Deux gilets pour deux gamins, toi et le petit qui parlait peu. Je les ai comptés au départ et à l’arrivée. Pourtant la barque ne remontait pas dans l’eau. »",
-        "« De la berge. La garde agitait son bras au bout du quai. J’ai vu la chose dans le fond de ma barque tourner la tête puis plonger vers elle. »",
-        "« Moi. Je tenais encore la corde quand les garçons ont eu pied. Le fond de la barque sentait déjà la terre mouillée. »"
+        "Deux gilets pour deux gamins, toi et le petit qui parlait peu. Je les ai comptés au départ et à l’arrivée. Pourtant la barque ne remontait pas dans l’eau.",
+        "De la berge. La garde agitait son bras au bout du quai. J’ai vu la chose dans le fond de ma barque tourner la tête puis plonger vers elle.",
+        "Moi. Je tenais encore la corde quand les garçons ont eu pied. Le fond de la barque sentait déjà la terre mouillée."
       ]
     },
     "passenger": {
@@ -271,9 +271,9 @@
         "Le petit garçon, c’était toi."
       ],
       "replies": [
-        "« Plus petit que toi d’une main. Il ne parlait pas, il écoutait l’eau. »",
-        "« Une bobine de fil rouge. Il en avait noué un bout à ton poignet pour ne pas te perdre. »",
-        "« Personne. Je l’ai aidé à descendre. Même en bottes, il était plus petit que toi d’une main. »"
+        "Plus petit que toi d’une main. Il ne parlait pas, il écoutait l’eau.",
+        "Une bobine de fil rouge. Il en avait noué un bout à ton poignet pour ne pas te perdre.",
+        "Personne. Je l’ai aidé à descendre. Même en bottes, il était plus petit que toi d’une main."
       ]
     }
   },

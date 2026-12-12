@@ -2,8 +2,8 @@
   "title": "The Sixth Voice",
   "who": "Toi",
   "time": "Avant l’aube",
-  "opening": "Autour du feu éteint, Freddy, Billy, Jason et Michael ne respirent plus. Sur la dernière page du cahier posé près des cendres, il y a ton nom. Adrian garde les lèvres closes, mais sa voix d’enfant sort du poste de radio.\n\n« Raconte la fin au micro. Après, je pourrai rentrer. »",
-  "ending": "Tu t’assieds juste derrière le chauffeur. « Oui, laissez-la allumée, s’il vous plaît. » Il bascule le petit interrupteur au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.",
+  "opening": "Autour du feu éteint, Freddy, Billy, Jason et Michael ne respirent plus. Sur la dernière page du cahier posé près des cendres, il y a ton nom. Adrian garde les lèvres closes, mais sa voix d’enfant sort du poste de radio.\n\nRaconte la fin au micro. Après, je pourrai rentrer.",
+  "ending": "Le chauffeur allume la petite lampe au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
     "ashes": {
@@ -90,7 +90,7 @@
     "exit": {
       "name": "Décrocher le casque",
       "target": "Le casque",
-      "text": "Tu ôtes le casque. Dans le haut-parleur, la voix de Freddy supplie. « Reste. Raconte comment ça se termine. » Le dernier mot se dédouble. Sous la voix de Freddy, celle d’Adrian enfant.",
+      "text": "Reste. Raconte comment ça se termine.",
       "hint": "Trouve d’abord la ligne qui répond en direct."
     },
     "driver": {

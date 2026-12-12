@@ -1,9 +1,11 @@
 {
   "title": "Four knocks on wood",
-  "interruption": "One knock on wood. Then three. You look up from the cutting lathe. Freddy is in front of you, his fist on the log. Billy is holding his wrist. “Do it again,” Adrian breathes.",
+  "interruption": "Do it again, Freddy.",
   "askFreddy": "Ask Freddy to do it again",
-  "askBilly": "Ask Billy why he’s holding him back",
-  "freddy": "Freddy knocks four times. “Dad worked nights at the lighthouse. We’d knock on the mic to say goodnight.” On the last knock you hear the chime of a ring. Freddy shows you his bare hands. Adrian twists the ring on his finger.",
-  "billy": "Billy lifts Freddy’s wrist. “The first time, Adrian knocked along with us. With his ring. Listen to the last knock.” There on the wax is the little chime. Adrian smiles.",
-  "resume": "Back to the cutting lathe"
+  "askBilly": "Ask Billy what he heard",
+  "freddy": "Dad worked nights at the lighthouse. We’d knock on the mic to say goodnight. Hear that? I’ve never worn a ring.",
+  "billy": "The first time, Adrian knocked along with us. With his ring. Listen to the last knock.",
+  "resume": "Back to the cutting lathe",
+  "note": "A ring chimes on the fourth knock. Freddy wears no ring. Adrian does.",
+  "listen": "Play the four knocks again"
 }

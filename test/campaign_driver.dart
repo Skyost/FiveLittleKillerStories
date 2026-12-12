@@ -139,7 +139,8 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       expect(s.seen, contains(id), reason: '${story.id}/$id');
       if (s.phase == Phase.fireside) {
         expect(find.text(strings.broadcast.interruption), findsOneWidget);
-        await button('Ask Billy why he’s holding him back');
+        await button(strings.broadcast.askBilly);
+        expect(find.text(strings.broadcast.billy), findsOneWidget);
         await button('Back to the cutting lathe');
       } else if (id == 'threshold') {
         await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);

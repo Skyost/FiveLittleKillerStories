@@ -1,7 +1,8 @@
 {
   "skip": "Passer le prologue",
   "join": "Rejoindre le feu",
-  "bus": "« Dernier arrêt ! Je repasse à l’aube. »",
+  "bus": "Dernier arrêt ! Je repasse à l’aube.",
   "walk": "Maintiens ↑ ou → pour rejoindre le feu.",
-  "touch": "Touche le feu pour rejoindre les autres."
+  "touch": "Touche le feu pour rejoindre les autres.",
+  "driver": "Le chauffeur"
 }

@@ -2,8 +2,8 @@
   "title": "The Sixth Voice",
   "who": "You",
   "time": "Before dawn",
-  "opening": "Around the dead fire, Freddy, Billy, Jason and Michael are no longer breathing. On the last page of the notebook by the ashes is your name. Adrian’s lips stay closed, but his childhood voice comes out of the radio.\n\n“Tell the ending into the mic. Then I can go home.”",
-  "ending": "You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
+  "opening": "Around the dead fire, Freddy, Billy, Jason and Michael are no longer breathing. On the last page of the notebook by the ashes is your name. Adrian’s lips stay closed, but his childhood voice comes out of the radio.\n\nTell the ending into the mic. Then I can go home.",
+  "ending": "The driver switches on the little light above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
     "ashes": {
@@ -90,7 +90,7 @@
     "exit": {
       "name": "Take down the headset",
       "target": "The headset",
-      "text": "You take off the headset. Freddy pleads with you through the speaker. “Stay. Tell us how it ends.” The last word splits in two. Beneath Freddy’s voice you hear Adrian as a child.",
+      "text": "Stay. Tell us how it ends.",
       "hint": "First find the line that answers live."
     },
     "driver": {

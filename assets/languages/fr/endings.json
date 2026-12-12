@@ -2,9 +2,16 @@
   "returnToRadio": "Revenir au poste",
   "followHeadlights": "Suivre les phares",
   "answer": "Raconter la fin au micro",
-  "trapped": "Tu appuies sur le bouton. Tu racontes le trajet, les masques, la clairière. Au dernier mot, le feu se rallume. Cinq amis se penchent vers toi.\n\n« Moi, je parlerai en dernier. » C’est la voix d’Adrian qui sort de ta bouche. Tu lâches le bouton. Ta propre voix appelle encore au secours dans le poste. Le car repart à vide.",
-  "radioCall": "« Tu me prêtes ta place ? »\n\nTu revois le garçon assis sur ta chaise. Si tu lui prêtes ta voix, qui restera dans le poste à sa place ?\n\nPar la porte ouverte, les phares du car éclairent le micro sur son crochet.",
+  "trapped": "Tu refermes la bouche. C’est de là que sortait la voix d’Adrian. La tienne appelle encore au secours dans le poste. Autour du feu rallumé, cinq amis attendent la suite. Le car repart à vide.",
+  "radioCall": "Tu me prêtes ta place ?",
   "reflections": "\n\nDans la vitre, cinq reflets. Émile tient sa photo par les coins. Rose a posé la sienne sur ses genoux.",
-  "understood": "\n\nQuatre coups. Sa bague tinte sur le dernier. Sans appuyer sur le bouton d’émission, tu murmures : « Je t’ai écouté, Adrian. » Le grésillement s’interrompt.",
-  "farewell": "\n\nSur le siège d’à côté, un parapluie jaune est retenu par un fil rouge. La radio du chauffeur prononce un seul prénom. Tu défais doucement le nœud."
+  "understood": "Sa bague tinte au quatrième coup. Tu parles sans appuyer.",
+  "farewell": "\n\nSur le siège d’à côté, un parapluie jaune est retenu par un fil rouge. La radio du chauffeur prononce un seul prénom. Tu défais doucement le nœud.",
+  "leaveOn": "Oui, laissez-la allumée, s’il vous plaît.",
+  "last": "Moi, je parlerai en dernier.",
+  "echoVoice": "Freddy, puis Adrian",
+  "warning": "Tu revois le garçon assis sur ta chaise. Si tu lui prêtes ta voix, qui restera dans le poste à sa place ?",
+  "headlights": "Par la porte ouverte, les phares du car éclairent le micro sur son crochet.",
+  "answerAdrian": "Je t’ai écouté, Adrian.",
+  "silence": "Le grésillement s’interrompt."
 }

@@ -95,16 +95,59 @@ class _FilmState extends State<_Film> {
           final int? speaker = switch (chapter) {
             0 => 4,
             1 => tick >= lines[2] && tick < lines[3] ? 4 : 1,
-            2 => null,
-            3 => 4,
+            2 => _playerSeat,
             _ => null,
           };
           return _CampShot(
-            child: _CampWorld(chapter, returning: true, cue: widget.cue, hatOff: chapter == 0, fallen: chapter == 4, speaker: speaker),
+            child: _CampWorld(chapter, returning: true, cue: widget.cue, hatOff: chapter == 0, gesture: chapter == 0 ? _CampGesture.spool : null, fallen: chapter == 4, speaker: speaker),
           );
         }
         return _Tableau(chapter: chapter, shot: shot, time: t);
       },
+    );
+  }
+}
+
+/// Empty speaker fields are captions for the image. Keep the same attribution
+/// on replay, in the transcript and when all lines appear at once.
+typedef _Beat = (String, String);
+
+String _transcript(List<_Beat> lines) => [
+  for (final (name, words) in lines) [if (name.isNotEmpty) name, words].join('\n'),
+].join('\n\n');
+
+class _Subtitles extends StatelessWidget {
+  const _Subtitles(this.lines, {this.start = false});
+  final List<_Beat> lines;
+  final bool start;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool short = MediaQuery.sizeOf(context).height < 520;
+    final TextAlign align = start ? TextAlign.start : TextAlign.center;
+    return Semantics(
+      liveRegion: true,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: start ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        children: [
+          for (final (index, (name, words)) in lines.indexed) ...[
+            if (index > 0) const SizedBox(height: 8),
+            if (name.isNotEmpty) Text(name.toUpperCase(), style: _label(size: 13), textAlign: align),
+            Text(
+              words,
+              style: _prose(
+                start
+                    ? 16.5
+                    : short
+                    ? 16
+                    : 19,
+              ).copyWith(height: 1.26),
+              textAlign: align,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -165,11 +208,14 @@ class _StorySceneState extends State<_StoryScene> {
         ? s.story.opening
         : s.story.ending;
     final List<String> beats = caption.split('\n').where((text) => text.isNotEmpty).toList();
-    final String dialogue = !replayable
-        ? caption
-        : line < 0
-        ? ''
-        : beats.elementAtOrNull(line) ?? caption;
+    final List<String> speakers = checked != null
+        ? [strings.staging.hero]
+        : dawn && !witnessed
+        ? ['']
+        : opening
+        ? strings.staging.openingSpeakers[s.chapter]
+        : strings.staging.closingSpeakers[s.chapter];
+    final List<_Beat> script = [for (final (i, beat) in beats.indexed) (speakers[i], beat)];
     final String label = opening
         ? strings.camp.enterStory[s.story.id]!
         : s.isLastTale
@@ -199,7 +245,7 @@ class _StorySceneState extends State<_StoryScene> {
                         ),
                       ),
                       if (!opening && s.chapter == 0) _Tool(strings.common.stories, Icons.auto_stories_outlined, widget.library),
-                      if (replayable) _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(context, s.story.title, caption)),
+                      if (replayable) _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(context, s.story.title, _transcript(script))),
                       if (replayable)
                         _Tool(
                           strings.explore.replayScene,
@@ -259,10 +305,7 @@ class _StorySceneState extends State<_StoryScene> {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Semantics(
-                                      liveRegion: true,
-                                      child: Text(dialogue.replaceAll('\n\n', '\n'), style: _prose(short ? 16 : 19).copyWith(height: 1.26), textAlign: TextAlign.center),
-                                    ),
+                                    if (!replayable) _Subtitles(script) else if (line >= 0) _Subtitles([script[line]]),
                                     if (!opening && (!replayable || line >= beats.length - 1)) ...[
                                       const SizedBox(height: 6),
                                       Text(
@@ -357,18 +400,19 @@ Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action,
                       child: Column(
                         children: [
                           if (revealed || MediaQuery.disableAnimationsOf(context))
-                            Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                MediaQuery.disableAnimationsOf(context)
-                                    ? action.text
-                                    : action.id == 'threshold'
-                                    ? (chapter == 0 ? strings.staging.rose : action.text)
-                                    : strings.staging.revelation[chapter],
-                                style: _prose(box.maxHeight < 460 ? 16 : 19),
-                                textAlign: TextAlign.center,
-                              ),
-                            )
+                            _Subtitles([
+                              if (MediaQuery.disableAnimationsOf(context))
+                                ('', action.text)
+                              else if (action.id == 'threshold' && chapter == 0)
+                                (_campers[0], strings.staging.rose)
+                              else if (action.id == 'threshold')
+                                ('', action.text)
+                              else if (chapter == 4) ...[
+                                (strings.staging.lighthouse, strings.staging.revelation[chapter]),
+                                (_campers[4], strings.staging.heard),
+                              ] else
+                                (_campers[chapter], strings.staging.revelation[chapter]),
+                            ])
                           else
                             const SizedBox(height: 32),
                           const SizedBox(height: 8),

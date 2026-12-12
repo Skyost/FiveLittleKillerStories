@@ -1,21 +1,23 @@
 part of '../game_app.dart';
 
+typedef _DawnLines = ({List<_Beat> microphone, List<_Beat> middle, List<_Beat> road});
+
 /// A short, reversible walk in the shot itself. Crossing the stage never
 /// commits a choice. Only the action at the far end can change the session.
 class _WalkOn extends StatefulWidget {
-  const _WalkOn({super.key, required this.cue, required this.chapter, required this.caption, required this.confirm, this.call, this.skip});
+  const _WalkOn({super.key, required this.cue, required this.chapter, required this.caption, required this.confirm, this.choice, this.skip});
   final ValueChanged<String> cue;
   final int chapter;
   final String caption;
   final ValueChanged<bool> confirm;
-  final String? call;
+  final _DawnLines? choice;
   final VoidCallback? skip;
   @override
   State<_WalkOn> createState() => _WalkOnState();
 }
 
 class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
-  bool get dawn => widget.call != null;
+  bool get dawn => widget.choice != null;
   bool get negative => !dawn && widget.chapter == 0;
   late final AnimationController travel = AnimationController(
     vsync: this,
@@ -135,18 +137,20 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
         : negative
         ? strings.staging.joinRose
         : strings.staging.cross;
-    final bool short = MediaQuery.sizeOf(context).height < 490;
-    final String text = dawn
-        ? t < .4
-              ? widget.call!.split('\n\n').take(2).join(' ')
-              : t > .6
-              ? widget.call!.split('\n\n').skip(2).join(' ')
-              : widget.caption
-        : t < (negative ? _Negative.recognition / _Negative.frames : .82)
-        ? ''
-        : widget.chapter == 0
-        ? strings.staging.rose
-        : widget.caption;
+    final Size screen = MediaQuery.sizeOf(context);
+    final bool short = screen.height < 490;
+    final List<_Beat> lines;
+    if (widget.choice case final _DawnLines choice) {
+      lines = t < .4
+          ? choice.microphone
+          : t > .6
+          ? choice.road
+          : choice.middle;
+    } else if (t < (negative ? _Negative.recognition / _Negative.frames : .82)) {
+      lines = const [];
+    } else {
+      lines = negative ? [(_campers[0], strings.staging.rose)] : [('', widget.caption)];
+    }
     return Focus(
       autofocus: true,
       onKeyEvent: _key,
@@ -178,27 +182,24 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
               ),
             ),
           ),
-          if (text.isNotEmpty || !dawn)
+          if (lines.isNotEmpty || !dawn)
             SizedBox(
               height: dawn
-                  ? (short ? 80 : 132)
+                  ? math.min(220, screen.height * .30)
                   : short
-                  ? 32
-                  : 58,
+                  ? 46
+                  : 64,
               child: Center(
                 child: Scrollbar(
                   controller: words,
                   thumbVisibility: true,
                   child: SingleChildScrollView(
-                    key: ValueKey(text),
+                    key: ValueKey(lines.firstOrNull),
                     controller: words,
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Semantics(
-                      liveRegion: true,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 810),
-                        child: Text(text, style: _prose(short ? 16 : 18), textAlign: TextAlign.center),
-                      ),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 810),
+                      child: _Subtitles(lines),
                     ),
                   ),
                 ),
@@ -255,8 +256,12 @@ class _DawnChoice extends StatelessWidget {
   final ValueChanged<String> cue;
   @override
   Widget build(BuildContext context) {
-    final String call = strings.endings.radioCall + (s.understood ? strings.endings.understood : '');
-    final String words = [s.story.transition.text, call].join('\n\n');
+    final _DawnLines choice = (
+      microphone: [(_campers[4], strings.endings.radioCall), ('', strings.endings.warning)],
+      middle: [(strings.endings.echoVoice, s.story.transition.text)],
+      road: s.understood ? [('', strings.endings.understood), (strings.staging.hero, strings.endings.answerAdrian), ('', strings.endings.silence)] : [('', strings.endings.headlights)],
+    );
+    final String words = _transcript([...choice.middle, ...choice.microphone, ...choice.road]);
     return ColoredBox(
       color: _ink,
       child: SafeArea(
@@ -274,7 +279,7 @@ class _DawnChoice extends StatelessWidget {
             Expanded(
               child: _WalkOn(
                 chapter: s.chapter,
-                call: call,
+                choice: choice,
                 cue: cue,
                 caption: s.story.transition.text,
                 confirm: (road) => s.answer(followRoad: road),

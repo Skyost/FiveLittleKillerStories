@@ -2,8 +2,8 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Dusk",
-  "opening": "“Billy! Lise vanished on opening night, and you’re her understudy. Knock three times and call the entrances so we can raise the curtain. And if the Mask bows to you… he wants your part.”",
-  "ending": "“Go on, Lise. This bow is yours.”\n\n“Six weeks in plaster for one bow,” Billy sighs.\n“You slipped on the ninth step,” says Adrian.\n“They told me nobody saw me fall,” Billy murmurs.",
+  "opening": "Billy! Lise vanished on opening night, and you’re her understudy. Knock three times and call the entrances so we can raise the curtain. And if the Mask bows to you… he wants your part.",
+  "ending": "Go on, Lise. This bow is yours.\n\nSix weeks in plaster for one bow…\n\nYou slipped on the ninth step.\n\nThey told me nobody saw me fall.",
   "memento": "The paper flower",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -288,9 +288,9 @@
         "One sleeve was too short"
       ],
       "replies": [
-        "“In the dressing room. She asked me if I could redo the sleeve. She was talking very quietly. We heard the first applause through the wall.”",
-        "“There was only one moon coat, but I had sewn two linings. I always kept a spare. One night, the whole spare vanished.”",
-        "“The rush of the storm, then footsteps. The first spectator shouted ‘The Moon!’ before I’d cut the last thread.”"
+        "In the dressing room. She asked me if I could redo the sleeve. She was talking very quietly. We heard the first applause through the wall.",
+        "There was only one moon coat, but I had sewn two linings. I always kept a spare. One night, the whole spare vanished.",
+        "The rush of the storm, then footsteps. The first spectator shouted “The Moon!” before I’d cut the last thread."
       ]
     },
     "testimony": {
@@ -306,9 +306,9 @@
         "The box-office woman mixed up the Moon and the Bird."
       ],
       "replies": [
-        "“The Moon, on her marks, to the second. Lise never missed an entrance.”",
-        "“Her silver coat. When she turned, I saw the lining shine. Silk, perfectly smooth.”",
-        "“Nobody. The house applauded an empty circle of light.”"
+        "The Moon, on her marks, to the second. Lise never missed an entrance.",
+        "Her silver coat. When she turned, I saw the lining shine. Silk, perfectly smooth.",
+        "Nobody. The house applauded an empty circle of light."
       ]
     },
     "coat": {

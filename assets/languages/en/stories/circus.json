@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Dead of night",
-  "opening": "“Michael! Into the ring, little clown!”\n\nBehind the canvas, the big clown bursts out laughing. At the box office, a puppet blocks your way. “Even the performers pay to get in.”",
-  "ending": "“Thanks, kid. You can stop smiling.” Under Émile’s red nose is your own face, on a sad day.\n\nBack at the fire, Adrian holds Michael’s coin in his palm. It casts no shadow.",
+  "opening": "Michael! Into the ring, little clown!\n\nEven the performers pay to get in.",
+  "ending": "Thanks, kid. You can stop smiling.\n\nIn Adrian’s palm, Michael’s coin casts no shadow.",
   "memento": "The photo without a smile",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -279,9 +279,9 @@
         "The picture was taken during a fall"
       ],
       "replies": [
-        "“I kept the scraps of rejected prints in it. Émile took them back to make little paper horses. One morning he gave them all away to the children.”",
-        "“A painter paid by the ringmaster. He drew red crescents over the lips, even when the lips were closed. We lost faces that way.”",
-        "“He waited for permission to get up. It’s hard to keep still when you’re used to falling on purpose. He only laughed once it was over.”"
+        "I kept the scraps of rejected prints in it. Émile took them back to make little paper horses. One morning he gave them all away to the children.",
+        "A painter paid by the ringmaster. He drew red crescents over the lips, even when the lips were closed. We lost faces that way.",
+        "He waited for permission to get up. It’s hard to keep still when you’re used to falling on purpose. He only laughed once it was over."
       ]
     },
     "convoy": {
@@ -297,9 +297,9 @@
         "A child stole the takings."
       ],
       "replies": [
-        "“Émile, all on his own. I offered to help. He put a finger to his lips and started singing a lullaby.”",
-        "“I saw four little fingers under the lid of the crate. Émile wedged the wagon door open to let the air in.”",
-        "“He counted the takings, not the children. Five seats sold, four kids in the stands.”"
+        "Émile, all on his own. I offered to help. He put a finger to his lips and started singing a lullaby.",
+        "I saw four little fingers under the lid of the crate. Émile wedged the wagon door open to let the air in.",
+        "He counted the takings, not the children. Five seats sold, four kids in the stands."
       ]
     },
     "wagons": {

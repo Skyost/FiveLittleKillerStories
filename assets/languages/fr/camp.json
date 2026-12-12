@@ -30,175 +30,175 @@
   ],
   "asides": [
     [
-      "« Ta première veillée, hein ? Ici, chacun raconte une histoire de tueur, et c’est toi qui joues le héros. Si tu y laisses ta peau, on te garde ton rondin. »",
-      "« Qui a mis mon banc dans le courant d’air ? » Billy se décale pour te faire une place. « Tiens, le meilleur siège de la salle. »",
-      "« Garde tes chaussures cette nuit. Ça pique, les bogues de châtaigne. » Jason en décroche une de sa semelle.",
-      "« Pile, Freddy fait le petit déjeuner. Face, on mange froid. » Michael lance sa pièce. « Ça revient au même », dit Billy.",
-      "« Moi, je passerai en dernier. Comme ça, je vous aurai tous écoutés. »",
-      "Ton sac tient tout juste sur le rondin, entre deux autres. Derrière les pins passe la route du car."
+      "Première veillée ? Chacun raconte une histoire de tueur. Toi, tu joues le héros. Si tu y laisses ta peau, on te garde ton rondin.",
+      "Qui a mis mon banc dans le courant d’air ?",
+      "Garde tes chaussures cette nuit. Ça pique, les bogues de châtaigne.",
+      "Pile, Freddy fait le petit déjeuner. Face, on mange froid.",
+      "Moi, je passerai en dernier. Comme ça, je vous aurai tous écoutés.",
+      "D’ici, je verrai le car passer derrière les pins."
     ],
     [
-      "Freddy essore le bord de son chapeau. « Trois semaines sans une goutte. Alors, ce petit parapluie jaune avec les miens… On n’était que quatre dans la classe. »",
-      "« À douze ans, je pleurais sur commande. Un soir, quelqu’un a applaudi avant même que je commence. »",
-      "Jason te passe une tasse. « Attends un peu. L’an dernier, Billy s’est brûlé la langue. » « J’ai joué tout un acte comme ça ! » proteste Billy.",
-      "« J’aime quand un comédien rate sa révérence. Pendant une seconde, on voit la personne derrière. »",
-      "Adrian dessine un rideau dans la terre du bout du pied.",
-      "Un premier moustique se pose sur ta manche."
+      "Trois semaines sans une goutte. Tu m’expliques pourquoi mon chapeau dégouline ?",
+      "À douze ans, je pleurais sur commande. Un soir, quelqu’un a applaudi avant même que je commence.",
+      "Attends un peu. L’an dernier, Billy s’est brûlé la langue.",
+      "J’aime quand un comédien rate sa révérence. Pendant une seconde, on voit la personne derrière.",
+      "Si tu écartes les deux pans, là… Tu vois la scène ?",
+      "Déjà les moustiques."
     ],
     [
-      "Freddy tapote la poche de sa veste. « Ma photo n’a pas fini de se développer. »",
-      "Billy relève le bas de son pantalon et te montre la cicatrice sur son tibia. « Freddy a signé mon plâtre avec son nom de détective. »",
-      "« Quand ma mère tardait à rentrer, elle disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »",
-      "Michael pose sa pièce sur le genou gauche de Billy. « Et cette jambe, ça va ? » Billy lève la jambe, la pièce tombe… et ressort de la poche de Michael. Les deux éclatent de rire.",
-      "« Je me souviens du bac », dit Adrian. Jason lève le nez. « Tu venais déjà au lac, toi ? »",
-      "Il fait nuit noire. Tu distingues encore la rive, mais plus son reflet dans le lac."
+      "Ma photo n’a pas fini de se développer.",
+      "Regarde, juste là. Freddy a signé mon plâtre avec son nom de détective.",
+      "Quand maman tardait à rentrer, elle disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long.",
+      "Et cette jambe, Billy, elle marche toujours ?",
+      "Je me souviens du bac.",
+      "Je vois encore la rive. Où est passé son reflet ?"
     ],
     [
-      "Freddy jette un œil sous le banc. « Bizarre. J’aurais juré entendre un tram. »",
-      "Billy applaudit tout bas. « Je me réchauffe les mains, Michael. Ne te fais pas d’idées. »",
-      "« Demain, je retourne à la pépinière. Je veux voir ce qui a poussé. »",
-      "« C’est un clown qui m’a appris ce tour. Il rendait la monnaie à des gens qui n’avaient rien payé. »",
-      "Adrian garde les mains dans ses manches. Pourtant, on entend une pièce tourner.",
-      "Les braises ont pris la forme des pierres du gué."
+      "Bizarre. J’aurais juré entendre un tram.",
+      "Je me réchauffe les mains, Michael. Ne te fais pas d’idées.",
+      "Demain, je retourne à la pépinière. Je veux voir ce qui a poussé.",
+      "C’est un clown qui m’a appris ce tour. Il rendait la monnaie à des gens qui n’avaient rien payé.",
+      "Tu entends la pièce ? Regarde bien mes mains.",
+      "Les pierres du gué… Je les reconnais dans les braises."
     ],
     [
-      "Freddy a déjà remis son chapeau. « Et si on filait avant sa dernière histoire ? »",
-      "Billy regarde Adrian. « Tu faisais partie de la troupe, toi ? »",
-      "Jason tend l’oreille. Un poste de radio grésille derrière la ligne des arbres.",
-      "Michael a perdu sa pièce. Il a cessé de la chercher dans l’herbe.",
-      "« Qui sait à quoi ressemble sa propre voix quand il dort ? »",
-      "Dans la vitre noire de ton téléphone, le feu se reflète deux fois."
+      "Et si on filait avant sa dernière histoire ?",
+      "Tu faisais partie de la troupe, toi, Adrian ?",
+      "Écoute, derrière les arbres. Qui a laissé le poste allumé ?",
+      "Ça fait drôle de ne plus rien avoir entre les doigts.",
+      "Qui sait à quoi ressemble sa propre voix quand il dort ?",
+      "Mon téléphone est éteint. Pourquoi j’y vois le feu deux fois ?"
     ]
   ],
   "noted": "Noté dans le carnet.",
   "talks(map,interface=CampTalkText)": {
     "noir_photo": {
-      "ask": "Ta photo de classe, tu l’as encore ?",
-      "reply": "« Chez ma mère, au-dessus du buffet. De gauche à droite, Billy, Jason, Michael et moi. Je peux même te dire qui avait oublié de se peigner. »",
+      "ask": "Tu reconnais tout le monde sur cette photo ?",
+      "reply": "De gauche à droite, Billy, Jason, Michael et moi. Je peux même te dire qui avait oublié de se peigner.",
       "note": "Freddy dit que sa photo de classe montre quatre enfants. Dans son récit, elle portait cinq prénoms."
     },
     "noir_crockery": {
       "ask": "Rose attendait un enfant à dîner ?",
-      "reply": "« Tous les soirs à sept heures, elle mettait le couvert pour deux. J’habitais en face. Je n’ai jamais vu le petit venir. »",
+      "reply": "Tous les soirs à sept heures, elle mettait le couvert pour deux. J’habitais en face. Je n’ai jamais vu le petit venir.",
       "note": "Rose mettait le couvert pour un enfant que Freddy n’a jamais vu venir."
     },
     "noir_versions": {
       "ask": "Freddy raconte toujours la même histoire ?",
-      "reply": "« Chaque été. » Jason fronce les sourcils. « D’habitude, il n’y a pas de garçon dans le tram. Blanc tue Rose, Freddy l’arrête, et c’est tout. »",
+      "reply": "Chaque été. D’habitude, il n’y a pas de garçon dans le tram. Blanc tue Rose, Freddy l’arrête, et c’est tout.",
       "note": "Selon Jason, le garçon du tram n’apparaît dans aucune autre version de l’histoire de Freddy."
     },
     "noir_lake": {
       "ask": "Qu’est-ce que tu regardes, sur le lac ?",
-      "reply": "« Je compte les vagues. Ma mère disait que la septième rapporte toujours quelque chose. » Jason compte tout bas et s’arrête à six."
+      "reply": "Je compte les vagues. Ma mère disait que la septième rapporte toujours quelque chose."
     },
     "noir_rain": {
       "ask": "Tu as eu peur ?",
-      "reply": "« Surtout qu’il nous fasse tous les arrêts du tram. L’été dernier, on a eu droit au trajet retour en entier. » Freddy lui lance une brindille."
+      "reply": "Surtout qu’il nous fasse tous les arrêts du tram. L’été dernier, on a eu droit au trajet retour en entier."
     },
     "noir_umbrella": {
       "ask": "Quelqu’un avait un parapluie jaune, à l’école ?",
-      "reply": "« Adrian. » La pièce s’immobilise. « Il l’ouvrait en classe pour qu’on le laisse tranquille. Je croyais que personne d’autre ne s’en souvenait. »",
+      "reply": "Adrian. Il l’ouvrait en classe pour qu’on le laisse tranquille. Je croyais que personne d’autre ne s’en souvenait.",
       "note": "Michael se souvient du parapluie jaune d’Adrian, à l’école. Celui que Freddy a trouvé dans son bureau était parfaitement sec."
     },
     "noir_tram": {
       "ask": "Tu as déjà pris ce tram ?",
-      "reply": "« Il n’y a plus de tram à Bluestock depuis longtemps. » Adrian sourit. « Mais j’aime bien l’idée qu’on m’attende dans la dernière voiture. »"
+      "reply": "Il n’y a plus de tram à Bluestock depuis longtemps. Mais j’aime bien l’idée qu’on m’attende dans la dernière voiture."
     },
     "noir_spool": {
       "ask": "D’où vient ta bobine de fil rouge ?",
-      "reply": "Adrian referme la main. « Je l’ai trouvée dans l’herbe, ce soir. Elle était déjà coupée. »",
+      "reply": "Je l’ai trouvée dans l’herbe, ce soir. Elle était déjà coupée.",
       "note": "Adrian dit avoir trouvé sa bobine dans l’herbe. Au dépôt, le fil avait été coupé au couteau, et l’étiquette disait « À rendre à A. »"
     },
     "stage_stairs": {
       "ask": "Comment tu t’es cassé la jambe ?",
-      "reply": "« À la générale. Pour une fois, je n’avais pas eu besoin du souffleur. J’étais si fier que j’ai couru saluer. » Billy grimace. « J’ai toujours cru que c’était la dernière marche. »",
+      "reply": "À la générale. Fier de n’avoir pas eu besoin du souffleur, j’ai couru saluer. J’ai toujours cru que c’était la dernière marche.",
       "note": "Billy croyait être tombé à la dernière marche. Adrian se souvient de la neuvième."
     },
     "stage_applause": {
       "ask": "Qui a applaudi avant que tu commences ?",
-      "reply": "Billy hausse les épaules. « Un gamin, au dernier rang. Le seul spectateur de la générale. » Il regarde Adrian, puis détourne les yeux.",
+      "reply": "Un gamin, au dernier rang. Le seul spectateur de la générale.",
       "note": "Le seul spectateur de la générale de Billy était un gamin du dernier rang, qui applaudissait avant le début."
     },
     "stage_plaster": {
       "ask": "Tu te souviens du plâtre de Billy ?",
-      "reply": "« On l’a tous signé. » Freddy fronce les sourcils. « Trois signatures, les nôtres. Je me rappelle avoir pensé qu’il restait la place d’une quatrième. »"
+      "reply": "On l’a tous signé. Trois signatures, les nôtres. Je me rappelle avoir pensé qu’il restait la place d’une quatrième."
     },
     "stage_mask": {
       "ask": "Le Masque, c’était qui ?",
-      "reply": "« Un acteur qui n’a jamais eu de rôle. » Michael rit trop fort. « Il y en a un dans chaque théâtre. »"
+      "reply": "Un acteur qui n’a jamais eu de rôle. Il y en a un dans chaque théâtre."
     },
     "stage_fall": {
       "ask": "Quelqu’un a vu Billy tomber ?",
-      "reply": "« Moi, je tenais le rideau. Freddy et Jason essayaient de me faire rire. » Michael plisse les yeux. « Quelqu’un a crié à Billy de faire attention. La voix venait de la salle. »",
+      "reply": "Moi, je tenais le rideau. Freddy et Jason essayaient de me faire rire. Quelqu’un a crié à Billy de faire attention. La voix venait de la salle.",
       "note": "Michael a entendu quelqu’un, dans la salle, crier à Billy de faire attention. Sur la feuille cachée sous le tabouret du piano, un témoin a dessiné la chute."
     },
     "stage_role": {
       "ask": "Tu jouais dans la troupe ?",
-      "reply": "« Je n’ai jamais eu de rôle. » Adrian sourit. « Mais je connaissais tous les textes. Il faut bien que quelqu’un écoute. »"
+      "reply": "Je n’ai jamais eu de rôle. Mais je connaissais tous les textes. Il faut bien que quelqu’un écoute."
     },
     "stage_coat": {
       "ask": "Le manteau n° 5 du vestiaire, c’était le tien ?",
-      "reply": "« Je n’ai jamais eu de manteau à ma taille. » Adrian tire sur ses manches trop courtes. « Tu dois confondre. »",
+      "reply": "Je n’ai jamais eu de manteau à ma taille. Tu dois confondre.",
       "note": "Adrian nie avoir laissé un manteau au vestiaire. Le manteau d’enfant n° 5 cachait pourtant une bobine de fil rouge."
     },
     "forest_mother": {
       "ask": "Ta mère a vraiment disparu pendant la crue ?",
-      "reply": "« Oui. Elle est restée sur la berge à sonner sa cloche. La passeuse nous a ramenés, le petit et moi. » Jason remue une bûche. « J’aimerais bien savoir comment il s’appelait. » À côté de toi, Adrian tourne la tête.",
+      "reply": "Oui. Maman est restée sur la berge à sonner sa cloche. La passeuse nous a ramenés, le petit et moi. Son nom m’échappe encore.",
       "note": "Jason ne se rappelle pas le nom du petit garçon de la barque. Adrian a tourné la tête quand Jason en a parlé."
     },
     "forest_vest": {
       "ask": "Le petit gilet du quai, il était à qui ?",
-      "reply": "« Le mien était orange, avec un sifflet que maman avait cousu dessus. Le jaune, c’était celui du petit. Il fallait serrer ses sangles à fond. »",
+      "reply": "Le mien était orange, avec un sifflet que maman avait cousu dessus. Le jaune, c’était celui du petit. Il fallait serrer ses sangles à fond.",
       "note": "Jason se souvient des sangles du gilet jaune, mais pas du prénom effacé dans le col."
     },
     "forest_flood": {
       "ask": "Tu étais au lac, l’année de la crue ?",
-      "reply": "« J’étais au phare avec mon père. À six heures, il m’a fait rentrer les chaises. À six heures dix, on ne voyait plus le ponton. »"
+      "reply": "J’étais au phare avec mon père. À six heures, il m’a fait rentrer les chaises. À six heures dix, on ne voyait plus le ponton."
     },
     "forest_fish": {
       "ask": "Qui gravait des poissons sur les arbres ?",
-      "reply": "« Adrian. Il en dessinait partout, jusque sur mes textes. Il disait que c’étaient les seuls à savoir se taire pendant une pièce. »",
+      "reply": "Adrian. Il en dessinait partout, jusque sur mes textes. Il disait que c’étaient les seuls à savoir se taire pendant une pièce.",
       "note": "Billy dit que c’est Adrian qui gravait des poissons. Sous celui du sentier, les copeaux étaient frais."
     },
     "forest_boat": {
       "ask": "Tu as déjà pris la barque de la passeuse ?",
-      "reply": "« Je n’aime pas l’eau. » Adrian regarde le lac. « Elle m’a fait traverser, une fois. Ensuite, personne n’est venu me chercher. »"
+      "reply": "Je n’aime pas l’eau. Elle m’a fait traverser, une fois. Ensuite, personne n’est venu me chercher."
     },
     "forest_seedling": {
       "ask": "Tu y es déjà allé, à la pépinière ?",
-      "reply": "« Est-ce qu’il tient encore ? » Tu lui demandes de quoi il parle. « Le fil rouge. Là où devrait battre le cœur. »",
+      "reply": "Est-ce qu’il tient encore ?",
       "note": "Il a suffi de parler de la pépinière pour qu’Adrian demande si le fil rouge tenait encore à la place du cœur."
     },
     "circus_emile": {
       "ask": "Émile a existé ?",
-      "reply": "« Oui. Il m’a appris ce tour quand le cirque est passé au lac. Regarde. » Le pouce de Michael roule sur ses jointures, sans rien à faire rouler. « Ah. Il me manque la pièce. »"
+      "reply": "Oui. Il m’a appris ce tour quand le cirque est passé au lac. Regarde."
     },
     "circus_wagon": {
       "ask": "Qui dormait dans le dernier wagon ?",
-      "reply": "« Le petit qu’Émile avait caché dans la caisse. Après le départ, il lui a fait un lit avec deux vestes de clown. » Michael sourit. « Il dormait le nez dans une boutonnière grande comme ma main. »",
+      "reply": "Le petit qu’Émile avait caché dans la caisse. Après le départ, il lui a fait un lit avec deux vestes de clown. Il dormait le nez dans une boutonnière grande comme ma main.",
       "note": "Michael se souvient du lit de fortune du wagon. Sur la couverture encore tiède, il restait une bobine de fil rouge."
     },
     "circus_smile": {
       "ask": "Michael sourit sur toutes les photos ?",
-      "reply": "« Sur toutes celles du camp. » Freddy réfléchit. « Sauf une, où il regarde quelqu’un hors du cadre. »"
+      "reply": "Sur toutes celles du camp. Sauf une, où il regarde quelqu’un hors du cadre."
     },
     "circus_umbrella": {
       "ask": "Tu as vu le parapluie jaune sous le chapiteau ?",
-      "reply": "« Sous le chapiteau ? » Freddy regarde Adrian. « Je l’avais rangé dans mon bureau, derrière la porte, avec les noirs. »",
+      "reply": "Sous le chapiteau ? Je l’avais rangé dans mon bureau, derrière la porte, avec les noirs.",
       "note": "Freddy reconnaît le parapluie du cirque. Il se souvient même de l’endroit où il l’avait rangé dans son bureau."
     },
     "circus_circus": {
       "ask": "Tu es allé voir le cirque d’Émile ?",
-      "reply": "« Une fois. J’ai pleuré pendant tout le numéro des clowns. » Billy sourit. « Le seul qui ne riait pas de moi, c’était un garçon assis à côté. »"
+      "reply": "Une fois. J’ai pleuré pendant tout le numéro des clowns. Le seul qui ne riait pas de moi, c’était un garçon assis à côté."
     },
     "circus_puppet": {
       "ask": "La marionnette du guichet parlait toute seule.",
-      "reply": "« Comme le Masque. » Billy frissonne. « Celui qui ne parle jamais finit toujours par emprunter la voix de quelqu’un. »",
+      "reply": "Comme le Masque. Celui qui ne parle jamais finit toujours par emprunter la voix de quelqu’un.",
       "note": "Pour Billy, la marionnette du guichet et le Masque empruntent tous deux la voix des autres."
     },
     "circus_laugh": {
       "ask": "Pourquoi le clown riait encore, à la fin ?",
-      "reply": "« Émile avait la bouche fermée. C’étaient les masques qui riaient. » Jason tend l’oreille. « Tu l’entends encore, toi aussi ? »"
+      "reply": "Émile avait la bouche fermée. C’étaient les masques qui riaient. Tu l’entends encore, toi aussi ?"
     }
   },
   "cluesFound": "Détails troublants relevés : ${found} sur ${total}",
@@ -213,9 +213,19 @@
   },
   "callFriends": "Appeler les autres",
   "goodbyes": [
-    "Tu soulèves le bord de son chapeau. « Freddy, le car arrive. » Une goutte glisse sur sa joue. Cette fois, c’est toi qui l’essuies.",
-    "« Tu peux te relever, Billy. Le numéro est fini. » Tu attends encore un peu. D’habitude, c’est là qu’il ouvre un œil.",
-    "Tu ramènes sa veste sur ses épaules. Une page de son carnet dépasse de la poche. Il a dessiné le chemin du retour pour toi.",
-    "Tu déplies doucement ses doigts. La pièce a laissé un petit cercle blanc dans sa paume. « Demain, c’est moi qui fais le petit déjeuner. » Tu n’arrives pas à lui lâcher la main."
-  ]
+    "Freddy, le car arrive… Tu vas encore me dire qu’il n’a pas plu ?",
+    "Tu peux te relever, Billy. Le numéro est fini… Allez, ouvre un œil.",
+    "Jason… Tu m’as dessiné le chemin du retour.",
+    "Garde ma main, Michael. Demain, c’est moi qui fais le petit déjeuner."
+  ],
+  "responses(map)": {
+    "room": "Tiens, le meilleur siège de la salle.",
+    "breakfast": "Ça revient au même.",
+    "cup": "J’ai joué tout un acte comme ça !",
+    "leg": "Mieux que ta pièce. Regarde dans ta poche !",
+    "boat": "Tu venais déjà au lac, toi ?",
+    "what": "Qu’est-ce qui tient encore ?",
+    "thread": "Le fil rouge. Là où devrait battre le cœur.",
+    "missing": "Ah. Il me manque la pièce."
+  }
 }

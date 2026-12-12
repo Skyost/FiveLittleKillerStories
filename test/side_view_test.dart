@@ -1163,6 +1163,7 @@ void main() {
       ..unlocked = 5;
     await resume(tester, s, phase: Phase.choice, size: const Size(844, 390));
     final Finder answer = find.text(strings.endings.answer);
+    expect(find.text(strings.endings.echoVoice.toUpperCase()), findsOneWidget);
     expect(find.text(s.story.transition.text), findsOneWidget);
     expect(answer, findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
@@ -1171,7 +1172,8 @@ void main() {
     expect(s.phase, Phase.choice);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pumpAndSettle();
-    expect(find.textContaining(strings.endings.radioCall.split('\n\n').first), findsOneWidget);
+    expect(find.text(strings.endings.radioCall), findsOneWidget);
+    expect(find.text(strings.endings.warning), findsOneWidget);
     expect(answer.hitTestable(), findsOneWidget);
     expect(s.phase, Phase.choice);
     await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
@@ -1210,6 +1212,7 @@ void main() {
           expect(player.bottom, lessThan(tester.getRect(find.text(s.encounter.controls.first).last).top));
         }
         final double before = chapter == 2 ? 0 : tester.getRect(find.byKey(const ValueKey('duel-player'))).left;
+        expect(find.text(s.encounter.controls.first).last.hitTestable(), findsOneWidget, reason: '$chapter at $size');
         await tester.tap(find.text(s.encounter.controls.first).last);
         await tester.pumpAndSettle();
         if (chapter == 0) {

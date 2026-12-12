@@ -49,13 +49,20 @@ WorldMap _makeCampGround() {
 
 Offset _campPosition(int cell) => Offset((cell % 60) * 10 + 5.0, (cell ~/ 60) * 10 + 5.0);
 int _campCell(Offset position) => (position.dy ~/ 10).clamp(0, 39) * 60 + (position.dx ~/ 10).clamp(0, 59);
-int _meeting(int person) => _campCell(_seats[person] + const Offset(0, 16));
+// Stand beside the log so the player's back doesn't hide the speaker's hands.
+int _meeting(int person) {
+  final Offset seat = _seats[person];
+  final double side = seat.dx < _hearth.dx ? 24 : -24;
+  return _campCell(seat + Offset(person == _playerSeat ? 0 : side, 16));
+}
 
 class _CampWorld extends StatelessWidget {
   const _CampWorld(
     this.chapter, {
     this.speaker,
     this.reply,
+    this.gesture,
+    this.turn = 0,
     this.onPerson,
     this.onGround,
     this.walk,
@@ -95,6 +102,22 @@ class _CampWorld extends StatelessWidget {
   Offset _rest(int i) => _seats[i] + const [Offset(0, -25), Offset(-14, -25), Offset(12, -25), Offset(-13, 26)][i];
   final int? speaker;
   final String? reply;
+  final _CampGesture? gesture;
+  final int turn;
+
+  Offset get voicePosition {
+    if (speaker == _playerSeat && onFoot) {
+      return _campPosition(to);
+    }
+    if (fallen && speaker == 4) {
+      return _seat(4) + const Offset(-13, -17);
+    }
+    if (fallen && speaker == 5) {
+      return _seat(5) + const Offset(31, 6);
+    }
+    return _seat(speaker ?? 0) + _shift(gesture, speaker ?? 0, 14);
+  }
+
   final ValueChanged<int>? onPerson;
   final ValueChanged<int>? onGround;
   final AnimationController? walk;
@@ -128,14 +151,29 @@ class _CampWorld extends StatelessWidget {
     final bool still = !talking && (i == 4 && chapter >= 4 || chapter >= 3 && i < chapter && i.isEven);
     final bool reacts = !still && !talking && reply != null && beat >= 0 && beat < 8;
     final bool listening = !still && !talking && beat >= 0 && beat % 50 < (speaker == null ? 16 : 33);
-    final int facing = _look(_seats[i], listening ? _seats[focus] : _hearth);
-    final int pose = i == coinHolder && tick % 46 < 12
-        ? (tick % 46 < 5 ? 4 : 5)
-        : still
-        ? (tick % 91 == 76 ? 1 : 0)
-        : reacts
-        ? const [1, 2, 2, 0, 3, 0, 2, 0][beat]
-        : _expression(i == 4 && !talking ? tick ~/ (1 + chapter) : tick, i, speaking: talking);
+    final int moment = turn > 0 || MediaQuery.disableAnimationsOf(context) ? 21 : tick;
+    final int facing = switch ((gesture, i)) {
+      (_CampGesture.room, 1) => 0,
+      (_CampGesture.ferry, 2) || (_CampGesture.log, 4) => _look(_seat(i), _seat(i == 2 ? 4 : 2)),
+      (_CampGesture.lake, 4) || (_CampGesture.listen, 2) => 1,
+      (_CampGesture.turnAway, _) when talking => moment < 9 ? _look(_seat(i), _seat(4)) : 3,
+      (_CampGesture.knocks, 1) => 1,
+      _ => _look(_seats[i], listening ? _seats[focus] : _hearth),
+    };
+    final int pose = switch ((gesture, i)) {
+      (_CampGesture.room, 1) || (_CampGesture.burr, 2) || (_CampGesture.cup, 2) || (_CampGesture.spool, 4) || (_CampGesture.scar, 1) when moment < 12 => moment < 5 ? 4 : 5,
+      (_CampGesture.clap, 1) || (_CampGesture.emptyHands, 3) when moment < 12 => moment % 4 < 2 ? 4 : 5,
+      (_CampGesture.knocks, 0) when moment >= 8 && moment < 16 => moment.isEven ? 4 : 5,
+      (_CampGesture.holdCoin, 3) || (_CampGesture.sleeves, 3) => 0,
+      _ =>
+        i == coinHolder && tick % 46 < 12
+            ? (tick % 46 < 5 ? 4 : 5)
+            : still
+            ? (tick % 91 == 76 ? 1 : 0)
+            : reacts
+            ? const [1, 2, 2, 0, 3, 0, 2, 0][beat]
+            : _expression(i == 4 && !talking ? tick ~/ (1 + chapter) : tick, i, speaking: talking),
+    };
     if (i == 4 && !talking && completed > 0 && completed < 4 && tick % 55 > 35) {
       // Adrian borrows the last teller's gestures a beat late.
       final int source = completed - 1;
@@ -227,8 +265,19 @@ class _CampWorld extends StatelessWidget {
                       ),
               ),
               _SceneClock(
-                key: ValueKey((speaker, reply, checking)),
+                key: ValueKey((speaker, reply, checking, gesture, turn)),
                 onTick: (tick) {
+                  if (turn == 0 && tick == 3) {
+                    if (gesture == _CampGesture.clap) {
+                      cue?.call('clap');
+                    }
+                    if (gesture == _CampGesture.breakfast || gesture == _CampGesture.trick || gesture == _CampGesture.sleeves) {
+                      cue?.call('coin');
+                    }
+                    if (gesture == _CampGesture.listen && speaker == 2) {
+                      cue?.call('static');
+                    }
+                  }
                   if (!fallen && tick == 10 && completed >= 1) {
                     cue?.call('drop');
                   }
@@ -237,19 +286,26 @@ class _CampWorld extends StatelessWidget {
                   }
                 },
                 builder: (tick) {
-                  final int toss = fallen || speaker == 2 ? -1 : tick % 139 - 54;
+                  final bool still = MediaQuery.disableAnimationsOf(context);
+                  final int moment = still || turn > 0 ? 21 : tick;
+                  final int toss = gesture == _CampGesture.log
+                      ? moment
+                      : fallen || speaker == 2
+                      ? -1
+                      : tick % 139 - 54;
+                  Offset position(int i) => _seat(i) + _shift(gesture, i, moment);
                   Widget cast() {
                     final pictures = <(double, Widget)>[];
                     for (int i = 0; i < 6; i++) {
                       if (i == _playerSeat && (onFoot || vacant)) {
                         continue;
                       }
-                      final Offset seat = _seat(i);
+                      final Offset seat = position(i);
                       if (fallen) {
                         pictures.add((seat.dy, _fall(i, tick)));
                         continue;
                       }
-                      if (i == 1 && completed >= 2 && tick % 140 >= 40 && tick % 140 < 66 && speaker != 1 && !onFoot) {
+                      if (i == 1 && gesture == null && completed >= 2 && tick % 140 >= 40 && tick % 140 < 66 && speaker != 1 && !onFoot) {
                         final int beat = tick % 140 - 40;
                         final int step = beat < 13 ? beat : 25 - beat;
                         final double d = step * 1.12;
@@ -309,7 +365,24 @@ class _CampWorld extends StatelessWidget {
                         if (!fallen && !vacant)
                           Positioned.fill(
                             child: IgnorePointer(
-                              child: CustomPaint(key: ValueKey('coin-seat-$coinHolder'), painter: _Traces(completed, tick, _seat(0), _seat(coinHolder), _seat(4))),
+                              child: CustomPaint(
+                                key: ValueKey('coin-seat-$coinHolder'),
+                                painter: _Traces(
+                                  completed,
+                                  tick,
+                                  position(0),
+                                  position(coinHolder),
+                                  position(4),
+                                  hold: gesture == _CampGesture.holdCoin || gesture == _CampGesture.sleeves,
+                                  hide: gesture == _CampGesture.trick || gesture == _CampGesture.knocks,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (gesture case final _CampGesture action)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(key: ValueKey('camp-${action.name}'), painter: _CampProps(action, moment, List.generate(6, position))),
                             ),
                           ),
                         if (toss >= 6 && toss < 18)
@@ -328,7 +401,7 @@ class _CampWorld extends StatelessWidget {
               ),
               for (final int friend in pending)
                 if (friend != speaker) Positioned(left: _seat(friend).dx + 5, top: _seat(friend).dy - 40, width: 13, height: 10, child: const _SpeechMark(pending: true)),
-              if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: _seat(speaker!).dx + 5, top: _seat(speaker!).dy - 40, width: 13, height: 10, child: const _SpeechMark()),
+              if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: voicePosition.dx + 5, top: voicePosition.dy - 40, width: 13, height: 10, child: const _SpeechMark()),
               if (onCheck != null)
                 for (int i = 0; i < 4; i++)
                   Positioned(
@@ -342,9 +415,9 @@ class _CampWorld extends StatelessWidget {
                 for (int i = 0; i < 6; i++)
                   if (i != 5 || !onFoot)
                     Positioned(
-                      left: _seat(i).dx - 19,
+                      left: _seat(i).dx - (gesture == _CampGesture.room && i == 1 ? 31 : 19),
                       top: _seat(i).dy - 42,
-                      width: 38,
+                      width: gesture == _CampGesture.room && i == 1 ? 50 : 38,
                       height: 45,
                       child: _SceneTarget(i == _playerSeat ? strings.camp.yourSeat : strings.camp.speak(who: _campers[i]), () => onPerson!(i), paintScale: paintScale),
                     ),

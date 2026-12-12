@@ -109,11 +109,11 @@ class _TitlePage extends StatelessWidget {
 /// The campfire art keeps its left third free of detail, so on wide screens
 /// the text sits there like on the title page.
 class _Stage extends StatelessWidget {
-  const _Stage({required this.art, required this.panel, this.top, this.wide = 470});
+  const _Stage({required this.art, required this.panel, this.top});
   final Widget art;
   final Widget panel;
   final Widget? top;
-  final double wide;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
@@ -140,7 +140,7 @@ class _Stage extends StatelessWidget {
                       child: Padding(
                         padding: side ? EdgeInsets.only(left: math.min(60, box.maxWidth * .03)) : EdgeInsets.zero,
                         child: ConstrainedBox(
-                          constraints: BoxConstraints(maxWidth: side ? math.min(wide, box.maxWidth * .42) : 640),
+                          constraints: BoxConstraints(maxWidth: side ? math.min(470, box.maxWidth * .42) : 640),
                           child: _Frame(child: panel),
                         ),
                       ),
@@ -178,10 +178,8 @@ class _Ornament extends StatelessWidget {
 }
 
 class _Interlude extends StatelessWidget {
-  const _Interlude({required this.cue, this.roomArt, required this.s, required this.home, required this.library});
+  const _Interlude({required this.cue, required this.s, required this.home, required this.library});
 
-  /// A final road or radio backdrop. Interludes at the fire use the animated camp.
-  final String? roomArt;
   final ValueChanged<String> cue;
   final Session s;
   final VoidCallback home;
@@ -195,29 +193,14 @@ class _Interlude extends StatelessWidget {
     if (p == Phase.choice) {
       return _DawnChoice(s, home, cue);
     }
-    final String kicker = switch (p) {
-      Phase.fireside => strings.camp.byTheFire,
-      Phase.trapped => strings.camp.sixthTime(time: s.story.time),
-      _ => strings.camp.epilogue,
-    };
-    final String heading = switch (p) {
-      Phase.fireside => strings.broadcast.title,
-      Phase.trapped => strings.camp.sixthStory,
-      _ => strings.camp.morningRoad,
-    };
-    final String body = switch (p) {
-      Phase.fireside => s.radioWitness == null ? strings.broadcast.interruption : s.radioWitness!.testimony,
-      Phase.trapped => strings.endings.trapped,
-      _ => s.story.ending + (s.memories.length == 5 ? strings.endings.reflections : '') + (s.understood ? strings.endings.farewell : ''),
-    };
+    if (p == Phase.fireside) {
+      return _RadioBreak(s, home, cue);
+    }
+    final bool trapped = p == Phase.trapped;
+    final String kicker = trapped ? strings.camp.sixthTime(time: s.story.time) : strings.camp.epilogue;
+    final String heading = trapped ? strings.camp.sixthStory : strings.camp.morningRoad;
+    final String body = trapped ? strings.endings.trapped : s.story.ending + (s.memories.length == 5 ? strings.endings.reflections : '') + (s.understood ? strings.endings.farewell : '');
     final List<Widget> buttons = switch (p) {
-      Phase.fireside =>
-        s.radioWitness == null
-            ? [
-                _Button(strings.broadcast.askFreddy, Icons.hearing, () => s.hearWitness(RadioWitness.freddy), primary: true),
-                _Button(strings.broadcast.askBilly, Icons.hearing, () => s.hearWitness(RadioWitness.billy)),
-              ]
-            : [_Button(strings.broadcast.resume, Icons.radio_outlined, s.resumeBroadcast, primary: true, autofocus: true)],
       Phase.trapped => [_Button(strings.endings.returnToRadio, Icons.replay, s.retry, primary: true, autofocus: true)],
       _ => [
         _Button(strings.common.credits, Icons.movie_outlined, () => _credits(context), primary: true),
@@ -226,18 +209,13 @@ class _Interlude extends StatelessWidget {
       ],
     };
     return _Stage(
-      art: roomArt == null
-          ? _CampWorld(s.chapter, speaker: s.radioWitness?.index ?? s.chapter)
-          : p == Phase.survived || p == Phase.trapped
-          ? _Film(chapter: s.chapter, shot: p == Phase.survived ? _Shot.road : _Shot.trapped, cue: cue)
-          : _Art(roomArt!, alignment: const Alignment(.5, 0)),
+      art: _Film(chapter: s.chapter, shot: trapped ? _Shot.trapped : _Shot.road, cue: cue),
       top: Align(
         alignment: Alignment.topLeft,
         child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
       ),
       panel: _NarrationPanel(
-        key: ValueKey((p, s.radioWitness)),
-        choices: p == Phase.fireside && s.radioWitness == null,
+        key: ValueKey(p),
         buttons: buttons,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +224,10 @@ class _Interlude extends StatelessWidget {
             const SizedBox(height: 6),
             Text(heading, style: _display(34)),
             const _Ornament(),
-            Text(body, style: _prose(16.5)),
+            _Subtitles([
+              if (trapped) (_campers[4], strings.endings.last) else (strings.staging.hero, strings.endings.leaveOn),
+              ('', body),
+            ], start: true),
           ],
         ),
       ),

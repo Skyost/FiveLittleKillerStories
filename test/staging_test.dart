@@ -382,6 +382,88 @@ void main() {
   });
 
   for (final String code in ['fr', 'en']) {
+    testWidgets('The player interrupts Adrian and the answer returns to him at the fire ($code)', (tester) async {
+      final AppLocale original = LocaleSettings.currentLocale;
+      addTearDown(() => LocaleSettings.setLocaleSync(original));
+      LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
+      final List<Story> tales = (await tester.runAsync(loadStories))!;
+      reduceMotion(tester);
+      final s = Session(tales)..chapter = 3;
+      s.clues.add('forest.seedling');
+      await start(tester, s, size: code == 'fr' ? const Size(375, 812) : const Size(844, 390));
+      await tester.tap(find.byTooltip(strings.camp.next));
+      await tester.pumpAndSettle();
+      final Finder question = find.byKey(const ValueKey('ask-forest.seedling'));
+      await tester.ensureVisible(question);
+      await tester.pumpAndSettle();
+      await tester.tap(question);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.camp.talks['forest_seedling']!.reply), findsOneWidget);
+      expect(find.text('ADRIAN'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.camp.responses['what']!), findsOneWidget);
+      expect(find.text(strings.staging.hero.toUpperCase()), findsOneWidget);
+      await tester.tap(find.text(strings.common.proceed));
+      await tester.pumpAndSettle();
+      expect(find.text(strings.camp.responses['thread']!), findsOneWidget);
+      expect(find.text('ADRIAN'), findsOneWidget);
+      expect(s.asked, {'forest.seedling'});
+      expect(s.phase, Phase.opening);
+    });
+
+    testWidgets('Replaying the four knocks leaves the witness and checkpoint alone ($code)', (tester) async {
+      final AppLocale original = LocaleSettings.currentLocale;
+      addTearDown(() => LocaleSettings.setLocaleSync(original));
+      LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
+      final List<Story> tales = (await tester.runAsync(loadStories))!;
+      reduceMotion(tester);
+      final s = Session(tales)
+        ..chapter = 4
+        ..phase = Phase.fireside
+        ..room = 6;
+      await start(tester, s, size: code == 'fr' ? const Size(844, 390) : const Size(390, 844));
+      final Finder replay = find.byTooltip(strings.broadcast.listen);
+      await tester.tap(replay);
+      await tester.pumpAndSettle();
+      expect(s.radioWitness, isNull);
+      expect(find.text('ADRIAN'), findsOneWidget);
+      await tester.tap(find.text(strings.broadcast.askFreddy));
+      await tester.pumpAndSettle();
+      final String save = s.encode();
+      await tester.tap(replay);
+      await tester.pumpAndSettle();
+      expect(find.text('FREDDY'), findsOneWidget);
+      expect(find.text(strings.broadcast.freddy), findsOneWidget);
+      expect(s.radioWitness, RadioWitness.freddy);
+      expect(s.encode(), save);
+    });
+
+    testWidgets('The reply earned with every clue fits above the road controls ($code)', (tester) async {
+      final AppLocale original = LocaleSettings.currentLocale;
+      addTearDown(() => LocaleSettings.setLocaleSync(original));
+      LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
+      final List<Story> tales = (await tester.runAsync(loadStories))!;
+      reduceMotion(tester);
+      final s = Session(tales)
+        ..chapter = 5
+        ..phase = Phase.choice;
+      for (final tale in tales) {
+        s.clues.addAll(tale.clues.map(tale.clueKey));
+      }
+      await start(tester, s, size: const Size(375, 812));
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      for (final Size size in const [Size(375, 812), Size(844, 390)]) {
+        tester.view.physicalSize = size;
+        await tester.pumpAndSettle();
+        expect(find.text(strings.endings.answerAdrian).hitTestable(), findsOneWidget);
+        expect(find.text(strings.endings.silence).hitTestable(), findsOneWidget, reason: 'last line at $size');
+        expect(find.text(strings.endings.followHeadlights).hitTestable(), findsOneWidget);
+        expect(s.phase, Phase.choice);
+      }
+    });
+
     testWidgets('Notebook props and folded pages can be handled without rewriting evidence ($code)', (tester) async {
       final AppLocale original = LocaleSettings.currentLocale;
       addTearDown(() => LocaleSettings.setLocaleSync(original));
@@ -432,6 +514,7 @@ void main() {
     for (final (i, elapsed) in const [1800, 5500, 4300, 4400].indexed) {
       await tester.pump(Duration(milliseconds: elapsed));
       expect(find.text(beats[i]), findsOneWidget);
+      expect(find.text(i == 2 ? 'ADRIAN' : 'BILLY'), findsOneWidget);
       if (i > 0) {
         expect(find.text(beats[i - 1]), findsNothing);
       }

@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Dernières braises",
-  "opening": "Cette fois, c’est Adrian qui raconte, et tu gardes ton propre nom. Tu es de veille à Radio Bluestock, avec trois postes à appeler avant minuit. Mais depuis une heure, l’horloge indique 23 h 59.\n\n« Je peux raconter mon histoire, cette fois ? »",
-  "ending": "« Merci de m’avoir prêté ta place. »\n\nAdrian tient le bouton enfoncé. « C’est moi qui les ai fait taire. Pour une fois, je voulais qu’ils m’écoutent jusqu’au bout. »",
+  "opening": "Cette fois, c’est Adrian qui raconte, et tu gardes ton propre nom. Tu es de veille à Radio Bluestock, avec trois postes à appeler avant minuit. Mais depuis une heure, l’horloge indique 23 h 59.\n\nJe peux raconter mon histoire, cette fois ?",
+  "ending": "Merci de m’avoir prêté ta place.\n\nC’est moi qui les ai fait taire. Pour une fois, je voulais qu’ils m’écoutent jusqu’au bout.",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -252,9 +252,9 @@
         "C’est la technicienne qui chante"
       ],
       "replies": [
-        "« Les quatre garçons ont lu les bulletins à tour de rôle. Sur la copie, ils prennent tous leur souffle au même instant. »",
-        "« J’ai réutilisé la même bande. À chaque passage, on entendait encore un peu de la prise d’avant. »",
-        "« On lui avait promis qu’il pourrait dire son nom à l’antenne. Il avait répété toute la journée. Je l’ai entendu le murmurer dans l’escalier, en repartant. »"
+        "Les quatre garçons ont lu les bulletins à tour de rôle. Sur la copie, ils prennent tous leur souffle au même instant.",
+        "J’ai réutilisé la même bande. À chaque passage, on entendait encore un peu de la prise d’avant.",
+        "On lui avait promis qu’il pourrait dire son nom à l’antenne. Il avait répété toute la journée. Je l’ai entendu le murmurer dans l’escalier, en repartant."
       ]
     },
     "curfew": {
@@ -270,9 +270,9 @@
         "Adrian a refusé de parler."
       ],
       "replies": [
-        "« La fille de l’inventaire. Elle lui a tendu le micro dès le dernier appel du studio. Le voyant venait de s’éteindre. »",
-        "« Quatre prénoms. Puis on entend le premier coup de minuit, tout près du micro. La cire a continué à tourner. »",
-        "« À minuit pile. Le dernier appel de la soirée, c’était toujours le studio. »"
+        "La fille de l’inventaire. Elle lui a tendu le micro dès le dernier appel du studio. Le voyant venait de s’éteindre.",
+        "Quatre prénoms. Puis on entend le premier coup de minuit, tout près du micro. La cire a continué à tourner.",
+        "À minuit pile. Le dernier appel de la soirée, c’était toujours le studio."
       ]
     },
     "patch": {

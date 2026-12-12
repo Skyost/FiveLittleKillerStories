@@ -14,7 +14,7 @@
   "tryAgain": "Try again. The first move is safe.",
   "question": "Was she alone?",
   "denial": "I didn’t see anyone.",
-  "rose": "“Rose…?”",
+  "rose": "Rose…?",
   "hero": "You",
   "lines(map)": {
     "noir_phone": "Bells market hall, copy that. No. 17 is open.",
@@ -94,10 +94,10 @@
   },
   "grooves": "“Listen to the gaps, from the centre out.”",
   "challenge(map)": {
-    "noir": "“I killed Rose to get rid of that print, Freddy.”",
-    "stage": "“Show me your reflection, Billy.”",
+    "noir": "Hand over that negative, Freddy!",
+    "stage": "Show me your reflection, Billy.",
     "forest": "Mum’s bell… The Shadow’s coming back!",
-    "circus": "“Help me, Michael. Keep a ball in the air and they’ll think I’m smiling.”",
+    "circus": "Help me, Michael. Keep a ball in the air and they’ll think I’m smiling.",
     "radio": "My lips move. So do his."
   },
   "times": [
@@ -106,11 +106,11 @@
     "6:13"
   ],
   "revelation": [
-    "“You can’t cut him out this time, Blanc.”",
-    "“Lise… I know that step.”",
+    "You can’t cut him out this time, Blanc.",
+    "Lise… I know that step.",
     "Mum’s bell, behind the hollow yew.",
     "Nobody painted a smile on him in this print.",
-    "“Adrian? Are you still there?”\n“He heard me.”"
+    "Adrian? Are you still there?"
   ],
   "compare": "Line up the marks",
   "separate": "Separate the marks",
@@ -123,5 +123,57 @@
   "unfold": "Unfold the letter",
   "fold": "Fold the letter",
   "address": "For Freddy, Billy, Jason and Michael",
-  "unfinished": "If I can’t tell stories, I’ll be the one who listens. If nobody listens to me, where do I go?"
+  "unfinished": "If I can’t tell stories, I’ll be the one who listens. If nobody listens to me, where do I go?",
+  "openingSpeakers": [
+    [
+      "",
+      "The lieutenant"
+    ],
+    [
+      "The stage manager"
+    ],
+    [
+      "",
+      "Mum"
+    ],
+    [
+      "The ringmaster",
+      "The puppet"
+    ],
+    [
+      "",
+      "Adrian"
+    ],
+    [
+      "",
+      "Young Adrian · on the radio"
+    ]
+  ],
+  "closingSpeakers": [
+    [
+      "The lieutenant",
+      "Adrian"
+    ],
+    [
+      "Billy",
+      "Billy",
+      "Adrian",
+      "Billy"
+    ],
+    [
+      "Mum",
+      "Jason",
+      "You"
+    ],
+    [
+      "Émile",
+      ""
+    ],
+    [
+      "Adrian",
+      "Adrian"
+    ]
+  ],
+  "heard": "He heard me.",
+  "lighthouse": "The lighthouse"
 }

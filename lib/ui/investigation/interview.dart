@@ -51,7 +51,7 @@ class _InterviewState extends State<_Interview> {
       controls.jumpTo(0);
     }
     setState(() {
-      words = line.replaceAll(RegExp(r'^[«“]\s*|\s*[»”]$'), '');
+      words = line;
       turn++;
       refuses = refusal;
       beat = next;
@@ -319,72 +319,4 @@ class _InterviewState extends State<_Interview> {
       ],
     );
   }
-}
-
-/// Speech waits for a decision. The scroll area keeps large type readable
-/// without covering the actors or pushing the choices out of a small window.
-class _ExchangeBubble extends StatefulWidget {
-  const _ExchangeBubble({required this.name, required this.text, required this.at, super.key});
-  final String name;
-  final String text;
-  final double at;
-  @override
-  State<_ExchangeBubble> createState() => _ExchangeBubbleState();
-}
-
-class _ExchangeBubbleState extends State<_ExchangeBubble> {
-  final ScrollController scroll = ScrollController();
-
-  @override
-  void dispose() {
-    scroll.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final double width = math.min(540, math.max(100, box.maxWidth - 94));
-      final double at = widget.at;
-      final double left = (at - width * .5).clamp(47, math.max(47, box.maxWidth - width - 47));
-      return Padding(
-        padding: EdgeInsets.only(left: left, right: math.max(0, box.maxWidth - left - width)),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Flexible(
-              child: _Frame(
-                child: Focus(
-                  onKeyEvent: (_, event) => _scrollProse(scroll, event),
-                  child: Scrollbar(
-                    thumbVisibility: true,
-                    controller: scroll,
-                    child: SingleChildScrollView(
-                      controller: scroll,
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(widget.name.toUpperCase(), style: _label(size: 13)),
-                            Text(widget.text, style: _prose(box.maxHeight < 135 ? 16 : 18).copyWith(height: 1.2)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Align(
-              alignment: Alignment(((at - left) / width * 2 - 1).clamp(-.94, .94), 0),
-              child: const SizedBox(width: 12, height: 8, child: CustomPaint(painter: _BubbleTail())),
-            ),
-          ],
-        ),
-      );
-    },
-  );
 }

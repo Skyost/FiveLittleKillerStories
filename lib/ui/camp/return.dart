@@ -34,68 +34,31 @@ class _ReturnToFire extends StatelessWidget {
         : step == 3 && chapter == 4
         ? strings.camp.callFriends
         : strings.common.proceed;
-    return ColoredBox(
-      color: _night,
-      child: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, box) {
-            final bool wide = box.maxWidth > box.maxHeight * 1.25;
-            final Widget world = Stack(
-              fit: StackFit.expand,
-              children: [
-                const _ClearingBackdrop(),
-                _CampShot(
-                  child: _CampWorld(chapter, returning: true, fallen: chapter == 4, hatOff: chapter == 0, speaker: speaker, reply: words, confronted: step > 1),
+    final bool recorded = chapter == 4 && step == 2;
+    return _CampConversation(
+      world: _CampWorld(chapter, returning: true, fallen: chapter == 4, hatOff: chapter == 0, speaker: recorded ? 4 : speaker, reply: words, confronted: step > 1),
+      top: Align(
+        alignment: Alignment.centerLeft,
+        child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
+      ),
+      words: words,
+      name: recorded ? strings.inquiry.tape : null,
+      controls: _Frame(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 5, 8, 7),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: AspectRatio(
+                  aspectRatio: 2.4,
+                  child: _ReturnProp(chapter: chapter, revealed: step > 1, act: advance),
                 ),
-                Positioned(top: 4, left: 4, child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home))),
-              ],
-            );
-            final Widget exchange = Padding(
-              padding: const EdgeInsets.fromLTRB(12, 6, 12, 10),
-              child: Column(
-                children: [
-                  Expanded(
-                    flex: 5,
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 510, maxHeight: 210),
-                        child: AspectRatio(
-                          aspectRatio: 2.4,
-                          child: _ReturnProp(chapter: chapter, revealed: step > 1, act: advance),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Flexible(
-                    flex: 5,
-                    child: SingleChildScrollView(
-                      key: ValueKey(step),
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Column(
-                          children: [
-                            Text((chapter == 4 && step == 2 ? strings.inquiry.tape : _campers[speaker]).toUpperCase(), style: _label()),
-                            const SizedBox(height: 3),
-                            Text(words, style: _prose(box.maxHeight < 490 ? 17 : 20).copyWith(height: 1.28), textAlign: TextAlign.center),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _Button(action, step == 1 ? Icons.touch_app_outlined : Icons.arrow_forward, advance, primary: true, autofocus: true),
-                ],
               ),
-            );
-            return Flex(
-              direction: wide ? Axis.horizontal : Axis.vertical,
-              children: [
-                Expanded(flex: wide ? 6 : 5, child: world),
-                Expanded(flex: wide ? 5 : 6, child: exchange),
-              ],
-            );
-          },
+              const SizedBox(height: 6),
+              _Button(action, step == 1 ? Icons.touch_app_outlined : Icons.arrow_forward, advance, primary: true, autofocus: true),
+            ],
+          ),
         ),
       ),
     );

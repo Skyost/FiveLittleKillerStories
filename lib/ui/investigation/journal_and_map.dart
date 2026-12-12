@@ -145,7 +145,8 @@ Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) =
             ],
           ),
       ],
-      if (s.radioWitness case final RadioWitness witness) ListTile(contentPadding: EdgeInsets.zero, title: Text(strings.broadcast.title), subtitle: Text(witness.testimony)),
+      if (s.radioWitness case final RadioWitness witness)
+        ListTile(contentPadding: EdgeInsets.zero, title: Text(strings.broadcast.title), subtitle: Text('${_campers[witness.index]}\n${witness.testimony}\n\n${strings.broadcast.note}')),
       if (s.memories.isNotEmpty) ...[
         const Divider(),
         Text(strings.journal.keepsakes, style: _label()),

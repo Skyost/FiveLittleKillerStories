@@ -30,175 +30,175 @@
   ],
   "asides": [
     [
-      "“First campfire, huh? Everyone tells a killer story, and you get to play the hero. If you don’t make it, we’ll save your log.”",
-      "“Who put my seat in a draught?” Billy shuffles up to make room. “Here. Best seat in the house.”",
-      "“Keep your shoes on tonight. Chestnut burrs everywhere.” Jason shows you one stuck to his sole.",
-      "“Heads, Freddy cooks breakfast. Tails, we eat it cold.” Michael flips his coin. “Same thing,” says Billy.",
-      "“I’ll go last. That way I can listen to all of you.”",
-      "Your bag just fits between two others on the log. The bus road runs behind the pines."
+      "First campfire? Everyone tells a killer story. You play the hero. If you don’t make it, we’ll save your log.",
+      "Who put my seat in a draught?",
+      "Keep your shoes on tonight. Chestnut burrs everywhere.",
+      "Heads, Freddy cooks breakfast. Tails, we eat it cold.",
+      "I’ll go last. That way I can listen to all of you.",
+      "I can watch for the bus from here, through the pines."
     ],
     [
-      "Freddy wrings out the brim of his hat. “Three weeks without a drop. So that little yellow umbrella among mine… There were only four of us in the class.”",
-      "“At twelve I could cry on cue. One night someone clapped before I’d even started.”",
-      "Jason hands you a mug. “Give it a minute. Billy burnt his tongue last year.” “I did a whole act like that!” Billy protests.",
-      "“I like it when actors fluff their bow. You see the person for a second.”",
-      "Adrian draws a curtain in the dirt with the tip of his shoe.",
-      "A first mosquito has landed on your sleeve."
+      "Three weeks without a drop. So why’s my hat dripping?",
+      "At twelve I could cry on cue. One night someone clapped before I’d even started.",
+      "Give it a minute. Billy burnt his tongue last year.",
+      "I like it when actors fluff their bow. You see the person for a second.",
+      "Part the curtains here… Can you see the stage?",
+      "Mosquitoes already."
     ],
     [
-      "“My photo is still developing,” Freddy whispers.",
-      "Billy rolls up his trouser leg to show you the little scar on his shin. “Freddy signed my cast with his detective name.”",
-      "“When Mum was late we’d say she’d taken the long way home. There was no long way.”",
-      "Michael balances his coin on Billy’s knee. “Left one still works?” Billy kicks. The coin lands in Michael’s pocket. They both burst out laughing.",
-      "“I remember the ferry,” says Adrian. Jason looks up. “Were you coming to the lake that far back?”",
-      "Night has cut the lake in two. You can see the shore but no longer its reflection."
+      "My photo is still developing.",
+      "See, right there? Freddy signed my cast with his detective name.",
+      "When Mum was late she’d say she’d taken the long way home. There was no long way.",
+      "How’s that leg, Billy? Still works?",
+      "I remember the ferry.",
+      "I can still see the shore. Where’s its reflection gone?"
     ],
     [
-      "Freddy glances under the bench. “Funny. I could have sworn I heard a tram.”",
-      "Billy claps softly. “Just warming my hands, Michael. You’ll have to earn the rest.”",
-      "“Tomorrow I’m going back to the nursery. I need to know what grew there.”",
-      "“A clown taught me this trick. He’d give change to people who hadn’t paid a penny.”",
-      "Adrian keeps his hands in his sleeves. Still, you can hear a coin turning.",
-      "The embers have taken the shape of the little stones of the ford."
+      "Funny. I could have sworn I heard a tram.",
+      "Just warming my hands, Michael. You’ll have to earn the rest.",
+      "Tomorrow I’m going back to the nursery. I need to know what grew there.",
+      "A clown taught me this trick. He’d give change to people who hadn’t paid a penny.",
+      "Hear that coin? Watch my hands.",
+      "Those embers… I know those stones from the ford."
     ],
     [
-      "“What if we left before his last story?” Freddy already has his hat on.",
-      "Billy looks at Adrian. “Were you part of the troupe?”",
-      "Jason pricks up his ears. A radio crackles behind the tree line.",
-      "Michael has lost his coin. He’s stopped looking for it in the grass.",
-      "“Which of you knows what your own voice sounds like when you sleep?”",
-      "In the black glass of your phone, the fire is reflected twice."
+      "What if we left before his last story?",
+      "Adrian, were you part of the troupe?",
+      "Listen, behind the trees. Who left the radio on?",
+      "Feels strange having nothing between my fingers.",
+      "Which of you knows what your own voice sounds like when you sleep?",
+      "My phone’s off. Why can I see the fire twice in it?"
     ]
   ],
   "noted": "Noted in the notebook.",
   "talks(map,interface=CampTalkText)": {
     "noir_photo": {
-      "ask": "Do you still have your class photo?",
-      "reply": "“At Mum’s, over the sideboard. Left to right, Billy, Jason, Michael and me. I can even tell you who forgot to comb his hair.”",
+      "ask": "Do you recognise everyone in the photo?",
+      "reply": "Left to right, Billy, Jason, Michael and me. I can even tell you who forgot to comb his hair.",
       "note": "Freddy says his class photo shows four children. In his tale, it bore five names."
     },
     "noir_crockery": {
       "ask": "Was Rose expecting a child for dinner?",
-      "reply": "“Every night at seven she’d set the table for two. I lived opposite. I never saw the little boy come.”",
+      "reply": "Every night at seven she’d set the table for two. I lived opposite. I never saw the little boy come.",
       "note": "Rose set a place for a boy Freddy never saw turn up."
     },
     "noir_versions": {
       "ask": "Does Freddy always tell this story?",
-      "reply": "“Every summer.” Jason frowns. “Usually there’s no boy on the tram. Blanc kills Rose, Freddy arrests him, and that’s it.”",
+      "reply": "Every summer. Usually there’s no boy on the tram. Blanc kills Rose, Freddy arrests him, and that’s it.",
       "note": "According to Jason, the boy on the tram doesn’t appear in any other version of Freddy’s story."
     },
     "noir_lake": {
       "ask": "What are you looking at, out on the lake?",
-      "reply": "“The waves. My mother used to say the seventh always brings something back.” Jason counts silently and stops at six."
+      "reply": "The waves. My mother used to say the seventh always brings something back."
     },
     "noir_rain": {
       "ask": "Were you scared?",
-      "reply": "“I was mostly scared he’d do all the tram stops. Last summer we got the whole trip back as well.” Freddy flicks a twig at him."
+      "reply": "I was mostly scared he’d do all the tram stops. Last summer we got the whole trip back as well."
     },
     "noir_umbrella": {
       "ask": "Did anyone have a yellow umbrella, at school?",
-      "reply": "“Adrian.” The coin stops. “He used to open it in class so people would leave him alone. I thought nobody else remembered.”",
+      "reply": "Adrian. He used to open it in class so people would leave him alone. I thought nobody else remembered.",
       "note": "Michael remembers Adrian’s yellow umbrella, at school. The one in Freddy’s office had stayed dry."
     },
     "noir_tram": {
       "ask": "Have you ever taken that tram?",
-      "reply": "“There hasn’t been a tram in Bluestock for a long time.” Adrian smiles. “But I like the idea of someone waiting for me in the last car.”"
+      "reply": "There hasn’t been a tram in Bluestock for a long time. But I like the idea of someone waiting for me in the last car."
     },
     "noir_spool": {
       "ask": "Where did your spool of red thread come from?",
-      "reply": "Adrian closes his hand. “I found it in the grass tonight. It was already cut.”",
+      "reply": "I found it in the grass tonight. It was already cut.",
       "note": "Adrian says he found his spool in the grass. At the depot, the thread had been cut with a knife, and the tag said “Return to A.”"
     },
     "stage_stairs": {
       "ask": "How did you break your leg?",
-      "reply": "“Dress rehearsal. For once I’d got through the whole thing without a single prompt. I was so pleased I ran out to take my bow.” Billy winces. “Always thought it was the last step that got me.”",
+      "reply": "Dress rehearsal. My first time without a prompt. I was so proud I ran out to take my bow. I always thought it was the last step.",
       "note": "Billy thought he fell on the last step. Adrian remembers the ninth."
     },
     "stage_applause": {
       "ask": "Who clapped before you started?",
-      "reply": "Billy shrugs. “A kid in the back row. The only audience at the dress rehearsal.” He looks at Adrian, then looks away.",
+      "reply": "A kid in the back row. The only audience at the dress rehearsal.",
       "note": "The only audience at Billy’s dress rehearsal was a kid in the back row, who clapped before it began."
     },
     "stage_plaster": {
       "ask": "Do you remember Billy’s cast?",
-      "reply": "“We all signed it.” Freddy frowns. “Three signatures, ours. I remember thinking there was room left for a fourth.”"
+      "reply": "We all signed it. Three signatures, ours. I remember thinking there was room left for a fourth."
     },
     "stage_mask": {
       "ask": "Who was the Mask?",
-      "reply": "“An actor who never got a part.” Michael laughs too loudly. “Every theatre has one.”"
+      "reply": "An actor who never got a part. Every theatre has one."
     },
     "stage_fall": {
       "ask": "Did anyone see Billy fall?",
-      "reply": "“I was holding the curtain. Freddy and Jason were trying to make me laugh.” Michael squints. “Whoever yelled at him to watch out was out in the audience.”",
+      "reply": "I was holding the curtain. Freddy and Jason were trying to make me laugh. Whoever yelled at him to watch out was out in the audience.",
       "note": "Michael heard someone in the audience shout a warning to Billy. On the sheet hidden under the piano stool, a witness drew the fall."
     },
     "stage_role": {
       "ask": "Did you act in the troupe?",
-      "reply": "“I never had a part.” Adrian smiles. “But I knew all the lines. Somebody has to listen.”"
+      "reply": "I never had a part. But I knew all the lines. Somebody has to listen."
     },
     "stage_coat": {
       "ask": "Coat no. 5 in the cloakroom, was it yours?",
-      "reply": "“I never had a coat my size.” Adrian tugs at his too-short sleeves. “You must be mixing things up.”",
+      "reply": "I never had a coat my size. You must be mixing things up.",
       "note": "Adrian denies leaving a coat in the cloakroom. Yet child’s coat no. 5 was hiding a spool of red thread."
     },
     "forest_mother": {
       "ask": "Did your mother really disappear during the flood?",
-      "reply": "“Yes. She stayed on the bank ringing her bell. The ferrywoman brought us back, the little boy and me.” Jason shifts a log. “I wish I knew his name.” Beside you, Adrian turns round.",
+      "reply": "Yes. Mum stayed on the bank, ringing her bell. The ferrywoman brought us back, the little boy and me. I still can’t remember his name.",
       "note": "Jason can’t remember the name of the other boy in the boat. When he mentioned him, Adrian turned round."
     },
     "forest_vest": {
       "ask": "The little vest on the jetty, whose was it?",
-      "reply": "“Mine was orange. Mum sewed a whistle on it. The yellow one fit the little boy. You had to pull the straps all the way in.”",
+      "reply": "Mine was orange. Mum sewed a whistle on it. The yellow one fit the little boy. You had to pull the straps all the way in.",
       "note": "Jason remembers the straps on the yellow life jacket. Nothing about the name washed out of the collar."
     },
     "forest_flood": {
       "ask": "Were you at the lake the year of the flood?",
-      "reply": "“I was at the lighthouse with Dad. At six he had me bring in the chairs. By ten past you couldn’t see the jetty.”"
+      "reply": "I was at the lighthouse with Dad. At six he had me bring in the chairs. By ten past you couldn’t see the jetty."
     },
     "forest_fish": {
       "ask": "Who carved fish on the trees?",
-      "reply": "“Adrian. He drew them everywhere, all over my scripts too. Said they were the only ones who could keep quiet through a play.”",
+      "reply": "Adrian. He drew them everywhere, all over my scripts too. Said they were the only ones who could keep quiet through a play.",
       "note": "Billy attributes the carved fish to Adrian. The shavings under the one on the trail were fresh."
     },
     "forest_boat": {
       "ask": "Have you ever ridden in the ferrywoman’s boat?",
-      "reply": "“I don’t like the water.” Adrian looks at the lake. “She took me across once. After that, nobody came to fetch me.”"
+      "reply": "I don’t like the water. She took me across once. After that, nobody came to fetch me."
     },
     "forest_seedling": {
       "ask": "Have you ever been to the nursery?",
-      "reply": "“Is it still holding?” You ask him what he means. “The red thread. Where the heart should beat.”",
+      "reply": "Is it still holding?",
       "note": "Just the word “nursery” was enough for Adrian to ask if the red thread was still holding where the heart should be."
     },
     "circus_emile": {
       "ask": "Did Émile really exist?",
-      "reply": "“Yes. He taught me this trick when the circus came to the lake. Watch.” Michael’s thumb rolls over his knuckles with nothing to roll. “Ah. I’m missing the coin.”"
+      "reply": "Yes. He taught me this trick when the circus came to the lake. Watch."
     },
     "circus_wagon": {
       "ask": "Who slept in the last wagon?",
-      "reply": "“The kid Émile hid in the crate. Once they were on their way he made him a bed out of two clown jackets.” Michael smiles. “He slept with his nose in a buttonhole as big as my hand.”",
+      "reply": "The kid Émile hid in the crate. Once they were on their way he made him a bed out of two clown jackets. He slept with his nose in a buttonhole as big as my hand.",
       "note": "Michael remembers the makeshift bed in the wagon. There was red thread on the blanket, still warm."
     },
     "circus_smile": {
       "ask": "Is Michael smiling in every photo?",
-      "reply": "“In all the ones from camp.” Freddy thinks. “Except one, where he’s looking at someone out of frame.”"
+      "reply": "In all the ones from camp. Except one, where he’s looking at someone out of frame."
     },
     "circus_umbrella": {
       "ask": "Did you see the yellow umbrella under the big top?",
-      "reply": "“Under the big top?” Freddy looks at Adrian. “I left it in my office. Behind the door with the black ones.”",
+      "reply": "Under the big top? I left it in my office. Behind the door with the black ones.",
       "note": "Freddy recognises the umbrella from the circus. He even remembers where he put it in his office."
     },
     "circus_circus": {
       "ask": "Did you go and see Émile’s circus?",
-      "reply": "“Once. I cried through the whole clown act.” Billy smiles. “The only one who didn’t laugh at me was a boy sitting next to me.”"
+      "reply": "Once. I cried through the whole clown act. The only one who didn’t laugh at me was a boy sitting next to me."
     },
     "circus_puppet": {
       "ask": "The puppet at the ticket booth talked on its own.",
-      "reply": "“Like the Mask.” Billy shivers. “The one who never speaks always ends up borrowing someone’s voice.”",
+      "reply": "Like the Mask. The one who never speaks always ends up borrowing someone’s voice.",
       "note": "To Billy, the ticket-booth puppet and the Mask both borrow other people’s voices."
     },
     "circus_laugh": {
       "ask": "Why was the clown still laughing at the end?",
-      "reply": "“Émile’s mouth was shut. It was the masks laughing.” Jason listens. “Can you still hear it too?”"
+      "reply": "Émile’s mouth was shut. It was the masks laughing. Can you still hear it too?"
     }
   },
   "cluesFound": "Unsettling details found: ${found} of ${total}",
@@ -213,9 +213,19 @@
   },
   "callFriends": "Call out to the others",
   "goodbyes": [
-    "You lift the brim of his hat. “Freddy, the bus is coming.” A drop runs down his cheek. This time you wipe it away.",
-    "“You can get up now, Billy. The show’s over.” You wait a little longer. This is usually when he opens one eye.",
-    "You tuck his jacket around his shoulders. A page of his notebook sticks out of his pocket. He drew you a map of the way back.",
-    "You gently uncurl his fingers. The coin has left a little white circle on his palm. “I’ll make breakfast tomorrow.” You can’t bring yourself to let go of his hand."
-  ]
+    "Freddy, the bus is coming… Still going to tell me it hasn’t rained?",
+    "You can get up now, Billy. The show’s over… Come on, open one eye.",
+    "Jason… You drew me a map of the way back.",
+    "Hold my hand, Michael. I’ll make breakfast tomorrow."
+  ],
+  "responses(map)": {
+    "room": "Here. Best seat in the house.",
+    "breakfast": "Same thing.",
+    "cup": "I did a whole act like that!",
+    "leg": "Better than your coin. Check your pocket!",
+    "boat": "Were you coming to the lake that far back?",
+    "what": "Is what still holding?",
+    "thread": "The red thread. Where the heart should beat.",
+    "missing": "Ah. I’m missing the coin."
+  }
 }

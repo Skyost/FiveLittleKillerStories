@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Nuit noire",
-  "opening": "« Michael ! En piste, petit auguste ! »\n\nDerrière la toile, le grand clown éclate de rire. Au guichet, une marionnette te barre le passage : « Même les artistes paient leur entrée. »",
-  "ending": "« Merci, petit. Tu peux arrêter de sourire. » Sous le nez rouge d’Émile, c’est ton propre visage, un jour de chagrin.\n\nAu feu, Adrian tient le sou de Michael dans sa paume. Il ne projette aucune ombre.",
+  "opening": "Michael ! En piste, petit auguste !\n\nMême les artistes paient leur entrée.",
+  "ending": "Merci, petit. Tu peux arrêter de sourire.\n\nDans la paume d’Adrian, le sou de Michael ne projette aucune ombre.",
   "memento": "La photo sans sourire",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -279,9 +279,9 @@
         "La photo a été prise pendant une chute"
       ],
       "replies": [
-        "« J’y rangeais les bouts de tirages refusés. Émile les reprenait pour en faire de petits chevaux en papier. Un matin il les a tous distribués aux enfants. »",
-        "« Un peintre payé par le directeur. Il dessinait des croissants rouges par-dessus les lèvres, même si les lèvres étaient fermées. On en a perdu des visages. »",
-        "« Il attendait qu’on lui donne la permission de se lever. C’est dur de rester immobile quand on a l’habitude de tomber exprès. Il ne riait que lorsque c’était fini. »"
+        "J’y rangeais les bouts de tirages refusés. Émile les reprenait pour en faire de petits chevaux en papier. Un matin il les a tous distribués aux enfants.",
+        "Un peintre payé par le directeur. Il dessinait des croissants rouges par-dessus les lèvres, même si les lèvres étaient fermées. On en a perdu des visages.",
+        "Il attendait qu’on lui donne la permission de se lever. C’est dur de rester immobile quand on a l’habitude de tomber exprès. Il ne riait que lorsque c’était fini."
       ]
     },
     "convoy": {
@@ -297,9 +297,9 @@
         "Un enfant a volé la recette."
       ],
       "replies": [
-        "« Émile, tout seul. Je lui ai proposé un coup de main. Il m’a fait signe de me taire et il s’est mis à chanter une berceuse. »",
-        "« J’ai vu quatre petits doigts sous le couvercle de la caisse. Émile a calé la porte du wagon pour laisser passer l’air. »",
-        "« Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins. »"
+        "Émile, tout seul. Je lui ai proposé un coup de main. Il m’a fait signe de me taire et il s’est mis à chanter une berceuse.",
+        "J’ai vu quatre petits doigts sous le couvercle de la caisse. Émile a calé la porte du wagon pour laisser passer l’air.",
+        "Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins."
       ]
     },
     "wagons": {

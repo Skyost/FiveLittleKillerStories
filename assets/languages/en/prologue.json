@@ -1,7 +1,8 @@
 {
   "skip": "Skip the prologue",
   "join": "Join the fire",
-  "bus": "“Last stop! I’ll be back at dawn.”",
+  "bus": "Last stop! I’ll be back at dawn.",
   "walk": "Hold ↑ or → to walk to the fire.",
-  "touch": "Tap the fire to join the others."
+  "touch": "Tap the fire to join the others.",
+  "driver": "The driver"
 }

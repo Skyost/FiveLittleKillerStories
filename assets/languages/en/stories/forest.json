@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Nightfall",
-  "opening": "You are Jason. Your mother, the forest ranger, went missing the night of the flood. Tonight, her voice calls you from the far bank.\n\n“Jason? Remember the trail markers? The map’s in my cabin.”",
-  "ending": "“Did you both get across?”\n“Yes, Mum. Adrian and me.”\n\nBack at the fire, someone has drawn the three trail markers on Adrian’s bag.",
+  "opening": "You are Jason. Your mother, the forest ranger, went missing the night of the flood. Tonight, her voice calls you from the far bank.\n\nJason? Remember the trail markers? The map’s in my cabin.",
+  "ending": "Did you both get across?\n\nYes, Mum. Adrian and me.\n\nAdrian… Who drew Mum’s three trail markers on your bag?",
   "memento": "The map of the long way",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -253,9 +253,9 @@
         "The ferrywoman, in the boat"
       ],
       "replies": [
-        "“Two vests for two kids, you and the little one who didn’t talk much. I counted them when we left and when we arrived. And yet the boat wouldn’t ride up in the water.”",
-        "“From the bank. The ranger was waving her arm at the end of the quay. I saw the thing at the bottom of my boat turn its head, then dive toward her.”",
-        "“Me. I was still holding the rope when the boys could touch the bottom. The bottom of the boat already smelled of wet earth.”"
+        "Two vests for two kids, you and the little one who didn’t talk much. I counted them when we left and when we arrived. And yet the boat wouldn’t ride up in the water.",
+        "From the bank. The ranger was waving her arm at the end of the quay. I saw the thing at the bottom of my boat turn its head, then dive toward her.",
+        "Me. I was still holding the rope when the boys could touch the bottom. The bottom of the boat already smelled of wet earth."
       ]
     },
     "passenger": {
@@ -271,9 +271,9 @@
         "The little boy was you."
       ],
       "replies": [
-        "“A hand smaller than you. He didn’t talk, he listened to the water.”",
-        "“A spool of red thread. He’d tied one end round your wrist so he wouldn’t lose you.”",
-        "“No one. I helped him out of the boat. Even in his boots he was a hand shorter than you.”"
+        "A hand smaller than you. He didn’t talk, he listened to the water.",
+        "A spool of red thread. He’d tied one end round your wrist so he wouldn’t lose you.",
+        "No one. I helped him out of the boat. Even in his boots he was a hand shorter than you."
       ]
     }
   },

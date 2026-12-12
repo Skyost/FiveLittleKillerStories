@@ -120,7 +120,7 @@ class _Speech {
   /// Splits [text] into pages of about [limit] characters, between
   /// sentences where possible, otherwise after a comma, a semicolon or a
   /// colon, so that no bubble grows taller than three short lines.
-  static List<String> paginate(String text, {int limit = 100}) {
+  static List<String> paginate(String text, {int limit = _BubbleCard.page}) {
     final List<String> pieces = [
       for (final String sentence in text.trim().split(RegExp(r'(?<=[.!?…»”])\s+(?=[A-ZÀ-ÖØ-Þ«“"(])'))) ..._halve(sentence, limit),
     ];
@@ -150,6 +150,45 @@ class _Speech {
   }
 }
 
+/// The look shared by every speech bubble, on the set, at the fire and in
+/// an interview: the speaker's name, their words and, when [more] is set,
+/// an arrow saying that another bubble follows.
+class _BubbleCard extends StatelessWidget {
+  const _BubbleCard({required this.name, required this.text, this.more = false});
+
+  /// Widest bubble, wherever it is drawn.
+  static const double maxWidth = 340;
+
+  /// Characters per bubble. Longer speeches are split with [_Speech.paginate].
+  static const int page = 100;
+
+  final String name;
+  final String text;
+  final bool more;
+
+  @override
+  Widget build(BuildContext context) => _Frame(
+    fill: const Color(0xf5172530),
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(9, 4, 9, 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name.toUpperCase(), style: _label(size: 13)),
+          const SizedBox(height: 2),
+          Text(text, style: _prose(16).copyWith(height: 1.3)),
+          if (more)
+            const Align(
+              alignment: Alignment.centerRight,
+              child: Icon(Icons.keyboard_arrow_down, size: 18, color: _ember),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
 /// A speech bubble drawn above the head at [anchor], in screen pixels. When
 /// [next] is set the bubble can be tapped to move on, and [more] shows that
 /// another bubble follows.
@@ -168,7 +207,7 @@ class _Bubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final double width = math.min(340, box.maxWidth - 16);
+      final double width = math.min(_BubbleCard.maxWidth, box.maxWidth - 16);
       final double left = (anchor.dx - width / 2).clamp(8, math.max(8, box.maxWidth - width - 8));
       // Keep room for a few lines of text when the head is near the top.
       final double bottom = (box.maxHeight - anchor.dy).clamp(8, math.max(8, box.maxHeight - 150));
@@ -177,26 +216,7 @@ class _Bubble extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _Frame(
-            fill: const Color(0xf5172530),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(9, 4, 9, 6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name.toUpperCase(), style: _label(size: 13)),
-                  const SizedBox(height: 2),
-                  Text(text, style: _prose(16).copyWith(height: 1.3)),
-                  if (more)
-                    const Align(
-                      alignment: Alignment.centerRight,
-                      child: Icon(Icons.keyboard_arrow_down, size: 18, color: _ember),
-                    ),
-                ],
-              ),
-            ),
-          ),
+          _BubbleCard(name: name, text: text, more: more),
           Padding(
             padding: EdgeInsets.only(left: tail - 6),
             child: const SizedBox(width: 12, height: 8, child: CustomPaint(painter: _BubbleTail())),

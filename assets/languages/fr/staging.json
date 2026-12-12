@@ -14,7 +14,7 @@
   "tryAgain": "Essaie encore. Le premier geste est sans risque.",
   "question": "Elle était seule ?",
   "denial": "Je n’ai vu personne.",
-  "rose": "« Rose… ? »",
+  "rose": "Rose… ?",
   "hero": "Toi",
   "lines(map)": {
     "noir_phone": "Halle des Cloches, bien reçu. Le 17 est ouvert.",
@@ -94,10 +94,10 @@
   },
   "grooves": "« Écoute les intervalles, du centre vers le bord. »",
   "challenge(map)": {
-    "noir": "« J’ai tué Rose pour effacer ce tirage, Freddy. »",
-    "stage": "« Billy, montre-moi ton reflet. »",
+    "noir": "Donnez-moi ce négatif, Freddy !",
+    "stage": "Billy, montre-moi ton reflet.",
     "forest": "La cloche de maman… L’Ombre revient !",
-    "circus": "« Aide-moi, Michael. Tant qu’une balle vole, ils croient que je souris. »",
+    "circus": "Aide-moi, Michael. Tant qu’une balle vole, ils croient que je souris.",
     "radio": "Mes lèvres bougent. Les siennes aussi."
   },
   "times": [
@@ -106,11 +106,11 @@
     "18 h 13"
   ],
   "revelation": [
-    "« Cette fois, Blanc, tu ne pourras plus le découper. »",
-    "« Lise… C’est ton pas. »",
+    "Cette fois, Blanc, tu ne pourras plus le découper.",
+    "Lise… C’est ton pas.",
     "La cloche de maman, derrière l’if creux.",
     "Sur ce tirage, personne ne lui a repeint son sourire.",
-    "« Adrian ? Tu es toujours là ? »\n« Il m’avait entendu. »"
+    "Adrian ? Tu es toujours là ?"
   ],
   "compare": "Rapprocher les deux marques",
   "separate": "Écarter les marques",
@@ -123,5 +123,57 @@
   "unfold": "Déplier la lettre",
   "fold": "Replier la lettre",
   "address": "Pour Freddy, Billy, Jason et Michael",
-  "unfinished": "Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ?"
+  "unfinished": "Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ?",
+  "openingSpeakers": [
+    [
+      "",
+      "Le lieutenant"
+    ],
+    [
+      "Le régisseur"
+    ],
+    [
+      "",
+      "Maman"
+    ],
+    [
+      "Le directeur",
+      "La marionnette"
+    ],
+    [
+      "",
+      "Adrian"
+    ],
+    [
+      "",
+      "Adrian enfant · à la radio"
+    ]
+  ],
+  "closingSpeakers": [
+    [
+      "Le lieutenant",
+      "Adrian"
+    ],
+    [
+      "Billy",
+      "Billy",
+      "Adrian",
+      "Billy"
+    ],
+    [
+      "Maman",
+      "Jason",
+      "Toi"
+    ],
+    [
+      "Émile",
+      ""
+    ],
+    [
+      "Adrian",
+      "Adrian"
+    ]
+  ],
+  "heard": "Il m’avait entendu.",
+  "lighthouse": "Le phare"
 }

@@ -2,8 +2,8 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Crépuscule",
-  "opening": "« Billy ! Lise a disparu le soir de la première, et c’est toi sa doublure. Frappe les trois coups et annonce les entrées pour qu’on lève le rideau. Et si le Masque te salue… c’est qu’il veut ton rôle. »",
-  "ending": "« À toi, Lise. Ce salut est le tien. »\n\n« Six semaines de plâtre pour une révérence », soupire Billy.\n« Tu as glissé à la neuvième marche », dit Adrian.\n« On m’avait dit que personne n’avait vu », murmure Billy.",
+  "opening": "Billy ! Lise a disparu le soir de la première, et c’est toi sa doublure. Frappe les trois coups et annonce les entrées pour qu’on lève le rideau. Et si le Masque te salue… c’est qu’il veut ton rôle.",
+  "ending": "À toi, Lise. Ce salut est le tien.\n\nSix semaines de plâtre pour une révérence…\n\nTu as glissé à la neuvième marche.\n\nOn m’avait dit que personne n’avait vu.",
   "memento": "La fleur de papier",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -288,9 +288,9 @@
         "Une manche était trop courte"
       ],
       "replies": [
-        "« Dans la loge. Elle m’a demandé si je pouvais refaire la manche. Elle parlait tout bas. Nous avons entendu les premiers applaudissements derrière le mur. »",
-        "« Il n’y avait qu’un manteau de lune, mais j’avais cousu deux doublures. Je faisais toujours une réserve. Une nuit toute la réserve a disparu. »",
-        "« Le souffle de l’orage, puis des pas. La première spectatrice a crié “La Lune !” avant que j’aie coupé le dernier fil. »"
+        "Dans la loge. Elle m’a demandé si je pouvais refaire la manche. Elle parlait tout bas. Nous avons entendu les premiers applaudissements derrière le mur.",
+        "Il n’y avait qu’un manteau de lune, mais j’avais cousu deux doublures. Je faisais toujours une réserve. Une nuit toute la réserve a disparu.",
+        "Le souffle de l’orage, puis des pas. La première spectatrice a crié « La Lune ! » avant que j’aie coupé le dernier fil."
       ]
     },
     "testimony": {
@@ -306,9 +306,9 @@
         "La guichetière a confondu la Lune et l’Oiseau."
       ],
       "replies": [
-        "« La Lune, sur ses marques, à la seconde près. Lise n’a jamais raté une entrée. »",
-        "« Son manteau d’argent. Quand elle a tourné, j’ai vu luire la doublure. De la soie, toute lisse. »",
-        "« Personne. La salle a applaudi un cercle de lumière vide. »"
+        "La Lune, sur ses marques, à la seconde près. Lise n’a jamais raté une entrée.",
+        "Son manteau d’argent. Quand elle a tourné, j’ai vu luire la doublure. De la soie, toute lisse.",
+        "Personne. La salle a applaudi un cercle de lumière vide."
       ]
     },
     "coat": {

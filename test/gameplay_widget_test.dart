@@ -159,6 +159,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 125));
     }
     expect(find.text('Billy'), findsOneWidget);
+    final Finder greeting = find.text(strings.camp.asides[0][1]);
+    expect(greeting, findsOneWidget);
+    final Finder billy = find.byKey(const ValueKey('seat-1'));
+    final double start = tester.getCenter(billy).dx;
+    await tester.pump(const Duration(milliseconds: 125));
+    await tester.pump(const Duration(milliseconds: 1250));
+    expect(tester.getCenter(billy).dx, lessThan(start - 10), reason: 'Billy slides along the log');
+    await tester.tap(greeting);
+    await tester.pump();
+    expect(find.text(strings.camp.responses['room']!), findsOneWidget);
+    expect(greeting, findsNothing);
     expect(find.byKey(const ValueKey('walking-camper')), findsOneWidget);
     expect(find.byKey(const ValueKey('seat-5')), findsNothing);
     await tester.tap(find.text('Join Freddy'));
@@ -281,8 +292,11 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
     expect(find.text('Listen to Freddy'), findsOneWidget);
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pumpAndSettle();
+    // Enter first reads Freddy's long aside to its last bubble.
+    for (int i = 0; i < 5 && find.text('Search the alley').evaluate().isEmpty; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+    }
     expect(find.text('Search the alley'), findsOneWidget);
   });
   testWidgets('After Freddy’s tale, a clue opens a question at the fire and its answer joins the notes', (tester) async {
@@ -305,12 +319,23 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(umbrella.ask));
     await tester.pumpAndSettle();
-    expect(find.text(umbrella.reply), findsOneWidget);
+    // A long answer is split between sentences into bubbles that add up.
+    Finder part() => find.byWidgetPredicate((widget) => widget is Text && (widget.data?.length ?? 0) > 15 && umbrella.reply.contains(widget.data!));
+    final List<String> pages = [];
+    for (int i = 0; i < 5; i++) {
+      pages.add(tester.widget<Text>(part()).data!);
+      if (find.text('Continue').evaluate().isEmpty) {
+        break;
+      }
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+    }
+    expect(pages.join(' '), umbrella.reply);
     expect(find.text('Noted in the notebook.'), findsOneWidget);
     expect(s.asked, contains('noir.umbrella'));
     await tester.tap(find.byTooltip('Next person'));
     await tester.pumpAndSettle();
-    expect(find.text(umbrella.reply), findsNothing, reason: 'another friend has their own aside');
+    expect(part(), findsNothing, reason: 'another friend has their own aside');
   });
   testWidgets('Freddy can revisit the map and phone independently and correct a wrong call', (tester) async {
     reduceMotion(tester);

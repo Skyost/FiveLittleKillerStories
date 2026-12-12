@@ -3,7 +3,9 @@ part of '../game_app.dart';
 /// Objects cross the cut back to the fire. Use the number of completed tales
 /// in this vigil, never the number unlocked in the player's library.
 class _Traces extends CustomPainter {
-  const _Traces(this.chapter, this.tick, this.hat, this.owner, this.bag);
+  const _Traces(this.chapter, this.tick, this.hat, this.owner, this.bag, {this.hold = false, this.hide = false});
+  final bool hold;
+  final bool hide;
   final int chapter;
   final int tick;
   final Offset hat;
@@ -43,7 +45,10 @@ class _Traces extends CustomPainter {
         box(x - 4 + 3 * i, y - 6, 2, 4, [_paper, _ember, _moonLight][i]);
       }
     }
-    final double t = (tick % 46).clamp(0, 12) / 12;
+    if (hide) {
+      return;
+    }
+    final double t = hold ? 0 : (tick % 46).clamp(0, 12) / 12;
     final double y = owner.dy - 15 - 90 * t * (1 - t);
     final double x = owner.dx + (chapter >= 4 ? -12 : 12);
     final int width = 1 + (2 * math.cos(3 * math.pi * t)).abs().round();
@@ -54,5 +59,5 @@ class _Traces extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Traces oldDelegate) => oldDelegate.tick != tick || oldDelegate.chapter != chapter;
+  bool shouldRepaint(_Traces oldDelegate) => oldDelegate.tick != tick || oldDelegate.chapter != chapter || oldDelegate.hold != hold || oldDelegate.hide != hide;
 }

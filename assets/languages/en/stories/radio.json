@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Last embers",
-  "opening": "This time Adrian is telling, and you keep your own name. You’re on watch at Radio Bluestock, with three stations to call before midnight. But for an hour now, the clock has read 11:59.\n\n“Can I tell my story this time?”",
-  "ending": "“Thanks for lending me your seat.”\n\nAdrian holds down the button. “I silenced them. Just once, I wanted them to hear me out.”",
+  "opening": "This time Adrian is telling, and you keep your own name. You’re on watch at Radio Bluestock, with three stations to call before midnight. But for an hour now, the clock has read 11:59.\n\nCan I tell my story this time?",
+  "ending": "Thanks for lending me your seat.\n\nI silenced them. Just once, I wanted them to hear me out.",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -252,9 +252,9 @@
         "It’s the engineer singing"
       ],
       "replies": [
-        "“The four boys took turns reading the bulletins. On the copy they all draw breath at the very same instant.”",
-        "“I kept using the same tape. Each time it went round you could still hear a little of the take before.”",
-        "“He’d been promised he could say his name on air. He’d practised all day. I heard him whisper it on the stairs, on his way out.”"
+        "The four boys took turns reading the bulletins. On the copy they all draw breath at the very same instant.",
+        "I kept using the same tape. Each time it went round you could still hear a little of the take before.",
+        "He’d been promised he could say his name on air. He’d practised all day. I heard him whisper it on the stairs, on his way out."
       ]
     },
     "curfew": {
@@ -270,9 +270,9 @@
         "Adrian refused to speak."
       ],
       "replies": [
-        "“The girl reading the inventory. She handed him the mic right after the last studio call. The light had just gone out.”",
-        "“Four names. Then you can hear the clock start to strike midnight, right by the mic. The disc kept turning.”",
-        "“At midnight on the dot. The last call of the evening was always the studio.”"
+        "The girl reading the inventory. She handed him the mic right after the last studio call. The light had just gone out.",
+        "Four names. Then you can hear the clock start to strike midnight, right by the mic. The disc kept turning.",
+        "At midnight on the dot. The last call of the evening was always the studio."
       ]
     },
     "patch": {

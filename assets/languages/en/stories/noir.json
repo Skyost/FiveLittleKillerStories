@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Late afternoon",
-  "opening": "You are Freddy, detective. Three weeks without a drop of rain, and yet your hat is dripping.\n\nThe lieutenant calls to you from the alley. “Freddy! Someone’s killed Rose, the photographer. She always kept a tram ticket on her. Can you see it anywhere?”",
-  "ending": "The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\n“Still got the class photo, Freddy?” Adrian turns his spool of red thread.",
+  "opening": "You are Freddy, detective. Three weeks without a drop of rain, and yet your hat is dripping.\n\nFreddy! Someone’s killed Rose, the photographer. She always kept a tram ticket on her. Can you see it anywhere?",
+  "ending": "You were right, Freddy. There really was a boy.\n\nStill got the class photo, Freddy?",
   "memento": "Rose’s photo",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -275,9 +275,9 @@
         "Someone was facing Rose. Look at that badge."
       ],
       "replies": [
-        "“At the whistle, like everyone else. Rose was already down when I came round the corner.”",
-        "“Rose, of course. She’d press the shutter at the drop of a hat. She must have photographed her own fall.”",
-        "“Evidence. Rose was going to file a complaint. She claimed I was making children disappear from her pictures.”"
+        "At the whistle, like everyone else. Rose was already down when I came round the corner.",
+        "Rose, of course. She’d press the shutter at the drop of a hat. She must have photographed her own fall.",
+        "Evidence. Rose was going to file a complaint. She claimed I was making children disappear from her pictures."
       ]
     },
     "phone": {
@@ -308,9 +308,9 @@
         "The second passenger’s fare"
       ],
       "replies": [
-        "“Two boys. The smaller one was holding my finger. The conductor didn’t even look at him.”",
-        "“The conductor punched only one ticket. I asked for a second stub with the same number, to prove the little one was there.”",
-        "“The conductor. Blanc stayed on the platform, counting heads with him. He counted one too few.”"
+        "Two boys. The smaller one was holding my finger. The conductor didn’t even look at him.",
+        "The conductor punched only one ticket. I asked for a second stub with the same number, to prove the little one was there.",
+        "The conductor. Blanc stayed on the platform, counting heads with him. He counted one too few."
       ]
     },
     "bath": {

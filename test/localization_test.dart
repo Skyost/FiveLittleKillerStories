@@ -47,6 +47,53 @@ void main() {
     }
   });
 
+  test('Speech is unquoted and every film beat has a speaker or a silent caption slot', () {
+    for (final AppLocale locale in AppLocale.values) {
+      final Translations text = locale.translations;
+      final List<String> spoken = [
+        ...text.camp.asides.expand((chapter) => chapter),
+        ...text.camp.responses.values,
+        ...text.camp.goodbyes,
+        for (final line in text.camp.talks.values) line.reply,
+        ...text.inquiry.returns.expand((chapter) => chapter),
+        ...text.staging.challenge.values,
+        ...text.staging.revelation,
+        text.staging.rose,
+        text.staging.heard,
+        text.endings.last,
+        text.endings.leaveOn,
+        text.endings.radioCall,
+        text.endings.answerAdrian,
+        for (final ExchangeText script in text.inquiry.cases.values) ...[script.opening, script.refusal, script.recognition, script.objection, script.closing],
+        text.prologue.bus,
+        text.broadcast.interruption,
+        text.broadcast.billy,
+        text.broadcast.freddy,
+      ];
+      for (final (i, id) in chapterIds.indexed) {
+        final StoryText story = taleTexts(text)[id]!;
+        for (final (caption, speakers) in [
+          (story.opening, text.staging.openingSpeakers[i]),
+          if (id != 'dawn') (story.ending, text.staging.closingSpeakers[i]),
+        ]) {
+          final List<String> lines = caption.split('\n').where((line) => line.isNotEmpty).toList();
+          expect(speakers, hasLength(lines.length), reason: id);
+          spoken.addAll(lines);
+        }
+        for (final WitnessText witness in story.witnesses.values) {
+          spoken.addAll([witness.greeting, witness.aside]);
+        }
+        for (final PuzzleText puzzle in story.puzzles.values) {
+          spoken.addAll(puzzle.replies ?? const []);
+        }
+      }
+      for (final line in spoken) {
+        expect(line, isNotEmpty);
+        expect(line, isNot(matches(RegExp(r'^[«“"]'))), reason: line);
+      }
+    }
+  });
+
   test('A crafted item and a duel response resume in the current language', () async {
     final Session session = Session.decode(
       await loadStories(),

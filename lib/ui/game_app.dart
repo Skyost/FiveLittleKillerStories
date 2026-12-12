@@ -26,6 +26,9 @@ part 'camp/cinema.dart';
 part 'camp/shots.dart';
 part 'camp/negative.dart';
 part 'camp/campfire.dart';
+part 'camp/conversation.dart';
+part 'camp/gestures.dart';
+part 'common/exchange_bubble.dart';
 part 'camp/occlusion.dart';
 part 'camp/title_and_interludes.dart';
 part 'common/actor.dart';
@@ -280,11 +283,6 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
       _ => _Interlude(
         cue: _cue,
         s: s,
-        roomArt: switch (s.phase) {
-          Phase.survived => stage.rooms.last.image(s.seen),
-          Phase.choice || Phase.trapped => stage.rooms[s.story.finale].image(s.seen),
-          _ => null,
-        },
         home: _home,
         library: _library,
       ),

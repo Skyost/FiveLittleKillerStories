@@ -54,6 +54,8 @@ The lake and jetty are already in blue-hour light on the title screen. As the ta
 
 ## Cinematic scenes and documents
 
+At the fire, `lib/ui/camp/gestures.dart` moves the existing seated figures and draws the cup, thread, coin and other props on the clearing’s 600 × 400 grid. The four marks on the log and the glint on Adrian’s ring accompany the replay of `comparison-2.wav`. With reduced motion the last pose shows all four marks.
+
 The shots in `lib/ui/camp/shots.dart` use the existing side-view backdrops and sprites. The painters add the drop, film edges, curtains, branches, clock and radio signal. Michael’s red shoes belong to the side-view circus costume, including gestures, hiding and the photographic proof. His clothes at the camp are unchanged.
 
 The ticket, tram line and printed clues in `lib/ui/investigation/evidence.dart` use the game fonts, Material pictograms and a drawn bridge stamp. Their inscriptions are typeset at runtime so each language uses the same artwork.

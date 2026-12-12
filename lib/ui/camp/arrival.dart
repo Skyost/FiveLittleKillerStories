@@ -12,7 +12,7 @@ class _Prologue extends StatefulWidget {
 }
 
 class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
-  late final AnimationController bus = AnimationController(vsync: this, duration: const Duration(milliseconds: 3100))..forward();
+  late final AnimationController bus = AnimationController(vsync: this, duration: const Duration(milliseconds: 1700));
   late final AnimationController path = AnimationController(vsync: this, duration: const Duration(milliseconds: 1850), animationBehavior: AnimationBehavior.preserve)
     ..addListener(_footfall)
     ..addStatusListener((status) {
@@ -25,6 +25,10 @@ class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
   bool following = false;
 
   void _footfall() {
+    // Let the player read the driver's line before the bus pulls out.
+    if (path.value > 0 && bus.isDismissed) {
+      bus.forward();
+    }
     final int step = (path.value * 12).floor();
     if (step != lastStep) {
       lastStep = step;
@@ -121,7 +125,7 @@ class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
                                     fit: StackFit.expand,
                                     children: [
                                       camp!,
-                                      CustomPaint(painter: _Road(still ? 1 : bus.value)),
+                                      CustomPaint(painter: _Road(still ? 0 : bus.value)),
                                       Positioned(left: x - 24, top: y - 49, width: 48, height: 56, child: _Actor.topDown('stand-dawn', t > .80 ? 2 : 1, pose)),
                                       Positioned(
                                         left: x - (t > .80 ? 5 : 12),
@@ -135,6 +139,19 @@ class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
                                 ),
                               ),
                             ),
+                            if (t < .38 && (still || bus.value < .41))
+                              Positioned.fill(
+                                child: IgnorePointer(
+                                  child: _Bubble(
+                                    name: strings.prologue.driver,
+                                    text: strings.prologue.bus,
+                                    anchor: Offset(
+                                      box.maxWidth / 2 + (342 - 506 * (still ? 0 : bus.value * bus.value) - cameraX) * scale,
+                                      math.min(box.maxHeight - 86, box.maxHeight / 2 + (292 - cameraY) * scale),
+                                    ),
+                                  ),
+                                ),
+                              ),
                           ],
                         );
                       },
@@ -159,7 +176,6 @@ class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
                       ),
                     ],
                   ),
-                  IgnorePointer(child: _Notice(strings.prologue.bus)),
                   const Spacer(),
                   IgnorePointer(child: _Notice(_hasKeyboard(context) ? strings.prologue.walk : strings.prologue.touch)),
                 ],

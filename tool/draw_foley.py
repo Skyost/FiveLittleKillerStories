@@ -77,6 +77,36 @@ def callsign(marks):
         yield from (0 for _ in range(round(RATE * .12)))
 
 
+def scene_cue(name):
+    """Short synchronised effects. No dialogue or puzzle answers in the mix."""
+    rng = Random(551)
+    low = 0
+    for i in range(RATE * 2):
+        t = i / RATE
+        noise = rng.uniform(-1, 1)
+        low = low * .91 + noise * .09
+        if name == 'clap':
+            # Palm impact followed by the early reflections from the hall.
+            a = t % .5
+            sample = 0 if t >= 1 else sum(
+                (.37 * noise + low) * exp(-(a - delay) * 62) * weight
+                for delay, weight in [(0, 1), (.029, .4), (.064, .24), (.118, .12)] if a >= delay)
+        elif name == 'drop':
+            sample = .24 * sin(2 * pi * t * (520 + 2000 * t)) * exp(-16 * t)
+            sample += (low * .34 + noise * .02) * min(1, t * 5)
+        elif name == 'coin':
+            sample = 0
+            for hit in [0, .28, .47, .6, .69]:
+                a = t - hit
+                if a >= 0:
+                    sample += (sin(2 * pi * 1840 * a) + .5 * sin(2 * pi * 3235 * a)) * .14 * exp(-29 * a - 2 * hit)
+        elif name == 'wind':
+            sample = low * (.3 + .24 * sin(t * 3.14 - .8)) + .019 * sin(2 * pi * (205 + 4 * t) * t)
+        else:
+            sample = (.07 * noise + low * .25) * (.7 + .25 * sin(40 * t) + .2 * sin(17 * t))
+        yield sample * min(1, t * 850, (2 - t) * 3)
+
+
 if __name__ == '__main__':
     argparse.ArgumentParser(description=__doc__).parse_args()
     radio = json.loads((OUT.parent / 'stories' / 'radio.json').read_text(encoding='utf-8'))
@@ -92,3 +122,5 @@ if __name__ == '__main__':
     write('telephone', telephone())
     for station, marks in enumerate(receiver['grid']):
         write(f'callsign-{station}', callsign(marks))
+    for effect in ('drop', 'clap', 'wind', 'coin', 'static'):
+        write(effect, scene_cue(effect))

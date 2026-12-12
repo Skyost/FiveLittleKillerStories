@@ -37,7 +37,7 @@ Future<void> _travel(BuildContext context, Session s, Stage stage, {required boo
   }
 }
 
-Future<void> _notes(BuildContext context, Session s) => _sheet<void>(
+Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) => _sheet<void>(
   context,
   strings.common.fieldNotes,
   Column(
@@ -59,6 +59,9 @@ Future<void> _notes(BuildContext context, Session s) => _sheet<void>(
           tilePadding: EdgeInsets.zero,
           title: Text(s.story.discoveries[id]!.name),
           children: [
+            if (_hasScene(s, id))
+              TextButton.icon(icon: const Icon(Icons.replay), label: Text(strings.explore.replayScene), onPressed: () => _showDiscovery(context, s.chapter, s.story.discoveries[id]!, cue, null)),
+            if (_document(s.story.id, id) case final Widget document) Padding(padding: const EdgeInsets.only(bottom: 14), child: document),
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Text(s.story.discoveries[id]!.text, style: _prose(16)),

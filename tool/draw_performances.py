@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 from draw_people import finish
-from draw_side_people import body, head
+from draw_side_people import body, costume, head
 from people_art import CAMPERS, HAND, INK, LEGS, PEOPLE, SHOES, SLEEVE, Figure, palette
 from side.hiding import lowered
 
@@ -36,7 +36,7 @@ def shadow():
 
 
 def gesture(name, pose):
-    look = PEOPLE[name]
+    look = costume(name)
     colors = palette(look)
     result = shadow()
     if 4 <= pose <= 6:
@@ -190,8 +190,52 @@ def firewood():
     return atlas
 
 
+def vignettes():
+    """Mask and Lise bow from the waist. The ranger turns to her son.
+    Billy's two hands meet in front of his jacket for the opening claps.
+    """
+    looks = [
+        PEOPLE['mask'],
+        dict(PEOPLE['rose'], hair='#66344d', hairstyle='bun', hat_style=None,
+             coat='#876eab', trim='#fcda91', shirt='#f8eed5'),
+        dict(PEOPLE['forest'], hairstyle='tied', hat_style=None, hair='#643738',
+             coat='#416252', shirt='#fff4c4', scarf='#d8954a'),
+        PEOPLE['stage'],
+    ]
+    sheet = Image.new('RGBA', (4 * 48, 4 * 48))
+    for role, look in enumerate(looks):
+        for pose in range(4):
+            facing = 1 if role == 2 else 0
+            torso = Figure(palette(look), size=(32, 48))
+            body(torso, look, facing, 9, None, 'held' if role == 3 else None)
+            figure = Image.new('RGBA', (48, 48))
+            figure.alpha_composite(torso.pixels(), (8, 0))
+            arm = Figure(palette(look), size=(48, 48))
+            if role == 3:
+                spread = (10, 7, 4, 1)[pose]
+                for sign in (-1, 1):
+                    limb(arm, (24 + sign * 6, 22), (24 + sign * 8, 27), (24 + sign * spread, 22))
+            if role == 2:
+                limb(arm, (23, 23), (28, 27), (30 + pose, 29 - 2 * pose))
+            figure.alpha_composite(arm.pixels())
+            face = Figure(palette(look), size=(32, 48))
+            head(face, look, facing, 9, blink=(role < 2 and pose == 3), talk=(role == 2 and pose == 1))
+            dip = (0, 1, 3, 6)[pose] if role < 2 else 0
+            figure.alpha_composite(face.pixels(), (8, dip))
+            if role == 1:
+                flower = ImageDraw.Draw(figure)
+                flower.line((16, 29, 13, 21), fill='#81aa7a')
+                flower.ellipse((10, 18, 15, 23), fill='#ffd4bd')
+                flower.rectangle((12, 20, 13, 21), fill='#df8467')
+            if role == 2:
+                figure = figure.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            sheet.paste(outlined(figure), (pose * 48, role * 48))
+    return sheet
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     sheet(CAMPERS, 20).save(OUT / 'gestures.png', optimize=True)
     sheet(WORKERS, 4).save(OUT / 'work.png', optimize=True)
     firewood().save(OUT / 'firewood.png', optimize=True)
+    vignettes().save(OUT / 'vignettes.png', optimize=True)

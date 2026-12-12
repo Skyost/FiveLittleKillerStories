@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Nightfall",
-  "opening": "Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nYour mother’s shoes are waiting at the trailhead, neatly paired and dry. You last saw them the night of the flood, when she went out to check the markers. They’re still looking for the Bluestock ranger.\n\nAcross the river, the Shadow pulls up its hood. Someone calls the dog you had as a child. You know your mother’s voice. Then she calls your name.\n\n“Jason?”",
-  "ending": "You find your mother by the alder. She hasn’t aged a day. “Did both boys get across?” You tell her that you and Adrian made it to the quay. Her shoulders relax. Your hand passes through her sleeve.\n\nAcross the water a child in your shoes cries out, “Mum!” The Shadow draws its hood over you both.\n\nJason puts another log on the fire. The wind smells of river mud. Someone has drawn the three trail markers on Adrian’s bag in the right order.",
+  "opening": "Your mother, the forest ranger, went missing the night of the flood. Her voice carries across the river.\n\n“Jason? Remember the trail markers? The map’s in my cabin.”",
+  "ending": "“Did you both get across?”\n“Yes, Mum. Adrian and me.”\n\nBack at the fire, all three trail markers are drawn on Adrian’s bag.",
   "memento": "The map of the long way",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -114,7 +114,7 @@
     },
     "threshold": {
       "name": "The sound of the old buoy",
-      "text": "In the distance, the ferry bell from your childhood answers your whistle. You push aside a curtain of branches: the river is high and the rain is pouring. It’s the night of the flood.",
+      "text": "The ferry bell answers your whistle. It’s the night of the flood.",
       "hint": "The false voice drowns everything out. Silence it first."
     },
     "scope": {
@@ -292,7 +292,7 @@
     "strappedClapper": "You thread the strap through the clapper’s ring and tighten your mother’s knot. The brass knocks against your palm. Somewhere in the woods, something turns its head."
   },
   "objectives(map,fallback)": {
-    "drawer": "Orient the map in the cabin.",
+    "drawer": "Pick up Mum’s trail on the cabin map.",
     "cross": "Cross the ford in the ranger’s footsteps.",
     "call": "Drive off the false voice.",
     "ferry": "Find the witness of the flood.",

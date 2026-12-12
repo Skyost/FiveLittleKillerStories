@@ -67,6 +67,7 @@ void main() {
       'assets/exploration/rooms/forest-floor.png',
       'assets/exploration/actors/blanc-camera.png',
       'assets/exploration/motion/gestures.png',
+      'assets/exploration/motion/vignettes.png',
       'assets/exploration/motion/work.png',
       'assets/exploration/motion/firewood.png',
       'assets/exploration/motion/pickups.png',

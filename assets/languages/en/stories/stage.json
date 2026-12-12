@@ -2,8 +2,8 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Dusk",
-  "opening": "Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\n“Billy! Two minutes to curtain.”\n\nSomeone drops the Moon’s costume into your arms. You’re Lise’s understudy. On opening night she vanished just before her entrance. Ever since, the actors have been whispering a warning. If the Mask takes a bow for you, he’s chosen your part to steal.\n\nIn the back row of the empty house, a masked spectator stands and bows.",
-  "ending": "A hand draws the curtain aside. Lise picks up her flowers and takes her bow at last. You try to join her. Your shoes are painted on the floorboards. As the curtain falls, the painter brushes you out.\n\nBilly rubs his shin. “First time I tried to take a bow I went tumbling down the stage stairs. Six weeks in a cast for one bow.”\n\n“You slipped on the ninth step,” Adrian says. Billy stares at him. “They always told me nobody saw me fall.”",
+  "opening": "“Billy! Lise vanished on opening night. You’re her understudy. Call the three entrances to bring up the curtain. If the Mask bows to you… it’s your part he wants.”",
+  "ending": "“Go on, Lise. Take your bow.”\n\n“Six weeks in plaster for one bow,” Billy sighs.\n“You slipped on the ninth step,” says Adrian.\n“They told me nobody saw me fall.”",
   "memento": "The paper flower",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -113,7 +113,7 @@
     },
     "threshold": {
       "name": "The set behind the backdrop",
-      "text": "You draw back the painted cloth at the back of the stage. Behind it, a small lit room, and the sound of an audience taking its seats: it’s opening night.",
+      "text": "Beyond the painted cloth, the audience settles in. It’s opening night.",
       "hint": "Bring the marks on the floor back first."
     },
     "diagram": {
@@ -356,7 +356,7 @@
     "liseBouquet": "You slip the card under the ribbon. “For Lise, who never had her bow.” Four signatures from the company, and a fifth, rubbed out."
   },
   "objectives(map,fallback)": {
-    "bell": "Announce the three entrances of the show.",
+    "bell": "Call the three entrances to raise the curtain.",
     "lift": "Climb up to the flies.",
     "practice": "Black out the stage.",
     "piano": "Silence the applause.",

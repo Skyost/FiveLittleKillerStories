@@ -30,7 +30,7 @@
   ],
   "asides": [
     [
-      "« Je te prête le chapeau. Ce soir, c’est toi le détective. Tu connais l’arrêt où Rose prenait le tram ? »",
+      "« Ta première veillée, hein ? Chacun raconte une histoire de tueur. Et toi, tu prends sa place. Si tu y laisses ta peau, on te garde ton rondin. »",
       "« Qui a mis mon banc dans le courant d’air ? » Billy se décale pour te faire une place. « Tiens, le meilleur siège de la salle. »",
       "« Garde tes chaussures cette nuit. Ça pique, les bogues de châtaigne. » Jason en décroche une de sa semelle.",
       "« Pile, Freddy fait le petit déjeuner. Face, on mange froid. » Michael lance sa pièce. « C’est pareil », dit Billy.",
@@ -39,7 +39,7 @@
     ],
     [
       "Freddy essore le bord de son chapeau. « Trois semaines sans une goutte. J’ai vérifié avant de partir. »",
-      "« Si je tombe, vous attendez la fin du numéro pour m’aider, d’accord ? »",
+      "« À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. »",
       "Jason te passe une tasse. « Attends un peu. L’an dernier, Billy s’est brûlé la langue. » « J’ai joué tout un acte comme ça ! » proteste Billy.",
       "« J’aime bien quand les comédiens ratent leur révérence. On voit la personne une seconde. »",
       "Adrian dessine un rideau dans la terre du bout du pied.",
@@ -48,7 +48,7 @@
     [
       "« Ma photo se développe encore », souffle Freddy.",
       "Billy retrousse une jambe de son pantalon pour te montrer la cicatrice sur son tibia. « Freddy a signé mon plâtre avec son nom de détective. »",
-      "« Quand on se perd, on a le droit de revenir sur ses pas. Ma mère me l’a répété toute ma vie. »",
+      "« Quand ma mère tardait à rentrer, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »",
       "Michael pose sa pièce sur le genou de Billy. « Le gauche, ça va ? » Billy lève la jambe. La pièce retombe dans la poche de Michael. Tous deux éclatent de rire.",
       "« Je me souviens du bac », dit Adrian. Jason lève le nez. « Tu venais déjà au lac, toi ? »",
       "La nuit a coupé le lac en deux. Tu vois la rive mais plus son reflet."
@@ -57,7 +57,7 @@
       "Freddy regarde attentivement sous le banc. « C’est drôle, je croyais avoir entendu un train. »",
       "Billy applaudit tout bas. « C’est pour me réchauffer les mains, Michael. Pour le reste, on verra. »",
       "« Demain je reviens à la pépinière. Il faut que je sache ce qui a poussé. »",
-      "« Promettez-moi une chose. Si ce n’est pas drôle, vous ne riez pas. »",
+      "« Un clown m’a appris ce tour. Il rendait la monnaie aux gens qui n’avaient rien payé. »",
       "Adrian garde ses mains dans ses manches. On entend tout de même une pièce tourner.",
       "Les braises ont pris la forme des petites pierres du gué."
     ],
@@ -66,7 +66,7 @@
       "Billy regarde Adrian. « Tu faisais partie de la troupe, toi ? »",
       "Jason tend l’oreille. Un poste de radio grésille derrière la ligne des arbres.",
       "Michael a perdu sa pièce. Il ne cherche plus dans l’herbe.",
-      "« Ne compte pas les gens qui parlent. Compte ceux qui écoutent. »",
+      "« Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? »",
       "Dans la vitre noire de ton téléphone, le feu se reflète deux fois."
     ]
   ],
@@ -204,10 +204,10 @@
   "cluesFound": "Détails troublants relevés : ${found} sur ${total}",
   "rejoinGroup": "Retrouver les autres",
   "enterStory(map)": {
-    "noir": "Prendre le chapeau",
+    "noir": "Fouiller la ruelle",
     "stage": "Répondre à l’appel",
     "forest": "Suivre les balises",
-    "circus": "Enfiler les souliers rouges",
+    "circus": "Approcher du guichet",
     "radio": "Prendre la veille",
     "dawn": "Chercher de l’aide"
   },

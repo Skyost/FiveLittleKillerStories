@@ -18,7 +18,7 @@ class _TitlePage extends StatelessWidget {
       return Stack(
         fit: StackFit.expand,
         children: [
-          const _CampWorld(0),
+          const _CampWorld(0, vacant: true),
           _Veil(
             vertical: narrow,
             colors: narrow ? const [Color(0x00091720), Color(0x00091720), Color(0x9c0c151b), Color(0xe00c151b)] : const [Color(0xb90b141b), Color(0x980c141a), Color(0x300d1820), Color(0x00121a20)],
@@ -156,80 +156,6 @@ class _Stage extends StatelessWidget {
   );
 }
 
-/// Sets the scene before the first tale: who sits around the fire, the rule
-/// that makes the newcomer live every story, and how the evening goes.
-class _Prologue extends StatefulWidget {
-  const _Prologue({required this.done, required this.home});
-
-  /// Joins the fire, at the last page or when the player skips ahead.
-  final VoidCallback done;
-  final VoidCallback home;
-  @override
-  State<_Prologue> createState() => _PrologueState();
-}
-
-class _PrologueState extends State<_Prologue> {
-  int page = 0;
-  @override
-  Widget build(BuildContext context) {
-    final List<String> titles = strings.prologue.titles;
-    final bool last = page == titles.length - 1;
-    return _Stage(
-      art: const _CampWorld(0),
-      top: Align(
-        alignment: Alignment.topLeft,
-        child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, widget.home)),
-      ),
-      panel: _NarrationPanel(
-        key: ValueKey(page),
-        buttons: [
-          _Button(
-            last ? strings.prologue.join : strings.prologue.next,
-            last ? Icons.local_fire_department_outlined : Icons.arrow_forward,
-            last ? widget.done : () => setState(() => page++),
-            primary: true,
-            autofocus: true,
-          ),
-          if (!last) _Button(strings.prologue.skip, Icons.fast_forward_outlined, widget.done),
-        ],
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              strings.prologue.kicker(page: page + 1, total: titles.length).toUpperCase(),
-              style: _label(),
-            ),
-            const SizedBox(height: 6),
-            Text(titles[page], style: _display(34)),
-            const _Ornament(),
-            if (last) ...[
-              // The evening in four steps, each with the icon the game uses for it.
-              for (final (int i, IconData icon) in [Icons.hearing, Icons.search, Icons.visibility_off_outlined, Icons.local_fire_department_outlined].indexed)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 2),
-                        child: Icon(icon, size: 20, color: _ember),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(child: Text(strings.prologue.steps[i], style: _prose(16.5))),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 4),
-              Text(strings.prologue.farewell, style: _prose(16.5, color: _quiet)),
-            ] else
-              Text(strings.prologue.pages[page], style: _prose(16.5)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// A thin rule with an ember diamond, between a heading and its text.
 class _Ornament extends StatelessWidget {
   const _Ornament();
@@ -252,65 +178,38 @@ class _Ornament extends StatelessWidget {
 }
 
 class _Interlude extends StatelessWidget {
-  const _Interlude({this.roomArt, required this.s, required this.home, required this.library});
+  const _Interlude({required this.cue, this.roomArt, required this.s, required this.home, required this.library});
 
   /// A final road or radio backdrop. Interludes at the fire use the animated camp.
   final String? roomArt;
+  final ValueChanged<String> cue;
   final Session s;
   final VoidCallback home;
   final VoidCallback library;
   @override
   Widget build(BuildContext context) {
     final Phase p = s.phase;
-    final bool last = s.isDawn;
+    if (p == Phase.opening || p == Phase.closing) {
+      return _StoryScene(key: ValueKey((p, s.chapter)), s: s, home: home, library: library, cue: cue);
+    }
     final String kicker = switch (p) {
-      Phase.opening when last => strings.camp.sixthTime(time: s.story.time),
-      Phase.opening => strings.camp.taleTime(chapter: _romans[s.chapter], time: s.story.time),
       Phase.fireside => strings.camp.byTheFire,
-      Phase.closing => strings.camp.taleEnding(chapter: _romans[s.chapter]),
       Phase.choice || Phase.trapped => strings.camp.sixthTime(time: s.story.time),
       _ => strings.camp.epilogue,
     };
     final String heading = switch (p) {
-      Phase.opening => s.story.title,
-      Phase.closing => strings.camp.returnToFire,
       Phase.fireside => strings.broadcast.title,
       Phase.choice => strings.camp.voiceOnLine,
       Phase.trapped => strings.camp.sixthStory,
       _ => strings.camp.morningRoad,
     };
-    final String? teller = switch (p) {
-      Phase.opening when !last => strings.camp.toldBy(who: s.story.who),
-      Phase.closing => s.story.title,
-      _ => null,
-    };
     final String body = switch (p) {
-      Phase.opening => s.story.opening,
       Phase.fireside => s.radioWitness == null ? strings.broadcast.interruption : s.radioWitness!.testimony,
-      Phase.closing => s.story.ending,
       Phase.choice => strings.endings.radioCall + (s.understood ? strings.endings.understood : ''),
       Phase.trapped => strings.endings.trapped,
       _ => s.story.ending + (s.memories.length == 5 ? strings.endings.reflections : '') + (s.understood ? strings.endings.farewell : ''),
     };
-    final bool fallen = p == Phase.closing && s.isLastTale || p == Phase.opening && last;
-
     final List<Widget> buttons = switch (p) {
-      Phase.opening => [
-        _Button(
-          strings.camp.enterStory[s.story.id]!,
-          Icons.arrow_forward,
-          s.begin,
-          primary: true,
-          autofocus: true,
-        ),
-      ],
-      Phase.closing => [
-        if (s.isLastTale)
-          _Button(strings.camp.callFriends, Icons.record_voice_over_outlined, s.next, primary: true, autofocus: true)
-        else
-          _Button(strings.camp.rejoinGroup, Icons.local_fire_department_outlined, s.next, primary: true, autofocus: true),
-        if (s.chapter == 0) _Button(strings.common.stories, Icons.auto_stories_outlined, library),
-      ],
       Phase.fireside =>
         s.radioWitness == null
             ? [
@@ -329,19 +228,11 @@ class _Interlude extends StatelessWidget {
         _Button(strings.common.titleScreen, Icons.nights_stay_outlined, home),
       ],
     };
-    final bool kept = s.memories.contains(s.story.id);
     return _Stage(
       art: roomArt == null
-          ? _CampWorld(
-              s.chapter,
-              speaker: fallen
-                  ? null
-                  : p == Phase.fireside && s.radioWitness != null
-                  ? s.radioWitness!.index
-                  : s.chapter.clamp(0, 4),
-              fallen: fallen,
-              hatOff: p == Phase.opening && s.chapter == 0,
-            )
+          ? _CampWorld(s.chapter, speaker: s.radioWitness?.index ?? s.chapter)
+          : p == Phase.survived || p == Phase.trapped
+          ? _Film(chapter: s.chapter, shot: p == Phase.survived ? _Shot.road : _Shot.trapped, cue: cue)
           : _Art(roomArt!, alignment: const Alignment(.5, 0)),
       top: Align(
         alignment: Alignment.topLeft,
@@ -356,9 +247,8 @@ class _Interlude extends StatelessWidget {
           children: [
             Text(kicker.toUpperCase(), style: _label()),
             const SizedBox(height: 6),
-            Text(heading, style: _display(p == Phase.opening ? 38 : 34)),
-            if (teller != null) ...[const SizedBox(height: 4), Text(teller, style: _prose(15, color: _quiet))],
-            if (p == Phase.opening && s.chapter == 0) const _HatHandoff() else const _Ornament(),
+            Text(heading, style: _display(34)),
+            const _Ornament(),
             if (p == Phase.fireside && s.radioWitness == null)
               if (_residentFor(s.place, 'engineer') case final Resident engineer) ...[
                 Text(strings.explore.quotation(speech: engineer.greeting), style: _prose(16.5)),
@@ -369,64 +259,11 @@ class _Interlude extends StatelessWidget {
               const SizedBox(height: 12),
             ],
             Text(body, style: _prose(16.5)),
-            if (p == Phase.opening && last) ...[
-              const SizedBox(height: 12),
-              const _Goodbyes(),
-            ],
-            if (p == Phase.closing && !last) ...[
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Icon(kept ? Icons.bookmark : Icons.bookmark_border, size: 18, color: kept ? _ember : _quiet),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      kept ? strings.camp.keptMemento(memento: s.story.memento) : strings.camp.missedMemento,
-                      style: _label(color: kept ? _ember : _quiet, size: 15),
-                    ),
-                  ),
-                ],
-              ),
-              if (s.story.clues.isNotEmpty) ...[
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    const Icon(Icons.help_outline, size: 18, color: _quiet),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        strings.camp.cluesFound(found: s.cluesFound(s.story), total: s.story.clues.length),
-                        style: _label(color: _quiet, size: 15),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ],
           ],
         ),
       ),
     );
   }
-}
-
-/// The player may linger with any friend before going for help.
-class _Goodbyes extends StatelessWidget {
-  const _Goodbyes();
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 6,
-    children: [
-      for (final (int i, String memory) in strings.camp.goodbyes.indexed)
-        OutlinedButton(
-          style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
-          onPressed: () => _note(context, _campers[i], memory),
-          child: Text(_campers[i]),
-        ),
-    ],
-  );
 }
 
 /// Keeps the scroll thumb attached to this page when a short window clips the prose.
@@ -487,23 +324,6 @@ class _NarrationPanelState extends State<_NarrationPanel> {
       ),
     );
   }
-}
-
-/// The brim stays in Freddy's hand until the listener's fingers close on it.
-class _HatHandoff extends StatelessWidget {
-  const _HatHandoff();
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SizedBox(
-      width: 232,
-      height: 64,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: 9),
-        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 1450),
-        builder: (context, moment, _) => _Actor.campStrip('handoff', moment.round(), columns: 10),
-      ),
-    ),
-  );
 }
 
 /// A darkening veil that lets text sit over the art.

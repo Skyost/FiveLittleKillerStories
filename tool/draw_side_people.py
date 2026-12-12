@@ -226,6 +226,7 @@ def body(f, look, side, y, step, arm, *, seated=False):
     long_coat = kind in ('trench', 'dress', 'cloak', 'clown')
     top = y + 12
     bottom = y + (27 if long_coat else 24)
+    toe = 3 if look.get('big_shoes') else 0
     feet = GROUND
     if seated:
         bottom = min(bottom, 39)
@@ -250,12 +251,12 @@ def body(f, look, side, y, step, arm, *, seated=False):
             lift = 1 if step in (1, 3) and dx == 0 and stride == (0, 0) else 0
             x = 15 + dx
             f.rect((x, top + 12, x + 2, feet - 2 - lift), LEGS)
-            f.rect((x, feet - 2 - lift, x + 4, feet - lift), SHOES)
+            f.rect((x, feet - 2 - lift, x + 4 + toe, feet - lift), SHOES)
     else:
         lift = [(0, 0), (-1, 0), (0, 0), (0, -1)][step] if step is not None else (0, 0)
         for x, dy in ((12, lift[0]), (17, lift[1])):
             f.rect((x, top + 12, x + 2, feet - 2 + dy), LEGS)
-            f.rect((x - (1 if x == 12 else 0), feet - 2 + dy, x + 2 + (1 if x == 17 else 0), feet + dy), SHOES)
+            f.rect((x - (1 + toe if x == 12 else 0), feet - 2 + dy, x + 2 + (1 + toe if x == 17 else 0), feet + dy), SHOES)
     swing = [3, 0, -3, 0][step] if step is not None else 0
     cloak = kind == 'cloak'
     if side == 1 and not cloak:
@@ -435,8 +436,13 @@ def prop(f, look, side, top, arm):
         f.dot(hx + dx, hy + dy, rgb(color))
 
 
+def costume(name):
+    # Michael wears the auguste's shoes inside his tale only.
+    return dict(PEOPLE[name], shoes='#ed493d', big_shoes=True) if name == 'circus' else PEOPLE[name]
+
+
 def frame(name, facing, pose, *, empty_hand=False):
-    look = PEOPLE[name]
+    look = costume(name)
     f = Figure(palette(look), size=(W, H))
     side = 1 if facing == 3 else facing
     step = pose - 6 if pose >= 6 else None

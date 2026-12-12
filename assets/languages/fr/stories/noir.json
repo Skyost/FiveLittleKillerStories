@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Fin d’après-midi",
-  "opening": "Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. »\n\nDans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours.\n\n« Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois un billet collé au caniveau.",
-  "ending": "Au septième porche, tu glisses le tirage sous la porte du poste. De l’autre côté, le lieutenant jure tout bas. Il a vu le garçon.\n\nBlanc braque son appareil sur toi. Dans le viseur, tu te vois étendu sous le parapluie. L’éclair du flash efface la rue.\n\nAu camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner une bobine de fil rouge entre ses doigts. « Tu as oublié le bruit que ça faisait. » Freddy cesse de sourire.",
+  "opening": "« Tiens, détective. Trois semaines sans pluie et mon chapeau goutte. »\n\n« Freddy ! On a tué Rose, la photographe. Elle avait toujours un billet de tram sur elle. Tu le vois ? »",
+  "ending": "« Je le vois, Freddy. Il y avait bien un garçon sur le tirage. »\n\nAu feu, Adrian fait tourner sa bobine de fil rouge. « Tu as oublié le bruit que ça faisait. »",
   "memento": "La photo de Rose",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -159,7 +159,7 @@
     "threshold": {
       "name": "Entrer dans le négatif",
       "target": "Le haut de l’escalier",
-      "text": "Derrière le troisième négatif, tu sens un courant d’air. De l’autre côté du papier, il fait encore jour et un tram freine. Tu passes la main, puis l’épaule : c’est la veille du drame.",
+      "text": "Le tram freine derrière le papier. C’est la veille du meurtre. Rose est encore en vie.",
       "hint": "Regarde d’abord les trois négatifs."
     },
     "frames": {

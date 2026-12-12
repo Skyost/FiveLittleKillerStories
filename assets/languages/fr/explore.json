@@ -57,5 +57,53 @@
   "footstepsFlee": "Des pas approchent. Aucune cachette ici. Sors vite !",
   "prowlerFlee": "Quelqu’un est entré. Cours vers la sortie !",
   "keyInBag": "La clé de la chambre est dans ton sac.",
-  "useKey": "Utiliser la clé"
+  "useKey": "Utiliser la clé",
+  "trace": "Retrouver le billet de Rose.",
+  "report": "Parler au lieutenant dans la ruelle.",
+  "hail": "« Freddy ! C’est le billet de Rose ? »",
+  "missingOfficer": "Le lieutenant est resté dans la ruelle. C’est lui qui a reçu le dernier appel du tram.",
+  "missingMap": "Le plan du tram est au mur du bureau.",
+  "combineHint": "Dans le sac, choisis « Combiner » pour assembler deux objets.",
+  "turn": "Retourner le billet",
+  "tram": "TRAMWAY  ·  ALLER SIMPLE",
+  "stops": [
+    "Ormes",
+    "Pont",
+    "Cloches",
+    "Dépôt"
+  ],
+  "landmarks": [
+    "Théâtre",
+    "Halle"
+  ],
+  "hand": "« Je descends au dernier arrêt avant le dépôt. »",
+  "replayScene": "Revoir la scène",
+  "returnHint": "Les bulles orange signalent de nouvelles questions au feu.",
+  "checkFriend": "Essaie de réveiller un de tes amis.",
+  "cast": [
+    "L’aube réveille l’Oiseau",
+    "L’Oiseau réveille le Roi",
+    "Le Roi appelle la Nuit"
+  ],
+  "trees": [
+    "A    Aulne · au bord de l’eau",
+    "B    Bouleau · au milieu",
+    "C    Cèdre · sur l’autre rive"
+  ],
+  "fares": [
+    "Étoile   3 sous",
+    "Lune   2 sous",
+    "Soleil   5 sous",
+    "Artistes   2 lunes et 1 étoile"
+  ],
+  "channels": [
+    "1   Météo    ·    Canal 2",
+    "2   Port    ·    Canal 4",
+    "3   Studio    ·    Canal 6"
+  ],
+  "lights": [
+    "Salut de Billy",
+    "Seul le centre reste allumé.",
+    "Suivre la craie jusqu’à la tente."
+  ]
 }

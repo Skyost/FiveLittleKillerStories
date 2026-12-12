@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Dernières braises",
-  "opening": "Adrian ne regarde personne quand il commence. « Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. L’antenne ferme à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.",
-  "ending": "« Merci de m’avoir prêté ta place. » Le garçon retire le casque. Tu essaies de crier. Ta voix continue à lire la météo, seule dans le poste.\n\nAu camp, le feu s’éteint. Quatre corps sont étendus sur la mousse. Adrian a le doigt sur le bouton d’émission. Du poste sortent quatre voix qui appellent au secours.\n\n« C’est moi qui les ai fait taire. Je voulais qu’une fois, une seule, ils m’écoutent jusqu’au bout. »\n\nIl lâche le bouton. Les appels cessent. La voix de l’enfant reste.",
+  "opening": "Cette fois tu gardes ton nom. Tu es de veille à Radio Bluestock. Trois postes à appeler avant minuit. Depuis une heure, il est 23 h 59.\n\n« Je peux raconter mon histoire, cette fois ? »",
+  "ending": "« Merci de m’avoir prêté ta place. » Ta voix continue de lire la météo, seule.\n\nAdrian relâche le bouton. « C’est moi qui les ai fait taire. Je voulais qu’une fois, ils m’écoutent jusqu’au bout. »",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -100,7 +100,7 @@
     },
     "threshold": {
       "name": "La fiche sans date",
-      "text": "Derrière le meuble, une porte condamnée porte une fiche sans date : « Première émission ». De l’autre côté, une voix d’enfant compte jusqu’à quatre. C’est le soir où Radio Bluestock a émis pour la première fois.",
+      "text": "« Un, deux, trois, quatre… » C’est le soir de la première émission.",
       "hint": "Ouvre d’abord le meuble de diffusion."
     },
     "manual": {
@@ -338,7 +338,7 @@
     "watchHeadset": "Tu dénudes le cordon et serres la fiche dessus. Dans les coussinets, un souffle arrive déjà, comme une respiration retenue."
   },
   "objectives(map,fallback)": {
-    "switch": "Effectuer le tour d’appel de fermeture.",
+    "switch": "Appeler les trois postes avant minuit.",
     "deck": "Écouter la bande du lac.",
     "tune": "Accorder les trois molettes de veille.",
     "engineer": "Retrouver l’origine de la voix qui couvre la bande.",

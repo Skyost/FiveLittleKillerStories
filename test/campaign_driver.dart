@@ -51,15 +51,17 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
   }
 
   await button('New game');
-  await button('Next');
-  await button('Next');
-  await button('Join the fire');
+  await tester.tapAt(const Offset(640, 450));
+  await tester.pumpAndSettle();
   for (int chapter = 0; chapter < 6; chapter++) {
     final Story story = stories[chapter];
     if (chapter < 5) {
       await button('Listen to ${story.who}');
+    } else {
+      await button('Freddy');
+      await button('Continue');
     }
-    await button(const ['Take the hat', 'Answer the call', 'Follow the trail markers', 'Step into the red shoes', 'Take the night shift', 'Go for help'][chapter]);
+    await button(const ['Search the alley', 'Answer the call', 'Follow the trail markers', 'Approach the box office', 'Take the night shift', 'Go for help'][chapter]);
     final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/exploration/rooms/'));
     if (chapter < 5) {
       expect(sideRoom, findsOneWidget, reason: story.id);

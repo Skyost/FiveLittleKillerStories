@@ -2,7 +2,7 @@
   "title": "The Sixth Voice",
   "who": "You",
   "time": "Before dawn",
-  "opening": "You call each of them by name. You shake Freddy by the shoulder, then harder. None of the four is breathing.\n\nAdrian pins the last page of his notebook beside the ashes. Your name is there, the ink still wet. “Tell the ending into the mic. Then I can go home.” It’s his childhood voice on the radio. In front of you his lips are still.\n\nThe headlights of the first bus slip between the pines. You need to get help.",
+  "opening": "None of the four is breathing. Your name is on the last page. Adrian’s lips are still. His childhood voice comes through the radio.\n\n“Tell the ending into the mic. Then I can go home.”",
   "ending": "You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {

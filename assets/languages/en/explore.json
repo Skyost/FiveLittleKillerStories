@@ -57,5 +57,53 @@
   "footstepsFlee": "Footsteps approaching. Nowhere to hide. Get out!",
   "prowlerFlee": "Someone’s here. Run for the exit!",
   "keyInBag": "The bedroom key is in your bag.",
-  "useKey": "Use the key"
+  "useKey": "Use the key",
+  "trace": "Find Rose’s ticket.",
+  "report": "Talk to the lieutenant in the alley.",
+  "hail": "“Freddy! Is that Rose’s ticket?”",
+  "missingOfficer": "The lieutenant in the alley took the last call from the tram.",
+  "missingMap": "The tram map is on the office wall.",
+  "combineHint": "Choose “Combine” in the bag to put two items together.",
+  "turn": "Turn ticket over",
+  "tram": "TRAMWAY  ·  SINGLE",
+  "stops": [
+    "Elms",
+    "Bridge",
+    "Bells",
+    "Depot"
+  ],
+  "landmarks": [
+    "Theatre",
+    "Market hall"
+  ],
+  "hand": "“I get off at the last stop before the depot.”",
+  "replayScene": "Replay scene",
+  "returnHint": "Amber bubbles mark new questions by the fire.",
+  "checkFriend": "Try to wake one of your friends.",
+  "cast": [
+    "Dawn wakes the Bird",
+    "The Bird wakes the King",
+    "The King calls the Night"
+  ],
+  "trees": [
+    "A    Alder · water’s edge",
+    "B    Birch · in the middle",
+    "C    Cedar · far bank"
+  ],
+  "fares": [
+    "Star   3 sous",
+    "Moon   2 sous",
+    "Sun   5 sous",
+    "Performers   2 moons and 1 star"
+  ],
+  "channels": [
+    "1   Weather    ·    Channel 2",
+    "2   Harbour    ·    Channel 4",
+    "3   Studio    ·    Channel 6"
+  ],
+  "lights": [
+    "Billy’s bow",
+    "Only the centre stays lit.",
+    "Follow the chalk to the tent."
+  ]
 }

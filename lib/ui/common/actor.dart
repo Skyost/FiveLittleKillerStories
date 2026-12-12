@@ -6,6 +6,7 @@ class _Actor extends StatelessWidget {
   const _Actor.side(this.name, this.facing, this.frame) : prefix = 'assets/exploration/actors/', columns = 10, rows = 4;
   const _Actor.scenery(this.name, this.frame, {required this.columns}) : prefix = 'assets/exploration/motion/', facing = 0, rows = 1;
   const _Actor.gesture(this.facing, this.frame) : name = 'gestures', prefix = 'assets/exploration/motion/', columns = 20, rows = 6;
+  const _Actor.vignette(this.facing, this.frame) : name = 'vignettes', prefix = 'assets/exploration/motion/', columns = 4, rows = 4;
   const _Actor.work(this.facing, this.frame) : name = 'work', prefix = 'assets/exploration/motion/', columns = 4, rows = 4;
   const _Actor.hiding(this.name, this.facing, this.frame, {required this.rows}) : prefix = 'assets/exploration/covers/', columns = 7;
   const _Actor.portrait(this.name, this.frame) : prefix = 'assets/portraits/', facing = 0, columns = 6, rows = 1;

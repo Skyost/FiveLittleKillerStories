@@ -7,8 +7,8 @@ from functools import lru_cache
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-from draw_side_people import GROUND, body, frame, head
-from people_art import HAND, INK, LEGS, PEOPLE, SHOES, SLEEVE, Figure, palette
+from draw_side_people import GROUND, body, costume, frame, head
+from people_art import HAND, INK, LEGS, SHOES, SLEEVE, Figure, palette
 from .tiles import FLOOR
 
 SIZE = 48
@@ -32,7 +32,7 @@ POSTURES = {
 
 @lru_cache(maxsize=None)
 def lowered(name, posture):
-    look = PEOPLE[name]
+    look = costume(name)
     colors = palette(look)
     neck, lean, hip, knee, heel, elbow, hand = POSTURES[posture]
     f = Figure(colors.copy(), size=(SIZE, SIZE))

@@ -18,7 +18,10 @@ import 'package:flutter/scheduler.dart' show Ticker, TickerCanceled;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+part 'camp/arrival.dart';
 part 'camp/camp_world.dart';
+part 'camp/cinema.dart';
+part 'camp/shots.dart';
 part 'camp/campfire.dart';
 part 'camp/occlusion.dart';
 part 'camp/title_and_interludes.dart';
@@ -30,6 +33,7 @@ part 'common/widgets.dart';
 part 'duel/arena.dart';
 part 'duel/forest_board.dart';
 part 'duel/pursuit.dart';
+part 'investigation/evidence.dart';
 part 'investigation/field_note.dart';
 part 'investigation/inventory.dart';
 part 'investigation/investigation.dart';
@@ -148,10 +152,13 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   }
 
   /// A first vigil opens on the prologue rather than straight on the fire.
-  void _begin() => setState(() {
-    menu = false;
-    prologue = true;
-  });
+  void _begin() {
+    setState(() {
+      menu = false;
+      prologue = true;
+    });
+    _syncAudio();
+  }
 
   void _home() {
     widget.save?.call(s);
@@ -232,7 +239,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
       return _TitlePage(s: s, started: started, enter: started ? _enter : _begin, restart: _restart, library: _library, settings: _settings);
     }
     if (prologue) {
-      return _Prologue(done: _enter, home: _home);
+      return _Prologue(done: _enter, home: _home, cue: _cue);
     }
     return switch (s.phase) {
       Phase.opening when !s.isDawn => _CampVisit(cue: _cue, key: ValueKey(s.chapter), s: s, home: _home, library: _library),
@@ -249,6 +256,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
       ),
       Phase.encounter => _Pursuit(cue: _cue, key: ValueKey(s.chapter), s: s, home: _home, stage: stage),
       _ => _Interlude(
+        cue: _cue,
         s: s,
         roomArt: switch (s.phase) {
           Phase.survived => stage.rooms.last.image(s.seen),

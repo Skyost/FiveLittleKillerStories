@@ -167,7 +167,43 @@ void main() {
     }
     expect(find.text('Listen to Freddy'), findsOneWidget);
   });
-  testWidgets('A new player sees the hat action without scrolling on a short phone, and the archive keeps future chapters hidden', (tester) async {
+  testWidgets('The road pauses on release, fills the sixth seat on arrival and replays the handoff without advancing', (tester) async {
+    useWindow(tester, const Size(844, 390));
+    final s = Session(stories);
+    await tester.pumpWidget(GameApp(stages: stages, session: s));
+    expect(find.byKey(const ValueKey('seat-5')), findsNothing);
+    await tester.tap(find.text(strings.title.start));
+    await tester.pump();
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 620));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump(const Duration(seconds: 3));
+    expect(s.started, isFalse);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowUp);
+    await tester.pump(const Duration(seconds: 1));
+    expect(s.started, isTrue);
+    expect(find.byKey(const ValueKey('seat-5')), findsOneWidget);
+    await tester.tap(find.text('Listen to Freddy'));
+    await tester.pump();
+    final String before = s.encode();
+    final Finder hat = find.byWidgetPredicate((w) => w is Image && w.image == const AssetImage('assets/camp/handoff.png'));
+    expect(hat, findsOneWidget);
+    await tester.pump(const Duration(seconds: 7));
+    expect(hat, findsNothing);
+    await tester.tap(find.byTooltip(strings.explore.replayScene));
+    await tester.pump();
+    expect(hat, findsOneWidget);
+    expect(s.encode(), before);
+    await tester.tap(find.text(strings.camp.enterStory['noir']!));
+    await tester.pump();
+    expect(s.phase, Phase.explore);
+  });
+
+  testWidgets('A new player sees the alley action without scrolling on a short phone, and the archive keeps future chapters hidden', (tester) async {
     reduceMotion(tester);
     useWindow(tester, const Size(844, 390));
     final s = Session(stories);
@@ -175,14 +211,9 @@ void main() {
     expect(find.text(strings.common.stories), findsNothing);
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
-    // The prologue fits a phone held sideways, page after page.
-    for (int page = 1; page <= 3; page++) {
-      expect(find.text('PROLOGUE · $page OF 3'), findsOneWidget);
-      final Finder action = find.text(page < 3 ? strings.prologue.next : strings.prologue.join).hitTestable();
-      expect(action, findsOneWidget);
-      await tester.tap(action);
-      await tester.pumpAndSettle();
-    }
+    expect(find.text(strings.prologue.bus), findsOneWidget);
+    await tester.tapAt(const Offset(422, 195));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Listen to Freddy'));
     await tester.pumpAndSettle();
     expect(find.text(strings.camp.enterStory['noir']!).hitTestable(), findsOneWidget);
@@ -211,13 +242,13 @@ void main() {
     await tester.pumpWidget(GameApp(stages: stages, session: s));
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
-    expect(find.text(strings.prologue.titles.first), findsOneWidget);
+    expect(find.text(strings.prologue.bus), findsOneWidget);
     await tester.tap(find.byTooltip(strings.common.titleScreen));
     await tester.pumpAndSettle();
     expect(find.text('Return to the fire'), findsNothing, reason: 'nothing was started yet');
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
-    expect(find.text(strings.prologue.titles.first), findsOneWidget, reason: 'the prologue starts over');
+    expect(find.text(strings.prologue.bus), findsOneWidget, reason: 'the prologue starts over');
     await tester.tap(find.text(strings.prologue.skip).hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Listen to Freddy'), findsOneWidget);
@@ -247,16 +278,12 @@ void main() {
     await tester.pumpWidget(GameApp(stages: stages, session: Session(stories), hasSave: false));
     await tester.tap(find.text('New game'));
     await tester.pumpAndSettle();
-    // Enter turns the pages of the prologue, then joins the fire.
-    for (int page = 0; page < 3; page++) {
-      expect(find.text('Listen to Freddy'), findsNothing);
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-    }
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
     expect(find.text('Listen to Freddy'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    expect(find.text('Take the hat'), findsOneWidget);
+    expect(find.text('Search the alley'), findsOneWidget);
   });
   testWidgets('After Freddy’s tale, a clue opens a question at the fire and its answer joins the notes', (tester) async {
     reduceMotion(tester);
@@ -309,7 +336,9 @@ void main() {
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     await approach(LogicalKeyboardKey.keyE);
-    expect(find.text(s.story.discoveries['map']!.text), findsOneWidget);
+    for (final String stop in strings.explore.stops) {
+      expect(find.text(stop), findsOneWidget);
+    }
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     await approach(LogicalKeyboardKey.digit2);

@@ -66,6 +66,9 @@ class _CampWorld extends StatelessWidget {
     this.stride = 0,
     this.fallen = false,
     this.hatOff = false,
+    this.vacant = false,
+    this.checking,
+    this.onCheck,
     this.pending = const {},
   });
   final int chapter;
@@ -77,6 +80,10 @@ class _CampWorld extends StatelessWidget {
   /// stands among them, his finger on the transmit button.
   final bool fallen;
   final bool hatOff;
+  final bool vacant;
+  final int? checking;
+  final ValueChanged<int>? onCheck;
+  Offset _rest(int i) => _seats[i] + const [Offset(0, -25), Offset(-14, -25), Offset(12, -25), Offset(-13, 26)][i];
   final int? speaker;
   final String? reply;
   final ValueChanged<int>? onPerson;
@@ -121,19 +128,31 @@ class _CampWorld extends StatelessWidget {
   Widget _fall(int i, int tick) {
     final Offset seat = _seats[i];
     if (i >= 4) {
-      final Offset feet = seat + (i == 4 ? const Offset(-13, -17) : const Offset(31, 6));
+      final Offset feet = i == 5 && checking != null
+          ? _rest(checking!) + const [Offset(-16, 38), Offset(-15, 33), Offset(16, 33), Offset(0, 32)][checking!]
+          : seat + (i == 4 ? const Offset(-13, -17) : const Offset(31, 6));
       return Positioned(
         key: ValueKey('seat-$i'),
         left: feet.dx - 24,
         top: feet.dy - 50,
         width: 48,
         height: 56,
-        child: IgnorePointer(child: _Actor.topDown('stand-${chapterIds[i]}', i == _playerSeat ? 2 : 0, tick % 43 == i ? 1 : 0)),
+        child: IgnorePointer(
+          child: _Actor.topDown(
+            'stand-${chapterIds[i]}',
+            i == _playerSeat ? 2 : 0,
+            i == 5 && checking != null
+                ? 4
+                : tick % 43 == i
+                ? 1
+                : 0,
+          ),
+        ),
       );
     }
     // Each body fits on a clear patch of moss beyond the silhouette of
     // its log. Rotating a standing sprite about its seat leaves it on the wood.
-    final Offset rest = seat + const [Offset(0, -25), Offset(-14, -25), Offset(12, -25), Offset(-13, 26)][i];
+    final Offset rest = _rest(i) + Offset(checking == i && tick < 6 ? (tick.isOdd ? -1 : 1) : 0, 0);
     final Offset away = rest - _hearth;
     return Positioned(
       key: ValueKey('seat-$i'),
@@ -159,7 +178,7 @@ class _CampWorld extends StatelessWidget {
     return ClipRect(
       child: FittedBox(
         fit: BoxFit.cover,
-        alignment: const Alignment(.47, .16),
+        alignment: fallen ? const Alignment(.47, .37) : const Alignment(.47, .16),
         child: SizedBox(
           width: canvas.width,
           height: canvas.height,
@@ -188,13 +207,13 @@ class _CampWorld extends StatelessWidget {
                       ),
               ),
               _SceneClock(
-                key: ValueKey((speaker, reply)),
+                key: ValueKey((speaker, reply, checking)),
                 builder: (tick) {
                   final int toss = fallen || speaker == 2 ? -1 : tick % 139 - 54;
                   Widget cast() {
                     final pictures = <(double, Widget)>[];
                     for (int i = 0; i < 6; i++) {
-                      if (i == _playerSeat && onFoot) {
+                      if (i == _playerSeat && (onFoot || vacant)) {
                         continue;
                       }
                       final Offset seat = _seat(i);
@@ -249,6 +268,15 @@ class _CampWorld extends StatelessWidget {
               for (final int friend in pending)
                 if (friend != speaker) Positioned(left: _seat(friend).dx + 5, top: _seat(friend).dy - 40, width: 13, height: 10, child: const _SpeechMark(pending: true)),
               if (speaker != null && (speaker != 5 || !onFoot)) Positioned(left: _seat(speaker!).dx + 5, top: _seat(speaker!).dy - 40, width: 13, height: 10, child: const _SpeechMark()),
+              if (onCheck != null)
+                for (int i = 0; i < 4; i++)
+                  Positioned(
+                    left: _rest(i).dx - 25,
+                    top: _rest(i).dy - 20,
+                    width: 50,
+                    height: 40,
+                    child: _SceneTarget(_campers[i], () => onCheck!(i), paintScale: paintScale),
+                  ),
               if (onPerson != null)
                 for (int i = 0; i < 6; i++)
                   if (i != 5 || !onFoot)

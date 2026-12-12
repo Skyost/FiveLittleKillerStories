@@ -258,7 +258,7 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
           padding: const EdgeInsets.only(top: 6),
           child: TextButton.icon(
             style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4), alignment: Alignment.centerLeft),
-            onPressed: () => _notes(context, widget.session),
+            onPressed: () => _notes(context, widget.session, widget.cue),
             icon: const Icon(Icons.menu_book_outlined, size: 16),
             label: Text(strings.device.readNotes),
           ),

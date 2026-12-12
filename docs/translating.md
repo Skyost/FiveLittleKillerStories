@@ -35,6 +35,7 @@ The tale files share the `StoryText` interface declared in `slang.yaml`, so the 
 - **Keep list lengths.** Puzzle `labels`, `positions` and `replies`, the camp `asides` and `names` are matched by index with the rules.
 - **Translate the values of `items` and `recipes`, never their keys.** Those keys are item keys stored in saves, such as `"litTorch": "Lit torch"`.
 - **Keep the leading line breaks** of the ending fragments under `endings` (`reflections`, `understood`, `farewell`): they are appended to other texts.
+- Keep the inscriptions under `explore` in sync with the corresponding discoveries in `stories/`. The journal keeps their full transcriptions. Preserve the order of the stations, landmarks, symbols and lines on each document.
 - **Keep the puzzles solvable.** Some clues spell out a rule that the player applies to the controls: the forest sign’s initials (A for the alder, B for the birch, C for the cedar), the order of words in a bulletin, the names on the greasepaint tins. If a translation changes an initial or a name, change the matching clue and control labels together.
 - **Keyboard hints** such as `guide.walkKeys` describe the default layout of the language’s keyboards (“A D” in English, “Q D” in French). Both layouts work in game.
 - Use the typographic conventions of the language: curly quotes and apostrophes in English, guillemets and non-breaking spaces in French.

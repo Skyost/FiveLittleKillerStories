@@ -15,6 +15,7 @@ mixin _Investigation on State<_SideExploration> {
   void _stop();
 
   bool get _canTravel;
+  bool _teachCombination = false;
 
   /// Lets exploration continue while the pickup text is visible.
   void _announcePickup(String text);
@@ -57,6 +58,7 @@ mixin _Investigation on State<_SideExploration> {
 
   /// Opens a discovery: its missing clue, its puzzle, then its account.
   Future<void> _examine(Discovery a, Resident? person) async {
+    final Widget? document = _document(s.story.id, a.id);
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
     final String blocked = s.blocked(a);
     if (blocked.isNotEmpty) {
@@ -71,7 +73,7 @@ mixin _Investigation on State<_SideExploration> {
       s.equip(a.tools.single);
     }
     if (s.seen.contains(a.id)) {
-      await _note(context, person?.name ?? a.name, person?.aside ?? a.text, voice: a.opensFieldNote ? person : null, illustration: view);
+      await _note(context, person?.name ?? a.name, person?.aside ?? a.text, voice: a.opensFieldNote ? person : null, illustration: view, document: document);
       return;
     }
     if (a.puzzle != null) {
@@ -94,32 +96,38 @@ mixin _Investigation on State<_SideExploration> {
       _announcePickup(a.text);
     } else if (a.opensFieldNote && s.phase == Phase.explore) {
       final int unlocked = s.story.rooms.indexWhere((r) => r.gate == a.id);
-      await _note(
-        context,
-        a.secret ? s.story.memento : person?.name ?? a.name,
-        // A witness greets the player once; later conversations have their own account.
-        person != null && person.action == a.id ? person.greeting : a.text,
-        voice: person,
-        spoken: person != null && person.action == a.id,
-        illustration: view,
-        passage: _canTravel && unlocked >= 0
-            ? (
-                s.story.rooms[unlocked].name,
-                () {
-                  if (_canTravel) {
-                    s.travel(unlocked);
-                  }
-                },
-              )
-            : null,
-        tag: a.secret
-            ? strings.explore.memento
-            : a.clue
-            ? strings.explore.clue
-            : a.item.isEmpty
-            ? strings.common.fieldNotes
-            : strings.explore.holding(item: s.story.itemName(a.item)),
-      );
+      final (String, VoidCallback)? passage = _canTravel && unlocked >= 0
+          ? (
+              s.story.rooms[unlocked].name,
+              () {
+                if (mounted && _canTravel) {
+                  s.travel(unlocked);
+                }
+              },
+            )
+          : null;
+      if (_hasScene(s, a.id)) {
+        await _showDiscovery(context, s.chapter, a, cue, passage);
+      } else {
+        await _note(
+          context,
+          a.secret ? s.story.memento : person?.name ?? a.name,
+          // A witness greets the player once; later conversations have their own account.
+          person != null && person.action == a.id ? person.greeting : a.text,
+          voice: person,
+          spoken: person != null && person.action == a.id,
+          document: document,
+          illustration: view,
+          passage: passage,
+          tag: a.secret
+              ? strings.explore.memento
+              : a.clue
+              ? strings.explore.clue
+              : a.item.isEmpty
+              ? strings.common.fieldNotes
+              : strings.explore.holding(item: s.story.itemName(a.item)),
+        );
+      }
     }
     // The Prompter then shows the page of his notebook he wrote about the player.
     if (mounted && s.seen.contains(a.id) && (a.cameo || person != null && person.curtainCall)) {
@@ -132,6 +140,9 @@ mixin _Investigation on State<_SideExploration> {
 
   void _bag() {
     _stop();
+    if (_teachCombination) {
+      setState(() => _teachCombination = false);
+    }
     _inventory(context, s);
   }
 
@@ -142,7 +153,7 @@ mixin _Investigation on State<_SideExploration> {
 
   void _journal() {
     _stop();
-    _notes(context, s);
+    _notes(context, s, cue);
   }
 
   Future<void> _menu() async {

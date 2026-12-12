@@ -2,8 +2,8 @@
   "title": "The Mask of Darkness",
   "who": "Billy",
   "time": "Crépuscule",
-  "opening": "Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\n« Billy ! En scène dans deux minutes. »\n\nOn te met dans les bras le costume de la Lune. Tu es la doublure de Lise. Le soir de la première, elle a disparu juste avant son entrée. Depuis, les comédiens se passent le mot. Si le Masque te salue, c’est qu’il a choisi de te voler ton rôle.\n\nAu dernier rang de la salle vide, un spectateur masqué se lève et s’incline.",
-  "ending": "Une main écarte le rideau. Lise ramasse ses fleurs et salue, enfin. Tu veux la rejoindre. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette.\n\nBilly se frotte le tibia. « La première fois que j’ai voulu saluer, j’ai dégringolé l’escalier de scène. Six semaines de plâtre pour une révérence. »\n\n« Tu as glissé à la neuvième marche », dit Adrian. Billy le dévisage. « On m’a toujours dit que personne n’avait vu. »",
+  "opening": "« Billy ! Lise a disparu le soir de la première. C’est toi sa doublure. Annonce les trois entrées pour lever le rideau. Et si le Masque te salue… c’est ton rôle qu’il veut. »",
+  "ending": "« Salut, Lise. C’est à toi. »\n\n« Six semaines de plâtre pour une révérence », soupire Billy.\n« Tu as glissé à la neuvième marche », dit Adrian.\n« On m’avait dit que personne n’avait vu. »",
   "memento": "La fleur de papier",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -113,7 +113,7 @@
     },
     "threshold": {
       "name": "Le décor derrière la toile",
-      "text": "Tu écartes la toile peinte du fond de scène. Derrière, une petite pièce éclairée, et le bruit d’une salle qui s’installe : c’est le soir de la première.",
+      "text": "De l’autre côté de la toile, le public s’installe. C’est le soir de la première.",
       "hint": "Fais d’abord réapparaître les marques au sol."
     },
     "diagram": {
@@ -356,7 +356,7 @@
     "liseBouquet": "Tu glisses la carte sous le ruban. « Pour Lise, qui n’a jamais eu son salut. » Quatre signatures de la troupe, et une cinquième, effacée à la gomme."
   },
   "objectives(map,fallback)": {
-    "bell": "Annoncer les trois entrées du spectacle.",
+    "bell": "Annoncer les trois entrées pour lever le rideau.",
     "lift": "Monter aux cintres.",
     "practice": "Faire le noir sur scène.",
     "piano": "Faire taire les applaudissements.",

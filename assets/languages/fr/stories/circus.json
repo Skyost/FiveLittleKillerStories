@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Nuit noire",
-  "opening": "Michael fait rouler un sou sur ses jointures. « Un clown m’a appris ça. Sa spécialité, c’était de rendre la monnaie à quelqu’un qui n’avait rien payé. »\n\nLe sou tombe dans la sciure et roule sous la caisse du cirque. À la place de tes bottes, deux immenses souliers rouges.\n\n« Michael ! On attend le petit Auguste ! »\n\nLa piste est déserte. Sur chaque affiche, le grand clown te sourit. Tu travailles avec lui tous les soirs et tu ne sais toujours pas quelle tête il a sous le blanc. Quelqu’un rit dans la caisse aux accessoires.",
-  "ending": "À la dernière prise, Émile glisse le portrait sous sa veste. « Merci, petit. Tu peux arrêter de sourire. »\n\nIl retire son nez rouge. Dessous, tu reconnais ton visage, un jour de chagrin. Les masques rient encore quand le chapiteau se replie sur vous comme une boîte à musique.\n\nAu feu, la pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.",
+  "opening": "« Michael ! En piste, petit Auguste ! »\n\nLe grand clown rit derrière la toile. La marionnette te barre le passage. « Même les artistes paient leur entrée. »",
+  "ending": "« Merci, petit. Tu peux arrêter de sourire. » Sous le nez rouge d’Émile, ton visage, un jour de chagrin.\n\nDans la paume d’Adrian, le sou ne projette aucune ombre.",
   "memento": "La photo sans sourire",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -122,7 +122,7 @@
     },
     "threshold": {
       "name": "La tente dessinée",
-      "text": "Au bout du carton perforé, quelqu’un a dessiné une tente à l’encre bleue. Au fond de l’atelier, une toile se soulève sur la même tente. Dehors, c’est l’été où le cirque s’est arrêté au lac.",
+      "text": "La tente du carton perforé. C’est l’été où le cirque est venu au lac.",
       "hint": "Regarde le carton perforé jusqu’au bout."
     },
     "glass": {
@@ -350,7 +350,7 @@
     "emilePortrait": "L’épreuve glisse dans le cadre comme si elle avait été tirée à sa mesure."
   },
   "objectives(map,fallback)": {
-    "till": "Trouver le tarif des artistes.",
+    "till": "Payer l’entrée des artistes pour rejoindre la piste.",
     "rehearse": "Placer les artistes pour la répétition.",
     "box": "Faire jouer le carton perforé.",
     "name": "Trouver le vrai nom du grand clown.",

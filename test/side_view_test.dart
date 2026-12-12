@@ -314,6 +314,70 @@ void main() {
     await pumpUntil(tester, () => s.room == 1);
   });
 
+  testWidgets('A replay from the notebook cannot take a passage or change a checkpoint', (tester) async {
+    final Session s = noir(room: 6, seen: ['threshold']);
+    await resume(tester, s, size: const Size(844, 390));
+    final String before = s.encode();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+    await tester.pumpAndSettle();
+    final Discovery crossing = s.story.discoveries['threshold']!;
+    await tester.tap(find.text(crossing.name));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(strings.explore.replayScene));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(strings.explore.replayScene));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(Dialog).last, matching: find.text(crossing.text)), findsOneWidget);
+    expect(find.text(s.place.name).hitTestable(), findsNothing);
+    await tester.tap(find.text(strings.common.proceed));
+    await tester.pumpAndSettle();
+    expect(find.text(strings.common.fieldNotes), findsOneWidget);
+    expect(s.encode(), before);
+  });
+
+  testWidgets('Turning Rose’s ticket draws the player to the lieutenant even offscreen', (tester) async {
+    final Session s = noir();
+    await resume(tester, s, size: const Size(390, 844));
+    expect(s.objective, strings.explore.trace);
+    await tapClue(tester, s, 210, 115);
+    expect(s.objective, strings.explore.report);
+    expect(find.text(strings.explore.hand), findsNothing);
+    await tester.tap(find.text(strings.explore.turn));
+    await tester.pumpAndSettle();
+    expect(find.text(strings.explore.hand), findsOneWidget);
+    final Session resumed = Session.decode(stories, s.encode());
+    expect(resumed.seen, isNot(contains('lieutenant')));
+    expect(resumed.objective, strings.explore.report);
+    await tester.tap(find.text(strings.common.proceed));
+    await pumpUntil(tester, () => s.seen.contains('lieutenant'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining(s.place.residents.singleWhere((r) => r.sprite == 'lieutenant').greeting), findsOneWidget);
+    expect(s.objective, s.story.milestones['phone']);
+    await tester.tap(find.text(strings.common.proceed));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.story.discoveries['ticket']!.name).last);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.explore.turn), findsOneWidget);
+    expect(find.text(s.story.discoveries['ticket']!.text), findsOneWidget);
+  });
+
+  test('Dispatch points to the missing witness or evidence on an old checkpoint', () {
+    for (final missing in ['ticket', 'map', 'lieutenant', '']) {
+      final Session s = noir(room: 1, seen: ['ticket', 'map', 'lieutenant']..remove(missing));
+      s.stand(s.place.world.targets['phone']!);
+      final Session restored = Session.decode(stories, s.encode());
+      expect(restored.readyToCall, missing.isEmpty);
+      expect(restored.blocked(restored.story.discoveries['phone']!), switch (missing) {
+        'ticket' => strings.explore.returnForTicket,
+        'lieutenant' => strings.explore.missingOfficer,
+        'map' => strings.explore.missingMap,
+        _ => '',
+      });
+    }
+  });
+
   testWidgets('The painted telephone and timer can be touched with all markers off', (tester) async {
     final Session s = noir(room: 1, seen: ['ticket', 'lieutenant', 'map'])..markers = false;
     await resume(tester, s);
@@ -942,6 +1006,7 @@ void main() {
     expect((s.chapter, s.phase), (5, Phase.opening));
     expect(find.byKey(const ValueKey('camp-embers')), findsOneWidget);
     final String before = s.encode();
+    expect(find.text(strings.camp.enterStory['dawn']!), findsNothing);
     expect(strings.camp.goodbyes, hasLength(4));
     for (final (int i, String memory) in strings.camp.goodbyes.indexed) {
       final Finder friend = find.text(strings.camp.names[i]);
@@ -953,6 +1018,7 @@ void main() {
       await tester.tap(find.text(strings.common.proceed));
       await tester.pumpAndSettle();
       expect(s.encode(), before);
+      expect(find.text(strings.camp.enterStory['dawn']!), findsOneWidget);
     }
   });
 

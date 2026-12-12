@@ -16,6 +16,14 @@
 
 `main.dart` picks the language, loads the tales and the six stage files, opens the save, then builds `GameApp`. The `Session` phase decides whether the player is back at the fire, exploring a room, facing the storyteller or choosing an ending. The camera works in pixels along the floor. When the player reaches an object or a door, the scene hands `Session` the matching cell of `world.targets` or `world.passages`. Those cells are still used to check interactions and to resume a game.
 
+### Playing a scene
+
+The walk from the bus uses the existing clearing and its empty sixth seat. `lib/ui/camp/cinema.dart` runs each six-second scene on the eight-frame clock. A shot never advances the campaign. Starting a tale, rejoining the fire and taking a newly opened passage are player actions. The dawn check is local to the opening, so reopening that checkpoint lets the player choose any friend again.
+
+In the first five tales, the published discovery IDs `threshold` and `restore` select the crossing and the revelation. The discovery is saved before the scene. The notebook uses the same shot without a travel callback. The first call to dispatch still requires the ticket, map and lieutenant. Its objective and hint follow the evidence in the save, independently of discovery order.
+
+After changing a vignette, run `python tool/draw_performances.py`. After changing a sound, run `python tool/draw_foley.py`. Check the opening, the final pose with reduced motion, replay, skipping and the direct passage button in both orientations.
+
 ### Translating the game
 
 See [Translating](translating.md). Any new text goes into the matching file of every language under `assets/languages/`, followed by `dart run slang`.

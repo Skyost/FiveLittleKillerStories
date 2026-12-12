@@ -661,6 +661,14 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       await _examine(a, person);
       if (mounted && newDiscovery && s.seen.contains(a.id)) {
         _reactions.add(a.id);
+        // Use the ordinary, interruptible walk. The officer only counts as
+        // interviewed on arrival, including when a checkpoint is reloaded.
+        if (s.story.id == 'noir' && a.id == 'ticket' && !s.seen.contains('lieutenant')) {
+          _approach(s.story.discoveries['lieutenant']!);
+        }
+        if (a.item.isNotEmpty && s.crafted.isEmpty && s.story.recipes.any((recipe) => recipe.parts.contains(a.item) && recipe.parts.every(s.bag.contains))) {
+          _teachCombination = true;
+        }
       }
     } finally {
       if (mounted) {
@@ -880,6 +888,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
         : atTicket
         ? (keyboard ? strings.explore.readKeyboard : strings.explore.readTouch)
         : (keyboard ? strings.explore.sideKeyboardHint : strings.explore.sideTouchHint);
+    final bool called = s.story.id == 'noir' && s.room == 0 && !teach && !s.seen.contains('lieutenant') && !s.seen.contains('phone');
     final bool walking = held.isNotEmpty || goal != null;
     final List<Discovery> listed = s.place.actions.where(_findable).toList();
     final bool alert = prowler.threat != Threat.quiet;
@@ -967,6 +976,10 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                 pickup: _pickup,
                 hint: teach
                     ? lesson
+                    : called
+                    ? strings.explore.hail
+                    : _teachCombination && s.crafted.isEmpty && !_dark
+                    ? strings.explore.combineHint
                     : _dark && !short && !lantern.tried && lantern.lit && lantern.oil > .85
                     ? (keyboard ? strings.explore.darkKeyboardHint : strings.explore.darkTouchHint)
                     : '',

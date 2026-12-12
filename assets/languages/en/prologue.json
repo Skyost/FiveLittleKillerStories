@@ -1,22 +1,7 @@
 {
-  "kicker": "Prologue · ${page} of ${total}",
-  "next": "Next",
   "skip": "Skip the prologue",
   "join": "Join the fire",
-  "titles": [
-    "The last bus",
-    "The rule of the fire",
-    "How the vigil works"
-  ],
-  "pages": [
-    "The bus drops you at the end of the forest road. The next one won’t come by until dawn.\n\nEvery summer, Freddy, Billy, Jason and Michael meet up here, on the shore of Bluestock Lake. They were in the same class as kids. Adrian too, apparently. Everyone knows him, without quite knowing since when.\n\nYou joined their school later. This is the first time they’ve invited you.",
-    "Here, the night is spent telling killer stories. Everyone tells their own, from late afternoon to the last embers.\n\nAnd the rule says the new kid doesn’t just listen. When a storyteller takes the floor, they lend you their part. In their story, you’re the one searching the rooms, walking in the dark and running into their monster.\n\nThese are horror stories. They rarely end well for their hero. That’s all right: when the tale is over, you’re back by the fire."
-  ],
-  "steps": [
-    "Listen to a storyteller, then step into their tale.",
-    "Search each room and pick up what looks useful. Choose an item in your bag to hold it. You can also combine two items.",
-    "When footsteps approach, hide. At the end of the tale, you’ll have to face its monster.",
-    "Between tales, talk to the others around the fire. The unsettling details you noticed in the stories open up new questions, and your notebook keeps track of what doesn’t add up."
-  ],
-  "farewell": "The bus comes back at dawn. There’s still a seat by the fire."
+  "bus": "“Last stop! I’ll be back at dawn.”",
+  "walk": "Hold ↑ or → to walk to the fire.",
+  "touch": "Tap the fire to join the others."
 }

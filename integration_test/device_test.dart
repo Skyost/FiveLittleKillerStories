@@ -41,7 +41,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 125));
     }
     await tap('Listen to Freddy');
-    await tap('Take the hat');
+    await tap('Search the alley');
     await audio.select('noir');
     expect(audio.failure, isEmpty);
     await tap('Places');

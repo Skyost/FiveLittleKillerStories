@@ -4,6 +4,14 @@ Six friends meet around a campfire at Bluestock Lake. One after another, five st
 
 The game plays in landscape. On phones and tablets, the screen stays sideways. Progress is saved on the device as you go.
 
+## From the last bus to the first case
+
+On the forest road, hold ↑ or → to approach the empty log. Tap the clearing or press Enter to walk the whole way. You can also skip the arrival. Once seated, listen to Freddy. You play each storyteller’s part, and the fire is where you return even if their story ends badly.
+
+The short scenes have subtitles. Use the main action whenever you are ready or the replay arrow to watch again. Reduced motion goes straight to the still view. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
+
+Turn Rose’s tram ticket over to read her note. When you put it away, the lieutenant calls you over if you haven’t spoken yet. You can break off the walk and come back later. The notebook keeps both sides of the ticket, the tram map and the other tales’ illustrated clues alongside their transcriptions. You can consult them while solving a puzzle.
+
 ## Controls
 
 | Action | Keyboard | Touch or mouse |
@@ -68,7 +76,7 @@ Choose “Rejoin the others” at the end of a tale to speak to friends before t
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
 
-At dawn you can spend a moment with each friend by choosing their name before you go for help. The order is up to you. At the radio, scroll to the end of the call to choose your answer.
+At dawn, select a friend on the moss or choose a name to try to wake them. Continue to hear the radio, visit the others in any order or go for help. At the radio, scroll to the end of the call to choose your answer.
 
 ## Language
 

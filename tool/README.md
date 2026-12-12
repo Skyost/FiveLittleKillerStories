@@ -7,12 +7,12 @@ The game loads the finished art and audio from `assets/`. Run these scripts when
 | `python tool/draw_people.py` | Seated and standing campers, the forest shadow, witness portraits and Freddy’s hat handoff | `assets/figures/`, `assets/portraits/`, and the two handoff sheets in `assets/camp/` |
 | `python tool/draw_side_people.py` | Side-view actors, including their walking and interaction poses | `assets/exploration/actors/` |
 | `python tool/draw_side_rooms.py --all` | The backdrops and hiding poses of all six tales, the five generated stage layouts, Jason’s board floor and the circus photo proofs | `assets/exploration/rooms/`, `assets/exploration/covers/`, `assets/exploration/stages/` (except `noir.json`), `assets/puzzles/` |
-| `python tool/draw_performances.py` | Playable gestures, running, working witnesses and Jason feeding the fire | `assets/exploration/motion/{gestures,work,firewood}.png` |
+| `python tool/draw_performances.py` | Playable gestures, running, working witnesses, Jason feeding the fire and the cast of the cinematic scenes | `assets/exploration/motion/{gestures,work,firewood,vignettes}.png` |
 | `python tool/draw_set_motion.py` | Moving scenery, its timing and the three loose pickups, from the finished rooms | Other strips and `sets.json` in `assets/exploration/motion/` |
 | `python tool/draw_items.py` | The 16 × 16 bag icons | `assets/items/` |
 | `python tool/draw_app_icon.py` | The camp’s flame animation and the application icons | `android/`, `ios/`, `macos/`, `windows/`, `linux/` and `web/` icons, `docs/icon.png` and the Web loading fire, plus `assets/camp/flame.png` |
 | `python tool/draw_camp_motion.py` | The map of the clearing’s pines and lake for the wind shader | `assets/camp/clearing-motion.png` |
-| `python tool/draw_foley.py` | Two footsteps per surface, discovery, doorway and telephone sounds, and the coastal radio callsigns | `assets/audio/*.wav` |
+| `python tool/draw_foley.py` | Two footsteps per surface, discovery, doorway and telephone sounds, the five opening effects and the coastal radio callsigns | `assets/audio/*.wav` |
 | `python tool/music/render.py --soundfont /path/to/FluidR3_GM.sf2` | The six instrumental tale scores from the MIDI files in `tool/music/` | `assets/audio/{noir,stage,forest,circus,radio,dawn}.mp3` |
 
 ## Setup

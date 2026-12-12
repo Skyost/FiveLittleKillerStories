@@ -2,8 +2,8 @@
   "title": "The Voice on Channel Six",
   "who": "Adrian",
   "time": "Last embers",
-  "opening": "Adrian doesn’t look at anyone when he begins. “Which of you knows what your own voice sounds like when you’re asleep?” A crackle runs through the embers.\n\nThis time, nobody lends you their part. In Adrian’s story, you’re on the last watch at Radio Bluestock, the lake station. The station goes off air at midnight, but the clock has said one minute to midnight for almost an hour. On the return line, a boy is asking to tell one last story. His voice has your breathing.\n\nFind out who this boy is, and why nobody ever let him speak.",
-  "ending": "“Thank you for lending me your place.” The boy takes off the headphones. You try to shout. Your voice keeps reading the weather, all alone inside the radio.\n\nAt camp the fire goes out. Four bodies lie on the moss. Adrian has his finger on the transmit button. Four voices on the radio are calling for help.\n\n“I made them go quiet. I wanted them to listen to me all the way to the end. Just once.”\n\nHe lets go. The calls stop. The child’s voice remains.",
+  "opening": "This time you keep your own name. You’re on watch at Radio Bluestock. Three stations to call before midnight. It’s been 11:59 for an hour.\n\n“Can I tell my story this time?”",
+  "ending": "“Thanks for lending me your seat.” Your voice goes on reading the weather alone.\n\nAdrian lets go of the button. “I silenced them. Just once, I wanted them to hear me out.”",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -100,7 +100,7 @@
     },
     "threshold": {
       "name": "The undated card",
-      "text": "Behind the cabinet, a sealed door bears an undated card: “First broadcast”. On the other side, a child’s voice counts to four. It’s the night Radio Bluestock went on air for the first time.",
+      "text": "“One, two, three, four…” It’s the night of the very first broadcast.",
       "hint": "Open the broadcast cabinet first."
     },
     "manual": {
@@ -338,7 +338,7 @@
     "watchHeadset": "You strip the cord and clamp the plug onto it. In the ear pads, a hiss is already coming through, like a held breath."
   },
   "objectives(map,fallback)": {
-    "switch": "Make the closing call round.",
+    "switch": "Call all three stations before midnight.",
     "deck": "Listen to the lake tape.",
     "tune": "Tune the three watch knobs.",
     "engineer": "Trace the voice drowning out the tape.",

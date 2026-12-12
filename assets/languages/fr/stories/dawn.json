@@ -2,7 +2,7 @@
   "title": "The Sixth Voice",
   "who": "Toi",
   "time": "Avant l’aube",
-  "opening": "Tu les appelles un par un. Tu secoues Freddy par l’épaule, puis plus fort. Aucun des quatre ne respire.\n\nAdrian épingle la dernière page de son cahier près des cendres. Tu y lis ton nom. L’encre est encore humide. « Raconte la fin au micro. Après, je pourrai rentrer. » C’est sa voix d’enfant qui parle dans le poste. Devant toi, il garde la bouche fermée.\n\nLes phares du premier car passent entre les pins. Il faut prévenir quelqu’un.",
+  "opening": "Aucun des quatre ne respire. Sur la dernière page du cahier, ton nom. Adrian garde les lèvres closes. Sa voix d’enfant sort du poste.\n\n« Raconte la fin au micro. Après, je pourrai rentrer. »",
   "ending": "Tu t’assieds juste derrière le chauffeur. « Oui, laissez-la allumée, s’il vous plaît. » Il bascule le petit interrupteur au-dessus du pare-brise. Sur ta manche, une tache de pluie commence à sécher.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {

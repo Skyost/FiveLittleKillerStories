@@ -115,7 +115,7 @@ class _SideScene extends StatelessWidget {
               ),
               if (animate) ...[
                 for (final SceneryStrip strip in room.strips)
-                  if (strip.active(s.seen, reactions, revisiting: revisiting))
+                  if ((strip.name != 'receiver' || s.readyToCall) && strip.active(s.seen, reactions, revisiting: revisiting))
                     lens.place(
                       strip.bounds.left,
                       strip.bounds.top,

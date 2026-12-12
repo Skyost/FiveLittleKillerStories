@@ -160,7 +160,21 @@ class Session extends ChangeNotifier {
   bool get haunted => hunting && story.hunt!.rooms.contains(place.id);
 
   /// Next main objective.
-  String get objective => story.milestones.entries.where((e) => !seen.contains(e.key)).firstOrNull?.value ?? strings.explore.returnToFire;
+  String get objective {
+    // These are steps towards the same call, not extra saved milestones.
+    if (story.id == 'noir' && !seen.contains('phone')) {
+      if (!seen.contains('ticket')) {
+        return strings.explore.trace;
+      }
+      if (!seen.contains('lieutenant')) {
+        return strings.explore.report;
+      }
+    }
+    return story.milestones.entries.where((e) => !seen.contains(e.key)).firstOrNull?.value ?? strings.explore.returnToFire;
+  }
+
+  /// The receiver should only signal once dispatch can be reached.
+  bool get readyToCall => story.id == 'noir' && story.discoveries['phone']!.needs.every(seen.contains);
 
   /// Number of completed main objectives.
   int get beats => story.milestones.keys.where(seen.contains).length;
@@ -294,6 +308,12 @@ class Session extends ChangeNotifier {
     }
     if (canOfferTool(action)) {
       return strings.explore.keyInBag;
+    }
+    if (story.id == 'noir' && action.id == 'phone' && !readyToCall) {
+      if (!seen.contains('ticket')) {
+        return strings.explore.returnForTicket;
+      }
+      return !seen.contains('lieutenant') ? strings.explore.missingOfficer : strings.explore.missingMap;
     }
     // A witness may still have the missing evidence, even in an older save
     // that reached the last room without the follow-up interview.

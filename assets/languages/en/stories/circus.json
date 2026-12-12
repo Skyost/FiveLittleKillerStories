@@ -2,8 +2,8 @@
   "title": "The Clown’s Smile",
   "who": "Michael",
   "time": "Dead of night",
-  "opening": "Michael rolls a coin across his knuckles. “A clown taught me that. His best trick was giving change to someone who hadn’t paid.”\n\nThe coin drops into the sawdust and rolls under the till at the circus. You look down. Your boots have turned into enormous red shoes.\n\n“Michael! We’re waiting for our little auguste!”\n\nThe ring is deserted. The big clown grins down at you from every poster. You work with him every night and you still have no idea what he looks like under the greasepaint. Someone is laughing inside the prop chest.",
-  "ending": "As you make the last catch, Émile slips the portrait inside his jacket. “Thanks, kid. You can stop smiling now.”\n\nHe takes off his red nose. Underneath you see your own face on a day you were sad. The masks are still laughing as the big top folds around you like a music box.\n\nBack at the fire, Michael’s coin has landed on edge between two stones. Adrian picks it up before you can. It casts no shadow in his palm.",
+  "opening": "“Michael! Into the ring, little clown!”\n\nThe big clown laughs behind the canvas. A puppet blocks your way. “Even the performers have to pay to get in.”",
+  "ending": "“Thanks, kid. You can stop smiling.” Under Émile’s red nose is your own face on a sad day.\n\nIn Adrian’s palm the coin casts no shadow.",
   "memento": "The photo without a smile",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -122,7 +122,7 @@
     },
     "threshold": {
       "name": "The drawn tent",
-      "text": "At the end of the punched card, someone has drawn a tent in blue ink. At the back of the workshop, a canvas lifts onto the same tent. Outside, it’s the summer the circus stopped at the lake.",
+      "text": "The tent from the punched card. It’s the summer the circus came to the lake.",
       "hint": "Look at the punched card right to the end."
     },
     "glass": {
@@ -350,7 +350,7 @@
     "emilePortrait": "The print slides into the frame as if it had been made to fit."
   },
   "objectives(map,fallback)": {
-    "till": "Find the artists’ fare.",
+    "till": "Pay the performers’ fare to reach the ring.",
     "rehearse": "Place the artists for the rehearsal.",
     "box": "Make the punched card play.",
     "name": "Find the big clown’s real name.",

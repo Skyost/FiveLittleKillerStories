@@ -194,7 +194,7 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
   Widget build(BuildContext context) {
     final Session s = widget.s;
     if (telling) {
-      return _Interlude(s: s, home: widget.home, library: widget.library);
+      return _Interlude(cue: widget.cue, s: s, home: widget.home, library: widget.library);
     }
 
     return Focus(

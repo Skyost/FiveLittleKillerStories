@@ -2,8 +2,8 @@
   "title": "Screams from the Past",
   "who": "Freddy",
   "time": "Late afternoon",
-  "opening": "Freddy hands you his hat. A drop hangs from the brim, though it hasn’t rained at the lake for weeks. “Here. It suits you better than me.”\n\nIn his story, you’re Freddy, a detective in a city where it never stops raining. Rose, the neighbourhood photographer, has been killed in Elm Alley. Two policemen are guarding the scene: a lieutenant in a hurry to leave, and Officer Blanc, whom you’ve known all your life.\n\n“Rose always kept a tram ticket in her pocket. Even on the days she walked.” Under the brim of the hat, you spot a ticket stuck in the gutter.",
-  "ending": "At the seventh porch you slip the print under the station door. On the other side the lieutenant swears softly. He’s seen the boy.\n\nBlanc aims his camera at you. In the viewfinder you see yourself lying under the umbrella. The flash wipes out the street.\n\nBack at camp Freddy takes his hat. Water trickles down his cheek. Adrian turns a spool of red thread between his fingers. “You forgot the sound it made.” Freddy stops smiling.",
+  "opening": "“Here, detective. Three weeks without rain and my hat’s dripping.”\n\n“Freddy! Someone’s killed Rose, the photographer. She always carried a tram ticket. Can you see it?”",
+  "ending": "“I see him, Freddy. There really was a boy in the print.”\n\nBack at the fire, Adrian spins his spool of red thread. “You left out the sound it made.”",
   "memento": "Rose’s photo",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -159,7 +159,7 @@
     "threshold": {
       "name": "Step into the negative",
       "target": "The top of the stairs",
-      "text": "Behind the third negative, you feel a draught. On the other side of the paper, it’s still daylight and a tram is braking. You put your hand through, then your shoulder: it’s the day before the crime.",
+      "text": "Tram brakes squeal behind the print. It’s the day before the murder. Rose is still alive.",
       "hint": "Look at the three negatives first."
     },
     "frames": {

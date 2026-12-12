@@ -2,8 +2,8 @@
   "title": "A Shadow in the Bluestock Forest",
   "who": "Jason",
   "time": "Première nuit",
-  "opening": "Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »\n\nLes chaussures de ta mère t’attendent au départ du sentier, bien rangées et sèches. Tu les as vues pour la dernière fois le soir de la crue, quand elle est partie relever les balises. À Bluestock, on cherche encore la garde forestière.\n\nSur l’autre rive, l’Ombre rabat sa capuche. Quelqu’un appelle le chien de ton enfance. Tu reconnais la voix de ta mère. Puis elle appelle ton nom.\n\n« Jason ? »",
-  "ending": "Près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. « Ils sont passés tous les deux ? » Tu lui dis qu’Adrian et toi, vous avez atteint le quai. Ses épaules se détendent. Ta main traverse sa manche.\n\nSur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! » L’Ombre rabat son capuchon sur vous deux.\n\nJason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.",
+  "opening": "Ta mère, la garde forestière, a disparu la nuit de la crue. Sa voix te parvient de l’autre rive.\n\n« Jason ? Tu te souviens des balises ? La carte est dans ma cabane. »",
+  "ending": "« Vous êtes passés tous les deux ? »\n« Oui, maman. Adrian et moi. »\n\nAu feu, les trois balises du sentier sont tracées sur le sac d’Adrian.",
   "memento": "La carte du chemin long",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -114,7 +114,7 @@
     },
     "threshold": {
       "name": "Le son de la vieille bouée",
-      "text": "Au loin, la cloche du bac de ton enfance répond à ton sifflet. Tu écartes un rideau de branches : la rivière est haute, il pleut à verse. C’est la nuit de la crue.",
+      "text": "La cloche du bac répond à ton sifflet. C’est la nuit de la crue.",
       "hint": "La fausse voix couvre tout. Fais-la taire d’abord."
     },
     "scope": {
@@ -292,7 +292,7 @@
     "strappedClapper": "Tu passes la lanière dans l’anneau du battant et serres le nœud de ta mère. Le laiton heurte ta paume. Quelque part dans le bois, quelque chose tourne la tête."
   },
   "objectives(map,fallback)": {
-    "drawer": "Orienter le plan de la cabane.",
+    "drawer": "Retrouver la piste de ta mère sur le plan de la cabane.",
     "cross": "Franchir le gué sur les pas de la garde.",
     "call": "Dissiper la fausse voix.",
     "ferry": "Retrouver le témoin de la crue.",

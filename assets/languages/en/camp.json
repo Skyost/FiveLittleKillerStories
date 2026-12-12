@@ -30,7 +30,7 @@
   ],
   "asides": [
     [
-      "“I’ll lend you the hat. Tonight, you’re the detective. Do you know the stop where Rose used to catch the tram?”",
+      "“First time at the fire? We each tell a killer story. You get to play our part. If you die in there, we’ll keep your seat warm.”",
       "“Who put my seat in a draught?” Billy shuffles up to make room. “Here. Best seat in the house.”",
       "“Keep your shoes on tonight. Chestnut burrs everywhere.” Jason shows you one stuck to his sole.",
       "“Heads, Freddy cooks breakfast. Tails, we eat it cold.” Michael flips his coin. “Same thing,” says Billy.",
@@ -39,7 +39,7 @@
     ],
     [
       "Freddy wrings out the brim of his hat. “Three weeks without a drop. I checked before we left.”",
-      "“If I fall, you wait until the end of the act to help me, OK?”",
+      "“At twelve I could cry on cue. One night someone clapped before I’d even started.”",
       "Jason hands you a mug. “Give it a minute. Billy burnt his tongue last year.” “I did a whole act like that!” Billy protests.",
       "“I like it when actors fluff their bow. You see the person for a second.”",
       "Adrian draws a curtain in the dirt with the tip of his shoe.",
@@ -48,7 +48,7 @@
     [
       "“My photo is still developing,” Freddy whispers.",
       "Billy rolls up his trouser leg to show you the little scar on his shin. “Freddy signed my cast with his detective name.”",
-      "“When you’re lost, you’re allowed to retrace your steps. My mother told me that my whole life.”",
+      "“When Mum was late we’d say she’d taken the long way home. There was no long way.”",
       "Michael balances his coin on Billy’s knee. “Left one still works?” Billy kicks. The coin lands in Michael’s pocket. They both burst out laughing.",
       "“I remember the ferry,” says Adrian. Jason looks up. “Were you coming to the lake that far back?”",
       "Night has cut the lake in two. You can see the shore but no longer its reflection."
@@ -57,7 +57,7 @@
       "Freddy looks carefully under the bench. “Funny, I thought I heard a train.”",
       "Billy claps softly. “Just warming my hands, Michael. You’ll have to earn the rest.”",
       "“Tomorrow I’m going back to the nursery. I need to know what grew there.”",
-      "“Promise me one thing. If it isn’t funny, you don’t laugh.”",
+      "“A clown taught me this trick. He’d give change to people who hadn’t paid a penny.”",
       "Adrian keeps his hands in his sleeves. Still, you can hear a coin turning.",
       "The embers have taken the shape of the little stones of the ford."
     ],
@@ -66,7 +66,7 @@
       "Billy looks at Adrian. “Were you part of the troupe?”",
       "Jason pricks up his ears. A radio crackles behind the tree line.",
       "Michael has lost his coin. He’s stopped looking for it in the grass.",
-      "“Don’t count the people who talk. Count the ones who listen.”",
+      "“Which of you knows what your own voice sounds like when you sleep?”",
       "In the black glass of your phone, the fire is reflected twice."
     ]
   ],
@@ -204,10 +204,10 @@
   "cluesFound": "Unsettling details found: ${found} of ${total}",
   "rejoinGroup": "Rejoin the others",
   "enterStory(map)": {
-    "noir": "Take the hat",
+    "noir": "Search the alley",
     "stage": "Answer the call",
     "forest": "Follow the trail markers",
-    "circus": "Step into the red shoes",
+    "circus": "Approach the box office",
     "radio": "Take the night shift",
     "dawn": "Go for help"
   },

@@ -8,6 +8,7 @@
   "openBag": "Open the bag",
   "observe": "Look around",
   "memento": "Keepsake found",
+  "noted": "Written in the notebook",
   "holding": "In hand · ${item}",
   "bag": "Bag · ${count}",
   "unlocked": "New place open: ${place}",

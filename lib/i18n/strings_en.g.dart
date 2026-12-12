@@ -669,6 +669,8 @@ class _Translations$explore$en extends Translations$explore$fr {
   @override
   String get memento => 'Keepsake found';
   @override
+  String get noted => 'Written in the notebook';
+  @override
   String holding({required Object item}) => 'In hand · ${item}';
   @override
   String bag({required Object count}) => 'Bag · ${count}';

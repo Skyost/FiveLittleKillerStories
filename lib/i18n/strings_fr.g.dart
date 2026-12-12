@@ -820,6 +820,9 @@ class Translations$explore$fr {
   /// fr: 'Souvenir retrouvé'
   String get memento => 'Souvenir retrouvé';
 
+  /// fr: 'Noté dans le carnet'
+  String get noted => 'Noté dans le carnet';
+
   /// fr: 'En main · ${item}'
   String holding({required Object item}) => 'En main · ${item}';
 

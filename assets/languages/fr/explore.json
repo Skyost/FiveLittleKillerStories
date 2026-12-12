@@ -8,6 +8,7 @@
   "openBag": "Ouvrir le sac",
   "observe": "Observer le lieu",
   "memento": "Souvenir retrouvé",
+  "noted": "Noté dans le carnet",
   "holding": "En main · ${item}",
   "bag": "Sac · ${count}",
   "unlocked": "Nouveau lieu ouvert : ${place}",

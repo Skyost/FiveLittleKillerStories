@@ -132,7 +132,9 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       final String key = '${story.id}_$id';
       if (strings.staging.lines.containsKey(key)) {
         spoken.add(key);
-        expect(find.byType(Dialog), findsNothing, reason: 'A second account followed $key');
+        // Words alone are enough unless there is something to handle or keep.
+        final bool account = a.item.isNotEmpty || a.clue || a.secret || key == 'noir_camera';
+        expect(find.byType(Dialog), account ? findsOneWidget : findsNothing, reason: 'Field note after $key');
       }
       expect(s.seen, contains(id), reason: '${story.id}/$id');
       if (s.phase == Phase.fireside) {

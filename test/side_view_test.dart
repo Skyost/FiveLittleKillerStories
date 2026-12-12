@@ -1050,6 +1050,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.seen, contains('caption'));
     expect(find.text(strings.staging.lines['noir_caption']!), findsOneWidget);
+    await readSpeech(tester);
+    expect(find.text(strings.explore.noted), findsOneWidget, reason: 'the account waits in the notebook');
+    expect(find.byType(Dialog), findsNothing);
     await tester.pumpAndSettle();
     expect(marker(story.discoveries['caption']!.name), findsOneWidget, reason: 'the lantern now reaches it');
     expect(oil(tester), isNot(strings.explore.lanternLeft(percent: 100)), reason: 'walking in the dark burns oil');

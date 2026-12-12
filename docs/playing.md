@@ -43,7 +43,7 @@ A locked door and its lock respond to the same action. When you have the bedroom
 
 The friends turn towards the speaker at the fire. In a tale, standing still for a few seconds gives each storyteller time for a personal gesture. Some details in the scenery react to what you have just read or change when you come back. You can solve every puzzle with the system’s reduced motion setting on. It skips these effects and makes pickups and door crossings immediate once you reach them.
 
-A bubble identifies whoever is speaking. A voice on the phone comes from the receiver. An arrow marks a longer speech. Touch the bubble or press E, Enter or Space to advance, or let the next line appear on its own. You can walk while someone speaks. Ask again if you missed a request. Simple pickups and opened passages appear at the top of the screen.
+A bubble identifies whoever is speaking. A voice on the phone comes from the receiver. An arrow marks a longer speech. Touch the bubble or press E, Enter or Space to advance, or let the next line appear on its own. You can walk while someone speaks. Ask again if you missed a request. When you find something to keep or handle, its full description opens after the last bubble. Otherwise a notice at the top of the screen tells you the account is in the notebook. Simple pickups and opened passages appear there too.
 
 The notebook keeps the full account, including the witness’s initial request. “What you have worked out” separates facts, contradictions and open questions. Some questions disappear when you learn the answer.
 

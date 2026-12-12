@@ -94,8 +94,10 @@ mixin _Investigation on State<_SideExploration> {
 
   /// Opens a discovery: its missing clue, its puzzle, then its account.
   ///
-  /// A spoken reaction replaces the first field note. The notebook keeps
-  /// the account. Only pickups and navigation use the notice above the set.
+  /// A spoken reaction comes first. When the discovery has something to
+  /// handle or keep, a document, an item or an unsettling detail, its field
+  /// note follows the last bubble. Otherwise the notice above the set says
+  /// that the account is in the notebook, alongside pickups and navigation.
   Future<void> _examine(Discovery a, Resident? person) async {
     final Widget? document = _document(s, a.id, cue, handle: true);
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
@@ -159,11 +161,21 @@ mixin _Investigation on State<_SideExploration> {
               },
             )
           : null;
-      if (interview || greeting || line != null) {
+      // Words alone can leave out what the player needs to understand.
+      final bool account = line != null && !greeting && (document != null || view != null || a.item.isNotEmpty || a.clue || a.secret);
+      if (account) {
+        await _speak(line, voice: voice, from: a.id);
+        if (!mounted) {
+          return;
+        }
+      }
+      if (!account && (interview || greeting || line != null)) {
         if (passage != null) {
           _notify(strings.explore.unlocked(place: passage.$1), destination: unlocked);
         } else if (a.item.isNotEmpty) {
           _notify(strings.explore.holding(item: s.story.itemName(a.item)));
+        } else if (line != null && !interview && !greeting) {
+          _notify(strings.explore.noted);
         }
         // The interview has already played its final reply. An ordinary
         // reaction never queues a second account or delays the room motion.

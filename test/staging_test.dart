@@ -47,6 +47,43 @@ void main() {
     }
   });
 
+  test('Witness requests, closing lines, calls and evidence come from the tale files', () {
+    for (final Story story in stories) {
+      for (final Place place in story.rooms) {
+        for (final Resident person in place.residents) {
+          for (final String id in [person.waitsFor, person.hailsAfter, ...person.settledBy].where((id) => id.isNotEmpty)) {
+            expect(story.discoveries, contains(id), reason: '${story.id}/${person.sprite}');
+          }
+          if (person.settledBy.isNotEmpty) {
+            for (final AppLocale locale in AppLocale.values) {
+              expect(locale.buildSync().inquiry.after, contains(person.sprite), reason: '${locale.languageTag} ${person.sprite}');
+            }
+          }
+        }
+      }
+      for (final Discovery a in story.discoveries.values.where((a) => a.puzzle?.onSet ?? false)) {
+        expect(a.puzzle!.kind, PuzzleKind.sequence, reason: '${story.id}/${a.id}');
+      }
+    }
+    for (final AppLocale locale in AppLocale.values) {
+      for (final String key in locale.buildSync().inquiry.reactions.keys) {
+        final [String tale, String id] = key.split('_');
+        expect(stories.firstWhere((story) => story.id == tale).discoveries, contains(id), reason: key);
+      }
+    }
+    final Story noir = stories.first;
+    final Resident blanc = noir.rooms.first.residents.firstWhere((r) => r.sprite == 'blanc');
+    expect(blanc.reply({}), WitnessReply.request);
+    expect(blanc.reply({'negatives'}), WitnessReply.aside);
+    expect(blanc.reply({'negatives', 'alibi'}), WitnessReply.aside, reason: 'the badge is still missing');
+    expect(blanc.reply({'negatives', 'alibi', 'badge'}), WitnessReply.settled);
+    final Resident lieutenant = noir.rooms.first.residents.firstWhere((r) => r.sprite == 'lieutenant');
+    expect(lieutenant.hails({}), isFalse);
+    expect(lieutenant.hails({'ticket'}), isTrue);
+    expect(lieutenant.hails({'ticket', 'lieutenant'}), isFalse);
+    expect(noir.discoveries.values.where((a) => a.evidence).map((a) => a.id), unorderedEquals(['ticket', 'negatives']));
+  });
+
   test('The notebook states what the player has worked out, one proof at a time, and keeps it on reload', () {
     final s = Session(stories);
     expect(s.insights, [Insight.tales]);

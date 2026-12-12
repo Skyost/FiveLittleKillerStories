@@ -99,6 +99,7 @@
       "residents": [
         {
           "sprite": "usher",
+          "settledBy": ["testimony"],
           "action": "voice",
           "poseOffset": 84,
           "followUp": [
@@ -559,6 +560,7 @@
       "residents": [
         {
           "sprite": "seam",
+          "waitsFor": "testimony",
           "action": "seam",
           "poseOffset": 178
         }

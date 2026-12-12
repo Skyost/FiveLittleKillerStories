@@ -125,10 +125,7 @@ class _BagState extends State<_Bag> {
     );
   }
 
-  bool _isEvidence(String id) => switch ((widget.s.story.id, id)) {
-    ('noir', 'negatives' || 'ticket') || ('forest', 'tally') || ('radio', 'wax') => true,
-    _ => false,
-  };
+  bool _isEvidence(String id) => widget.s.story.discoveries[id]?.evidence ?? false;
 }
 
 /// Pixel icon of a bag item. The file in `assets/items/` is named after the

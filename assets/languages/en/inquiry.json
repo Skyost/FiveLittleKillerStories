@@ -260,6 +260,8 @@
     "The lookout",
     "The studios"
   ],
-  "handwriting": "The next line… That’s my handwriting.",
-  "paint": "Someone painted his smile back on. In every photo."
+  "reactions(map)": {
+    "stage_lise": "The next line… That’s my handwriting.",
+    "circus_diary": "Someone painted his smile back on. In every photo."
+  }
 }

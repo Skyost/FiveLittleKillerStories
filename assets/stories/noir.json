@@ -13,7 +13,8 @@
           "id": "lieutenant"
         },
         {
-          "id": "ticket"
+          "id": "ticket",
+          "evidence": true
         },
         {
           "id": "show",
@@ -25,6 +26,7 @@
           ],
           "tool": "blancBadge",
           "puzzle": {
+            "onSet": true,
             "kind": "sequence",
             "answer": [
               2,
@@ -88,6 +90,8 @@
       "residents": [
         {
           "sprite": "blanc",
+          "waitsFor": "negatives",
+          "settledBy": ["badge", "alibi"],
           "action": "blanc",
           "followUp": [
             "alibi",
@@ -97,6 +101,8 @@
         },
         {
           "sprite": "lieutenant",
+          "waitsFor": "phone",
+          "hailsAfter": "ticket",
           "action": "lieutenant",
           "leaves": "phone",
           "poseOffset": 200
@@ -119,6 +125,7 @@
             "lieutenant"
           ],
           "puzzle": {
+            "onSet": true,
             "kind": "sequence",
             "answer": [
               1
@@ -320,6 +327,7 @@
         },
         {
           "id": "negatives",
+          "evidence": true,
           "needs": [
             "breaker"
           ]
@@ -492,6 +500,8 @@
       "residents": [
         {
           "sprite": "rose",
+          "waitsFor": "restore",
+          "settledBy": ["camera"],
           "action": "rose",
           "poseOffset": 212
         }

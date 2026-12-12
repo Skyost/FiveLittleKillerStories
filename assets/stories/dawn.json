@@ -362,6 +362,7 @@
         },
         {
           "sprite": "driver",
+          "waitsFor": "bus",
           "action": "driver",
           "poseOffset": 112
         }

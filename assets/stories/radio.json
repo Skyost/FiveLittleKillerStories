@@ -386,6 +386,7 @@
         },
         {
           "id": "wax",
+          "evidence": true,
           "item": "waxDisc"
         },
         {
@@ -441,6 +442,8 @@
       "residents": [
         {
           "sprite": "engineer",
+          "waitsFor": "wax",
+          "settledBy": ["curfew"],
           "action": "engineer",
           "poseOffset": 61,
           "followUp": [

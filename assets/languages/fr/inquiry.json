@@ -260,6 +260,8 @@
     "La vigie",
     "Les studios"
   ],
-  "handwriting": "La suite… C’est mon écriture.",
-  "paint": "Quelqu’un lui a repeint le sourire. Sur toutes les photos."
+  "reactions(map)": {
+    "stage_lise": "La suite… C’est mon écriture.",
+    "circus_diary": "Quelqu’un lui a repeint le sourire. Sur toutes les photos."
+  }
 }

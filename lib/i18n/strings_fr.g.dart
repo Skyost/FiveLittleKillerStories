@@ -1341,12 +1341,10 @@ class Translations$inquiry$fr {
     'La vigie',
     'Les studios',
   ];
-
-  /// fr: 'La suite… C’est mon écriture.'
-  String get handwriting => 'La suite… C’est mon écriture.';
-
-  /// fr: 'Quelqu’un lui a repeint le sourire. Sur toutes les photos.'
-  String get paint => 'Quelqu’un lui a repeint le sourire. Sur toutes les photos.';
+  Map<String, String> get reactions => {
+    'stage_lise': 'La suite… C’est mon écriture.',
+    'circus_diary': 'Quelqu’un lui a repeint le sourire. Sur toutes les photos.',
+  };
 }
 
 // Path: journal

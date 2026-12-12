@@ -282,7 +282,8 @@
           "id": "scope"
         },
         {
-          "id": "tally"
+          "id": "tally",
+          "evidence": true
         }
       ],
       "world": {
@@ -470,6 +471,8 @@
       "residents": [
         {
           "sprite": "ferry",
+          "waitsFor": "passenger",
+          "settledBy": ["passenger"],
           "action": "ferry",
           "poseOffset": 128,
           "followUp": [

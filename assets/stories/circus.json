@@ -467,6 +467,7 @@
       "residents": [
         {
           "sprite": "photographer",
+          "waitsFor": "song",
           "action": "photographer",
           "poseOffset": 60
         }
@@ -607,6 +608,8 @@
       "residents": [
         {
           "sprite": "tailor",
+          "waitsFor": "wagons",
+          "settledBy": ["convoy"],
           "action": "tailor",
           "poseOffset": 70,
           "followUp": [

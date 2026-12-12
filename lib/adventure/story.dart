@@ -90,7 +90,8 @@ class Puzzle {
       positions = text.positions ?? const [],
       grid = _words(data, 'grid'),
       replies = text.replies ?? const [],
-      image = data['image'] as String? ?? '';
+      image = data['image'] as String? ?? '',
+      onSet = data['onSet'] == true;
 
   /// Questions whose answers are material to this testimony.
   final List<int> testimony;
@@ -106,6 +107,10 @@ class Puzzle {
 
   /// Illustration in assets/puzzles used by a mosaic.
   final String image;
+
+  /// Whether the exchange is played with the actors in the room, like an
+  /// interview, instead of on a device sheet.
+  final bool onSet;
 
   /// Device family.
   final PuzzleKind kind;
@@ -149,7 +154,8 @@ class Discovery {
       clue = data['clue'] == true,
       cameo = data['cameo'] == true,
       finish = data['finish'] == true,
-      escape = data['escape'] == true;
+      escape = data['escape'] == true,
+      evidence = data['evidence'] == true;
 
   /// Stable save key.
   final String id;
@@ -201,6 +207,10 @@ class Discovery {
   /// Whether success ends the current chapter.
   final bool finish;
 
+  /// Whether the bag lists this discovery as evidence the player can handle
+  /// again.
+  final bool evidence;
+
   /// Terminal discoveries hand over to the next scene as soon as they succeed.
   bool get opensFieldNote => !finish && !escape;
 }
@@ -221,7 +231,10 @@ class Resident {
         final String id => [id],
         final List<dynamic> ids => ids.cast<String>(),
         _ => const [],
-      };
+      },
+      waitsFor = data['waitsFor'] as String? ?? '',
+      settledBy = _words(data, 'settledBy'),
+      hailsAfter = data['hailsAfter'] as String? ?? '';
 
   /// Costume and original sprite sheet.
   final String sprite;
@@ -252,8 +265,43 @@ class Resident {
   /// new evidence.
   final List<String> followUps;
 
+  /// Discovery the witness asks for in their greeting. Until it is made,
+  /// talking to them again repeats the request.
+  final String waitsFor;
+
+  /// Discoveries that close the witness's part. Once all are made, they
+  /// speak their closing line, `inquiry.after` under their sprite.
+  final List<String> settledBy;
+
+  /// Discovery after which the witness calls the player over, until the
+  /// player has spoken to them.
+  final String hailsAfter;
+
   /// Whether talking to this witness opens the discovery [id].
   bool speaksFor(String id) => action == id || followUps.contains(id);
+
+  /// What the witness says when the player comes back, given what is [seen].
+  WitnessReply reply(Set<String> seen) {
+    if (settledBy.isNotEmpty && settledBy.every(seen.contains)) {
+      return WitnessReply.settled;
+    }
+    return waitsFor.isNotEmpty && !seen.contains(waitsFor) ? WitnessReply.request : WitnessReply.aside;
+  }
+
+  /// Whether the witness calls the player over, given what is [seen].
+  bool hails(Set<String> seen) => hailsAfter.isNotEmpty && seen.contains(hailsAfter) && !seen.contains(action);
+}
+
+/// What a witness says when the player talks to them again.
+enum WitnessReply {
+  /// Their greeting, repeating a request that is still pending.
+  request,
+
+  /// Their closing line, once their part is over.
+  settled,
+
+  /// Their ordinary aside.
+  aside,
 }
 
 /// An illustrated location.

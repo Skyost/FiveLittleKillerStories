@@ -1092,9 +1092,10 @@ class _Translations$inquiry$en extends Translations$inquiry$fr {
     'The studios',
   ];
   @override
-  String get handwriting => 'The next line… That’s my handwriting.';
-  @override
-  String get paint => 'Someone painted his smile back on. In every photo.';
+  Map<String, String> get reactions => {
+    'stage_lise': 'The next line… That’s my handwriting.',
+    'circus_diary': 'Someone painted his smile back on. In every photo.',
+  };
 }
 
 // Path: journal

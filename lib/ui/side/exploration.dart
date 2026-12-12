@@ -791,10 +791,14 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
             _follow(guide);
           }
         }
-        // Use the ordinary, interruptible walk. The officer only counts as
-        // interviewed on arrival, including when a checkpoint is reloaded.
-        if (s.story.id == 'noir' && a.id == 'ticket' && !s.seen.contains('lieutenant')) {
-          _approach(s.story.discoveries['lieutenant']!);
+        // A witness who calls the player over is reached by the ordinary,
+        // interruptible walk. They only count as met on arrival, including
+        // when a checkpoint is reloaded.
+        for (final Resident caller in s.place.residents) {
+          if (caller.hailsAfter == a.id && caller.hails(s.seen) && s.present(caller)) {
+            _approach(s.story.discoveries[caller.action]!);
+            break;
+          }
         }
         if (a.item.isNotEmpty && s.crafted.isEmpty && s.story.recipes.any((recipe) => recipe.parts.contains(a.item) && recipe.parts.every(s.bag.contains))) {
           _teachCombination = true;
@@ -1033,7 +1037,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
         : atTicket
         ? (keyboard ? strings.explore.readKeyboard : strings.explore.readTouch)
         : (keyboard ? strings.explore.sideKeyboardHint : strings.explore.sideTouchHint);
-    final bool called = s.story.id == 'noir' && s.room == 0 && !teach && !s.seen.contains('lieutenant') && !s.seen.contains('phone');
+    final Resident? caller = teach ? null : s.place.residents.where((r) => r.hails(s.seen) && s.present(r)).firstOrNull;
     final bool walking = held.isNotEmpty || goal != null;
     final List<Discovery> listed = s.place.actions.where(_findable).toList();
     final bool alert = prowler.threat != Threat.quiet;
@@ -1089,7 +1093,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                 speaking: speaking ?? _speech?.speaker,
                 speech: _speech,
                 nextPage: _nextPage,
-                hail: called ? (s.place.residents.singleWhere((r) => r.sprite == 'lieutenant'), strings.explore.hail) : null,
+                hail: caller == null ? null : (caller, strings.explore.hail),
                 witness: _witness,
                 cue: (sound) {
                   if (_calm && !alert) {

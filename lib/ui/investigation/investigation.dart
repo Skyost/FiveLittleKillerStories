@@ -63,34 +63,12 @@ mixin _Investigation on State<_SideExploration> {
   }
 
   // Once a witness has given the player a lead, let them repeat it while
-  // it still matters. Later touches return to their ordinary aside.
-  String _reminder(Resident person) {
-    final String? change = switch (person.sprite) {
-      'blanc' when s.seen.contains('badge') => 'alibi',
-      'rose' => 'camera',
-      'usher' => 'testimony',
-      'ferry' => 'passenger',
-      'tailor' => 'convoy',
-      'engineer' => 'curfew',
-      _ => null,
-    };
-    if (change != null && s.seen.contains(change)) {
-      return strings.inquiry.after[person.sprite]!;
-    }
-    final String? pending = switch ((s.story.id, person.action)) {
-      ('noir', 'lieutenant') => 'phone',
-      ('noir', 'blanc') => 'negatives',
-      ('noir', 'rose') => 'restore',
-      ('stage', 'seam') => 'testimony',
-      ('forest', 'ferry') => 'passenger',
-      ('circus', 'photographer') => 'song',
-      ('circus', 'tailor') => 'wagons',
-      ('radio', 'engineer') => 'wax',
-      ('dawn', 'driver') => 'bus',
-      _ => null,
-    };
-    return pending != null && !s.seen.contains(pending) ? person.greeting : person.aside;
-  }
+  // it still matters. The story data says which discoveries count.
+  String _reminder(Resident person) => switch (person.reply(s.seen)) {
+    WitnessReply.request => person.greeting,
+    WitnessReply.settled => strings.inquiry.after[person.sprite]!,
+    WitnessReply.aside => person.aside,
+  };
 
   /// Opens a discovery: its missing clue, its puzzle, then its account.
   ///
@@ -123,7 +101,7 @@ mixin _Investigation on State<_SideExploration> {
     }
     final bool interview = a.puzzle?.kind == PuzzleKind.interview;
     if (a.puzzle case final Puzzle puzzle) {
-      final bool? result = interview || (s.story.id == 'noir' && (a.id == 'phone' || a.id == 'show'))
+      final bool? result = interview || puzzle.onSet
           ? await showDialog<bool>(context: context, builder: (_) => _Interview(s, stage.rooms[s.room], a, person, cue))
           : await _sheet<bool>(context, a.name, _Device(puzzle, s, cue));
       if (result != true || !mounted) {
@@ -209,13 +187,9 @@ mixin _Investigation on State<_SideExploration> {
                 : strings.explore.holding(item: s.story.itemName(a.item)),
           );
           if (mounted && document != null) {
-            // The hidden handwriting and repainted smile belong to the
-            // observer, not to the person who wrote the original note.
-            final String? reaction = switch (key) {
-              'stage_lise' => strings.inquiry.handwriting,
-              'circus_diary' => strings.inquiry.paint,
-              _ => null,
-            };
+            // A reaction to a document belongs to the observer, not to the
+            // person who wrote the original note.
+            final String? reaction = strings.inquiry.reactions[key];
             if (reaction != null) {
               unawaited(_speak(reaction));
             }

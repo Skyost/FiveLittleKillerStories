@@ -65,6 +65,7 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `puzzle` | A mechanism to solve, see below |
 | `clue` | An optional unsettling detail, kept between tales |
 | `cameo` | The tale’s optional meeting with the Prompter, kept between tales. It is not a clue and does not change the ending |
+| `evidence` | The bag lists the discovery under evidence, so the player can handle its document again |
 | `secret` | The tale’s personal keepsake |
 | `finish` | Success opens the duel or the final choice. The discovery text leads into the next scene. If this is the resident’s first interaction, their greeting follows the text before the duel rules |
 | `escape` | The player reaches the safe ending (dawn only) |
@@ -85,6 +86,7 @@ The ferrywoman’s `passenger`, the tailor’s `convoy` and the engineer’s `cu
 | `start` | The initial configuration, when it matters |
 | `grid` | Rows of a trail, a track plan or a punched roll |
 | `image` | The picture of a `mosaic`, in `assets/puzzles/` |
+| `onSet` | Play a `sequence` with the actors in the room, like an interview, instead of on a device sheet |
 
 The labels, positions, replies and prompt are in the translation, under `puzzles`. Their lists must keep the same length in every language, since `answer` refers to them by index.
 
@@ -99,6 +101,9 @@ An interview uses one discovery ID throughout. Keep that ID unique across `inqui
 | `followUp` | Later conversations, in order, once their conditions are met |
 | `leaves` | The discovery after which the witness has left |
 | `curtainCall` | The witness only appears once the player has met the Prompter in every tale that has a `cameo` |
+| `waitsFor` | The discovery the greeting asks for. Until it is made, talking to the witness again repeats the greeting |
+| `settledBy` | Discoveries that end the witness’s part. Once all are made, they say `inquiry.after` under their sprite instead of their aside |
+| `hailsAfter` | After this discovery, the witness calls the player over and the hero walks to them, until they have spoken |
 | `poseOffset` | Shifts the idle animation so witnesses don’t blink in sync |
 
 ## Stage file

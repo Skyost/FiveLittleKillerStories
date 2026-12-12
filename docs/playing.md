@@ -31,6 +31,7 @@ Turn Rose’s tram ticket over to read her note. When you put it away, the lieut
 | Open the bag, hold or combine objects | I | The bag button, then “Combine” |
 | Open the exploration menu or close a panel | Esc | Menu or the panel’s close button |
 | Read the notebook | J | The place name at the top left |
+| Move on to the next speech bubble | E, Enter or Space | The bubble |
 | Act during a confrontation | 1 to 5, arrows and Space | The panel buttons |
 | Work a mechanism | Tab, then Enter or Space; arrows for a route | Touch its keys, dials, lamps, points, vanes or holes |
 
@@ -42,7 +43,9 @@ A locked door and its lock respond to the same action. When you have the bedroom
 
 The friends turn towards the speaker at the fire. In a tale, standing still for a few seconds gives each storyteller time for a personal gesture. Some details in the scenery react to what you have just read or change when you come back. You can solve every puzzle with the system’s reduced motion setting on. It skips these effects and makes pickups and door crossings immediate once you reach them.
 
-You can keep walking through a brief exchange or watch what happens when you unlock a passage. Examine the object again or read the notebook to revisit the full observation. Interviews, documents and mechanisms pause the action.
+Whoever speaks, a witness, a voice on the line or your own character, does so in a bubble above their head, with their name. A long speech continues in the next bubble: an arrow shows that more is coming. Touch the bubble or press E, Enter or Space to move on, or wait for it to turn by itself. You can keep walking while a witness talks or leads the way. What you see and learn opens a field note after any words said aloud. Interviews, documents and mechanisms pause the action. Simple pickups and opened passages appear as a short notice at the top of the screen, which is kept for the game’s own messages.
+
+The notebook opens with “What you have worked out”: a few plain sentences that add up what the clues have shown so far, across the tales. Examine an object again or read the notebook to revisit a full observation.
 
 Turn the class photo over, compare the three negatives by time or turn the wax disc. You can fit the loose portrait to the class photo when you have both pieces. This also works through “Combine” in the bag. Handling a copy in the notebook leaves the bag alone.
 

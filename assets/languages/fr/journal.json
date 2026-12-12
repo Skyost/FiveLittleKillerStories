@@ -1,5 +1,14 @@
 {
   "current": "EN COURS",
+  "understood": "CE QUE TU AS COMPRIS",
+  "insights(map)": {
+    "tales": "Au feu, chacun de tes amis raconte une histoire et t’y donne son rôle.",
+    "stray": "Dans ces histoires traînent les affaires d’un enfant dont personne ne parle.",
+    "same": "D’une histoire à l’autre, les mêmes objets reviennent. C’est le même enfant.",
+    "four": "Tes amis se souviennent de quatre enfants. Les indices en comptent cinq.",
+    "adrian": "Le cinquième s’appelle Adrian. Il n’a jamais pu dire son prénom à l’antenne.",
+    "prompter": "Le souffleur compte toujours une personne de plus que prévu."
+  },
   "keepsakes": "SOUVENIRS DE LA VEILLÉE",
   "empty": "Tes premières observations seront consignées ici.",
   "remarks": "CE QUI NE COLLE PAS",

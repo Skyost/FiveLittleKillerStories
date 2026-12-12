@@ -17,8 +17,14 @@ mixin _Investigation on State<_SideExploration> {
   bool get _canTravel;
   bool _teachCombination = false;
 
-  /// Lets exploration continue while the pickup text is visible.
-  void _announcePickup(String text, {Resident? speaker, int? destination});
+  /// Shows an interface message at the top of the screen, with a way to
+  /// [destination] when a place has just opened. Exploration goes on.
+  void _notify(String text, {int? destination});
+
+  /// Says [text] aloud in bubbles above [speaker], above the object [from]
+  /// when another [voice] talks, or above the hero. Completes once the last
+  /// bubble has been read.
+  Future<void> _speak(String text, {Resident? speaker, String? voice, String? from});
 
   /// Plays the first inspection after any requirements and choices have succeeded.
   Future<void> _handleProp(Discovery action);
@@ -56,11 +62,11 @@ mixin _Investigation on State<_SideExploration> {
     }
   }
 
-  // These short exchanges can follow the player. Interviews, instructions
-  // from the lieutenant and the Prompter's interruptions hold the floor.
-  static const _inPassing = {'blanc', 'voice', 'tailor', 'driver'};
-
   /// Opens a discovery: its missing clue, its puzzle, then its account.
+  ///
+  /// Three channels never mix. Whatever someone says aloud, the hero
+  /// included, appears in bubbles above them. What the hero sees or learns
+  /// opens a field note. The top of the screen only carries the interface.
   Future<void> _examine(Discovery a, Resident? person) async {
     final Widget? document = _document(s, a.id, cue, handle: true);
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
@@ -77,7 +83,11 @@ mixin _Investigation on State<_SideExploration> {
       s.equip(a.tools.single);
     }
     if (s.seen.contains(a.id)) {
-      await _note(context, person?.name ?? a.name, person?.aside ?? a.text, voice: a.opensFieldNote ? person : null, illustration: view, document: document);
+      if (person != null && a.opensFieldNote) {
+        await _speak(person.aside, speaker: person);
+      } else {
+        await _note(context, a.name, a.text, illustration: view, document: document);
+      }
       return;
     }
     if (a.puzzle != null) {
@@ -98,8 +108,13 @@ mixin _Investigation on State<_SideExploration> {
     if (!s.discover(a, solved: a.puzzle != null)) {
       return;
     }
+    final String key = '${s.story.id}_${a.id}';
+    final String? line = strings.staging.lines[key];
+    final String? voice = strings.staging.voices[key];
+    final bool greeting = person != null && person.action == a.id;
     if (a.brief) {
-      _announcePickup(a.text);
+      // Something picked up on the way: the bag tells it, the walk goes on.
+      _notify(a.text);
     } else if (a.opensFieldNote && s.phase == Phase.explore) {
       final int unlocked = s.story.rooms.indexWhere((r) => r.gate == a.id);
       final (String, VoidCallback)? passage = _canTravel && unlocked >= 0
@@ -112,32 +127,43 @@ mixin _Investigation on State<_SideExploration> {
               },
             )
           : null;
-      final String? line = strings.staging.lines['${s.story.id}_${a.id}'];
-      if (line != null) {
-        _announcePickup(line, destination: passage == null ? null : unlocked);
-      } else if (person != null && _inPassing.contains(a.id)) {
-        _announcePickup(strings.explore.quotation(speech: person.greeting), speaker: person);
-      } else if (_hasScene(s, a.id)) {
-        await _showDiscovery(context, s.chapter, a, cue, passage);
+      if (greeting) {
+        if (passage != null) {
+          _notify(strings.explore.unlocked(place: passage.$1), destination: unlocked);
+        }
+        // A witness keeps talking while they lead the way or the player
+        // moves on. Only the Prompter's page waits for the last word.
+        final Future<void> said = _speak(person.greeting, speaker: person);
+        if (a.cameo || person.curtainCall) {
+          await said;
+        }
       } else {
-        await _note(
-          context,
-          a.secret ? s.story.memento : person?.name ?? a.name,
-          // A witness greets the player once; later conversations have their own account.
-          person != null && person.action == a.id ? person.greeting : a.text,
-          voice: person,
-          spoken: person != null && person.action == a.id,
-          document: document,
-          illustration: view,
-          passage: passage,
-          tag: a.secret
-              ? strings.explore.memento
-              : a.clue
-              ? strings.explore.clue
-              : a.item.isEmpty
-              ? strings.common.fieldNotes
-              : strings.explore.holding(item: s.story.itemName(a.item)),
-        );
+        // Words said aloud come first, then what the hero sees and learns.
+        if (line != null) {
+          await _speak(line, voice: voice, from: a.id);
+          if (!mounted) {
+            return;
+          }
+        }
+        if (_hasScene(s, a.id)) {
+          await _showDiscovery(context, s.chapter, a, cue, passage);
+        } else {
+          await _note(
+            context,
+            a.secret ? s.story.memento : a.name,
+            a.text,
+            document: document,
+            illustration: view,
+            passage: passage,
+            tag: a.secret
+                ? strings.explore.memento
+                : a.clue
+                ? strings.explore.clue
+                : a.item.isEmpty
+                ? strings.common.fieldNotes
+                : strings.explore.holding(item: s.story.itemName(a.item)),
+          );
+        }
       }
     }
     // The Prompter then shows the page of his notebook he wrote about the player.

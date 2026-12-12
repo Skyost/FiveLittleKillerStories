@@ -183,10 +183,9 @@ WidgetStateProperty<BorderSide?> _focusRing(BorderSide focused, {BorderSide? res
 
 /// A box with a pixel outline, a parchment bevel and notched corners.
 class _PixelFrame extends CustomPainter {
-  const _PixelFrame({this.fill = _panelFill, this.unit = 2, this.shadow = true});
+  const _PixelFrame({this.fill = _panelFill, this.unit = 2});
   final Color fill;
   final double unit;
-  final bool shadow;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -200,9 +199,7 @@ class _PixelFrame extends CustomPainter {
     }
 
     final Rect box = Offset.zero & size;
-    if (shadow) {
-      notched(box.shift(Offset(u * 1.5, u * 2)), u * 2, const Color(0x73000000));
-    }
+    notched(box.shift(Offset(u * 1.5, u * 2)), u * 2, const Color(0x73000000));
     notched(box, u * 2, _ink);
     notched(box.deflate(u), u, _rim);
     notched(box.deflate(u * 2), u, _ink);
@@ -214,7 +211,7 @@ class _PixelFrame extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PixelFrame old) => fill != old.fill || unit != old.unit || shadow != old.shadow;
+  bool shouldRepaint(_PixelFrame old) => fill != old.fill || unit != old.unit;
 }
 
 /// Small keyboard hint shown next to actions on devices with a keyboard.

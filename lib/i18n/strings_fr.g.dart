@@ -226,7 +226,7 @@ class Translations$camp$fr {
       'Ton sac tient tout juste sur le rondin, entre deux autres. Derrière les pins passe la route du car.',
     ],
     [
-      'Freddy essore le bord de son chapeau. « Trois semaines sans une goutte. J’ai vérifié avant de partir. »',
+      'Freddy essore le bord de son chapeau. « Trois semaines sans une goutte. Alors, ce petit parapluie jaune avec les miens… On n’était que quatre dans la classe. »',
       '« À douze ans, je pleurais sur commande. Un soir, quelqu’un a applaudi avant même que je commence. »',
       'Jason te passe une tasse. « Attends un peu. L’an dernier, Billy s’est brûlé la langue. » « J’ai joué tout un acte comme ça ! » proteste Billy.',
       '« J’aime quand un comédien rate sa révérence. Pendant une seconde, on voit la personne derrière. »',
@@ -960,8 +960,8 @@ class Translations$explore$fr {
   /// fr: 'Parler au lieutenant dans la ruelle.'
   String get report => 'Parler au lieutenant dans la ruelle.';
 
-  /// fr: '« Freddy ! C’est le billet de Rose ? »'
-  String get hail => '« Freddy ! C’est le billet de Rose ? »';
+  /// fr: 'Freddy ! C’est le billet de Rose ?'
+  String get hail => 'Freddy ! C’est le billet de Rose ?';
 
   /// fr: 'Le lieutenant est resté dans la ruelle. C’est lui qui a reçu le dernier appel du tram.'
   String get missingOfficer => 'Le lieutenant est resté dans la ruelle. C’est lui qui a reçu le dernier appel du tram.';
@@ -1153,6 +1153,18 @@ class Translations$journal$fr {
 
   /// fr: 'EN COURS'
   String get current => 'EN COURS';
+
+  /// fr: 'CE QUE TU AS COMPRIS'
+  String get understood => 'CE QUE TU AS COMPRIS';
+
+  Map<String, String> get insights => {
+    'tales': 'Au feu, chacun de tes amis raconte une histoire et t’y donne son rôle.',
+    'stray': 'Dans ces histoires traînent les affaires d’un enfant dont personne ne parle.',
+    'same': 'D’une histoire à l’autre, les mêmes objets reviennent. C’est le même enfant.',
+    'four': 'Tes amis se souviennent de quatre enfants. Les indices en comptent cinq.',
+    'adrian': 'Le cinquième s’appelle Adrian. Il n’a jamais pu dire son prénom à l’antenne.',
+    'prompter': 'Le souffleur compte toujours une personne de plus que prévu.',
+  };
 
   /// fr: 'SOUVENIRS DE LA VEILLÉE'
   String get keepsakes => 'SOUVENIRS DE LA VEILLÉE';
@@ -1454,11 +1466,14 @@ class Translations$staging$fr {
   /// fr: '« Rose… ? »'
   String get rose => '« Rose… ? »';
 
+  /// fr: 'Toi'
+  String get hero => 'Toi';
+
   Map<String, String> get lines => {
-    'noir_phone': '« Halle des Cloches, bien reçu. Le 17 est ouvert. »',
+    'noir_phone': 'Halle des Cloches, bien reçu. Le 17 est ouvert.',
     'noir_clip': 'La photo glisse…',
     'noir_key': 'Sur l’enveloppe de la clé, « Pour celui qui recommence ».',
-    'noir_letter': '« Fermer les volets. Le jour efface mon encre. »',
+    'noir_letter': 'Un mot de Rose : fermer les volets avant de lire.',
     'noir_door': 'Cette odeur de produits photo…',
     'noir_shutters': 'Quatre points sur le papier.',
     'noir_foot': 'Les traces continuent sur le palier.',
@@ -1471,16 +1486,16 @@ class Translations$staging$fr {
     'noir_caption': 'Une petite main sur la vitre arrière. « À refaire avec la plaque. »',
     'noir_dispatch': 'Le tram rentre au dépôt. L’atelier est libre.',
     'noir_camera': 'Le col tombe pile dans le cadre.',
-    'noir_chair': '« Pour Adrian, quand il voudra bien rester assis. »',
-    'stage_bell': '« Levez le rideau ! »',
+    'noir_chair': 'Une chaise d’enfant, au nom d’Adrian.',
+    'stage_bell': 'Levez le rideau !',
     'stage_moon': 'La lune… L’autre moitié du billet !',
-    'stage_lift': '« Doublure ? Vas-y, je te descends l’échelle. »',
+    'stage_lift': 'Doublure ? Vas-y, je te descends l’échelle.',
     'stage_marks': 'Lune, rang 2. Oiseau, rang 5. Roi, rang 3.',
-    'stage_score': '« Au salut, seul le centre reste allumé. »',
-    'stage_diagram': '« Répétition dans le noir complet. »',
+    'stage_score': 'Au salut, seul le centre reste allumé.',
+    'stage_diagram': 'Ils répètent dans le noir complet.',
     'stage_practice': 'Là, l’escalier de la fosse !',
     'stage_piano': 'Qui monte saluer ?',
-    'stage_tribute': '« C’est la place de Lise. »',
+    'stage_tribute': 'C’est la place de Lise.',
     'stage_model': 'Une porte, entre les deux ombres.',
     'stage_cast': 'Lune d’argent. Oiseau d’or. Roi de cuivre.',
     'stage_coat': 'Les pas de Lise, cousus dans la doublure !',
@@ -1496,14 +1511,14 @@ class Translations$staging$fr {
     'forest_level': 'Le flotteur a gardé les couleurs des balises.',
     'forest_seed': 'Dans l’ordre : aulne, bouleau, cèdre.',
     'forest_plant': 'L’allée du refuge est au sec.',
-    'circus_till': '« Reste après la dernière. »',
+    'circus_till': 'Reste après la dernière.',
     'circus_palette': 'Lune porte une larme, Soleil une couronne, Pluie une spirale.',
     'circus_pendulum': 'Les tabourets tournent !',
     'circus_rehearse': 'Une trappe sous la piste…',
     'circus_strip': 'Deux larmes, une spirale, une couronne.',
     'circus_box': 'La galerie des glaces s’ouvre.',
     'circus_nose': 'Dans le nez rouge, un nom. Émile.',
-    'circus_name': '« Je termine mon numéro. »',
+    'circus_name': 'Je termine mon numéro.',
     'circus_ticket': 'Bleu pour les costumes, jaune pour les gradins, rouge pour l’orgue.',
     'circus_pipes': 'Sur la partition du départ, « Pour le petit ».',
     'circus_song': 'Un négatif dans la caisse de l’orgue !',
@@ -1515,7 +1530,7 @@ class Translations$staging$fr {
     'radio_catalog': 'Lac, casier 3. Pluie, 1. Vent, 7.',
     'radio_cabinet': 'Le manuel de veille !',
     'radio_tune': 'Le studio s’allume.',
-    'radio_mic': '« Ici Radio Bluestock… » La trappe du mât est ouverte.',
+    'radio_mic': 'Ici Radio Bluestock…',
     'radio_patch': 'Une lumière sous l’eau.',
     'radio_pulse': 'Des impulsions à 1, 4, 6 et 10 secondes.',
     'radio_pulsecode': 'Les tiroirs du courrier viennent de s’ouvrir.',
@@ -1523,6 +1538,12 @@ class Translations$staging$fr {
     'dawn_play': 'L’ombre montre le sentier de Jason.',
     'dawn_cross': 'La roulotte de Michael !',
     'dawn_wheel': 'Le sou de Michael. Pile.',
+  };
+  Map<String, String> get voices => {
+    'noir_phone': 'Le central',
+    'stage_lift': 'Le machiniste',
+    'circus_till': 'La marionnette',
+    'circus_name': 'Émile',
   };
 
   /// fr: '« Écoute les intervalles, du centre vers le bord. »'

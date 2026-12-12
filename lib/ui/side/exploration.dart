@@ -147,25 +147,77 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   Timer? hush;
   String _pickup = '';
   Timer? _putAway;
-  Resident? _passing;
   int? _destination;
 
+  /// Words said aloud in the room, a bubble at a time.
+  _Speech? _speech;
+  Timer? _pageTimer;
+
   @override
-  void _announcePickup(String text, {Resident? speaker, int? destination}) {
+  void _notify(String text, {int? destination}) {
     _putAway?.cancel();
     setState(() {
       _pickup = text;
-      _passing = speaker;
       _destination = destination;
     });
     _putAway = Timer(
       Duration(seconds: math.max(6, text.length ~/ 12)),
       () => setState(() {
         _pickup = '';
-        _passing = null;
         _destination = null;
       }),
     );
+  }
+
+  @override
+  Future<void> _speak(String text, {Resident? speaker, String? voice, String? from}) {
+    _endSpeech();
+    final StageSpot? source = from == null ? null : room.spots[from];
+    final _Speech words = _Speech(
+      text,
+      name: speaker?.name ?? voice ?? strings.staging.hero,
+      speaker: speaker,
+      at: voice == null || source == null ? null : Offset(source.x, math.min(_Bubble.head, source.y - 10)),
+    );
+    setState(() => _speech = words);
+    _turnPageLater();
+    return words.done.future;
+  }
+
+  void _turnPageLater() {
+    _pageTimer?.cancel();
+    if (_speech case final _Speech words) {
+      _pageTimer = Timer(words.reading, _nextPage);
+    }
+  }
+
+  /// Shows the next bubble of the speech, or ends it after the last one.
+  void _nextPage() {
+    final _Speech? words = _speech;
+    if (words == null || !mounted) {
+      return;
+    }
+    if (words.more) {
+      setState(() => words.page++);
+      _turnPageLater();
+    } else {
+      _endSpeech();
+    }
+  }
+
+  void _endSpeech() {
+    _pageTimer?.cancel();
+    final _Speech? words = _speech;
+    if (words == null) {
+      return;
+    }
+    _speech = null;
+    if (mounted) {
+      setState(() {});
+    }
+    if (!words.done.isCompleted) {
+      words.done.complete();
+    }
   }
 
   /// Waits for the prowler's next visit, or for a panel to close.
@@ -301,6 +353,10 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     hush?.cancel();
     prowl?.cancel();
     _putAway?.cancel();
+    _pageTimer?.cancel();
+    if (_speech?.done case final Completer<void> done when !done.isCompleted) {
+      done.complete();
+    }
     motion.dispose();
     _gesture.dispose();
     _coverMotion.dispose();
@@ -912,6 +968,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     if (_busy) {
       return KeyEventResult.handled;
     }
+    if (_speech != null && _turnsPage.contains(key)) {
+      if (event is KeyDownEvent) {
+        _nextPage();
+      }
+      return KeyEventResult.handled;
+    }
     if (key == LogicalKeyboardKey.keyF || key == LogicalKeyboardKey.keyL) {
       if (event is KeyDownEvent && _dark) {
         _toggleLamp();
@@ -928,6 +990,15 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     }
     return KeyEventResult.handled;
   }
+
+  /// Keys that move a speech on to its next bubble.
+  static final Set<LogicalKeyboardKey> _turnsPage = {
+    LogicalKeyboardKey.keyE,
+    LogicalKeyboardKey.arrowUp,
+    LogicalKeyboardKey.enter,
+    LogicalKeyboardKey.numpadEnter,
+    LogicalKeyboardKey.space,
+  };
 
   static final Map<LogicalKeyboardKey, int> _horizontal = {
     LogicalKeyboardKey.arrowLeft: -1,
@@ -1004,7 +1075,10 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                         rows: widget.stage.hidingPlaces.length * 2,
                       )
                     : null,
-                speaking: speaking ?? _passing,
+                speaking: speaking ?? _speech?.speaker,
+                speech: _speech,
+                nextPage: _nextPage,
+                hail: called ? (s.place.residents.singleWhere((r) => r.sprite == 'lieutenant'), strings.explore.hail) : null,
                 witness: _witness,
                 cue: (sound) {
                   if (_calm && !alert) {
@@ -1046,8 +1120,6 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                 destination: _destination,
                 hint: teach
                     ? lesson
-                    : called
-                    ? strings.explore.hail
                     : _teachCombination && s.crafted.isEmpty && !_dark
                     ? strings.explore.combineHint
                     : _dark && !short && !lantern.tried && lantern.lit && lantern.oil > .85

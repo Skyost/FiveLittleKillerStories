@@ -47,6 +47,24 @@ Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) =
       const SizedBox(height: 6),
       Text(s.objective, style: _prose(19)),
       const SizedBox(height: 18),
+      Text(strings.journal.understood, style: _label()),
+      const SizedBox(height: 6),
+      for (final Insight insight in s.insights)
+        Padding(
+          key: ValueKey('insight-${insight.name}'),
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 5, right: 8),
+                child: Icon(Icons.lightbulb_outline, size: 16, color: _ember),
+              ),
+              Expanded(child: Text(strings.journal.insights[insight.name]!, style: _prose(16))),
+            ],
+          ),
+        ),
+      const SizedBox(height: 12),
       if (s.hunting) ...[
         Text(strings.journal.hunt, style: _label()),
         const SizedBox(height: 6),

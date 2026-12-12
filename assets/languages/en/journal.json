@@ -1,5 +1,14 @@
 {
   "current": "IN PROGRESS",
+  "understood": "WHAT YOU HAVE WORKED OUT",
+  "insights(map)": {
+    "tales": "At the fire, each of your friends tells a story and hands you their part.",
+    "stray": "These stories are littered with the belongings of a child nobody mentions.",
+    "same": "The same objects keep coming back from one story to the next. It is the same child.",
+    "four": "Your friends remember four children. The clues count five.",
+    "adrian": "The fifth is called Adrian. He never got to say his name on air.",
+    "prompter": "The Prompter always counts one more person than expected."
+  },
   "keepsakes": "KEEPSAKES FROM THE VIGIL",
   "empty": "Your first observations will be written down here.",
   "remarks": "WHAT DOESN’T ADD UP",

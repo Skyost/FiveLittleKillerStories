@@ -32,6 +32,38 @@ void main() {
     }
   });
 
+  test('Another voice only speaks a line that exists, from the object of its discovery', () {
+    for (final AppLocale locale in AppLocale.values) {
+      final Translations text = locale.translations;
+      expect(text.staging.lines.keys, containsAll(text.staging.voices.keys), reason: locale.languageTag);
+      for (final MapEntry<String, String> line in text.staging.lines.entries) {
+        expect(line.value, isNot(matches(RegExp(r'^[«“"]'))), reason: 'a bubble already says who speaks: ${line.key}');
+      }
+    }
+    for (final String key in AppLocale.en.translations.staging.voices.keys) {
+      final List<String> parts = key.split('_');
+      final Story story = stories.singleWhere((s) => s.id == parts.first);
+      expect(stages[story.id]!.rooms[story.rooms.indexWhere((room) => room.actions.any((a) => a.id == parts.last))].spots, contains(parts.last), reason: key);
+    }
+  });
+
+  test('The notebook states what the player has worked out, one proof at a time, and keeps it on reload', () {
+    final s = Session(stories);
+    expect(s.insights, [Insight.tales]);
+    s.clues.add(stories[0].clueKey(stories[0].discoveries['umbrella']!));
+    expect(s.insights, [Insight.tales, Insight.stray]);
+    s.unlocked = 1;
+    expect(s.insights, [Insight.tales, Insight.stray, Insight.four]);
+    s.clues.add(stories[1].clueKey(stories[1].discoveries['cloak']!));
+    s.cameos.addAll(['noir', 'stage']);
+    expect(s.insights, [Insight.tales, Insight.stray, Insight.same, Insight.four, Insight.prompter]);
+    s.unlocked = 5;
+    expect(Session.decode(stories, s.encode()).insights, Insight.values);
+    for (final AppLocale locale in AppLocale.values) {
+      expect(locale.translations.journal.insights.keys.toSet(), {for (final Insight insight in Insight.values) insight.name}, reason: locale.languageTag);
+    }
+  });
+
   Future<void> start(WidgetTester tester, Session s, {Size size = const Size(980, 540)}) async {
     useWindow(tester, size);
     s
@@ -234,10 +266,11 @@ void main() {
     await tester.pump();
     expect(tester.getCenter(usher).dx, greaterThan(waiting));
     await tester.tap(usher);
-    for (int i = 0; i < 16 && find.byType(Dialog).evaluate().isEmpty; i++) {
+    final String aside = s.place.residents.singleWhere((r) => r.sprite == 'usher').aside;
+    for (int i = 0; i < 16 && bubbleSaying(aside).evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byType(Dialog), findsOneWidget);
+    expect(bubbleSaying(aside), findsOneWidget);
     expect(s.seen, {'voice'});
     await tester.pumpWidget(const SizedBox());
   });

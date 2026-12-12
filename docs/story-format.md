@@ -60,7 +60,7 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `needs` | Discoveries required first. The translation’s `hint` explains what is missing |
 | `tool` / `tools` | An item key, or several accepted ones, to hold in hand |
 | `item` | The item key received |
-| `brief` | Show the first discovery as a short notice while walking. Use only for simple pickups. The notebook and subsequent inspections keep the full text |
+| `brief` | Show the first discovery as a short notice while walking instead of a field note. Use only for simple pickups. The notebook and subsequent inspections keep the full text |
 | `offerTool` | Offer to take a single matching key from the bag when the player reaches the lock and all other prerequisites are met. Leave unset for deduction puzzles |
 | `puzzle` | A mechanism to solve, see below |
 | `clue` | An optional unsettling detail, kept between tales |

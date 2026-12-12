@@ -24,6 +24,9 @@ class _SideScene extends StatelessWidget {
     required this.hidden,
     required this.hidingFigure,
     required this.speaking,
+    required this.speech,
+    required this.nextPage,
+    required this.hail,
     required this.witness,
     required this.visible,
     required this.lit,
@@ -58,6 +61,15 @@ class _SideScene extends StatelessWidget {
   final StageSpot? hidden;
   final Widget? hidingFigure;
   final Resident? speaking;
+
+  /// Words being said aloud, drawn above the speaker.
+  final _Speech? speech;
+
+  /// Moves a speech on to its next bubble.
+  final VoidCallback nextPage;
+
+  /// A witness who calls the player over, and what they call out.
+  final (Resident, String)? hail;
   final _WitnessWalk? witness;
 
   /// Whether an object can be seen from where the player stands.
@@ -207,8 +219,19 @@ class _SideScene extends StatelessWidget {
                   ),
                 ),
               ),
-              if (witness?.speaker case final String speaker when speaking == null && !alert)
-                Positioned.fill(child: IgnorePointer(child: _Overheard(speaker, lens, speaker == 'blanc' ? witness!.x : room.residents[speaker]!.x))),
+              if (witness?.speaker case final String speaker when speaking == null && speech == null && !alert)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: _Overheard(
+                      place.residents.firstWhere((r) => r.sprite == speaker).name,
+                      speaker == 'blanc' ? strings.staging.denial : strings.staging.question,
+                      lens,
+                      speaker == 'blanc' ? witness!.x : room.residents[speaker]!.x,
+                    ),
+                  ),
+                ),
+              if (hail case (final Resident caller, final String call) when speech == null && !alert && room.residents.containsKey(caller.sprite))
+                Positioned.fill(child: IgnorePointer(child: _Overheard(caller.name, call, lens, room.residents[caller.sprite]!.x))),
               if (darkness case (:final double halo, oil: _))
                 Positioned.fill(
                   child: IgnorePointer(
@@ -251,12 +274,34 @@ class _SideScene extends StatelessWidget {
                   child: _SceneClock(builder: (tick) => CustomPaint(painter: _SideWeather(room, lens, tick, steps, animate ? doorPressure : 0))),
                 ),
               ),
+              if (speech case final _Speech words)
+                Positioned.fill(
+                  child: _Bubble(
+                    key: ValueKey('speech-${words.page}'),
+                    name: words.name,
+                    text: words.current,
+                    more: words.more,
+                    next: nextPage,
+                    anchor: words.at == null ? lens.at(_speakerX(words.speaker), _Bubble.head) : lens.at(words.at!.dx, words.at!.dy),
+                  ),
+                ),
             ],
           ),
         ),
       );
     },
   );
+
+  /// Where the speaker stands: the hero, or a witness who may be walking.
+  double _speakerX(Resident? speaker) {
+    if (speaker == null) {
+      return x;
+    }
+    if (witness case final _WitnessWalk walk when walk.actor == speaker.sprite) {
+      return walk.x;
+    }
+    return room.residents[speaker.sprite]?.x ?? x;
+  }
 
   Widget _player(_Lens lens, int tick, bool animate) {
     const Key player = ValueKey('side-player');
@@ -451,7 +496,8 @@ class _SideScene extends StatelessWidget {
         : moving
         ? 6 + (step ~/ 2) % 4
         : _expression(tick, person.poseOffset, speaking: talking);
-    final bool bubble = talking || !s.seen.contains(action.id);
+    // The dots promise words; once they are said, the speech bubble takes over.
+    final bool bubble = (talking || !s.seen.contains(action.id)) && speech?.speaker != person;
     // Keep the bubble and the person in one pointer and keyboard target.
     final double headroom = bubble ? 9 : 0;
     return lens.place(

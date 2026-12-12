@@ -212,7 +212,7 @@ class _Translations$camp$en extends Translations$camp$fr {
       'Your bag just fits between two others on the log. The bus road runs behind the pines.',
     ],
     [
-      'Freddy wrings out the brim of his hat. “Three weeks without a drop. I checked before we left.”',
+      'Freddy wrings out the brim of his hat. “Three weeks without a drop. So that little yellow umbrella among mine… There were only four of us in the class.”',
       '“At twelve I could cry on cue. One night someone clapped before I’d even started.”',
       'Jason hands you a mug. “Give it a minute. Billy burnt his tongue last year.” “I did a whole act like that!” Billy protests.',
       '“I like it when actors fluff their bow. You see the person for a second.”',
@@ -767,7 +767,7 @@ class _Translations$explore$en extends Translations$explore$fr {
   @override
   String get report => 'Talk to the lieutenant in the alley.';
   @override
-  String get hail => '“Freddy! Is that Rose’s ticket?”';
+  String get hail => 'Freddy! Is that Rose’s ticket?';
   @override
   String get missingOfficer => 'The lieutenant in the alley took the last call from the tram.';
   @override
@@ -920,6 +920,17 @@ class _Translations$journal$en extends Translations$journal$fr {
   // Translations
   @override
   String get current => 'IN PROGRESS';
+  @override
+  String get understood => 'WHAT YOU HAVE WORKED OUT';
+  @override
+  Map<String, String> get insights => {
+    'tales': 'At the fire, each of your friends tells a story and hands you their part.',
+    'stray': 'These stories are littered with the belongings of a child nobody mentions.',
+    'same': 'The same objects keep coming back from one story to the next. It is the same child.',
+    'four': 'Your friends remember four children. The clues count five.',
+    'adrian': 'The fifth is called Adrian. He never got to say his name on air.',
+    'prompter': 'The Prompter always counts one more person than expected.',
+  };
   @override
   String get keepsakes => 'KEEPSAKES FROM THE VIGIL';
   @override
@@ -1142,11 +1153,13 @@ class _Translations$staging$en extends Translations$staging$fr {
   @override
   String get rose => '“Rose…?”';
   @override
+  String get hero => 'You';
+  @override
   Map<String, String> get lines => {
-    'noir_phone': '“Bells market hall, copy that. No. 17 is open.”',
+    'noir_phone': 'Bells market hall, copy that. No. 17 is open.',
     'noir_clip': 'The photo’s slipping…',
     'noir_key': 'On the key’s envelope, “For whoever starts again.”',
-    'noir_letter': '“Close the shutters. Daylight fades my ink.”',
+    'noir_letter': 'A note from Rose: close the shutters before reading.',
     'noir_door': 'That smell of darkroom chemicals…',
     'noir_shutters': 'Four dots on the paper.',
     'noir_foot': 'The prints lead out onto the landing.',
@@ -1159,16 +1172,16 @@ class _Translations$staging$en extends Translations$staging$fr {
     'noir_caption': 'A little hand on the back window. “Try again with the plate.”',
     'noir_dispatch': 'The tram’s back at the depot. The way to the studio is clear.',
     'noir_camera': 'The collar lines up perfectly.',
-    'noir_chair': '“For Adrian, when he learns to sit still.”',
-    'stage_bell': '“Curtain up!”',
+    'noir_chair': 'A child’s chair, with Adrian’s name on it.',
+    'stage_bell': 'Curtain up!',
     'stage_moon': 'The moon… The other half of the ticket!',
-    'stage_lift': '“Understudy? I’ll let the ladder down.”',
+    'stage_lift': 'Understudy? I’ll let the ladder down.',
     'stage_marks': 'Moon, row 2. Bird, row 5. King, row 3.',
-    'stage_score': '“For the bow, leave only the centre lit.”',
-    'stage_diagram': '“Rehearse in total darkness.”',
+    'stage_score': 'For the bow, only the centre stays lit.',
+    'stage_diagram': 'They rehearse in total darkness.',
     'stage_practice': 'There! Steps down to the pit.',
     'stage_piano': 'Who’s coming up to take a bow?',
-    'stage_tribute': '“That’s Lise’s spot.”',
+    'stage_tribute': 'That’s Lise’s spot.',
     'stage_model': 'A door between the shadows.',
     'stage_cast': 'Silver Moon. Gold Bird. Copper King.',
     'stage_coat': 'Lise’s steps, sewn into the lining!',
@@ -1184,14 +1197,14 @@ class _Translations$staging$en extends Translations$staging$fr {
     'forest_level': 'The trail colours are still on the float.',
     'forest_seed': 'In order: alder, birch, cedar.',
     'forest_plant': 'The path to the shelter is dry.',
-    'circus_till': '“Stay after the last show.”',
+    'circus_till': 'Stay after the last show.',
     'circus_palette': 'Moon wears a tear, Sun a crown, Rain a spiral.',
     'circus_pendulum': 'The stools are turning!',
     'circus_rehearse': 'A trapdoor under the ring…',
     'circus_strip': 'Two tears, a spiral, a crown.',
     'circus_box': 'The hall of mirrors opens.',
     'circus_nose': 'A name inside the red nose. Émile.',
-    'circus_name': '“I’m finishing my act.”',
+    'circus_name': 'I’m finishing my act.',
     'circus_ticket': 'Blue for costumes, yellow for stands, red for the organ.',
     'circus_pipes': 'On the departure music, “For the little one.”',
     'circus_song': 'A negative in the organ crate!',
@@ -1203,7 +1216,7 @@ class _Translations$staging$en extends Translations$staging$fr {
     'radio_catalog': 'Lake, drawer 3. Rain, 1. Wind, 7.',
     'radio_cabinet': 'The night watch manual!',
     'radio_tune': 'The studio lights come on.',
-    'radio_mic': '“This is Radio Bluestock…” The mast hatch is open.',
+    'radio_mic': 'This is Radio Bluestock…',
     'radio_patch': 'A light underwater.',
     'radio_pulse': 'Pulses at 1, 4, 6 and 10 seconds.',
     'radio_pulsecode': 'The mail drawers just sprang open.',
@@ -1211,6 +1224,13 @@ class _Translations$staging$en extends Translations$staging$fr {
     'dawn_play': 'The shadow points to Jason’s trail.',
     'dawn_cross': 'Michael’s caravan!',
     'dawn_wheel': 'Michael’s coin. Tails.',
+  };
+  @override
+  Map<String, String> get voices => {
+    'noir_phone': 'Dispatch',
+    'stage_lift': 'The stagehand',
+    'circus_till': 'The puppet',
+    'circus_name': 'Émile',
   };
   @override
   String get grooves => '“Listen to the gaps, from the centre out.”';

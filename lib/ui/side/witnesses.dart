@@ -75,37 +75,170 @@ class _WitnessWalk {
 /// Speech that can be interrupted, overheard or missed. It never gives
 /// the answer to an investigation or acquires a discovery.
 class _Overheard extends StatelessWidget {
-  const _Overheard(this.speaker, this.lens, this.at);
-  final String speaker;
+  const _Overheard(this.name, this.text, this.lens, this.at);
+  final String name;
+  final String text;
   final _Lens lens;
   final double at;
 
   @override
+  Widget build(BuildContext context) => _Bubble(name: name, text: text, anchor: lens.at(at, _Bubble.head));
+}
+
+/// Words said aloud in a scene: by a witness, by a voice coming from [at]
+/// in the room, or by the hero. A long speech is cut into pages that follow
+/// one another.
+class _Speech {
+  _Speech(String text, {required this.name, this.speaker, this.at}) : pages = _Speech.paginate(text);
+
+  /// The witness who talks, if any.
+  final Resident? speaker;
+
+  /// Where an unseen voice comes from, in room pixels.
+  final Offset? at;
+
+  /// The name shown above the words.
+  final String name;
+
+  /// The successive bubbles of the speech.
+  final List<String> pages;
+
+  /// The page on screen.
+  int page = 0;
+
+  /// Completes once the last page has been read or skipped.
+  final Completer<void> done = Completer<void>();
+
+  String get current => pages[page];
+
+  /// Whether another bubble follows this one.
+  bool get more => page < pages.length - 1;
+
+  /// How long a page stays before the next one, at an unhurried reading pace.
+  Duration get reading => Duration(milliseconds: math.max(3500, current.length * 75));
+
+  /// Splits [text] into pages of about [limit] characters, between
+  /// sentences where possible, otherwise after a comma, a semicolon or a
+  /// colon, so that no bubble grows taller than three short lines.
+  static List<String> paginate(String text, {int limit = 100}) {
+    final List<String> pieces = [
+      for (final String sentence in text.trim().split(RegExp(r'(?<=[.!?…»”])\s+(?=[A-ZÀ-ÖØ-Þ«“"(])'))) ..._halve(sentence, limit),
+    ];
+    final List<String> pages = [];
+    for (final String piece in pieces) {
+      if (pages.isNotEmpty && pages.last.length + 1 + piece.length <= limit) {
+        pages.last = '${pages.last} $piece';
+      } else {
+        pages.add(piece);
+      }
+    }
+    return pages;
+  }
+
+  /// Cuts a sentence longer than [limit] at the pause nearest its middle,
+  /// again and again until every part fits.
+  static List<String> _halve(String sentence, int limit) {
+    if (sentence.length <= limit) {
+      return [sentence];
+    }
+    final List<RegExpMatch> pauses = RegExp(r'(?<=[,;:])\s+').allMatches(sentence).toList();
+    if (pauses.isEmpty) {
+      return [sentence];
+    }
+    final RegExpMatch middle = pauses.reduce((a, b) => (a.start - sentence.length / 2).abs() <= (b.start - sentence.length / 2).abs() ? a : b);
+    return [..._halve(sentence.substring(0, middle.start), limit), ..._halve(sentence.substring(middle.end), limit)];
+  }
+}
+
+/// A speech bubble drawn above the head at [anchor], in screen pixels. When
+/// [next] is set the bubble can be tapped to move on, and [more] shows that
+/// another bubble follows.
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.name, required this.text, required this.anchor, this.more = false, this.next, super.key});
+
+  /// Room row just above a standing figure's head.
+  static const double head = Stage.floor - 56;
+
+  final String name;
+  final String text;
+  final Offset anchor;
+  final bool more;
+  final VoidCallback? next;
+
+  @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final Offset position = lens.at(at, Stage.floor - 58);
-      final double width = math.min(200, box.maxWidth - 12);
-      if (position.dx < 0 || position.dx > box.maxWidth || width < 100 || position.dy < 80) {
-        return const SizedBox.shrink();
-      }
+      final double width = math.min(340, box.maxWidth - 16);
+      final double left = (anchor.dx - width / 2).clamp(8, math.max(8, box.maxWidth - width - 8));
+      // Keep room for a few lines of text when the head is near the top.
+      final double bottom = (box.maxHeight - anchor.dy).clamp(8, math.max(8, box.maxHeight - 150));
+      final double tail = (anchor.dx - left).clamp(14, width - 14);
+      final Widget bubble = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Frame(
+            fill: const Color(0xf5172530),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(9, 4, 9, 6),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name.toUpperCase(), style: _label(size: 13)),
+                  const SizedBox(height: 2),
+                  Text(text, style: _prose(16).copyWith(height: 1.3)),
+                  if (more)
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: Icon(Icons.keyboard_arrow_down, size: 18, color: _ember),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(left: tail - 6),
+            child: const SizedBox(width: 12, height: 8, child: CustomPaint(painter: _BubbleTail())),
+          ),
+        ],
+      );
       return Stack(
         children: [
           Positioned(
-            left: (position.dx - width / 2).clamp(6, box.maxWidth - width - 6),
-            bottom: box.maxHeight - position.dy,
+            left: left,
+            bottom: bottom,
             width: width,
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: _Frame(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  child: Text(speaker == 'blanc' ? strings.staging.denial : strings.staging.question, style: _display(16), textAlign: TextAlign.center),
-                ),
-              ),
+            child: Semantics(
+              liveRegion: true,
+              button: next != null,
+              label: '$name. $text',
+              excludeSemantics: true,
+              onTap: next,
+              child: next == null
+                  ? IgnorePointer(child: bubble)
+                  : MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(key: const ValueKey('speech-bubble'), behavior: HitTestBehavior.opaque, onTap: next, child: bubble),
+                    ),
             ),
           ),
         ],
       );
     },
   );
+}
+
+/// The point of a speech bubble, aimed at the speaker.
+class _BubbleTail extends CustomPainter {
+  const _BubbleTail();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint ink = Paint()..isAntiAlias = false;
+    canvas.drawPath(Path()..addPolygon([Offset.zero, Offset(size.width, 0), Offset(size.width / 2, size.height)], true), ink..color = _rim);
+    canvas.drawPath(Path()..addPolygon([const Offset(2, 0), Offset(size.width - 2, 0), Offset(size.width / 2, size.height - 3)], true), ink..color = const Color(0xf5172530));
+  }
+
+  @override
+  bool shouldRepaint(_BubbleTail oldDelegate) => false;
 }

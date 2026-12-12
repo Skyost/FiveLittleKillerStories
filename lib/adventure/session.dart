@@ -6,6 +6,28 @@ import 'package:five_little_killer_stories/adventure/world_map.dart';
 import 'package:five_little_killer_stories/i18n/strings.g.dart';
 import 'package:flutter/foundation.dart';
 
+/// A conclusion the notebook states plainly once the player has the
+/// evidence for it. It never explains how the haunting works.
+enum Insight {
+  /// Each friend at the fire lends the player a part in a story.
+  tales,
+
+  /// A child nobody mentions has left belongings in a story.
+  stray,
+
+  /// The same belongings come back in two stories or more.
+  same,
+
+  /// The friends remember four children, the clues count five.
+  four,
+
+  /// The fifth child has a name.
+  adrian,
+
+  /// The Prompter counts one person too many.
+  prompter,
+}
+
 /// Persisted phases. Menus are overlays and never replace the checkpoint.
 enum Phase {
   /// A storyteller takes the floor.
@@ -113,6 +135,20 @@ class Session extends ChangeNotifier {
       : _heard > unlocked
       ? _heard
       : unlocked;
+
+  /// What the player has worked out so far, in the order it was understood.
+  List<Insight> get insights {
+    final Set<String> cluedTales = {for (final String key in clues) key.split('.').first};
+    final int radio = stories.indexWhere((story) => story.id == 'radio');
+    return [
+      Insight.tales,
+      if (cluedTales.isNotEmpty) Insight.stray,
+      if (cluedTales.length >= 2) Insight.same,
+      if (cluedTales.isNotEmpty && heardCount >= 1) Insight.four,
+      if (radio >= 0 && (heardCount > radio || memories.contains('radio'))) Insight.adrian,
+      if (cameos.length >= 2) Insight.prompter,
+    ];
+  }
 
   /// True once the player has returned to the road.
   bool won = false;

@@ -48,6 +48,9 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
     for (int tick = 0; tick < 90 && s.phase == Phase.explore && !s.seen.contains(id) && find.byType(Dialog).evaluate().isEmpty; tick++) {
       await tester.pump(const Duration(milliseconds: 90));
     }
+    await tester.pump();
+    // Spoken words come in bubbles before any field note.
+    await readSpeech(tester);
     await tester.pumpAndSettle();
   }
 
@@ -108,6 +111,8 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         }
         // A device closes on its own once set right, after a short success beat.
         await tester.pumpAndSettle();
+        await readSpeech(tester);
+        await tester.pumpAndSettle();
       }
       expect(s.seen, contains(id), reason: '${story.id}/$id');
       if (s.phase == Phase.fireside) {
@@ -120,11 +125,10 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         await button(chapter == 0 ? 'Join Rose' : 'Cross over');
         expect(s.place.gate, 'threshold');
       } else if (!a.finish && find.byType(Dialog).evaluate().isNotEmpty) {
-        await button('Continue');
         if (a.cameo) {
           expect(find.text('THE PROMPTER’S PAGE'), findsOneWidget, reason: 'the prompter shows his notebook after speaking');
-          await button('Continue');
         }
+        await button('Continue');
       }
     }
     if (chapter < 5) {
@@ -167,10 +171,8 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
   for (final id in ['prompter', 'driver', 'bus']) {
     await observe(id);
     if (id == 'prompter') {
-      await button('Continue');
+      // He speaks in a bubble, then hands over the last page of his notebook.
       expect(find.text(s.story.discoveries['prompter']!.text), findsOneWidget, reason: 'the last page of his notebook');
-    }
-    if (id == 'prompter') {
       await button('Continue');
     }
   }

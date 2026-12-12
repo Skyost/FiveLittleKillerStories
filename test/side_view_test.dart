@@ -167,7 +167,12 @@ void main() {
         }
       }
       await pumpUntil(tester, () => s.seen.contains(id));
-      if (id == 'photographer') {
+      // A witness talks on while the doors open; a hero line comes first.
+      if (!s.place.residents.any((r) => r.action == id)) {
+        await tester.pump(const Duration(milliseconds: 100));
+        await readSpeech(tester);
+      }
+      if (find.text(strings.common.proceed).evaluate().isNotEmpty) {
         await tester.pump(const Duration(milliseconds: 400));
         await tester.tap(find.text(strings.common.proceed));
       }
@@ -314,6 +319,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Reads the bubbles, then closes the field note that follows them.
+  Future<void> readOn(WidgetTester tester) async {
+    await readSpeech(tester);
+    await tester.pumpAndSettle();
+    if (find.text(strings.common.proceed).evaluate().isNotEmpty) {
+      await tester.tap(find.text(strings.common.proceed));
+      await tester.pumpAndSettle();
+    }
+  }
+
   test('Only simple pickups skip their first note and only single keys can be offered', () {
     for (final Story story in stories) {
       expect(strings.camp.enterStory, contains(story.id));
@@ -395,7 +410,9 @@ void main() {
     final Session s = noir();
     await resume(tester, s, size: const Size(390, 844));
     expect(s.objective, strings.explore.trace);
-    await tapClue(tester, s, 210, 115);
+    await tapClue(tester, s, 210, 115, pickup: 'ticket');
+    await readSpeech(tester);
+    await tester.pumpAndSettle();
     expect(s.objective, strings.explore.report);
     expect(find.text(strings.explore.hand), findsNothing);
     await tester.tap(find.text(strings.explore.turn));
@@ -406,10 +423,10 @@ void main() {
     expect(resumed.objective, strings.explore.report);
     await tester.tap(find.text(strings.common.proceed));
     await pumpUntil(tester, () => s.seen.contains('lieutenant'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining(s.place.residents.singleWhere((r) => r.sprite == 'lieutenant').greeting), findsOneWidget);
+    await tester.pump();
+    expect(bubbleSaying(s.place.residents.singleWhere((r) => r.sprite == 'lieutenant').greeting), findsOneWidget);
     expect(s.objective, s.story.milestones['phone']);
-    await tester.tap(find.text(strings.common.proceed));
+    await readSpeech(tester);
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
     await tester.pumpAndSettle();
@@ -463,7 +480,7 @@ void main() {
     await tapClue(tester, s, 183, 64, pickup: 'clip');
     expect(s.held, 'redPaperClip');
     expect(paintedRoom(tester), endsWith('noir-office-unclipped.png'));
-    expect(find.byType(Dialog), findsNothing);
+    await readOn(tester);
     await tapClue(tester, s, 166, 54);
     expect(s.held, 'holedClassPhoto');
     expect(paintedRoom(tester), endsWith('noir-office-empty-frame.png'));
@@ -511,21 +528,62 @@ void main() {
     await mouse.removePointer();
   });
 
+  for (final AppLocale locale in AppLocale.values) {
+    testWidgets('A long speech chains its bubbles above the speaker (${locale.languageTag})', (tester) async {
+      final bool tapping = locale == AppLocale.fr;
+      if (tapping) {
+        await tester.runAsync(() => LocaleSettings.setLocale(locale));
+        addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+      }
+      final List<Story> told = tapping ? (await tester.runAsync(loadStories))! : stories;
+      final s = Session(told)
+        ..chase = false
+        ..phase = Phase.explore
+        ..sideX = 247;
+      s.cell = s.place.world.spawn;
+      s.seen.add('ticket');
+      await resume(tester, s, size: tapping ? const Size(844, 390) : const Size(1280, 720));
+      final Resident lieutenant = s.place.residents.singleWhere((r) => r.sprite == 'lieutenant');
+      await tester.tap(find.byKey(const ValueKey('side-witness-lieutenant')));
+      await pumpUntil(tester, () => s.seen.contains('lieutenant'));
+      await tester.pump();
+      final Finder bubble = find.byKey(const ValueKey('speech-bubble'));
+      final List<String> pages = [];
+      while (bubble.evaluate().isNotEmpty) {
+        expect(find.descendant(of: bubble, matching: find.text(lieutenant.name.toUpperCase())), findsOneWidget);
+        final Text words = tester.widgetList<Text>(find.descendant(of: bubble, matching: find.byType(Text))).last;
+        pages.add(words.data!);
+        // The arrow promises a following bubble on every page but the last.
+        expect(find.descendant(of: bubble, matching: find.byIcon(Icons.keyboard_arrow_down)), pages.join(' ') == lieutenant.greeting ? findsNothing : findsOneWidget);
+        expect(tester.getRect(bubble).bottom, lessThan(tester.getRect(find.byKey(const ValueKey('side-witness-lieutenant'))).top + 12), reason: 'the bubble sits above the speaker');
+        if (tapping) {
+          await tester.tap(bubble);
+        } else {
+          await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+        }
+        await tester.pump();
+        expect(pages, hasLength(lessThan(6)));
+      }
+      expect(pages.length, greaterThan(1), reason: 'the greeting is too long for one bubble');
+      expect(pages.join(' '), lieutenant.greeting);
+      expect(find.byType(Dialog), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
   testWidgets('An unread speech bubble is part of the witness target with diamonds off', (tester) async {
     final Session s = noir(seen: ['ticket'])..sideX = 247;
     await resume(tester, s);
-    await tapClue(tester, s, 336, 61);
-    expect(s.seen, contains('lieutenant'));
-    expect(find.descendant(of: find.byType(Dialog), matching: find.text(s.place.residents.last.name)), findsOneWidget);
+    await tapClue(tester, s, 336, 61, pickup: 'lieutenant');
+    expect(find.descendant(of: find.byKey(const ValueKey('speech-bubble')), matching: find.text(s.place.residents.last.name.toUpperCase())), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
   });
 
   testWidgets('Tapping the lieutenant below the speech bubble never ducks behind the bins', (tester) async {
     final Session s = noir(seen: ['ticket'])..sideX = 247;
     await resume(tester, s);
-    await tapClue(tester, s, 330, 87);
-    expect(s.seen, contains('lieutenant'));
-    await tester.tap(find.text(strings.common.proceed));
-    await tester.pumpAndSettle();
+    await tapClue(tester, s, 330, 87, pickup: 'lieutenant');
+    await readOn(tester);
     final Rect rect = backdrop(tester);
     await tester.tapAt(rect.topLeft + const Offset(290, 98) * (rect.width / 448));
     await pumpUntil(tester, () => find.text(strings.explore.hidden).evaluate().isNotEmpty);
@@ -543,8 +601,7 @@ void main() {
       await resume(tester, s);
       await tapClue(tester, s, column, 98, pickup: lock);
       expect(s.seen, contains(lock));
-      expect(find.byType(Dialog), findsNothing);
-      await tester.pumpAndSettle();
+      await readOn(tester);
       final Rect rect = backdrop(tester);
       await tester.tapAt(rect.topLeft + Offset(column, 52) * (rect.width / stages['noir']!.rooms[room].width));
       await pumpUntil(tester, () => s.room == room + 1);
@@ -634,9 +691,11 @@ void main() {
     await resume(tester, s);
     await tester.tap(find.byKey(const ValueKey('side-witness-blanc')));
     await pumpUntil(tester, () => s.seen.contains('blanc'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining(s.place.residents.first.greeting), findsOneWidget);
+    await tester.pump();
+    expect(bubbleSaying(s.place.residents.first.greeting), findsOneWidget);
     expect(find.byType(Dialog), findsNothing);
+    await readSpeech(tester);
+    await tester.pumpAndSettle();
 
     // The office door: a tap walks to it and opens it.
     await tester.tap(find.bySemanticsLabel(strings.explore.passage(destination: s.story.rooms[1].name)));

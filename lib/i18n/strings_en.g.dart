@@ -2017,8 +2017,8 @@ class _Translations$inquiry$cases$alibi$en extends Translations$inquiry$cases$al
   @override
   List<String> get details => [
     'Rose standing',
-    'The umbrella',
-    'Badge in the flash',
+    'Her umbrella',
+    'A badge in the flash',
   ];
   @override
   String get refusal => 'Rose, her umbrella… Where am I in that picture?';
@@ -2043,9 +2043,9 @@ class _Translations$inquiry$cases$rose$en extends Translations$inquiry$cases$ros
   String get object => 'Match your ticket to the stubs';
   @override
   List<String> get details => [
-    '16 and 17',
-    '17 and 17',
-    '17 and 18',
+    'Stubs 16 and 17',
+    'Two stubs no. 17',
+    'Stubs 17 and 18',
   ];
   @override
   String get refusal => 'He never advanced the counter between them.';
@@ -2071,7 +2071,7 @@ class _Translations$inquiry$cases$seam$en extends Translations$inquiry$cases$sea
   @override
   List<String> get details => [
     'Voice and applause',
-    'Thunder and steps',
+    'Thunder and footsteps',
     'Needle and thread',
   ];
   @override
@@ -2097,9 +2097,9 @@ class _Translations$inquiry$cases$testimony$en extends Translations$inquiry$case
   String get object => 'Unfold the seamstress’s swatches';
   @override
   List<String> get details => [
-    'Wool · gold',
-    'Silk · copper',
-    'Linen · silver',
+    'Wool lined with gold',
+    'Silk lined with copper',
+    'Linen lined with silver',
   ];
   @override
   String get refusal => 'What about the Moon? I mean the silver coat.';
@@ -2151,9 +2151,9 @@ class _Translations$inquiry$cases$passenger$en extends Translations$inquiry$case
   String get object => 'Show the lookout height marks';
   @override
   List<String> get details => [
-    'Same height',
-    'One hand shorter',
-    'One hand taller',
+    'As tall as Jason',
+    'A hand shorter',
+    'A hand taller',
   ];
   @override
   String get refusal => 'Take off his boots. He barely reached your forehead.';
@@ -2205,9 +2205,9 @@ class _Translations$inquiry$cases$convoy$en extends Translations$inquiry$cases$c
   String get object => 'Unfold the freight slips';
   @override
   List<String> get details => [
-    'Blue · costumes',
-    'Yellow · stands',
-    'Red · organ',
+    'Blue wagon: costumes',
+    'Yellow wagon: stands',
+    'Red wagon: organ',
   ];
   @override
   String get refusal => 'Nothing in that one could play a lullaby.';
@@ -2232,9 +2232,9 @@ class _Translations$inquiry$cases$engineer$en extends Translations$inquiry$cases
   String get object => 'Compare the copy and the wax';
   @override
   List<String> get details => [
-    'Lead-in',
-    'Voices',
-    'Last groove',
+    'Before the voices',
+    'During the voices',
+    'After the cut',
   ];
   @override
   String get refusal => 'Listen to the boys breathing, just before the silence.';
@@ -2259,9 +2259,9 @@ class _Translations$inquiry$cases$curfew$en extends Translations$inquiry$cases$c
   String get object => 'Find the last call on the plate';
   @override
   List<String> get details => [
-    'Weather · 2',
-    'Harbour · 4',
-    'Studio · 6',
+    'Weather, line 2',
+    'Harbour, line 4',
+    'Studio, line 6',
   ];
   @override
   String get refusal => 'There was still a call to make before we went off air.';

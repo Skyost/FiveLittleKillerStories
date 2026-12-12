@@ -5,8 +5,8 @@
       "object": "Take the negatives out of your bag",
       "details": [
         "Rose standing",
-        "The umbrella",
-        "Badge in the flash"
+        "Her umbrella",
+        "A badge in the flash"
       ],
       "refusal": "Rose, her umbrella… Where am I in that picture?",
       "recognition": "Just a reflection. Twenty of us wear that badge.",
@@ -17,9 +17,9 @@
       "opening": "Freddy! Do you still have my ticket?",
       "object": "Match your ticket to the stubs",
       "details": [
-        "16 and 17",
-        "17 and 17",
-        "17 and 18"
+        "Stubs 16 and 17",
+        "Two stubs no. 17",
+        "Stubs 17 and 18"
       ],
       "refusal": "He never advanced the counter between them.",
       "recognition": "Same number. Two little hands asking me for their tickets.",
@@ -31,7 +31,7 @@
       "object": "Match the sounds on opening night",
       "details": [
         "Voice and applause",
-        "Thunder and steps",
+        "Thunder and footsteps",
         "Needle and thread"
       ],
       "refusal": "What could we hear on both sides of that wall at once?",
@@ -43,9 +43,9 @@
       "opening": "I’d know Lise’s coat anywhere.",
       "object": "Unfold the seamstress’s swatches",
       "details": [
-        "Wool · gold",
-        "Silk · copper",
-        "Linen · silver"
+        "Wool lined with gold",
+        "Silk lined with copper",
+        "Linen lined with silver"
       ],
       "refusal": "What about the Moon? I mean the silver coat.",
       "recognition": "Linen? But I saw that lining shine!",
@@ -69,9 +69,9 @@
       "opening": "The little one… I never asked his name.",
       "object": "Show the lookout height marks",
       "details": [
-        "Same height",
-        "One hand shorter",
-        "One hand taller"
+        "As tall as Jason",
+        "A hand shorter",
+        "A hand taller"
       ],
       "refusal": "Take off his boots. He barely reached your forehead.",
       "recognition": "There, below your mark. Is that the name she wrote?",
@@ -95,9 +95,9 @@
       "opening": "I made the curtains for all three cars. Why?",
       "object": "Unfold the freight slips",
       "details": [
-        "Blue · costumes",
-        "Yellow · stands",
-        "Red · organ"
+        "Blue wagon: costumes",
+        "Yellow wagon: stands",
+        "Red wagon: organ"
       ],
       "refusal": "Nothing in that one could play a lullaby.",
       "recognition": "The crate moved on its own. And those little fingers…",
@@ -108,9 +108,9 @@
       "opening": "You heard my copy. The wax is the original.",
       "object": "Compare the copy and the wax",
       "details": [
-        "Lead-in",
-        "Voices",
-        "Last groove"
+        "Before the voices",
+        "During the voices",
+        "After the cut"
       ],
       "refusal": "Listen to the boys breathing, just before the silence.",
       "recognition": "Four separate breaths on wax. Just one on the copy.",
@@ -121,9 +121,9 @@
       "opening": "I was at the desk that night. The clock was right.",
       "object": "Find the last call on the plate",
       "details": [
-        "Weather · 2",
-        "Harbour · 4",
-        "Studio · 6"
+        "Weather, line 2",
+        "Harbour, line 4",
+        "Studio, line 6"
       ],
       "refusal": "There was still a call to make before we went off air.",
       "recognition": "The studio. The red light went out on the last word.",

@@ -2515,8 +2515,8 @@ class Translations$inquiry$cases$alibi$fr with ExchangeText {
   @override
   List<String> get details => [
     'Rose debout',
-    'Le parapluie',
-    'L’insigne au flash',
+    'Son parapluie',
+    'Un insigne dans le flash',
   ];
 
   /// fr: 'Rose, son parapluie… Et moi, où suis-je là-dessus ?'
@@ -2554,9 +2554,9 @@ class Translations$inquiry$cases$rose$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    '16 et 17',
-    '17 et 17',
-    '17 et 18',
+    'Souches 16 et 17',
+    'Deux souches n° 17',
+    'Souches 17 et 18',
   ];
 
   /// fr: 'Il n’a pas avancé le compteur entre les deux.'
@@ -2595,8 +2595,8 @@ class Translations$inquiry$cases$seam$fr with ExchangeText {
   @override
   List<String> get details => [
     'Voix et applaudissements',
-    'Orage et pas',
-    'Aiguille et fil',
+    'Orage et bruits de pas',
+    'L’aiguille et le fil',
   ];
 
   /// fr: 'Qu’est-ce qu’on entendait des deux côtés du mur à la fois ?'
@@ -2634,9 +2634,9 @@ class Translations$inquiry$cases$testimony$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Laine · or',
-    'Soie · cuivre',
-    'Lin · argent',
+    'Laine doublée d’or',
+    'Soie doublée de cuivre',
+    'Lin doublé d’argent',
   ];
 
   /// fr: 'Et pour la Lune ? Je te parle du manteau d’argent.'
@@ -2714,9 +2714,9 @@ class Translations$inquiry$cases$passenger$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Même taille',
-    'Une main de moins',
-    'Une main de plus',
+    'Aussi grand que Jason',
+    'Plus petit d’une main',
+    'Plus grand d’une main',
   ];
 
   /// fr: 'Enlève-lui ses bottes. Il t’arrivait à peine au front.'
@@ -2794,9 +2794,9 @@ class Translations$inquiry$cases$convoy$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Bleu · costumes',
-    'Jaune · gradins',
-    'Rouge · orgue',
+    'Wagon bleu : costumes',
+    'Wagon jaune : gradins',
+    'Wagon rouge : orgue',
   ];
 
   /// fr: 'Dans celui-là, rien qui puisse jouer une berceuse.'
@@ -2834,9 +2834,9 @@ class Translations$inquiry$cases$engineer$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Amorce',
-    'Les voix',
-    'Dernier sillon',
+    'Avant les voix',
+    'Pendant les voix',
+    'Après la coupure',
   ];
 
   /// fr: 'Écoute la respiration des garçons, juste avant le silence.'
@@ -2874,9 +2874,9 @@ class Translations$inquiry$cases$curfew$fr with ExchangeText {
 
   @override
   List<String> get details => [
-    'Météo · 2',
-    'Port · 4',
-    'Studio · 6',
+    'Météo, ligne 2',
+    'Port, ligne 4',
+    'Studio, ligne 6',
   ];
 
   /// fr: 'Il restait encore un appel avant la coupure.'

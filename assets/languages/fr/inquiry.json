@@ -5,8 +5,8 @@
       "object": "Sortir les négatifs du sac",
       "details": [
         "Rose debout",
-        "Le parapluie",
-        "L’insigne au flash"
+        "Son parapluie",
+        "Un insigne dans le flash"
       ],
       "refusal": "Rose, son parapluie… Et moi, où suis-je là-dessus ?",
       "recognition": "Un reflet. Ces insignes, on en a vingt au poste.",
@@ -17,9 +17,9 @@
       "opening": "Freddy ! Tu as encore mon billet ?",
       "object": "Rapprocher le billet et les souches",
       "details": [
-        "16 et 17",
-        "17 et 17",
-        "17 et 18"
+        "Souches 16 et 17",
+        "Deux souches n° 17",
+        "Souches 17 et 18"
       ],
       "refusal": "Il n’a pas avancé le compteur entre les deux.",
       "recognition": "Même numéro. Et deux petites mains qui me réclament leur billet.",
@@ -31,8 +31,8 @@
       "object": "Superposer les bruits de la première",
       "details": [
         "Voix et applaudissements",
-        "Orage et pas",
-        "Aiguille et fil"
+        "Orage et bruits de pas",
+        "L’aiguille et le fil"
       ],
       "refusal": "Qu’est-ce qu’on entendait des deux côtés du mur à la fois ?",
       "recognition": "La main de Lise était dans la mienne quand la salle a crié son nom.",
@@ -43,9 +43,9 @@
       "opening": "Je reconnaîtrais le manteau de Lise entre mille.",
       "object": "Déplier le nuancier de la couturière",
       "details": [
-        "Laine · or",
-        "Soie · cuivre",
-        "Lin · argent"
+        "Laine doublée d’or",
+        "Soie doublée de cuivre",
+        "Lin doublé d’argent"
       ],
       "refusal": "Et pour la Lune ? Je te parle du manteau d’argent.",
       "recognition": "Du lin ? Mais je l’ai vue briller, cette doublure !",
@@ -69,9 +69,9 @@
       "opening": "Le petit… Je ne lui ai jamais demandé son nom.",
       "object": "Montrer le relevé des tailles de la vigie",
       "details": [
-        "Même taille",
-        "Une main de moins",
-        "Une main de plus"
+        "Aussi grand que Jason",
+        "Plus petit d’une main",
+        "Plus grand d’une main"
       ],
       "refusal": "Enlève-lui ses bottes. Il t’arrivait à peine au front.",
       "recognition": "Là, sous ton trait. C’est le prénom qu’elle a écrit ?",
@@ -95,9 +95,9 @@
       "opening": "J’ai cousu les rideaux des trois wagons. Pourquoi ?",
       "object": "Déplier les bons de chargement",
       "details": [
-        "Bleu · costumes",
-        "Jaune · gradins",
-        "Rouge · orgue"
+        "Wagon bleu : costumes",
+        "Wagon jaune : gradins",
+        "Wagon rouge : orgue"
       ],
       "refusal": "Dans celui-là, rien qui puisse jouer une berceuse.",
       "recognition": "La caisse bougeait toute seule. Et ces petits doigts…",
@@ -108,9 +108,9 @@
       "opening": "Ce que tu as entendu, c’est ma copie. La cire, c’est l’original.",
       "object": "Comparer la copie et la cire",
       "details": [
-        "Amorce",
-        "Les voix",
-        "Dernier sillon"
+        "Avant les voix",
+        "Pendant les voix",
+        "Après la coupure"
       ],
       "refusal": "Écoute la respiration des garçons, juste avant le silence.",
       "recognition": "Sur la cire, quatre souffles séparés. Sur la copie, un seul.",
@@ -121,9 +121,9 @@
       "opening": "Je tenais la console ce soir-là. La pendule était juste.",
       "object": "Repérer le dernier appel sur la plaque",
       "details": [
-        "Météo · 2",
-        "Port · 4",
-        "Studio · 6"
+        "Météo, ligne 2",
+        "Port, ligne 4",
+        "Studio, ligne 6"
       ],
       "refusal": "Il restait encore un appel avant la coupure.",
       "recognition": "Le studio. Le voyant rouge s’est éteint au dernier mot.",

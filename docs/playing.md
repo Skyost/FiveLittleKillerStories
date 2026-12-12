@@ -60,7 +60,9 @@ Play continues from the side in the alley with Blanc, on stage with the Mask, in
 
 Some witnesses have more to say once you find the right evidence. If an objective still names the ferrywoman, the tailor or the engineer, look for a new question when you speak to them again.
 
-The current objective is shown at the top left, and the number of objectives done appears after the first step. Object diamonds are off by default. Turn on “Diamonds over objects” in Settings to see them and, with a keyboard, their shortcut numbers. The game remembers your choice. Exit arrows and conversation bubbles work either way. Tapping the bubble talks to the witness. During a hunt, nearby hiding places show corner marks. When footsteps start, all hiding places show them. The eye lets you search nearby without revealing the whole room.
+The current objective is shown at the top left, and the number of objectives done appears after the first step. Object diamonds are off by default. Turn on “Diamonds over objects” in Settings to see them and, with a keyboard, their shortcut numbers. The game remembers your choice. Exit arrows and conversation bubbles work either way. Tapping the bubble talks to the witness. During a hunt, nearby hiding places show corner marks. When footsteps start, all hiding places show them.
+
+The eye lists only nearby objects and people. If there’s nothing nearby, walk a few steps and look again.
 
 Choose “Rejoin the others” at the end of a tale to speak to friends before the next storyteller starts. After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
 

@@ -1,4 +1,6 @@
-import 'package:flutter/widgets.dart';
+import 'package:five_little_killer_stories/adventure/session.dart';
+import 'package:five_little_killer_stories/adventure/stage.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Turns animations off for the rest of the test, as a player who asked for
@@ -14,4 +16,21 @@ void useWindow(WidgetTester tester, Size size) {
     ..devicePixelRatio = 1
     ..physicalSize = size;
   addTearDown(tester.view.reset);
+}
+
+/// Walks with the arrow keys until the object or witness is nearby.
+Future<void> walkNear(WidgetTester tester, Session session, StageRoom room, String id) async {
+  final String? sprite = session.place.residents.where((r) => r.speaksFor(id)).firstOrNull?.sprite;
+  final double target = (sprite == null ? room.spots[id] : room.residents[sprite])!.x;
+  double distance() => target - session.sideX!;
+  if (distance().abs() <= 32) {
+    return;
+  }
+  final LogicalKeyboardKey key = distance() < 0 ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight;
+  await tester.sendKeyDownEvent(key);
+  for (int frame = 0; frame < 150 && distance().abs() > 32; frame++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  await tester.sendKeyUpEvent(key);
+  expect(session.sideX, closeTo(target, 32), reason: 'Walking to ${session.story.id}/$id');
 }

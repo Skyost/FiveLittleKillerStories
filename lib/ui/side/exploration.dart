@@ -550,27 +550,9 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   }
 
   void _observe() {
-    // At a distance the eye offers a direction. The details only appear
-    // when the player has walked over and looked around there.
     const double neighbourhood = 68;
-    double distance(Discovery a) => _spotOf(a)!.x - x;
-    final List<Discovery> distant = s.place.actions.where((a) => _available(a) && distance(a).abs() > neighbourhood).toList()..sort((a, b) => distance(a).abs().compareTo(distance(b).abs()));
-    final directions = <Discovery, String>{
-      if (distant.where((a) => distance(a) < 0).firstOrNull case final Discovery a) a: strings.explore.towardLeft,
-      if (distant.where((a) => distance(a) > 0).firstOrNull case final Discovery a) a: strings.explore.towardRight,
-    };
-    _nearby(
-      (a) => _available(a) && distance(a).abs() <= neighbourhood,
-      (a) {
-        if (directions.containsKey(a)) {
-          _go(_standingPlace(a, _spotOf(a)!));
-        } else {
-          _approach(a);
-        }
-      },
-      visible: _visible,
-      directions: directions,
-    );
+    final List<Discovery> nearby = s.place.actions.where((a) => _available(a) && (_spotOf(a)!.x - x).abs() <= neighbourhood).toList();
+    _nearby(nearby, _approach, visible: _visible);
   }
 
   Future<void> _perform(_Gesture gesture, {StageDoor? door, String? lifting}) async {

@@ -720,9 +720,7 @@ class _Translations$explore$en extends Translations$explore$fr {
   @override
   String get inTheDark => 'A shape, in the dark';
   @override
-  String get towardLeft => 'Search further left';
-  @override
-  String get towardRight => 'Search further right';
+  String get nothingNearby => 'Nothing to examine nearby.';
   @override
   String get clue => 'Unsettling detail';
   @override

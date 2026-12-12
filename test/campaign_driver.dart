@@ -41,19 +41,9 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
   Future<void> button(String label) => tap(find.text(label).evaluate().isNotEmpty ? find.text(label) : find.byTooltip(label));
   Future<void> bag() => button('Bag · ${s.bag.length}');
   Future<void> observe(String id) async {
-    final Finder target = find.descendant(of: find.byType(Dialog), matching: find.byKey(ValueKey('nearby-$id')));
+    await walkNear(tester, s, stages[s.story.id]!.rooms[s.room], id);
     await button('Look around');
-    for (int step = 0; target.evaluate().isEmpty && step < s.place.actions.length; step++) {
-      final StageRoom room = stages[s.story.id]!.rooms[s.room];
-      final String? sprite = s.place.residents.where((r) => r.speaksFor(id)).firstOrNull?.sprite;
-      final double x = (sprite == null ? room.spots[id] : room.residents[sprite])!.x;
-      final Rect backdrop = tester.getRect(find.byKey(const ValueKey('side-backdrop')));
-      final double feet = (tester.getCenter(find.byKey(const ValueKey('side-player'))).dx - backdrop.left) / backdrop.width * room.width;
-      await button(x < feet ? 'Search further left' : 'Search further right');
-      await tester.pumpAndSettle();
-      await button('Look around');
-    }
-    await tap(target);
+    await tap(find.byKey(ValueKey('nearby-$id')));
     for (int tick = 0; tick < 90 && s.phase == Phase.explore && !s.seen.contains(id) && find.byType(Dialog).evaluate().isEmpty; tick++) {
       await tester.pump(const Duration(milliseconds: 90));
     }

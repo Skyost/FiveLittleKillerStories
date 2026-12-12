@@ -26,7 +26,7 @@ mixin _Investigation on State<_SideExploration> {
   void _huntTurned(Discovery found);
 
   /// Lists nearby discoveries. In the dark only [visible] ones show their name.
-  Future<void> _nearby(bool Function(Discovery) available, ValueChanged<Discovery> approach, {required bool Function(Discovery) visible, required Map<Discovery, String> directions}) async {
+  Future<void> _nearby(List<Discovery> discoveries, ValueChanged<Discovery> approach, {required bool Function(Discovery) visible}) async {
     _stop();
     final Discovery? choice = await _sheet<Discovery>(
       context,
@@ -37,15 +37,8 @@ mixin _Investigation on State<_SideExploration> {
           children: [
             Text(s.place.description, style: _prose(17)),
             const Divider(),
-            for (final entry in directions.entries)
-              ListTile(
-                key: ValueKey(entry.value),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.explore_outlined, color: _ember),
-                title: Text(entry.value),
-                onTap: () => Navigator.pop(ctx, entry.key),
-              ),
-            for (final a in s.place.actions.where(available))
+            if (discoveries.isEmpty) Text(strings.explore.nothingNearby, style: _prose(16, color: _quiet)),
+            for (final a in discoveries)
               ListTile(
                 key: ValueKey('nearby-${a.id}'),
                 contentPadding: EdgeInsets.zero,

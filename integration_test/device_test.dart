@@ -9,6 +9,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/support.dart';
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   LocaleSettings.setLocaleSync(AppLocale.en);
@@ -17,7 +19,8 @@ void main() {
     final s = Session(stories)..chase = false;
     final store = CampaignStore(key: 'bluestock.device-test');
     final audio = Soundscape();
-    await tester.pumpWidget(GameApp(stages: await loadStages(), session: s, save: store.save, audio: audio));
+    final Map<String, Stage> stages = await loadStages();
+    await tester.pumpWidget(GameApp(stages: stages, session: s, save: store.save, audio: audio));
     await tester.pump(const Duration(milliseconds: 500));
     Future<void> tap(String caption) async {
       final Finder target = (find.text(caption).evaluate().isEmpty ? find.byTooltip(caption) : find.text(caption)).last;
@@ -54,16 +57,8 @@ void main() {
     expect(audio.effectFailure, isEmpty);
     await audio.cue('telephone');
     expect(audio.effectFailure, isEmpty);
+    await walkNear(tester, s, stages[s.story.id]!.rooms[s.room], 'torch');
     await tap('Look around');
-    for (int step = 0; step < s.place.actions.length && find.text('The empty torch').evaluate().isEmpty; step++) {
-      await tap('Search further right');
-      // The room advances by at most 100 ms per frame, even after a long pause.
-      // Let the detective finish walking before opening the panel again.
-      for (int frame = 0; frame < 32; frame++) {
-        await tester.pump(const Duration(milliseconds: 80));
-      }
-      await tap('Look around');
-    }
     await tap('The empty torch');
     for (int i = 0; i < 80 && s.held.isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 120));

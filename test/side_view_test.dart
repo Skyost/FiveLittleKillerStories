@@ -30,9 +30,9 @@ void main() {
       ..phase = phase
       ..sound = false;
     await tester.pumpWidget(GameApp(session: s, hasSave: true, stages: stages));
-    await tester.ensureVisible(find.text('Return to the fire'));
+    await tester.ensureVisible(find.text(strings.title.resume));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Return to the fire'));
+    await tester.tap(find.text(strings.title.resume));
     await tester.pumpAndSettle();
   }
 
@@ -805,6 +805,34 @@ void main() {
   /// What is left in the lantern, as the gauge reads it out.
   String oil(WidgetTester tester) => tester.getSemantics(find.byKey(const ValueKey('side-lantern'))).value;
 
+  testWidgets('Look around lists the nearby ticket without offering to walk to either end of the alley', (tester) async {
+    final Session s = noir()..sideX = 226;
+    await resume(tester, s);
+    await tester.tap(find.byTooltip(strings.explore.observe));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.byKey(const ValueKey('nearby-ticket')), findsOneWidget);
+    expect(find.text(strings.explore.nothingNearby), findsNothing);
+  });
+
+  for (final AppLocale locale in AppLocale.values) {
+    testWidgets('Look around explains an empty area without moving the player (${locale.languageTag})', (tester) async {
+      LocaleSettings.setLocaleSync(locale);
+      addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+      final Session s = Session((await tester.runAsync(loadStories))!)
+        ..chase = false
+        ..sideX = 20;
+      await resume(tester, s, size: const Size(390, 844));
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.explore.nothingNearby), findsOneWidget);
+      expect(find.byType(ListTile), findsNothing);
+      await tester.tap(find.byTooltip(strings.common.close));
+      await tester.pumpAndSettle();
+      expect(s.sideX, 20);
+    });
+  }
+
   testWidgets('In the dark, the lantern shows what it reaches, burns as the detective walks and fills under a lamp', (tester) async {
     final Session s = noir(room: 7, seen: ['rose']);
     await resume(tester, s);
@@ -817,12 +845,13 @@ void main() {
     await tester.tap(find.byTooltip(strings.explore.observe));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('nearby-caption')), findsNothing);
-    await tester.tap(find.text(strings.explore.towardRight));
-    await pumpUntil(tester, () => feet(tester, s) >= 174);
-    expect(s.seen, isNot(contains('caption')));
+    expect(find.byKey(const ValueKey('nearby-jar')), findsOneWidget);
+    await tester.tap(find.byTooltip(strings.common.close));
+    await tester.pumpAndSettle();
     await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
     await pumpUntil(tester, () => feet(tester, s) >= 231);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    expect(s.seen, isNot(contains('caption')));
     await tester.tap(find.byTooltip(strings.explore.observe));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nearby-caption')));

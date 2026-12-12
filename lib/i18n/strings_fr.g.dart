@@ -902,11 +902,8 @@ class Translations$explore$fr {
   /// fr: 'Une forme, dans le noir'
   String get inTheDark => 'Une forme, dans le noir';
 
-  /// fr: 'Chercher plus à gauche'
-  String get towardLeft => 'Chercher plus à gauche';
-
-  /// fr: 'Chercher plus à droite'
-  String get towardRight => 'Chercher plus à droite';
+  /// fr: 'Rien à examiner à proximité.'
+  String get nothingNearby => 'Rien à examiner à proximité.';
 
   /// fr: 'Détail troublant'
   String get clue => 'Détail troublant';

@@ -12,12 +12,12 @@ class _Aftermath extends StatelessWidget {
     final StageRoom room = scene.room;
     final Set<String> seen = scene.s.seen;
     final bool still = MediaQuery.disableAnimationsOf(context);
-    Widget beat(String id, int end, Widget Function(int) draw, {Map<int, String> sounds = const {}}) {
+    Widget beat(String id, int end, Widget Function(int) draw, {Key? key, Map<int, String> sounds = const {}}) {
       if (still || !scene.reactions.contains(id)) {
         return draw(end);
       }
       return Positioned.fill(
-        key: ValueKey('effect-$id'),
+        key: key ?? ValueKey('effect-$id'),
         child: _SceneClock(
           lastTick: end,
           onTick: (tick) {
@@ -33,10 +33,17 @@ class _Aftermath extends StatelessWidget {
     Widget paint(String id, int tick) => Positioned.fill(child: CustomPaint(painter: _SetMarks(lens, id, tick)));
     return Stack(
       children: [
+        // One discovery can animate the set and unlock several doors at once.
+        // Each door needs its own clock, keyed by its destination.
         for (final entry in room.doors.entries)
           if (scene.s.story.rooms[entry.key].gate case final String gate
               when entry.value.kind == DoorKind.back && entry.key > scene.s.room && gate.isNotEmpty && seen.contains(gate) && scene.opening != entry.value)
-            beat(gate, 6, (tick) => _swingDoor(lens, room, seen, entry.value, .49 * tick / 6, key: ValueKey('open-${entry.key}'))),
+            beat(
+              gate,
+              6,
+              (tick) => _swingDoor(lens, room, seen, entry.value, .49 * tick / 6, key: ValueKey('open-${entry.key}')),
+              key: ValueKey('door-effect-${entry.key}'),
+            ),
         if (room.backdrop == 'noir-office' && seen.contains('clip') && !seen.contains('class'))
           beat(
             'clip',

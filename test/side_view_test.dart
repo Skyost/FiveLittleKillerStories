@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
+import 'walkthrough.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -126,6 +127,61 @@ void main() {
     expect(motion('gestures'), findsNothing);
     expect(find.byType(Dialog), findsOneWidget);
   });
+
+  // The full campaign uses reduced motion, which skips the simultaneous
+  // clocks for a new discovery and each door opened by it.
+  for (final (chapter, id, x, destinations) in const [
+    (0, 'foot', 232.0, [4]),
+    (1, 'piano', 140.0, [5]),
+    (3, 'till', 202.0, [2]),
+    (3, 'photographer', 76.0, [7, 8]),
+    (5, 'wheel', 250.0, [4]),
+  ]) {
+    testWidgets('The $id discovery animates every newly opened door independently', (tester) async {
+      final Story story = stories[chapter];
+      final Discovery action = story.discoveries[id]!;
+      final s = Session(stories)
+        ..chapter = chapter
+        ..chase = false
+        ..room = located(story, id)
+        ..sideX = x;
+      s.cell = s.place.world.spawn;
+      s.seen.addAll(walks[chapter].split(' ').takeWhile((step) => step != id).where((step) => !step.startsWith('&')));
+      if (action.tools.isNotEmpty) {
+        s.equip(action.tools.first);
+      }
+      await resume(tester, s, size: id == 'foot' ? const Size(390, 844) : const Size(1280, 900));
+      tester.platformDispatcher.clearAccessibilityFeaturesTestValue();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+      if (action.puzzle case final Puzzle puzzle) {
+        await pumpUntil(tester, () => find.byType(Dialog).evaluate().isNotEmpty);
+        await tester.pump(const Duration(milliseconds: 400));
+        final List<String> labels = [...puzzle.labels, ...puzzle.positions];
+        for (final String digit in controlScripts[story.id]![id]!.split('')) {
+          final Finder button = find.text(labels[int.parse(digit)]).last;
+          await tester.ensureVisible(button);
+          await tester.pump();
+          await tester.tap(button);
+          await tester.pump();
+        }
+      }
+      await pumpUntil(tester, () => s.seen.contains(id));
+      if (id == 'photographer') {
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.tap(find.text(strings.common.proceed));
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+      for (final destination in destinations) {
+        expect(find.byKey(ValueKey('door-effect-$destination')), findsOneWidget);
+      }
+      if (id != 'photographer') {
+        expect(find.byKey(ValueKey('effect-$id')), findsOneWidget);
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('The actor walks through the open leaf before committing the new room', (tester) async {
     final Session s = noir()..sideX = 60;

@@ -274,114 +274,44 @@ mixin _Investigation on State<_SideExploration> {
     required VoidCallback observe,
     (IconData, String, VoidCallback)? action,
     List<Widget> extra = const [],
-  }) => SafeArea(
-    child: Padding(
-      padding: EdgeInsets.all(short ? 6 : 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Flexible(
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 360),
-                    child: _Frame(
-                      child: Tooltip(
-                        message: strings.explore.openNotebook,
-                        child: InkWell(
-                          onTap: _journal,
-                          customBorder: _bevel,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(10, 6, 12, 8),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(s.place.name, style: _display(short ? 19 : 23), maxLines: short ? 2 : 3, overflow: TextOverflow.ellipsis),
-                                if (s.beats > 0)
-                                  Text(
-                                    strings.explore.steps(done: s.beats, total: s.story.milestones.length),
-                                    style: _label(color: _quiet),
-                                  ),
-                                const SizedBox(height: 3),
-                                Text(s.objective, style: _prose(14, color: _quiet).copyWith(height: 1.2)),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 6),
-              _Frame(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _Tool(strings.common.locations, Icons.explore_outlined, _map),
-                    _Tool(strings.explore.bag(count: s.bag.length), Icons.backpack_outlined, _bag),
-                    _Tool(strings.common.menu, Icons.menu, _menu),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (alarm.isNotEmpty)
-            _Notice(alarm, fill: const Color(0xf2401018), live: true)
-          else if (pickup.isNotEmpty)
-            Flexible(
-              flex: 8,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: IgnorePointer(child: _Notice(pickup, live: true))),
-                    if (destination != null && _canTravel && !short)
-                      _Button(s.story.rooms[destination].name, Icons.directions_walk, () {
-                        if (_canTravel) {
-                          s.travel(destination);
-                        }
-                      }),
-                  ],
-                ),
-              ),
-            )
-          else if (hint.isNotEmpty)
-            _Notice(hint),
-          const Spacer(),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _Frame(child: _Tool(strings.explore.observe, Icons.visibility_outlined, observe)),
-              ...extra,
-              const SizedBox(width: 6),
-              if (s.held.isNotEmpty)
+  }) {
+    final bool narrow = MediaQuery.sizeOf(context).width < 560;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.all(short ? 6 : 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Flexible(
-                  flex: 2,
-                  child: _Frame(
-                    child: Tooltip(
-                      message: '${strings.explore.holding(item: s.story.itemName(s.held))}\n${strings.explore.openBag}',
-                      child: InkWell(
-                        onTap: _bag,
-                        customBorder: _bevel,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
-                          // Narrow phones keep the icon at its own 16-pixel size.
-                          child: LayoutBuilder(
-                            builder: (context, box) => Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _ItemIcon(s.held, size: box.maxWidth < 120 ? 16 : 32, lit: true),
-                                const SizedBox(width: 7),
-                                Flexible(
-                                  child: Text(s.story.itemName(s.held), style: _display(17), maxLines: 1, overflow: TextOverflow.ellipsis),
-                                ),
-                              ],
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: _Frame(
+                        child: Tooltip(
+                          message: strings.explore.openNotebook,
+                          child: InkWell(
+                            onTap: _journal,
+                            customBorder: _bevel,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(10, 6, 12, 8),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(s.place.name, style: _display(short ? 19 : 23), maxLines: short ? 2 : 3, overflow: TextOverflow.ellipsis),
+                                  if (s.beats > 0)
+                                    Text(
+                                      strings.explore.steps(done: s.beats, total: s.story.milestones.length),
+                                      style: _label(color: _quiet),
+                                    ),
+                                  const SizedBox(height: 3),
+                                  Text(s.objective, style: _prose(14, color: _quiet).copyWith(height: 1.2)),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -389,13 +319,91 @@ mixin _Investigation on State<_SideExploration> {
                     ),
                   ),
                 ),
-              const Spacer(),
-              if (action case (final IconData icon, final String label, final VoidCallback onPressed))
-                // The next thing to do matters more than the gap before it on narrow screens.
-                Flexible(flex: 4, child: _ActionButton(label, icon, onPressed)),
+                const SizedBox(width: 6),
+                _Frame(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _Tool(strings.common.locations, Icons.explore_outlined, _map),
+                      _Tool(strings.explore.bag(count: s.bag.length), Icons.backpack_outlined, _bag),
+                      _Tool(strings.common.menu, Icons.menu, _menu),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (alarm.isNotEmpty)
+              _Notice(alarm, fill: const Color(0xf2401018), live: true)
+            else if (pickup.isNotEmpty)
+              Flexible(
+                flex: 8,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(child: IgnorePointer(child: _Notice(pickup, live: true))),
+                      if (destination != null && _canTravel && !short)
+                        _Button(s.story.rooms[destination].name, Icons.directions_walk, () {
+                          if (_canTravel) {
+                            s.travel(destination);
+                          }
+                        }),
+                    ],
+                  ),
+                ),
+              )
+            else if (hint.isNotEmpty)
+              _Notice(hint),
+            const Spacer(),
+            // On a narrow screen the held object gets a line of its own above
+            // the buttons, so its name is never cut down to a few letters.
+            if (narrow && s.held.isNotEmpty) ...[
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 320), child: _heldChip(lines: 2)),
+              ),
+              const SizedBox(height: 6),
+            ],
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                _Frame(child: _Tool(strings.explore.observe, Icons.visibility_outlined, observe)),
+                ...extra,
+                const SizedBox(width: 6),
+                if (!narrow && s.held.isNotEmpty) Flexible(flex: 2, child: _heldChip(lines: 1)),
+                const Spacer(),
+                if (action case (final IconData icon, final String label, final VoidCallback onPressed))
+                  // The next thing to do matters more than the gap before it on narrow screens.
+                  Flexible(flex: 4, child: _ActionButton(label, icon, onPressed)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The object in hand, which opens the bag. Its name wraps on [lines].
+  Widget _heldChip({required int lines}) => _Frame(
+    child: Tooltip(
+      message: '${strings.explore.holding(item: s.story.itemName(s.held))}\n${strings.explore.openBag}',
+      child: InkWell(
+        onTap: _bag,
+        customBorder: _bevel,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _ItemIcon(s.held, size: 32, lit: true),
+              const SizedBox(width: 7),
+              Flexible(
+                child: Text(s.story.itemName(s.held), style: _display(17), maxLines: lines, overflow: TextOverflow.ellipsis),
+              ),
             ],
           ),
-        ],
+        ),
       ),
     ),
   );

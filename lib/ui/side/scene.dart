@@ -24,6 +24,7 @@ class _SideScene extends StatelessWidget {
     required this.hidden,
     required this.hidingFigure,
     required this.speaking,
+    required this.witness,
     required this.visible,
     required this.lit,
     required this.darkness,
@@ -57,6 +58,7 @@ class _SideScene extends StatelessWidget {
   final StageSpot? hidden;
   final Widget? hidingFigure;
   final Resident? speaking;
+  final _WitnessWalk? witness;
 
   /// Whether an object can be seen from where the player stands.
   final bool Function(Discovery) visible;
@@ -117,11 +119,24 @@ class _SideScene extends StatelessWidget {
               ),
               Positioned.fill(child: IgnorePointer(child: _Aftermath(this, lens))),
               if (animate) ...[
+                if (witness case final _WitnessWalk walk when walk.curtain > 0) _swingDoor(lens, room, s.seen, room.doors[7]!, walk.curtain * .52, key: const ValueKey('closing-flap')),
                 if (!alert && hidden == null && const {'forest-trailhead', 'forest-grove', 'radio-booth', 'radio-studio'}.contains(room.backdrop))
                   Positioned.fill(child: IgnorePointer(child: _FootstepEcho(this, lens))),
                 if (room.backdrop == 'circus-ring')
                   Positioned.fill(
-                    child: IgnorePointer(child: CustomPaint(painter: _Audience(lens, x, facing))),
+                    child: IgnorePointer(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(
+                          end: facing == 3
+                              ? -1
+                              : facing == 1
+                              ? 1
+                              : 0,
+                        ),
+                        duration: const Duration(milliseconds: 920),
+                        builder: (context, look, _) => CustomPaint(painter: _Audience(lens, x, look)),
+                      ),
+                    ),
                   ),
                 for (final SceneryStrip strip in room.strips)
                   if ((strip.name != 'piano' || !s.seen.contains('piano')) && (strip.name != 'receiver' || s.readyToCall) && strip.active(s.seen, reactions, revisiting: revisiting))
@@ -169,6 +184,8 @@ class _SideScene extends StatelessWidget {
                   ),
                 ),
               ),
+              // A passing witness stays tappable in front of a hiding place.
+              for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
               Positioned.fill(
                 child: _SceneClock(
                   builder: (tick) => Stack(
@@ -190,6 +207,8 @@ class _SideScene extends StatelessWidget {
                   ),
                 ),
               ),
+              if (witness?.speaker case final String speaker when speaking == null && !alert)
+                Positioned.fill(child: IgnorePointer(child: _Overheard(speaker, lens, speaker == 'blanc' ? witness!.x : room.residents[speaker]!.x))),
               if (darkness case (:final double halo, oil: _))
                 Positioned.fill(
                   child: IgnorePointer(
@@ -216,7 +235,6 @@ class _SideScene extends StatelessWidget {
                 ),
               if (animate && room.backdrop == 'noir-office' && reactions.contains('phone')) Positioned.fill(child: IgnorePointer(child: _Dispatch(cue))),
               for (final MapEntry<int, StageDoor> e in room.doors.entries) _door(lens, e.key, e.value, locks[e.key]),
-              for (final StageSpot refuge in room.hides) _refuge(lens, refuge),
               for (final Discovery a in place.actions.where((a) => _residentFor(place, a.id) == null && room.spots.containsKey(a.id) && !locks.containsValue(a.id) && visible(a))) ...[
                 _spot(lens, a, room.spots[a.id]!),
                 if (room.spots[a.id]!.reflection case final Rect reflection)
@@ -256,6 +274,10 @@ class _SideScene extends StatelessWidget {
         ),
         key: player,
       );
+    }
+    if (gesture == _Gesture.startle && progress > .62) {
+      final int away = left ? 1 : 3;
+      return lens.figure(x + (left ? 1 : -1) * 4 * (1 - _part(progress, .62, 1)), IgnorePointer(child: _Actor.side(s.story.id, progress < .78 ? 0 : away, progress < .73 ? 1 : 0)), key: player);
     }
     final int? frame = gesture?.frame(progress) ?? (animate && pose >= 6 && running ? 11 + pose - 6 : null);
     if (frame != null) {
@@ -399,30 +421,41 @@ class _SideScene extends StatelessWidget {
   }
 
   Widget _witness(_Lens lens, Resident person, StageSpot spot, int tick) {
-    final bool talking = speaking == person;
-    final bool attentive = talking || (x - spot.x).abs() < 48;
+    final _WitnessWalk? route = witness?.actor == person.sprite ? witness : null;
+    final double feet = route?.x ?? spot.x;
+    final bool chatting = speaking == null && witness?.speaker == person.sprite;
+    final bool talking = speaking == person || chatting;
+    final bool attentive = !chatting && (talking || (x - feet).abs() < 48 || route?.escort == true);
     final Discovery action = _conversation(s, person);
     final int worker = const ['prompter', 'seam', 'rose', 'lieutenant'].indexOf(person.sprite);
     final int beat = (tick + person.poseOffset) % (worker == 1 ? 14 : 54);
-    final bool working = tick > 0 && worker >= 0 && beat < 10 && (!talking || worker == 1);
-    final bool evasive = person.sprite == 'blanc' && talking && tick % 24 < 11;
-    final bool pacing = person.sprite == 'lieutenant' || person.sprite == 'usher' || person.sprite == 'driver' || person.sprite == 'rose';
+    final bool working = tick > 0 && worker >= 0 && beat < 10 && !attentive && !chatting;
+    final bool evasive = tick > 0 && person.sprite == 'blanc' && talking && tick % 24 < 11;
+    final bool pacing = const {'lieutenant', 'usher', 'driver', 'rose'}.contains(person.sprite) && route == null && witness?.speaker == null;
     final int step = (tick + person.poseOffset) % 76;
-    final double distance = (x - spot.x).abs();
+    final double distance = (x - feet).abs();
     final bool moving = pacing && !talking && tick > 0 && step < 16 && distance > 36;
+    final bool guiding = route?.moving == true && speaking == null;
     final double stroll = moving ? math.min(step, 16 - step) * 1.5 * _part(distance, 36, 68) : 0;
-    final int direction = evasive
+    final int direction = guiding
+        ? route!.direction
+        : evasive
         ? 2
         : attentive
-        ? (x > spot.x ? 1 : 3)
+        ? (x > feet ? 1 : 3)
         : moving
         ? (step < 8 ? 1 : 3)
         : spot.extra;
+    final int pose = guiding
+        ? 6 + route!.stride % 4
+        : moving
+        ? 6 + (step ~/ 2) % 4
+        : _expression(tick, person.poseOffset, speaking: talking);
     final bool bubble = talking || !s.seen.contains(action.id);
     // Keep the bubble and the person in one pointer and keyboard target.
     final double headroom = bubble ? 9 : 0;
     return lens.place(
-      spot.x - 16 + stroll,
+      feet - 16 + stroll,
       Stage.floor - 45 - headroom,
       32,
       48 + headroom,
@@ -434,15 +467,15 @@ class _SideScene extends StatelessWidget {
           children: [
             Positioned.fill(
               top: headroom * lens.scale,
-              child: working && !moving
+              child: working && !moving && !guiding
                   ? OverflowBox(
                       maxWidth: 48 * lens.scale,
                       minWidth: 48 * lens.scale,
                       child: Transform.flip(flipX: direction == 3, child: _Actor.work(worker, _idleArc[beat])),
                     )
-                  : _Actor.side(person.sprite, direction, moving ? 6 + (step ~/ 2) % 4 : _expression(tick, person.poseOffset, speaking: talking)),
+                  : _Actor.side(person.sprite, direction, pose),
             ),
-            if (talking && person.sprite == 'blanc' && tick % 24 < 10)
+            if (speaking == person && person.sprite == 'blanc' && tick % 24 < 10)
               Positioned(
                 left: (14 + tick % 24 * .65) * lens.scale,
                 top: (headroom + 20 + tick % 24) * lens.scale,

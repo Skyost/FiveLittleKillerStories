@@ -106,6 +106,35 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   }
 
   Resident? speaking;
+  _WitnessWalk? _witness;
+  Timer? _pace;
+  bool _entrancePlayed = false;
+
+  void _follow(_WitnessWalk? walk) {
+    _pace?.cancel();
+    _witness = walk;
+    if (walk == null) {
+      return;
+    }
+    _pace = Timer.periodic(const Duration(milliseconds: 125), (timer) {
+      if (!_calm || s.phase != Phase.explore || prowler.threat != Threat.quiet) {
+        return;
+      }
+      final bool addressed = pending != null && _residentFor(s.place, pending!.id)?.sprite == walk.actor;
+      final bool waiting = !walk.moving && walk.delay == 0;
+      walk.advance(x, addressed);
+      if (walk.curtain > 0 && walk.delay == 2) {
+        cue('passage');
+      }
+      if (walk.done) {
+        timer.cancel();
+        walk.moving = false;
+      }
+      if (!waiting || walk.moving || walk.done) {
+        setState(() {});
+      }
+    });
+  }
 
   /// The killer's visits to this room.
   final Prowler prowler = Prowler();
@@ -232,6 +261,16 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _follow(null);
+    } else if (!_entrancePlayed && !_revisiting) {
+      final _WitnessWalk? walk = _WitnessWalk.entrance(room, s.seen);
+      // A checkpoint beside a witness must resume within speaking distance.
+      if (walk != null && (walk.end - x).abs() > reach + 16) {
+        _follow(walk);
+      }
+    }
+    _entrancePlayed = true;
     if (room.hides.isNotEmpty) {
       unawaited(precacheImage(AssetImage('assets/exploration/covers/${s.story.id}.png'), context));
     }
@@ -255,6 +294,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
 
   @override
   void dispose() {
+    _pace?.cancel();
     _pendingSave?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     FocusManager.instance.removeEarlyKeyEventHandler(_escape);
@@ -473,7 +513,11 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
 
   StageSpot? _spotOf(Discovery a) {
     final Resident? person = _residentFor(s.place, a.id);
-    return person == null ? room.spots[a.id] : room.residents[person.sprite];
+    if (person == null) {
+      return room.spots[a.id];
+    }
+    final StageSpot? mark = room.residents[person.sprite];
+    return mark == null || _witness?.actor != person.sprite ? mark : _witness!.at(mark);
   }
 
   bool _available(Discovery a) {
@@ -674,6 +718,12 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       await _examine(a, person);
       if (mounted && newDiscovery && s.seen.contains(a.id)) {
         _reactions.add(a.id);
+        if (person != null && s.phase == Phase.explore && s.place.actions.contains(a) && !MediaQuery.disableAnimationsOf(context)) {
+          final _WitnessWalk? guide = _WitnessWalk.guide(room, a.id, spot.x);
+          if (guide != null) {
+            _follow(guide);
+          }
+        }
         // Use the ordinary, interruptible walk. The officer only counts as
         // interviewed on arrival, including when a checkpoint is reloaded.
         if (s.story.id == 'noir' && a.id == 'ticket' && !s.seen.contains('lieutenant')) {
@@ -955,6 +1005,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
                       )
                     : null,
                 speaking: speaking ?? _passing,
+                witness: _witness,
                 cue: (sound) {
                   if (_calm && !alert) {
                     cue(sound);

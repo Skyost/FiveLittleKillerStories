@@ -389,9 +389,11 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
     expect(s.encounter.lastAction, 1);
+    await tester.ensureVisible(find.text(strings.common.proceed));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(strings.common.proceed));
     await tester.pumpAndSettle();
-    expect(find.text(s.encounter.rules), findsNothing);
+    expect(find.textContaining(s.encounter.rules), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Left'));

@@ -1439,6 +1439,12 @@ class Translations$staging$fr {
   /// fr: 'Essaie encore. Le premier geste est sans risque.'
   String get tryAgain => 'Essaie encore. Le premier geste est sans risque.';
 
+  /// fr: 'Elle était seule ?'
+  String get question => 'Elle était seule ?';
+
+  /// fr: 'Je n’ai vu personne.'
+  String get denial => 'Je n’ai vu personne.';
+
   /// fr: '« Rose… ? »'
   String get rose => '« Rose… ? »';
 
@@ -1528,6 +1534,49 @@ class Translations$staging$fr {
     '18 h 12',
     '18 h 13',
   ];
+  List<String> get revelation => [
+    '« Cette fois, Blanc, tu ne pourras plus le découper. »',
+    '« Lise… C’est ton pas. »',
+    'La cloche de maman, derrière l’if creux.',
+    'Sur ce tirage, personne ne lui a repeint son sourire.',
+    '« Adrian ? Tu es toujours là ? »\n« Il m’avait entendu. »',
+  ];
+
+  /// fr: 'Rapprocher les deux marques'
+  String get compare => 'Rapprocher les deux marques';
+
+  /// fr: 'Écarter les marques'
+  String get separate => 'Écarter les marques';
+
+  /// fr: 'Faire le pas suivant'
+  String get nextStep => 'Faire le pas suivant';
+
+  /// fr: 'Recommencer'
+  String get again => 'Recommencer';
+
+  /// fr: 'Lise fait l’inverse de son reflet, sauf au salut.'
+  String get mirrorNote => 'Lise fait l’inverse de son reflet, sauf au salut.';
+
+  /// fr: 'Pour Michael.'
+  String get inscription => 'Pour Michael.';
+
+  /// fr: 'Lire la face B'
+  String get playTape => 'Lire la face B';
+
+  /// fr: '« Adrian, tu peux parler, toi aussi. »'
+  String get invite => '« Adrian, tu peux parler, toi aussi. »';
+
+  /// fr: 'Déplier la lettre'
+  String get unfold => 'Déplier la lettre';
+
+  /// fr: 'Replier la lettre'
+  String get fold => 'Replier la lettre';
+
+  /// fr: 'Pour Freddy, Billy, Jason et Michael'
+  String get address => 'Pour Freddy, Billy, Jason et Michael';
+
+  /// fr: 'Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ?'
+  String get unfinished => 'Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ?';
 }
 
 // Path: stories

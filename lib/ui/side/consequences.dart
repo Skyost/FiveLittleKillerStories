@@ -105,7 +105,7 @@ class _Aftermath extends StatelessWidget {
           if (seen.contains('keepsake')) paint('keepsake', 0),
         ],
         if (room.backdrop == 'stage-pit' && seen.contains('piano'))
-          beat('piano', 32, (tick) => paint('piano', tick), sounds: {6: 'step-wood-0', 10: 'step-wood-1', 14: 'step-wood-0', 18: 'step-wood-1', 22: 'step-wood-0'}),
+          beat('piano', 32, (tick) => paint('piano', tick), sounds: {1: 'applause', 6: 'step-wood-0', 10: 'step-wood-1', 14: 'step-wood-0', 18: 'step-wood-1', 22: 'step-wood-0'}),
         if (room.backdrop == 'forest-grove' && seen.contains('call')) beat('call', 17, (tick) => paint('call', tick), sounds: {1: 'wind'}),
         if (room.backdrop == 'stage-stage' && seen.contains('marks')) beat('marks', 12, (tick) => paint('marks', tick)),
         if (room.backdrop == 'forest-ford' && seen.contains('cross'))
@@ -147,7 +147,9 @@ class _Dispatch extends StatelessWidget {
     return _SceneClock(
       lastTick: 38,
       onTick: (tick) {
-        if (tick == 6) {
+        if (tick == 1) {
+          cue('receiver');
+        } else if (tick == 6) {
           cue('passage');
         }
       },
@@ -234,6 +236,12 @@ class _SetMarks extends CustomPainter {
           }
         }
         if (piano) {
+          if (tick < 5) {
+            for (int i = 0; i < 7; i++) {
+              final double extent = (tick + i) % 3 + 1;
+              box(135 + i * 5, 65 - extent, 2, extent * 2, _paper);
+            }
+          }
           final double x = 143 + math.min(64, math.max(0, tick - 6) * 4);
           canvas.drawPath(
             Path()

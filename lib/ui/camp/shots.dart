@@ -16,9 +16,12 @@ class _Tableau extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (shot == _Shot.crossing && chapter == 0) {
+      return _Negative(time, walking, facing);
+    }
     final bool leaving = shot == _Shot.closing;
     final bool arriving = shot == _Shot.opening;
-    final double t = leaving ? (time / .68).clamp(0, 1) : time;
+    final double t = time;
     final bool crossing = shot == _Shot.crossing;
     final bool reveal = shot == _Shot.restore;
     final String room = switch (shot) {
@@ -76,40 +79,40 @@ class _Tableau extends StatelessWidget {
         ],
         if (arriving && chapter == 3) actor('circus', -64 + 48 * entry, facing: 1, pose: entry == 1 ? 4 : stride),
         if (arriving && chapter == 4) actor('dawn', -20, facing: 1, pose: t < .67 ? 4 : 5),
-        if (crossing && chapter == 0 && t < .51)
-          Positioned(
-            left: 19 - 250 * _part(t, .2, .51),
-            top: 35,
-            width: 250,
-            height: 72,
-            child: const CustomPaint(painter: _Tram()),
-          ),
         if (crossing) actor(chapterIds[chapter], -25 + 25 * entry, facing: facing, pose: !walking || entry == 1 ? (t > .86 ? 5 : 0) : 6 + (entry * 12).floor() % 4),
-        if (crossing && chapter == 0 && t > .48)
-          actor(
-            'rose',
-            46 - 21 * _part(t, .48, .76),
-            facing: t < .73 ? 2 : 3,
-            pose: t < .74
-                ? stride
-                : t > .85
-                ? 3
-                : 0,
-            opacity: _part(t, .48, .64),
-          ),
         if (reveal && chapter == 0) ...[
           actor('rose', 18, facing: 3, pose: t < .55 ? 0 : 4),
-          actor('radio', -36 + 42 * entry, height: 33, facing: 1, pose: entry == 1 ? 0 : stride, opacity: entry),
+          actor('radio', -36 + 45 * entry, height: 33, facing: 1, pose: entry == 1 ? 4 : stride, opacity: entry),
+          if (entry > .78)
+            Positioned(
+              left: 147,
+              top: 87,
+              width: 15 * _part(entry, .78, 1),
+              height: 5,
+              child: const ColoredBox(color: Color(0xff565063)),
+            ),
         ],
         if (reveal && chapter == 1) ...[
-          actor('stage', -24 + 22 * entry, pose: entry == 1 ? 4 : stride, facing: 1),
-          actor('mask', 25, pose: 5, opacity: 1 - entry),
+          actor(
+            'stage',
+            -22 + 15 * _part(t, 0, .2) - 25 * _part(t, .29, .45) + 32 * _part(t, .54, .73),
+            pose: t >= .73 ? 4 : stride,
+            facing: t < .2
+                ? 1
+                : t < .45
+                ? 3
+                : t < .73
+                ? 1
+                : 0,
+          ),
+          actor('mask', 25, pose: 5, opacity: 1 - _part(t, .32, .72)),
+          if (t > .52) guest(1, bow(.55, .93), 21, opacity: _part(t, .52, .73)),
         ],
         if (reveal && chapter == 3) ...[
-          actor('clown', 15, pose: 4, facing: 3),
-          actor('radio', 0, height: 30, facing: 1, opacity: entry),
+          actor('clown', 15, pose: t < .36 ? 0 : 4, facing: 3),
+          actor('radio', -28 + 30 * entry, height: 30, facing: 1, pose: entry == 1 ? 4 : stride, opacity: entry),
         ],
-        if (reveal && chapter == 4) actor('radio', -15, height: 34, pose: 3, opacity: entry),
+        if (reveal && chapter == 4 && t > .72) actor('radio', -10 + 12 * _part(t, .72, .90), height: 39, pose: t > .9 ? 3 : stride, facing: t > .9 ? 0 : 1, opacity: _part(t, .72, .90)),
         if (leaving && chapter == 0) ...[
           actor('noir', -22, pose: t < .42 ? 4 : 5, facing: 1),
           actor('lieutenant', 19, pose: t < .42 ? 0 : 4, facing: 3),
@@ -158,7 +161,6 @@ class _Tableau extends StatelessWidget {
     // Cut to the listener or the decisive detail, keeping both figures
     // inside a narrow portrait crop. The zoom is independent of the walk.
     final (double zoom, double focusX, double focusY) = switch (shot) {
-      _Shot.crossing when chapter == 0 && t > .76 && t < .92 => (2.18, 170.0, 79.0),
       _Shot.crossing when t < .22 => (1.28 - .28 * t / .22, 119.0, 86.0),
       _Shot.opening when chapter == 4 && t < .36 => (1.9, 144.0, 45.0),
       _Shot.opening when chapter == 0 && t > .63 => (1.30, 154.0, 85.0),
@@ -340,11 +342,6 @@ class _Effects extends CustomPainter {
     } else if (shot == _Shot.crossing) {
       final double open = _part(t, .05, .72);
       switch (chapter) {
-        case 0:
-          printFrame(open);
-          if (t < .21) {
-            rain();
-          }
         case 1:
           curtain(1 - open, const Color(0xff562440));
         case 2:
@@ -359,17 +356,29 @@ class _Effects extends CustomPainter {
     } else if (shot == _Shot.restore) {
       if (chapter == 0 || chapter == 3) {
         printFrame(.08);
+        final double at = chapter == 0 ? .68 : .67;
+        if (t >= at && t < at + .13) {
+          box(91, 0, 106, 144, _paper.withValues(alpha: .58 * (1 - _part(t, at, at + .13))));
+        }
       } else if (chapter == 2) {
         // The float meets the water line, then the path appears on the map.
         box(101, 39, 86, 66, _ink);
         box(104, 42, 80, 60, const Color(0xffd0b886));
         box(104, 79, 80, 23, const Color(0xff597277));
         box(110, 44 + 34 * _part(t, 0, .42), 5, 11, _emberDeep);
-        for (int i = 0; i < 60 * _part(t, .42, .94); i++) {
+        for (int i = 0; i < 60 * _part(t, .42, .84); i++) {
           box(113 + i, 78 - i * .4 + math.sin(i * .22) * 5, 2, 2, const Color(0xff842e26));
         }
+        if (t > .84) {
+          box(168, 44, 10, 9, _wine);
+          box(166, 52, 14, 2, _wine);
+          box(172, 55, 3, 2, _wine);
+          box(171, 42, 4, 2, _wine);
+        }
       } else if (chapter == 4) {
-        signal();
+        if (t < .75) {
+          signal();
+        }
         for (int i = 0; i < 4; i++) {
           if (t > (i + 1) * .18) {
             box(127 + i * 10, 74, 5, 5, i == 3 ? _lampLight : _paper);
@@ -410,6 +419,7 @@ class _Tram extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Paint ink = Paint()..isAntiAlias = false;
     void box(double x, double y, double w, double h, Color c) => canvas.drawRect(Rect.fromLTWH(x, y, w, h), ink..color = c);
+    canvas.scale(size.width / 250, size.height / 72);
     box(1, 6, 248, 57, _panel);
     box(6, 2, 238, 5, _line);
     box(2, 42, 247, 16, _wine);

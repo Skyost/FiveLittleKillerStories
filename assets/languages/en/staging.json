@@ -10,6 +10,8 @@
   "walk": "Walk to the microphone or the headlights.",
   "recall": "Read the scene",
   "tryAgain": "Try again. The first move is safe.",
+  "question": "Was she alone?",
+  "denial": "I didn’t see anyone.",
   "rose": "“Rose…?”",
   "lines(map)": {
     "noir_phone": "“Bells market hall, copy that. No. 17 is open.”",
@@ -93,5 +95,24 @@
     "6:11",
     "6:12",
     "6:13"
-  ]
+  ],
+  "revelation": [
+    "“You can’t cut him out this time, Blanc.”",
+    "“Lise… I know that step.”",
+    "Mum’s bell, behind the hollow yew.",
+    "Nobody painted a smile on him in this print.",
+    "“Adrian? Are you still there?”\n“He heard me.”"
+  ],
+  "compare": "Line up the marks",
+  "separate": "Separate the marks",
+  "nextStep": "Take the next step",
+  "again": "Start again",
+  "mirrorNote": "Lise does the opposite of her reflection, except when she bows.",
+  "inscription": "For Michael.",
+  "playTape": "Play side B",
+  "invite": "“Adrian, you can speak too.”",
+  "unfold": "Unfold the letter",
+  "fold": "Fold the letter",
+  "address": "For Freddy, Billy, Jason and Michael",
+  "unfinished": "If I can’t tell stories, I’ll be the one who listens. If nobody listens to me, where do I go?"
 }

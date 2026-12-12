@@ -24,6 +24,7 @@ part 'camp/arrival.dart';
 part 'camp/camp_world.dart';
 part 'camp/cinema.dart';
 part 'camp/shots.dart';
+part 'camp/negative.dart';
 part 'camp/campfire.dart';
 part 'camp/occlusion.dart';
 part 'camp/title_and_interludes.dart';
@@ -35,7 +36,9 @@ part 'common/widgets.dart';
 part 'duel/arena.dart';
 part 'duel/forest_board.dart';
 part 'duel/pursuit.dart';
+part 'duel/entrance.dart';
 part 'investigation/prints.dart';
+part 'investigation/keepsakes.dart';
 part 'investigation/evidence.dart';
 part 'investigation/field_note.dart';
 part 'investigation/inventory.dart';
@@ -49,6 +52,7 @@ part 'side/consequences.dart';
 part 'side/omens.dart';
 part 'side/exploration.dart';
 part 'side/scene.dart';
+part 'side/witnesses.dart';
 part 'side/performance.dart';
 
 /// Flutter entry point, with injectable local storage and sound for playtests.
@@ -88,6 +92,10 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   /// Whether the prologue plays before the first tale of a new vigil.
   bool prologue = false;
   bool foreground = true;
+  // Only a live cut from exploration carries the last camera into the duel.
+  // A restored checkpoint or a retry already belongs to the arena.
+  late Phase _previous;
+  Confrontation? _arrival;
   final _keyboard = ValueNotifier<bool?>(null);
   final _navigator = GlobalKey<NavigatorState>();
 
@@ -100,6 +108,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     started = widget.hasSave;
+    _previous = s.phase;
     HardwareKeyboard.instance.addHandler(_keyboardUsed);
     s.addListener(_changed);
     WidgetsBinding.instance.addObserver(this);
@@ -113,6 +122,10 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   }
 
   void _changed() {
+    if (s.phase != _previous) {
+      _arrival = s.phase == Phase.encounter && _previous == Phase.explore && !menu ? s.encounter : null;
+      _previous = s.phase;
+    }
     setState(() {});
     widget.save?.call(s);
     _syncAudio();
@@ -166,6 +179,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
   }
 
   void _home() {
+    _arrival = null;
     widget.save?.call(s);
     setState(() {
       menu = true;
@@ -259,7 +273,7 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
         home: _home,
         settings: _settings,
       ),
-      Phase.encounter => _Pursuit(cue: _cue, key: ValueKey(s.chapter), s: s, home: _home, stage: stage),
+      Phase.encounter => _Pursuit(arriving: _arrival == s.encounter, cue: _cue, key: ValueKey(s.chapter), s: s, home: _home, stage: stage),
       _ => _Interlude(
         cue: _cue,
         s: s,

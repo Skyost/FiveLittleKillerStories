@@ -26,6 +26,9 @@ class _FootstepEchoState extends State<_FootstepEcho> {
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
       return;
     }
+    if (last) {
+      spent = true;
+    }
     setState(() {
       echoes = index;
       extra = last;
@@ -49,7 +52,9 @@ class _FootstepEchoState extends State<_FootstepEcho> {
     }
     distance -= 13;
     final int index = ++beats;
-    final int delay = radio ? 860 : 420;
+    // Enough delayed beats to keep walking through the player's first
+    // moment of stillness, with a different rhythm on the tape.
+    final int delay = radio ? 1720 : 1270;
     late final Timer timer;
     timer = Timer(Duration(milliseconds: delay), () {
       pending.remove(timer);
@@ -61,7 +66,6 @@ class _FootstepEchoState extends State<_FootstepEcho> {
       final int direction = widget.scene.facing == 3 ? -1 : 1;
       silence = Timer(Duration(milliseconds: delay + 470), () {
         if (widget.scene.pose < 0 && widget.scene.hidden == null) {
-          spent = true;
           _echo(x + direction * 22, index + 1, last: true);
         }
       });
@@ -167,10 +171,10 @@ class _Rustle extends CustomPainter {
 
 /// A row of painted spectators. They track Michael, even after their smiles go.
 class _Audience extends CustomPainter {
-  const _Audience(this.lens, this.x, this.facing);
+  const _Audience(this.lens, this.x, this.look);
   final _Lens lens;
   final double x;
-  final int facing;
+  final double look;
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(-lens.camera * lens.scale, lens.top);
@@ -190,7 +194,11 @@ class _Audience extends CustomPainter {
     for (int i = 0; i < 15; i++) {
       final int at = 42 + 26 * i;
       final int y = 125 + (i * 5) % 4;
-      final bool behind = facing == 1 && x > at || facing == 3 && x < at;
+      // The seats nearest Michael lose their smiles first when he turns.
+      final double back = ((x - at) / 10).clamp(-1.0, 1.0) * look;
+      final double delay = math.min(.5, (x - at).abs() / 360);
+      final double loss = _part(back, delay, delay + .5);
+      final Color mouth = Color.lerp(_parchment, _blood, loss)!;
       final int glance = ((x - at) / 14).round().clamp(-1, 1);
       final Color coat = const [Color(0xff402327), Color(0xff2f2127), Color(0xff301e19)][i % 3];
       box(at - 10, y + 12, 21, 10, coat);
@@ -210,14 +218,14 @@ class _Audience extends CustomPainter {
       for (final dx in [-4, 3]) {
         box(at + dx - 1, y + 2, 5, 2, _rim);
         box(at + dx + glance, y + 2, 2, 2, _night);
-        if (!behind) {
-          box(at + dx, y + 7, 2, 2, _parchment);
+        if (loss < .9) {
+          box(at + dx, y + 7 + loss, 2, 2 - loss, mouth);
         }
       }
-      box(at - 2, y + (behind ? 8 : 9), 6, 1, behind ? _blood : _parchment);
+      box(at - 2, y + 9 - loss, 6, 1, mouth);
     }
   }
 
   @override
-  bool shouldRepaint(_Audience oldDelegate) => oldDelegate.x != x || oldDelegate.facing != facing || oldDelegate.lens != lens;
+  bool shouldRepaint(_Audience oldDelegate) => oldDelegate.x != x || oldDelegate.look != look || oldDelegate.lens != lens;
 }

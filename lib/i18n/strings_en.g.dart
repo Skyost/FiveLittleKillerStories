@@ -1132,6 +1132,10 @@ class _Translations$staging$en extends Translations$staging$fr {
   @override
   String get tryAgain => 'Try again. The first move is safe.';
   @override
+  String get question => 'Was she alone?';
+  @override
+  String get denial => 'I didn’t see anyone.';
+  @override
   String get rose => '“Rose…?”';
   @override
   Map<String, String> get lines => {
@@ -1220,6 +1224,38 @@ class _Translations$staging$en extends Translations$staging$fr {
     '6:12',
     '6:13',
   ];
+  @override
+  List<String> get revelation => [
+    '“You can’t cut him out this time, Blanc.”',
+    '“Lise… I know that step.”',
+    'Mum’s bell, behind the hollow yew.',
+    'Nobody painted a smile on him in this print.',
+    '“Adrian? Are you still there?”\n“He heard me.”',
+  ];
+  @override
+  String get compare => 'Line up the marks';
+  @override
+  String get separate => 'Separate the marks';
+  @override
+  String get nextStep => 'Take the next step';
+  @override
+  String get again => 'Start again';
+  @override
+  String get mirrorNote => 'Lise does the opposite of her reflection, except when she bows.';
+  @override
+  String get inscription => 'For Michael.';
+  @override
+  String get playTape => 'Play side B';
+  @override
+  String get invite => '“Adrian, you can speak too.”';
+  @override
+  String get unfold => 'Unfold the letter';
+  @override
+  String get fold => 'Fold the letter';
+  @override
+  String get address => 'For Freddy, Billy, Jason and Michael';
+  @override
+  String get unfinished => 'If I can’t tell stories, I’ll be the one who listens. If nobody listens to me, where do I go?';
 }
 
 // Path: stories

@@ -8,9 +8,11 @@ The game plays in landscape. On phones and tablets, the screen stays sideways. P
 
 On the forest road, hold ↑ or → to approach the empty log. Tap the clearing or press Enter to walk the whole way. You can also skip the arrival. Once seated, listen to Freddy. You play each storyteller’s part, and the fire is where you return even if their story ends badly.
 
-The book button shows the full scene if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
+Some shots begin in silence. The book button shows the full scene if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
 
 When the past opens up, hold a direction or use the arrows on the screen. Release the key or tap the moving scene to stop. You can also drag the scene back and forth. At the far end press E or choose “Cross over”. Leaving the scene early keeps the passage open. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
+
+Blanc and the lieutenant sometimes speak to each other before you arrive. You can interrupt them. Some witnesses walk ahead after speaking and wait for you to catch up. Click the person, approach them with the arrow keys or use “Look around” to speak to them again. Their conversation remains available if you take another route.
 
 Turn Rose’s tram ticket over to read her note. When you put it away, the lieutenant calls you over if you haven’t spoken yet. You can break off the walk and come back later. The notebook keeps both sides of the ticket, the tram map and the other tales’ illustrated clues alongside their transcriptions. You can consult them while solving a puzzle.
 
@@ -42,6 +44,8 @@ You can keep walking through a brief exchange or watch what happens when you unl
 
 Turn the class photo over, compare the three negatives by time or turn the wax disc. You can fit the loose portrait to the class photo when you have both pieces. This also works through “Combine” in the bag. Handling a copy in the notebook leaves the bag alone.
 
+Try Lise’s steps in front of the mirror, line up the two sets of height marks or turn over the photograph from the circus. At the radio station, play the other side of the tape and unfold the letter. You can put these objects away at any time and return to them in the notebook.
+
 ## Mechanisms
 
 A mechanism gives way as soon as it is set right: there is nothing to confirm. Some react to every move: a set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like, and the notebook stays one tap away.
@@ -64,7 +68,7 @@ Some rooms are pitch dark. You only see what the lamps and your lantern light up
 
 ## Confrontations
 
-The controls work as soon as the antagonist appears. The question mark shows the full exchange and rules. If your first gesture would end the attempt, you get one rehearsal of that gesture. After a win you can go straight to the ending or let the scene play out. With reduced motion, choose when to continue.
+The controls work as soon as the antagonist appears. Making a move during the opening gesture cuts straight to its result. Resuming a duel goes straight to the saved turn. The question mark shows the full exchange and rules. If your first gesture would end the attempt, you get one rehearsal of that gesture. After a win you can go straight to the ending or let the scene play out. With reduced motion, choose when to continue.
 
 Play continues from the side in the alley with Blanc, on stage with the Mask, in the ring with Émile and at the mast with the voice. The forest keeps its grid board over the clearing. Time only moves when you act. A failed confrontation starts over on the spot.
 

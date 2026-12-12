@@ -16,10 +16,17 @@ class _WalkOn extends StatefulWidget {
 
 class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
   bool get dawn => widget.call != null;
+  bool get negative => !dawn && widget.chapter == 0;
   late final AnimationController travel = AnimationController(
     vsync: this,
     value: dawn ? .5 : 0,
-    duration: Duration(milliseconds: dawn ? 3200 : 6200),
+    duration: Duration(
+      milliseconds: dawn
+          ? 3200
+          : negative
+          ? _Negative.frames * 125
+          : 6200,
+    ),
   )..addListener(_step);
   final ScrollController words = ScrollController();
   int direction = 1;
@@ -31,8 +38,8 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
   bool get moving => travel.isAnimating;
   void _step() {
     final double t = travel.value;
-    final int foot = (t * (dawn ? 11 : 8)).floor();
-    if (!dawn && t >= .22 && !heard) {
+    final int foot = negative ? (_part(t * 14, 4, 6.25) * 6).floor() : (t * (dawn ? 11 : 8)).floor();
+    if (!dawn && t >= (negative ? _Negative.brakes / _Negative.frames : .22) && !heard) {
       heard = true;
       widget.cue(const ['brakes', 'clap', 'wind', 'coin', 'static'][widget.chapter]);
     } else if (lastFoot != foot && !still && (dawn || t < .69)) {
@@ -106,7 +113,7 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
               : t > .6
               ? widget.call!.split('\n\n').skip(2).join(' ')
               : widget.caption
-        : t < .82
+        : t < (negative ? _Negative.recognition / _Negative.frames : .82)
         ? ''
         : widget.chapter == 0
         ? strings.staging.rose
@@ -133,6 +140,7 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
                   }
                   _go(event.localPosition.dx < bounds.maxWidth / 2 ? 0 : 1);
                 },
+                onHorizontalDragStart: (_) => _stop(),
                 onHorizontalDragUpdate: (event) {
                   direction = event.delta.dx > 0 ? 1 : 3;
                   travel.value = (travel.value + event.delta.dx / bounds.maxWidth).clamp(0, 1);

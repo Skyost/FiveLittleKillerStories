@@ -157,6 +157,9 @@ class _SideArena extends StatelessWidget {
   /// The antagonist: the photographer's flash, the mirrored mask, the
   /// juggling clown, or the voice that is only half there.
   Widget _foe(int tick) {
+    if (c.won) {
+      return _LastGesture(c.duel);
+    }
     switch (c.duel) {
       case Duel.noir:
         return _Actor.side('blanc-camera', 3, c.flash ? 5 : (tick % 15 < 5 ? 4 : 0));
@@ -177,6 +180,45 @@ class _SideArena extends StatelessWidget {
         );
     }
   }
+}
+
+/// Let the antagonist finish the action before the cut to the fire.
+class _LastGesture extends StatelessWidget {
+  const _LastGesture(this.duel);
+  final Duel duel;
+  @override
+  Widget build(BuildContext context) => _SceneClock(
+    lastTick: 12,
+    builder: (tick) {
+      final double t = MediaQuery.disableAnimationsOf(context) ? 1 : (tick / 12).clamp(0, 1);
+      return switch (duel) {
+        Duel.noir => FractionalTranslation(
+          translation: Offset(.32 * t, 0),
+          child: _Actor.side(
+            t < .32 ? 'blanc-camera' : 'blanc',
+            t < .67 ? 3 : 2,
+            t < .32
+                ? 4
+                : t < .75
+                ? 6 + tick % 4
+                : 0,
+          ),
+        ),
+        Duel.stage => Opacity(opacity: 1 - t, child: const _Actor.side('mask', 0, 4)),
+        Duel.circus => _Actor.side(
+          'clown',
+          3,
+          t < .32
+              ? 5
+              : t < .62
+              ? 4
+              : 0,
+        ),
+        Duel.radio => Opacity(opacity: .45 + .55 * t, child: _Actor.side('radio', t < .6 ? 3 : 0, tick.isOdd && t < 1 ? 3 : 0)),
+        Duel.forest => const SizedBox.shrink(),
+      };
+    },
+  );
 }
 
 /// Middle of the chalk ring [lane] of the circus duel, from the left of the strip.

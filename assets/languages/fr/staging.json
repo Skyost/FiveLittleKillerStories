@@ -10,6 +10,8 @@
   "walk": "Marche vers le micro ou vers les phares.",
   "recall": "Relire la scène",
   "tryAgain": "Essaie encore. Le premier geste est sans risque.",
+  "question": "Elle était seule ?",
+  "denial": "Je n’ai vu personne.",
   "rose": "« Rose… ? »",
   "lines(map)": {
     "noir_phone": "« Halle des Cloches, bien reçu. Le 17 est ouvert. »",
@@ -93,5 +95,24 @@
     "18 h 11",
     "18 h 12",
     "18 h 13"
-  ]
+  ],
+  "revelation": [
+    "« Cette fois, Blanc, tu ne pourras plus le découper. »",
+    "« Lise… C’est ton pas. »",
+    "La cloche de maman, derrière l’if creux.",
+    "Sur ce tirage, personne ne lui a repeint son sourire.",
+    "« Adrian ? Tu es toujours là ? »\n« Il m’avait entendu. »"
+  ],
+  "compare": "Rapprocher les deux marques",
+  "separate": "Écarter les marques",
+  "nextStep": "Faire le pas suivant",
+  "again": "Recommencer",
+  "mirrorNote": "Lise fait l’inverse de son reflet, sauf au salut.",
+  "inscription": "Pour Michael.",
+  "playTape": "Lire la face B",
+  "invite": "« Adrian, tu peux parler, toi aussi. »",
+  "unfold": "Déplier la lettre",
+  "fold": "Replier la lettre",
+  "address": "Pour Freddy, Billy, Jason et Michael",
+  "unfinished": "Si je ne peux pas raconter, je serai celui qui écoute. Si personne ne m’écoute, où est-ce que je vais ?"
 }

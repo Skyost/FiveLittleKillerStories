@@ -5,10 +5,10 @@ enum _Shot { opening, crossing, restore, closing, road, trapped }
 /// A short performance can be replayed or left immediately. Its clock
 /// never advances the campaign. The final pose stays until the player acts.
 class _Film extends StatefulWidget {
-  const _Film({super.key, required this.chapter, required this.shot, required this.cue, this.onCut});
+  const _Film({super.key, required this.chapter, required this.shot, required this.cue, this.onLine});
   final int chapter;
   final _Shot shot;
-  final VoidCallback? onCut;
+  final ValueChanged<int>? onLine;
   final ValueChanged<String> cue;
 
   @override
@@ -16,56 +16,91 @@ class _Film extends StatefulWidget {
 }
 
 class _FilmState extends State<_Film> {
-  bool sounded = false;
-  bool cut = false;
-  static const _openings = [80, 62, 82, 60, 92];
-  static const _closings = [84, 98, 76, 80, 92];
-  static const _reveals = [57, 66, 71, 60, 86];
+  int previous = 0;
+  // One mark per spoken line, in eighths of a second. Space before the
+  // first line belongs to the image. Billy and Adrian trade the last word.
+  static const _openLines = [
+    [11, 57],
+    [10],
+    [10, 65],
+    [5, 28],
+    [9, 87],
+  ];
+  static const _closeLines = [
+    [27, 68],
+    [10, 57, 91, 126],
+    [5, 34, 73],
+    [8, 64],
+    [10, 75],
+  ];
+  static const _campCut = [61, 51, 67, 60, 68];
+  static const _openings = [103, 86, 93, 79, 104];
+  static const _closings = [112, 160, 111, 106, 122];
+  static const _reveals = [65, 74, 73, 72, 96];
   static const _entrySounds = [(23, 'drop'), (3, 'clap'), (2, 'wind'), (22, 'coin'), (1, 'static')];
+
   @override
   Widget build(BuildContext context) {
     final _Shot shot = widget.shot;
     final int chapter = widget.chapter;
-    final (int, String)? sound = switch (shot) {
-      _Shot.opening => _entrySounds[chapter],
-      _Shot.closing => (39, 'passage'),
-      _Shot.crossing => (10, chapter == 0 ? 'brakes' : 'passage'),
-      _Shot.restore => (12, const ['brakes', 'clap', 'wind', 'coin', 'static'][chapter]),
-      _ => null,
+    final List<(int, String)> sounds = switch (shot) {
+      _Shot.opening => [_entrySounds[chapter]],
+      _Shot.closing => [(_campCut[chapter] - 4, 'passage')],
+      _Shot.crossing => chapter == 0 ? [(_Negative.brakes, 'brakes')] : [(10, 'passage')],
+      _Shot.restore => const [
+        [(12, 'brakes'), (44, 'shutter')],
+        [(12, 'step-wood-0'), (24, 'step-wood-1'), (48, 'clap')],
+        [(10, 'wind'), (63, 'finding')],
+        [(14, 'coin'), (48, 'shutter')],
+        [(17, 'replay-step'), (35, 'replay-step'), (52, 'replay-step'), (69, 'coin')],
+      ][chapter],
+      _ => const [],
     };
     final bool still = MediaQuery.disableAnimationsOf(context);
     final int length = switch (shot) {
       _Shot.opening => _openings[chapter],
       _Shot.closing => _closings[chapter],
       _Shot.restore => _reveals[chapter],
-      _Shot.crossing => 66,
+      _Shot.crossing => chapter == 0 ? _Negative.frames : 66,
       _Shot.road => 72,
       _Shot.trapped => 60,
+    };
+    final List<int> lines = switch (shot) {
+      _Shot.opening => _openLines[chapter],
+      _Shot.closing => _closeLines[chapter],
+      _Shot.crossing => [if (chapter == 0) _Negative.recognition else 56],
+      _Shot.restore => [(length * .74).round()],
+      _ => const [],
     };
     return _SceneClock(
       lastTick: length,
       onTick: (tick) {
-        final double at = switch (shot) {
-          _Shot.closing => .68,
-          _Shot.opening => chapter == 4 ? .65 : .42,
-          _Shot.crossing => .85,
-          _ => .74,
-        };
-        if (!cut && tick >= at * length) {
-          cut = true;
-          widget.onCut?.call();
+        final int line = lines.lastIndexWhere((mark) => tick >= mark);
+        if (line >= 0 && previous < lines[line]) {
+          widget.onLine?.call(line);
         }
-        // A slow frame can pass the cue's exact tick.
-        if (!sounded && sound != null && tick >= sound.$1) {
-          sounded = true;
-          widget.cue(sound.$2);
+        // Never stack missed sounds on a slow frame.
+        for (final (mark, sound) in sounds.reversed) {
+          if (previous < mark && mark <= tick) {
+            widget.cue(sound);
+            break;
+          }
         }
+        previous = tick;
       },
       builder: (tick) {
-        final double t = still ? 1 : (tick / length).clamp(0, 1);
-        if (shot == _Shot.closing && t >= .68) {
+        final int end = shot == _Shot.closing ? _campCut[chapter] : length;
+        final double t = still ? 1 : (tick / end).clamp(0, 1);
+        if (shot == _Shot.closing && t == 1) {
+          final int? speaker = switch (chapter) {
+            0 => 4,
+            1 => tick >= lines[2] && tick < lines[3] ? 4 : 1,
+            2 => null,
+            3 => 4,
+            _ => null,
+          };
           return _CampShot(
-            child: _CampWorld(chapter, returning: true, cue: widget.cue, hatOff: chapter == 0, fallen: chapter == 4, speaker: chapter == 4 ? null : chapter),
+            child: _CampWorld(chapter, returning: true, cue: widget.cue, hatOff: chapter == 0, fallen: chapter == 4, speaker: speaker),
           );
         }
         return _Tableau(chapter: chapter, shot: shot, time: t);
@@ -88,7 +123,7 @@ class _StoryScene extends StatefulWidget {
 
 class _StorySceneState extends State<_StoryScene> {
   int take = 0;
-  bool second = false;
+  int line = -1;
   int? checked;
   bool witnessed = false;
   final ScrollController subtitles = ScrollController();
@@ -126,12 +161,12 @@ class _StorySceneState extends State<_StoryScene> {
         : opening
         ? s.story.opening
         : s.story.ending;
-    final List<String> beats = caption.split('\n\n');
-    final String dialogue = !replayable || beats.length == 1
+    final List<String> beats = caption.split('\n').where((text) => text.isNotEmpty).toList();
+    final String dialogue = !replayable
         ? caption
-        : second
-        ? beats.skip(1).join('\n')
-        : beats.first;
+        : line < 0
+        ? ''
+        : beats.elementAtOrNull(line) ?? caption;
     final String label = opening
         ? strings.camp.enterStory[s.story.id]!
         : s.isLastTale
@@ -168,7 +203,7 @@ class _StorySceneState extends State<_StoryScene> {
                           Icons.replay,
                           () => setState(() {
                             take++;
-                            second = false;
+                            line = -1;
                           }),
                         )
                       else
@@ -190,11 +225,11 @@ class _StorySceneState extends State<_StoryScene> {
                           chapter: s.chapter,
                           shot: opening ? _Shot.opening : _Shot.closing,
                           cue: widget.cue,
-                          onCut: () {
+                          onLine: (index) {
                             if (subtitles.hasClients) {
                               subtitles.jumpTo(0);
                             }
-                            setState(() => second = true);
+                            setState(() => line = index);
                           },
                         ),
                       const _Veil(vertical: true, colors: [Color(0x72060b10), Color(0x00060b10), Color(0x00060b10), _ink], stops: [0, .12, .8, 1]),
@@ -204,7 +239,7 @@ class _StorySceneState extends State<_StoryScene> {
                 Padding(
                   padding: EdgeInsets.fromLTRB(12, 2, 12, short ? 4 : 14),
                   child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 980, maxHeight: box.maxHeight * (wide ? .39 : .49)),
+                    constraints: BoxConstraints(maxWidth: 980, minHeight: replayable ? math.min(100, box.maxHeight * .24) : 0, maxHeight: box.maxHeight * (wide ? .39 : .49)),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -225,7 +260,7 @@ class _StorySceneState extends State<_StoryScene> {
                                       liveRegion: true,
                                       child: Text(dialogue.replaceAll('\n\n', '\n'), style: _prose(short ? 16 : 19).copyWith(height: 1.26), textAlign: TextAlign.center),
                                     ),
-                                    if (!opening && (!replayable || second)) ...[
+                                    if (!opening && (!replayable || line >= beats.length - 1)) ...[
                                       const SizedBox(height: 6),
                                       Text(
                                         [
@@ -310,7 +345,7 @@ Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action,
                   )
                 else ...[
                   Expanded(
-                    child: _Film(key: ValueKey(take), chapter: chapter, shot: action.id == 'threshold' ? _Shot.crossing : _Shot.restore, cue: cue, onCut: () => rebuild(() => revealed = true)),
+                    child: _Film(key: ValueKey(take), chapter: chapter, shot: action.id == 'threshold' ? _Shot.crossing : _Shot.restore, cue: cue, onLine: (_) => rebuild(() => revealed = true)),
                   ),
                   ConstrainedBox(
                     constraints: BoxConstraints(maxHeight: box.maxHeight * .54, maxWidth: 760),
@@ -321,7 +356,15 @@ Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action,
                           if (revealed || MediaQuery.disableAnimationsOf(context))
                             Semantics(
                               liveRegion: true,
-                              child: Text(action.text, style: _prose(box.maxHeight < 460 ? 16 : 19), textAlign: TextAlign.center),
+                              child: Text(
+                                MediaQuery.disableAnimationsOf(context)
+                                    ? action.text
+                                    : action.id == 'threshold'
+                                    ? (chapter == 0 ? strings.staging.rose : action.text)
+                                    : strings.staging.revelation[chapter],
+                                style: _prose(box.maxHeight < 460 ? 16 : 19),
+                                textAlign: TextAlign.center,
+                              ),
                             )
                           else
                             const SizedBox(height: 32),

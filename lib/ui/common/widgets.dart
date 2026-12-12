@@ -218,7 +218,10 @@ class _CurtainState extends State<_Curtain> with SingleTickerProviderStateMixin 
     if (MediaQuery.disableAnimationsOf(context)) {
       return;
     }
-    if (old.scene != widget.scene) {
+    if (old.scene.startsWith('explore-') && widget.scene.startsWith('encounter-') || old.scene.startsWith('encounter-') && widget.scene.startsWith('closing-')) {
+      // The antagonist and the exit shot own this cut.
+      shade.value = 0;
+    } else if (old.scene != widget.scene) {
       shade
         ..duration = const Duration(milliseconds: 650)
         ..reverse(from: .65);

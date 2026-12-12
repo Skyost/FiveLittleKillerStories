@@ -18,11 +18,17 @@
 
 ### Playing a scene
 
-The walk from the bus uses the existing clearing and its empty sixth seat. `lib/ui/camp/cinema.dart` times the individual cuts and subtitles on the eight-frame clock. The five first crossings are reversible in `walk_on.dart`. The two sides of the radio room at dawn share those controls. Letting go, reversing direction and replaying from the notebook must never commit a decision. Starting a tale, rejoining the fire and taking a newly opened passage are player actions. The dawn check is local to the opening, so reopening that checkpoint lets the player choose any friend again.
+The walk from the bus uses the existing clearing and its empty sixth seat. `lib/ui/camp/cinema.dart` times the individual cuts and subtitles on the eight-frame clock. The first five crossings are reversible in `walk_on.dart`. The two sides of the radio room at dawn share those controls. Letting go, reversing direction and replaying from the notebook must never commit a decision. Starting a tale, rejoining the fire and taking a newly opened passage are player actions. The dawn check is local to the opening, so reopening that checkpoint lets the player choose any friend again.
 
 In the first five tales, the published discovery IDs `threshold` and `restore` select the crossing and the revelation. The discovery is saved before the scene. The notebook uses the same shot without a travel callback. The first call to dispatch still requires the ticket, map and lieutenant. Its objective and hint follow the evidence in the save, independently of discovery order.
 
 Use `staging.lines` in the translations for a short observation that leaves the player in control. Keys pair the tale and discovery IDs with an underscore. The original discovery text stays in the notebook. Use `brief` for straightforward pickups that need no alternate line. `side/consequences.dart` draws a discovery’s immediate effects and their lasting states on the same set. `side/omens.dart` follows movement in room coordinates. It drops the echoes when a hunt begins. None of these effects owns campaign state.
+
+Opening and closing subtitles follow one timing mark per non-empty line in `_FilmState`. Keep translated line breaks aligned with the marks. The full copy is available from the book throughout the scene. The return cut has its own mark so that the friends can take turns around the fire. The first crossing uses the same 112 frames in both directions and in the notebook. All cues are relative to the position on the film.
+
+`side/witnesses.dart` describes short walks within a single visit. A moving actor's position feeds the drawn target, interaction distance and approach destination. The initial exchange is optional. During a pursuit, a conversation or an open panel, the walk pauses. A new visit and a saved checkpoint use the original room layout. Check that actors passing in front of cover remain tappable.
+
+Only a live change from exploration to a confrontation plays the entrance in `duel/entrance.dart`. The first action cancels the insert. A retry or a restored checkpoint uses the saved encounter directly. Verify both transitions with animations enabled as well as running the reduced-motion campaign.
 
 After changing a vignette, run `python tool/draw_performances.py`. After changing a sound, run `python tool/draw_foley.py`. Check the opening, the final pose with reduced motion, replay, skipping and the direct passage button in both orientations.
 

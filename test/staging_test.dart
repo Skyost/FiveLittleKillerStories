@@ -1,3 +1,4 @@
+import 'package:five_little_killer_stories/adventure/confrontation.dart';
 import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
 import 'package:five_little_killer_stories/adventure/story.dart';
@@ -59,6 +60,7 @@ void main() {
     }
     expect(s.seen, contains('threshold'));
     expect(find.text(s.story.discoveries['threshold']!.text), findsNothing);
+    expect(find.byKey(const ValueKey('negative-in-hand')), findsOneWidget);
     final String saved = s.encode();
     await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
     await tester.pump();
@@ -74,6 +76,17 @@ void main() {
     await tester.tap(find.text(strings.staging.advance));
     await tester.pump();
     await tester.pump(const Duration(seconds: 7));
+    expect(find.byKey(const ValueKey('passing-tram')), findsOneWidget);
+    expect(find.byKey(const ValueKey('rose-arrives')), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const ValueKey('rose-arrives')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2200));
+    expect(find.byKey(const ValueKey('rose-portrait')), findsOneWidget);
+    expect(find.text(strings.staging.rose), findsNothing);
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(find.text(strings.staging.rose), findsOneWidget);
+    expect(find.text(strings.staging.cross), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
     expect(find.text(strings.staging.rose), findsOneWidget);
     expect(s.encode(), saved);
     await tester.tap(find.text(strings.staging.cross));
@@ -125,7 +138,9 @@ void main() {
       await tester.pump();
       final double? stopped = s.sideX;
       expect(stopped, greaterThan(145));
-      await tester.pump(Duration(milliseconds: chapter == 2 ? 940 : 1380));
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(find.byKey(const ValueKey('extra-step')), findsNothing);
+      await tester.pump(Duration(milliseconds: chapter == 2 ? 910 : 1360));
       expect(find.byKey(const ValueKey('extra-step')), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('extra-step')), findsNothing);
@@ -154,6 +169,178 @@ void main() {
     await tester.pump();
     expect(s.phase, Phase.explore);
     expect(s.room, 5);
+    await tester.pumpWidget(const SizedBox());
+  });
+  testWidgets('Overhearing the officers changes no evidence and Blanc can be stopped on his way back', (tester) async {
+    final s = Session(stories)..phase = Phase.explore;
+    await start(tester, s, size: const Size(1200, 540));
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text(strings.staging.question), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 2200));
+    expect(find.text(strings.staging.denial), findsOneWidget);
+    expect(s.seen, isEmpty);
+    final Finder blanc = find.byKey(const ValueKey('side-witness-blanc'));
+    final double x = tester.getCenter(blanc).dx;
+    await tester.pump(const Duration(milliseconds: 2500));
+    expect(tester.getCenter(blanc).dx, lessThan(x));
+    await tester.tap(blanc);
+    for (int i = 0; i < 20 && !s.seen.contains('blanc'); i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(s.seen, {'blanc'});
+    expect(find.byType(Dialog), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('An usher waits, keeps her hit area and remains within earshot while guiding Billy', (tester) async {
+    final s = Session(stories)
+      ..phase = Phase.explore
+      ..chapter = 1
+      ..sideX = 150;
+    await start(tester, s, size: const Size(1280, 480));
+    final Finder usher = find.byKey(const ValueKey('side-witness-usher'));
+    final double x = tester.getCenter(usher).dx;
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pump();
+    expect(s.seen, contains('voice'));
+    await tester.pump(const Duration(seconds: 4));
+    final double waiting = tester.getCenter(usher).dx;
+    expect(waiting, greaterThan(x));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.getCenter(usher).dx, waiting);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
+    for (int i = 0; i < 11; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(tester.getCenter(usher).dx, greaterThan(waiting));
+    await tester.tap(usher);
+    for (int i = 0; i < 16 && find.byType(Dialog).evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(s.seen, {'voice'});
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (int chapter = 0; chapter < 5; chapter++) {
+    testWidgets('Live entrance $chapter keeps the first move available and never replays on resume', (tester) async {
+      final Story story = stories[chapter];
+      final Discovery finish = story.transition;
+      final s = Session(stories)
+        ..phase = Phase.explore
+        ..chapter = chapter
+        ..room = story.finale;
+      s.seen.addAll(story.discoveries.keys.where((id) => id != finish.id));
+      final StageRoom room = stages[story.id]!.rooms[s.room];
+      s.sideX = (room.residents[s.place.residents.where((r) => r.speaksFor(finish.id)).firstOrNull?.sprite]?.x ?? room.spots[finish.id]!.x) - 16;
+      await start(tester, s, size: chapter.isEven ? const Size(390, 844) : const Size(844, 390));
+      s.cell = s.place.world.targets[finish.id]!;
+      if (finish.tools.isNotEmpty) {
+        s.held = finish.tools.first;
+      }
+      expect(s.discover(finish, solved: true), isTrue);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 640));
+      final Finder cut = find.byKey(const ValueKey('duel-entrance'));
+      expect(cut, findsOneWidget);
+      final String resume = s.encode();
+      expect(s.encounter.turn, 0);
+      await tester.tap(find.text(s.encounter.controls.first).last);
+      await tester.pump();
+      expect(cut, findsNothing);
+      expect(s.encode(), isNot(resume));
+      await tester.pumpWidget(const SizedBox());
+      final Session restored = Session.decode(stories, resume);
+      await start(tester, restored);
+      expect(restored.phase, Phase.encounter);
+      expect(cut, findsNothing);
+      expect(restored.encounter.turn, 0);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+  testWidgets('The curtain falls on the last gesture before the closing scene takes over', (tester) async {
+    final s = Session(stories)
+      ..chapter = 1
+      ..phase = Phase.encounter;
+    await start(tester, s);
+    for (final List<int> phrase in Confrontation.phrases) {
+      for (final int step in phrase) {
+        s.playEncounter(2 - step);
+      }
+    }
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(s.encounter.won, isTrue);
+    expect(s.phase, Phase.encounter);
+    expect(find.text(strings.encounter.finish), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1600));
+    await tester.pump();
+    expect(s.phase, Phase.closing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text(s.story.ending.split('\n').first), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final String code in ['fr', 'en']) {
+    testWidgets('The five new notebook props can be handled without rewriting evidence ($code)', (tester) async {
+      final AppLocale original = LocaleSettings.currentLocale;
+      addTearDown(() => LocaleSettings.setLocaleSync(original));
+      LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
+      final List<Story> tales = (await tester.runAsync(loadStories))!;
+      reduceMotion(tester);
+      for (final (chapter, id, label, expected) in [
+        (1, 'steps', strings.staging.nextStep, strings.staging.mirrorNote),
+        (2, 'tally', strings.staging.compare, strings.staging.separate),
+        (3, 'photo', strings.staging.turn, strings.staging.inscription),
+        (4, 'voices', strings.staging.playTape, strings.staging.invite),
+        (4, 'envelope', strings.staging.unfold, strings.staging.unfinished),
+      ]) {
+        final s = Session(tales)
+          ..chapter = chapter
+          ..phase = Phase.explore;
+        s.seen.add(id);
+        await start(tester, s, size: code == 'fr' ? const Size(375, 812) : const Size(844, 390));
+        final String saved = s.encode();
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+        await tester.pumpAndSettle();
+        final Finder tile = find.text(s.story.discoveries[id]!.name);
+        await tester.ensureVisible(tile);
+        await tester.pumpAndSettle();
+        await tester.tap(tile);
+        await tester.pumpAndSettle();
+        final Finder control = find.text(label);
+        await tester.ensureVisible(control);
+        await tester.pumpAndSettle();
+        await tester.tap(control);
+        await tester.pumpAndSettle();
+        expect(find.text(expected), findsOneWidget, reason: id);
+        expect(find.text(s.story.discoveries[id]!.text), findsOneWidget);
+        expect(s.encode(), saved);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+  }
+
+  testWidgets('Billy and Adrian take turns after the curtain falls and replay starts in silence', (tester) async {
+    final s = Session(stories)
+      ..chapter = 1
+      ..phase = Phase.closing;
+    await start(tester, s, size: const Size(390, 844));
+    final List<String> beats = s.story.ending.split('\n').where((line) => line.isNotEmpty).toList();
+    expect(find.text(beats.first), findsNothing);
+    for (final (i, elapsed) in const [1800, 5500, 4300, 4400].indexed) {
+      await tester.pump(Duration(milliseconds: elapsed));
+      expect(find.text(beats[i]), findsOneWidget);
+      if (i > 0) {
+        expect(find.text(beats[i - 1]), findsNothing);
+      }
+    }
+    await tester.tap(find.byTooltip(strings.explore.replayScene));
+    await tester.pump();
+    expect(find.text(beats.last), findsNothing);
+    expect(s.phase, Phase.closing);
     await tester.pumpWidget(const SizedBox());
   });
 }

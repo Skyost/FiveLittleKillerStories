@@ -109,6 +109,26 @@ def scene_cue(name):
             sample = (.5 * low + .075 * noise + .23 * sin(2 * pi * 156 * t)) * exp(-16 * t)
             if t > .09:
                 sample += .13 * sin(2 * pi * 93 * t) * exp(-20 * (t - .09))
+        elif name == 'shutter':
+            # Spring latch, second curtain and the dying resonance of the body.
+            sample = 0
+            for hit, strength in [(0, .45), (.048, .32), (.168, .18)]:
+                age = t - hit
+                if age >= 0:
+                    sample += strength * (noise + .32 * sin(2 * pi * 483 * age)) * exp(-68 * age)
+        elif name == 'receiver':
+            # The line opens and the other operator keys a reply.
+            sample = (.16 * noise + low * .24) * (exp(-19 * t) + exp(-30 * abs(t - .86)))
+            if .11 < t < .76:
+                sample += (.06 * sin(2 * pi * 692 * t) + .09 * low) * sin(2 * pi * 2.3 * (t - .11)) ** 4
+        elif name == 'applause':
+            # A wave of applause cut dead by the mute.
+            sample = 0
+            if t < .48:
+                for j in range(13):
+                    age = t - j * .036 - .011 * sin(j * 3.8)
+                    if age >= 0:
+                        sample += (.24 * noise + .39 * low) * exp(-41 * age)
         elif name == 'wind':
             sample = low * (.3 + .24 * sin(t * 3.14 - .8)) + .019 * sin(2 * pi * (205 + 4 * t) * t)
         else:
@@ -131,5 +151,5 @@ if __name__ == '__main__':
     write('telephone', telephone())
     for station, marks in enumerate(receiver['grid']):
         write(f'callsign-{station}', callsign(marks))
-    for effect in ('drop', 'clap', 'wind', 'coin', 'static', 'brakes', 'replay-step'):
+    for effect in ('drop', 'clap', 'wind', 'coin', 'static', 'brakes', 'replay-step', 'shutter', 'receiver', 'applause'):
         write(effect, scene_cue(effect))

@@ -1,8 +1,9 @@
 part of '../game_app.dart';
 
 class _Pursuit extends StatelessWidget {
-  const _Pursuit({super.key, required this.cue, required this.s, required this.home, required this.stage});
+  const _Pursuit({super.key, required this.arriving, required this.cue, required this.s, required this.home, required this.stage});
   final ValueChanged<String> cue;
+  final bool arriving;
   final Session s;
   final VoidCallback home;
 
@@ -114,7 +115,8 @@ class _Pursuit extends StatelessWidget {
       onKeyEvent: _key,
       child: LayoutBuilder(
         builder: (context, box) {
-          final double reserve = (box.maxHeight * .27).clamp(150, 215);
+          // Leave room for the second row of directions on a narrow board.
+          final double reserve = c.duel == Duel.forest && box.maxWidth < 620 ? (box.maxHeight * .39).clamp(150, 316) : (box.maxHeight * .27).clamp(150, 215);
           final StageRoom finale = _finale;
           final bool forest = c.duel == Duel.forest;
           final double side = math.max(150, math.min(box.maxWidth - 28, box.maxHeight - reserve - 74));
@@ -123,18 +125,18 @@ class _Pursuit extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               if (forest) _ForestBoard(c: c, arena: arena, backdrop: finale.image(s.seen)) else _SideArena(s: s, c: c, arena: arena, controls: reserve, room: finale, act: _act),
-              if (c.turn == 0 && !c.caught && c.feedback.isEmpty) Positioned.fill(child: IgnorePointer(child: _Challenge(s.story, c.duel, this.cue, reserve))),
+              if (c.turn == 0 && !c.caught && c.feedback.isEmpty) Positioned.fill(child: IgnorePointer(child: _Challenge(s, c.duel, this.cue, reserve, arriving ? finale : null))),
               if (c.won && !MediaQuery.disableAnimationsOf(context))
                 Positioned.fill(
                   child: IgnorePointer(
                     child: _SceneClock(
-                      lastTick: 14,
+                      lastTick: 20,
                       onTick: (tick) {
-                        if (tick >= 14 && (ModalRoute.of(context)?.isCurrent ?? true)) {
+                        if (tick >= 20 && (ModalRoute.of(context)?.isCurrent ?? true)) {
                           s.endEncounter();
                         }
                       },
-                      builder: (tick) => ColoredBox(color: _ink.withValues(alpha: _part(tick.toDouble(), 6, 14))),
+                      builder: (tick) => CustomPaint(painter: _StrikeSet(c.duel, tick)),
                     ),
                   ),
                 ),
@@ -250,28 +252,32 @@ class _Pursuit extends StatelessWidget {
 /// The first beat belongs to the player. The antagonist speaks in the room
 /// while the controls are already live. Help keeps the full scene and rules.
 class _Challenge extends StatelessWidget {
-  const _Challenge(this.story, this.duel, this.cue, this.reserve);
-  final Story story;
+  const _Challenge(this.s, this.duel, this.cue, this.reserve, this.entrance);
+  final Session s;
+  final StageRoom? entrance;
   final Duel duel;
   final ValueChanged<String> cue;
   final double reserve;
   @override
   Widget build(BuildContext context) {
     final bool still = MediaQuery.disableAnimationsOf(context);
+    final bool cut = !still && entrance != null;
+    final int start = cut ? 9 : 0;
     return _SceneClock(
-      lastTick: 57,
+      lastTick: 57 + start,
       onTick: (tick) {
-        if (tick == 3) {
-          cue(const ['passage', 'clap', 'wind', 'coin', 'static'][duel.index]);
+        if (tick == (cut ? 7 : 3)) {
+          cue(const ['shutter', 'clap', 'wind', 'coin', 'static'][duel.index]);
         }
       },
       builder: (tick) {
-        final String? line = strings.staging.challenge[story.id];
+        final String? line = strings.staging.challenge[s.story.id];
         return Stack(
           fit: StackFit.expand,
           children: [
-            if (!still && tick < 10) CustomPaint(painter: _Interrupt(duel, tick)),
-            if (line != null && duel != Duel.forest && (still || tick < 57))
+            if (cut && tick < 11) _DuelEntrance(s, entrance!, tick, reserve),
+            if (cut && tick >= 7 && tick < 17) CustomPaint(painter: _Interrupt(duel, tick - 7)),
+            if (line != null && duel != Duel.forest && (still || tick >= start && tick < 57 + start))
               Positioned(
                 top: 88,
                 left: 12,

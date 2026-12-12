@@ -157,9 +157,9 @@
       "hint": "Il ne reste qu’un petit anneau au fond de la poignée. Ton doigt ne passe pas dedans."
     },
     "threshold": {
-      "name": "Entrer dans le négatif",
-      "target": "Le haut de l’escalier",
-      "text": "Derrière le papier, un tram freine. Tu passes de l’autre côté : c’est la veille du meurtre, et Rose est encore en vie.",
+      "name": "La photo du dépôt",
+      "target": "La photo en haut de l’escalier",
+      "text": "Sur la photo, le tram s’arrête. Le conducteur tourne la tête vers toi. Tu tends la main et tes doigts traversent le papier. De l’autre côté, c’est la veille du meurtre. Rose est encore en vie.",
       "hint": "Regarde d’abord les trois négatifs."
     },
     "frames": {
@@ -376,7 +376,7 @@
     "foot": "Suivre la trace que le jour efface.",
     "breaker": "Rétablir le courant sur le palier.",
     "badge": "Découvrir à qui appartient l’uniforme.",
-    "threshold": "Rejoindre le dépôt, la veille du drame.",
+    "threshold": "Examiner la photo du dépôt sur le palier.",
     "bath": "Développer la plaque de Rose.",
     "dispatch": "Faire rentrer le dernier tram au dépôt.",
     "camera": "Cadrer le garçon dans la chambre photographique.",

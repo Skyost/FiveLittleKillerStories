@@ -10,7 +10,9 @@ On the forest road, hold ↑ or → to approach the empty log. Tap the clearing 
 
 Some shots begin in silence. The book button shows the full scene if a subtitle goes by too quickly. Use the replay arrow to watch again. With reduced motion the scene opens on the final pose.
 
-When the past opens up, hold a direction or use the arrows on the screen. Release the key or tap the moving scene to stop. You can also drag the scene back and forth. At the far end press E or choose “Cross over”. Leaving the scene early keeps the passage open. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
+Examine the depot photograph on the landing. The tram moves and the driver looks at you. When Freddy’s fingers slip through the paper, press E or choose “Step into the photograph”. With reduced motion, the scene opens at that gesture.
+
+When the past opens up, hold a direction or use the arrows on the screen. Release the key or tap the moving scene to stop. You can also drag the scene back and forth. At the far end press E or choose “Join Rose” in Freddy’s tale and “Cross over” in the others. Leaving the scene early keeps the passage open. Crossings into the past and the discoveries that change each story can also be replayed from the notebook without moving or changing a save.
 
 Blanc and the lieutenant sometimes speak to each other before you arrive. You can interrupt them. Some witnesses walk ahead after speaking and wait for you to catch up. Click the person, approach them with the arrow keys or use “Look around” to speak to them again. Their conversation remains available if you take another route.
 

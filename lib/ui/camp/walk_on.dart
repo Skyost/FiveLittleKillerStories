@@ -35,13 +35,33 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
   int lastFoot = 0;
   bool get still => MediaQuery.disableAnimationsOf(context);
   bool get atEnd => travel.value == 1 || dawn && travel.value == 0;
+  bool get atPhoto => negative && travel.value == _Negative.contact;
   bool get moving => travel.isAnimating;
+  bool previewStarted = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Let the player see the impossible gesture before offering to enter.
+    // The automatic part stops here, including when replaying this take.
+    if (negative && !previewStarted) {
+      previewStarted = true;
+      if (still) {
+        travel.value = _Negative.contact;
+      } else {
+        travel.animateTo(_Negative.contact);
+      }
+    }
+  }
+
   void _step() {
     final double t = travel.value;
-    final int foot = negative ? (_part(t * 14, 4, 6.25) * 6).floor() : (t * (dawn ? 11 : 8)).floor();
+    final int foot = negative ? (_Negative.strides(t) * 6).floor() : (t * (dawn ? 11 : 8)).floor();
     if (!dawn && t >= (negative ? _Negative.brakes / _Negative.frames : .22) && !heard) {
       heard = true;
-      widget.cue(const ['brakes', 'clap', 'wind', 'coin', 'static'][widget.chapter]);
+      if (!negative || !still) {
+        widget.cue(const ['brakes', 'clap', 'wind', 'coin', 'static'][widget.chapter]);
+      }
     } else if (lastFoot != foot && !still && (dawn || t < .69)) {
       widget.cue('step-${dawn ? 'wood' : const ['stone', 'wood', 'earth', 'earth', 'metal'][widget.chapter]}-${foot % 2}');
     }
@@ -49,8 +69,9 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
     setState(() {});
   }
 
-  void _go(double to, {int? key}) {
+  void _go(double destination, {int? key}) {
     held = key;
+    final double to = negative && travel.value < _Negative.contact && destination == 1 ? _Negative.contact : destination;
     if (to == travel.value) {
       _stop();
       return;
@@ -90,9 +111,13 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
       }
       return KeyEventResult.handled;
     }
-    if (atEnd && (key == LogicalKeyboardKey.keyE || node.hasPrimaryFocus && (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space))) {
+    if ((atEnd || atPhoto) && (key == LogicalKeyboardKey.keyE || node.hasPrimaryFocus && (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space))) {
       if (event is KeyDownEvent) {
-        widget.confirm(travel.value == 1);
+        if (atPhoto) {
+          _go(1);
+        } else {
+          widget.confirm(travel.value == 1);
+        }
       }
       return KeyEventResult.handled;
     }
@@ -105,7 +130,11 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
     final bool right = t == 1;
     final String leftLabel = dawn ? strings.endings.answer : strings.staging.retreat;
     final String rightLabel = dawn ? strings.endings.followHeadlights : strings.staging.advance;
-    final String action = dawn ? (right ? rightLabel : leftLabel) : strings.staging.cross;
+    final String action = dawn
+        ? (right ? rightLabel : leftLabel)
+        : negative
+        ? strings.staging.joinRose
+        : strings.staging.cross;
     final bool short = MediaQuery.sizeOf(context).height < 490;
     final String text = dawn
         ? t < .4
@@ -138,7 +167,7 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
                     _stop();
                     return;
                   }
-                  _go(event.localPosition.dx < bounds.maxWidth / 2 ? 0 : 1);
+                  _go(atPhoto || event.localPosition.dx >= bounds.maxWidth / 2 ? 1 : 0);
                 },
                 onHorizontalDragStart: (_) => _stop(),
                 onHorizontalDragUpdate: (event) {
@@ -205,7 +234,7 @@ class _WalkOnState extends State<_WalkOn> with SingleTickerProviderStateMixin {
                               ],
                             ),
                           )
-                        : _Button(strings.staging.advance, Icons.directions_walk, () => _go(1), primary: true),
+                        : _Button(atPhoto ? strings.staging.enterPhoto : strings.staging.advance, Icons.directions_walk, () => _go(1), primary: true),
                   ),
                 ),
                 _Tool(rightLabel, Icons.arrow_forward, () => _go(1)),

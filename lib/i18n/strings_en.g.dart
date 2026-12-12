@@ -1126,6 +1126,10 @@ class _Translations$staging$en extends Translations$staging$fr {
   @override
   String get cross => 'Cross over';
   @override
+  String get enterPhoto => 'Step into the photograph';
+  @override
+  String get joinRose => 'Join Rose';
+  @override
   String get walk => 'Walk to the microphone or the headlights.';
   @override
   String get recall => 'Read the scene';
@@ -2156,7 +2160,7 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
     'foot': 'Follow the trail that daylight erases.',
     'breaker': 'Get the power back on the landing.',
     'badge': 'Find out whose uniform it is.',
-    'threshold': 'Reach the depot, the day before the crime.',
+    'threshold': 'Examine the depot photograph on the landing.',
     'bath': 'Develop Rose’s plate.',
     'dispatch': 'Send the last tram back to the depot.',
     'camera': 'Frame the boy in the view camera.',
@@ -4898,11 +4902,12 @@ class _Translations$stories$noir$discoveries$threshold$en extends Translations$s
 
   // Translations
   @override
-  String get name => 'Step into the negative';
+  String get name => 'The depot photograph';
   @override
-  String get target => 'The top of the stairs';
+  String get target => 'The photograph at the top of the stairs';
   @override
-  String get text => 'Behind the paper, a tram brakes. You step through: it is the day before the murder, and Rose is still alive.';
+  String get text =>
+      'In the photograph, the tram stops. The driver turns to look at you. You reach out and your fingers go through the paper. On the other side, it’s the day before the murder. Rose is still alive.';
   @override
   String get hint => 'Look at the three negatives first.';
 }

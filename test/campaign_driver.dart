@@ -117,7 +117,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       } else if (id == 'threshold') {
         await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
         await tester.pumpAndSettle();
-        await button('Cross over');
+        await button(chapter == 0 ? 'Join Rose' : 'Cross over');
         expect(s.place.gate, 'threshold');
       } else if (!a.finish && find.byType(Dialog).evaluate().isNotEmpty) {
         await button('Continue');

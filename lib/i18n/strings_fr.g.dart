@@ -1430,6 +1430,12 @@ class Translations$staging$fr {
   /// fr: 'Traverser'
   String get cross => 'Traverser';
 
+  /// fr: 'Entrer dans la photographie'
+  String get enterPhoto => 'Entrer dans la photographie';
+
+  /// fr: 'Rejoindre Rose'
+  String get joinRose => 'Rejoindre Rose';
+
   /// fr: 'Marche vers le micro ou vers les phares.'
   String get walk => 'Marche vers le micro ou vers les phares.';
 
@@ -2682,7 +2688,7 @@ class Translations$stories$noir$fr with StoryText {
     'foot': 'Suivre la trace que le jour efface.',
     'breaker': 'Rétablir le courant sur le palier.',
     'badge': 'Découvrir à qui appartient l’uniforme.',
-    'threshold': 'Rejoindre le dépôt, la veille du drame.',
+    'threshold': 'Examiner la photo du dépôt sur le palier.',
     'bath': 'Développer la plaque de Rose.',
     'dispatch': 'Faire rentrer le dernier tram au dépôt.',
     'camera': 'Cadrer le garçon dans la chambre photographique.',
@@ -6254,17 +6260,18 @@ class Translations$stories$noir$discoveries$threshold$fr with DiscoveryText {
 
   // Translations
 
-  /// fr: 'Entrer dans le négatif'
+  /// fr: 'La photo du dépôt'
   @override
-  String get name => 'Entrer dans le négatif';
+  String get name => 'La photo du dépôt';
 
-  /// fr: 'Le haut de l’escalier'
+  /// fr: 'La photo en haut de l’escalier'
   @override
-  String? get target => 'Le haut de l’escalier';
+  String? get target => 'La photo en haut de l’escalier';
 
-  /// fr: 'Derrière le papier, un tram freine. Tu passes de l’autre côté : c’est la veille du meurtre, et Rose est encore en vie.'
+  /// fr: 'Sur la photo, le tram s’arrête. Le conducteur tourne la tête vers toi. Tu tends la main et tes doigts traversent le papier. De l’autre côté, c’est la veille du meurtre. Rose est encore en vie.'
   @override
-  String get text => 'Derrière le papier, un tram freine. Tu passes de l’autre côté : c’est la veille du meurtre, et Rose est encore en vie.';
+  String get text =>
+      'Sur la photo, le tram s’arrête. Le conducteur tourne la tête vers toi. Tu tends la main et tes doigts traversent le papier. De l’autre côté, c’est la veille du meurtre. Rose est encore en vie.';
 
   /// fr: 'Regarde d’abord les trois négatifs.'
   @override

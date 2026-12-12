@@ -44,6 +44,23 @@ class _Aftermath extends StatelessWidget {
               (tick) => _swingDoor(lens, room, seen, entry.value, .49 * tick / 6, key: ValueKey('open-${entry.key}')),
               key: ValueKey('door-effect-${entry.key}'),
             ),
+        if (room.spots['threshold'] case final StageSpot photo when room.backdrop == 'noir-landing')
+          lens.place(
+            photo.x - 9,
+            photo.y - 5,
+            18,
+            11,
+            Transform.rotate(
+              angle: .13,
+              child: ColoredBox(
+                color: _parchment,
+                child: Padding(
+                  padding: EdgeInsets.all(lens.scale),
+                  child: const _Art('assets/exploration/rooms/noir-depot.png'),
+                ),
+              ),
+            ),
+          ),
         if (room.backdrop == 'noir-office' && seen.contains('clip') && !seen.contains('class'))
           beat(
             'clip',

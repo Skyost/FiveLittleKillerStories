@@ -906,12 +906,45 @@ void main() {
     for (int i = 0; i < 4; i++) {
       expect(find.descendant(of: find.byKey(ValueKey('seat-$i')), matching: find.byType(Transform)), findsWidgets);
     }
-    await tester.ensureVisible(find.text(strings.camp.relight));
+    await tester.ensureVisible(find.text(strings.camp.callFriends));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(strings.camp.relight));
+    await tester.tap(find.text(strings.camp.callFriends));
     await tester.pumpAndSettle();
     expect((s.chapter, s.phase), (5, Phase.opening));
     expect(find.byKey(const ValueKey('camp-embers')), findsOneWidget);
+    final String before = s.encode();
+    expect(strings.camp.goodbyes, hasLength(4));
+    for (final (int i, String memory) in strings.camp.goodbyes.indexed) {
+      final Finder friend = find.text(strings.camp.names[i]);
+      await tester.ensureVisible(friend);
+      await tester.pumpAndSettle();
+      await tester.tap(friend);
+      await tester.pumpAndSettle();
+      expect(find.text(memory), findsOneWidget);
+      await tester.tap(find.text(strings.common.proceed));
+      await tester.pumpAndSettle();
+      expect(s.encode(), before);
+    }
+  });
+
+  testWidgets('On a short screen the radio choices follow the warning and can be reached with the keyboard', (tester) async {
+    final s = Session(stories)
+      ..chapter = 5
+      ..unlocked = 5;
+    await resume(tester, s, phase: Phase.choice, size: const Size(844, 390));
+    final Finder answer = find.text(strings.endings.answer);
+    expect(find.text(s.story.transition.text), findsOneWidget);
+    expect(tester.getTopLeft(find.text(s.story.transition.text)).dy, lessThan(tester.getTopLeft(answer).dy));
+    expect(answer.hitTestable(), findsNothing);
+    for (int i = 0; i < 3 && answer.hitTestable().evaluate().isEmpty; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.pageDown);
+      await tester.pumpAndSettle();
+    }
+    expect(answer.hitTestable(), findsOneWidget);
+    expect(s.phase, Phase.choice);
+    await tester.tap(answer);
+    await tester.pumpAndSettle();
+    expect(s.phase, Phase.trapped);
   });
 
   testWidgets('The duel is played from the side in the room where the tale ends, the forest keeps its board', (tester) async {

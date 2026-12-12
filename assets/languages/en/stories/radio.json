@@ -3,7 +3,7 @@
   "who": "Adrian",
   "time": "Last embers",
   "opening": "Adrian doesn’t look at anyone when he begins. “Which of you knows what your own voice sounds like when you’re asleep?” A crackle runs through the embers.\n\nThis time, nobody lends you their part. In Adrian’s story, you’re on the last watch at Radio Bluestock, the lake station. The station goes off air at midnight, but the clock has said one minute to midnight for almost an hour. On the return line, a boy is asking to tell one last story. His voice has your breathing.\n\nFind out who this boy is, and why nobody ever let him speak.",
-  "ending": "The child answers from the headset lying on the table. “Thank you for lending me your place.” Your voice goes on announcing the weather at the very hour the lake rises above the windows.\n\nAdrian falls silent. The fire goes out. When a branch cracks and the light comes back, four bodies are lying on the moss. Adrian stays standing, his finger on the transmit button. “I’m the one who made them be quiet. I wanted, just once, for someone to listen to me all the way to the end.” He lets go of the button. From the radio, his voice carries on and asks who will tell the sixth story.",
+  "ending": "“Thank you for lending me your place.” The boy takes off the headphones. You try to shout. Your voice keeps reading the weather, all alone inside the radio.\n\nAt camp the fire goes out. Four bodies lie on the moss. Adrian has his finger on the transmit button. Four voices on the radio are calling for help.\n\n“I made them go quiet. I wanted them to listen to me all the way to the end. Just once.”\n\nHe lets go. The calls stop. The child’s voice remains.",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -129,17 +129,17 @@
     "final": {
       "name": "Set the night channel",
       "target": "The control box on the mast",
-      "text": "A rectangle of sky opens between the guy wires. On the night channel, you hear your own chair creak.",
+      "text": "On the night channel you hear your chair creak. The boy has just sat down in it. You start the weather report. His lips move in time with yours.",
       "hint": "The studio bulletin hides the three night values."
     },
     "engineer": {
       "name": "Listen to the engineer",
-      "text": "Adrian was waiting for someone to hand him the microphone. The voice coming back through the valves is the other four, copied so many times they’ve become one. Under the wax, a trace of the first recording remains."
+      "text": "The copy blends Freddy, Billy, Jason and Michael into one voice. On the original wax recording there are four knocks where Adrian’s name should have been."
     },
     "curfew": {
       "name": "Closing time",
-      "text": "The engineer lays her hand on the wax. “Midnight. His turn fell at midnight.” She looks at the clock stopped at one minute to. “Nobody cut him off on purpose. The rule did. He’s been holding the hand back ever since.”",
-      "hint": "The engineer is talking about the closing rule. On the pier, the plate gives the calling order."
+      "text": "“The transmitter used to cut out automatically at midnight. Just as his turn came.” The engineer unlocks the switchboard. “Ever since then Adrian’s been holding the clock at one minute to twelve.”",
+      "hint": "The engineer has the switchboard key. The tide plate on the pier lists the last calls in order."
     },
     "wax": {
       "name": "The wax disc",
@@ -181,7 +181,7 @@
     "restore": {
       "name": "Listen to the coastal stations",
       "target": "The wall receiver",
-      "text": "The hiss stops. Four knocks on the wood of a microphone. You recognise them before you even hear Freddy laugh. Someone did listen to the first broadcast. Adrian keeps the headphones on to the very end.",
+      "text": "Four knocks recorded on wax. On the last one, the little chime of Adrian’s ring. At last a man answers from the lighthouse. “Adrian? Are you still there?”\n\nA little boy leans over your microphone. “He heard me.”",
       "hint": "Read the letter left in the slot, then plug a working headset into the receiver."
     },
     "prompter": {
@@ -193,7 +193,7 @@
     "engineer": {
       "name": "The engineer",
       "aside": "Put your palm on the table. You’ll feel the groove before you hear it.",
-      "greeting": "Adrian was waiting for his turn to speak. I’ve copied the other four’s voices so many times they’ve run together. The very first take is still under the wax."
+      "greeting": "You’re hearing all four boys at once. Here’s the first take, on wax. Listen to what Adrian did to make himself heard."
     },
     "prompter": {
       "name": "The prompter",
@@ -240,7 +240,7 @@
       ]
     },
     "engineer": {
-      "prompt": "Find out how the fifth voice was made.",
+      "prompt": "The voice on the copy reminds you of several people at once. Ask the engineer where it came from.",
       "labels": [
         "Who was at the mic?",
         "How many takes?",
@@ -252,8 +252,8 @@
         "It’s the engineer singing"
       ],
       "replies": [
-        "“The four boys read the bulletins one after another. Behind the glass, Adrian had his hand up. The red light went out before his turn.”",
-        "“With every copy, we layered the tapes. After a while, even the silences had taken on a voice. Those silences are what you hear.”",
+        "“The four boys took turns reading the bulletins. On the copy they all draw breath at the very same instant.”",
+        "“I kept using the same tape. Each time it went round you could still hear a little of the take before.”",
         "“He’d been promised he could say his name on air. He’d practised all day. I heard him whisper it on the stairs, on his way out.”"
       ]
     },
@@ -270,8 +270,8 @@
         "Adrian refused to speak."
       ],
       "replies": [
-        "“The inventory girl. She passed the mic from hand to hand, in calling order.”",
-        "“Four voices, then a silence as long as a first name.”",
+        "“The girl reading the inventory. She handed him the mic right after the last studio call. The light had just gone out.”",
+        "“Four names. Then you can hear the clock start to strike midnight, right by the mic. The disc kept turning.”",
         "“At midnight on the dot. The last call of the evening was always the studio.”"
       ]
     },
@@ -341,8 +341,8 @@
     "switch": "Make the closing call round.",
     "deck": "Listen to the lake tape.",
     "tune": "Tune the three watch knobs.",
-    "engineer": "Find out where the fifth voice comes from.",
-    "curfew": "Understand why Adrian never spoke on air.",
+    "engineer": "Trace the voice drowning out the tape.",
+    "curfew": "Ask the engineer why Adrian missed his turn.",
     "patch": "Restore the link with the lake.",
     "pulsecode": "Measure the silences on the tape.",
     "restore": "Find who the first broadcast was meant for.",

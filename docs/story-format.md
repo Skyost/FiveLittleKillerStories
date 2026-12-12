@@ -66,10 +66,12 @@ The tales are `noir`, `stage`, `forest`, `circus`, `radio` and `dawn`, in campai
 | `clue` | An optional unsettling detail, kept between tales |
 | `cameo` | The tale’s optional meeting with the Prompter, kept between tales. It is not a clue and does not change the ending |
 | `secret` | The tale’s personal keepsake |
-| `finish` | Success ends the chapter |
+| `finish` | Success opens the duel or the final choice. The discovery text leads into the next scene. If this is the resident’s first interaction, their greeting follows the text before the duel rules |
 | `escape` | The player reaches the safe ending (dawn only) |
 
 The scene caption uses the discovery’s translated `name`. Supply a translated `target` in both languages when the name describes the solution. For example, the paper on the floor can be recognised before the player works out how to read it.
+
+The ferrywoman’s `passenger`, the tailor’s `convoy` and the engineer’s `curfew` interviews are milestones. Each needs its witness’s first conversation and the supporting evidence. The following mechanism and the final discovery both require the interview so a player who solved the mechanism in an older save can still return for the missing testimony. A missing interview supplies its own hint before the mechanism’s hint.
 
 ### Puzzle
 

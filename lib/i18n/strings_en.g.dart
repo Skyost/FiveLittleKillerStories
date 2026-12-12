@@ -134,10 +134,9 @@ class _Translations$broadcast$en extends Translations$broadcast$fr {
   String get askBilly => 'Ask Billy why he’s holding him back';
   @override
   String get freddy =>
-      'Freddy knocks four times. “My dad worked nights at the lighthouse. We’d knock on the mic to say goodnight, even after closing.” Under your fingers, the cutting lathe shudders on the fourth knock.';
+      'Freddy knocks four times. “Dad worked nights at the lighthouse. We’d knock on the mic to say goodnight.” On the last knock you hear the chime of a ring. Freddy shows you his bare hands. Adrian twists the ring on his finger.';
   @override
-  String get billy =>
-      'Billy lifts Freddy’s wrist. “The first time, Adrian knocked too. With his ring. Listen to the last knock.” In the wood of the log, you hear the little chime. Then the needle lifts.';
+  String get billy => 'Billy lifts Freddy’s wrist. “The first time, Adrian knocked along with us. With his ring. Listen to the last knock.” There on the wax is the little chime. Adrian smiles.';
   @override
   String get resume => 'Back to the cutting lathe';
 }
@@ -153,8 +152,6 @@ class _Translations$camp$en extends Translations$camp$fr {
   String get epilogue => 'Epilogue';
   @override
   String get returnToFire => 'Back to the fire';
-  @override
-  String get relight => 'Relight the fire';
   @override
   String get morningRoad => 'The morning road';
   @override
@@ -206,31 +203,31 @@ class _Translations$camp$en extends Translations$camp$fr {
   List<List<String>> get asides => [
     [
       '“I’ll lend you the hat. Tonight, you’re the detective. Do you know the stop where Rose used to catch the tram?”',
-      '“We have a scene like this at the theatre. Two logs, and everyone already knows where to look.”',
-      '“The rangers never came to this shore after the last ferry.”',
-      'Michael flips a coin. It always lands on the lake side.',
+      '“Who put my seat in a draught?” Billy shuffles up to make room. “Here. Best seat in the house.”',
+      '“Keep your shoes on tonight. Chestnut burrs everywhere.” Jason shows you one stuck to his sole.',
+      '“Heads, Freddy cooks breakfast. Tails, we eat it cold.” Michael flips his coin. “Same thing,” says Billy.',
       '“I’ll go last. That way I can listen to all of you.”',
-      'You set your bag down by the fire. The bus road runs behind the pines.',
+      'Your bag just fits between two others on the log. The bus road runs behind the pines.',
     ],
     [
-      'Freddy wrings out the brim of his hat. “It was dry in my pocket.”',
+      'Freddy wrings out the brim of his hat. “Three weeks without a drop. I checked before we left.”',
       '“If I fall, you wait until the end of the act to help me, OK?”',
-      'Jason turns toward the shore. He counts the seconds between two waves.',
+      'Jason hands you a mug. “Give it a minute. Billy burnt his tongue last year.” “I did a whole act like that!” Billy protests.',
       '“I like it when actors fluff their bow. You see the person for a second.”',
       'Adrian draws a curtain in the dirt with the tip of his shoe.',
       'A first mosquito has landed on your sleeve.',
     ],
     [
       '“My photo is still developing,” Freddy whispers.',
-      'Billy runs a finger under his wrist, where his childhood cast used to be.',
+      'Billy rolls up his trouser leg to show you the little scar on his shin. “Freddy signed my cast with his detective name.”',
       '“When you’re lost, you’re allowed to retrace your steps. My mother told me that my whole life.”',
-      'Michael balances his coin on his knee.',
-      '“I remember the ferry.” Jason stops. “You didn’t come here yet, back then.”',
+      'Michael balances his coin on Billy’s knee. “Left one still works?” Billy kicks. The coin lands in Michael’s pocket. They both burst out laughing.',
+      '“I remember the ferry,” says Adrian. Jason looks up. “Were you coming to the lake that far back?”',
       'Night has cut the lake in two. You can see the shore but no longer its reflection.',
     ],
     [
       'Freddy looks carefully under the bench. “Funny, I thought I heard a train.”',
-      'Billy claps very softly to warm his hands.',
+      'Billy claps softly. “Just warming my hands, Michael. You’ll have to earn the rest.”',
       '“Tomorrow I’m going back to the nursery. I need to know what grew there.”',
       '“Promise me one thing. If it isn’t funny, you don’t laugh.”',
       'Adrian keeps his hands in his sleeves. Still, you can hear a coin turning.',
@@ -289,8 +286,17 @@ class _Translations$camp$en extends Translations$camp$fr {
     'forest': 'Follow the trail markers',
     'circus': 'Step into the red shoes',
     'radio': 'Take the night shift',
-    'dawn': 'Stir the embers',
+    'dawn': 'Go for help',
   };
+  @override
+  String get callFriends => 'Call out to the others';
+  @override
+  List<String> get goodbyes => [
+    'You lift the brim of his hat. “Freddy, the bus is coming.” A drop runs down his cheek. This time you wipe it away.',
+    '“You can get up now, Billy. The show’s over.” You wait a little longer. This is usually when he opens one eye.',
+    'You tuck his jacket around his shoulders. A page of his notebook sticks out of his pocket. He drew you a map of the way back.',
+    'You gently uncurl his fingers. The coin has left a little white circle on his palm. “I’ll make breakfast tomorrow.” You can’t bring yourself to let go of his hand.',
+  ];
 }
 
 // Path: chapters
@@ -511,7 +517,7 @@ class _Translations$duel$en extends Translations$duel$fr {
   @override
   String get stageTitle => 'The Mask’s step';
   @override
-  String get circusTitle => 'Émile’s balls';
+  String get circusTitle => 'Émile’s juggling act';
   @override
   String get noirTitle => 'Blanc’s flashes';
   @override
@@ -609,14 +615,14 @@ class _Translations$endings$en extends Translations$endings$fr {
   String get answer => 'Tell the ending into the microphone';
   @override
   String get trapped =>
-      'You tell them about the ride, the masks, the clearing. When you reach the end, the fire flares up again. Five friends lean toward you. Instead of your voice, Adrian’s comes out. Outside, the bus drives off empty.';
+      'You press the button. You tell them about the ride, the masks, the clearing. On the last word the fire flares up. Five friends lean towards you.\n\n“I’ll go last.” Adrian’s voice comes out of your mouth. You let go of the button. Your own voice is still calling for help inside the radio. The bus drives off empty.';
   @override
   String get radioCall =>
-      'The receiver calls out in Freddy’s voice. “Stay. Tell us how it ends.” Through the open door, you see two headlights coming down the road. The microphone waits on its hook.';
+      '“Can I borrow your place?”\n\nYou picture the boy sitting in your chair. If you lend him your voice, who’ll be left inside the radio in his place?\n\nThrough the open door the headlights of the bus light up the microphone on its hook.';
   @override
   String get reflections => '\n\nIn the window, five reflections. Émile holds his photo by the corners. Rose has laid hers on her lap.';
   @override
-  String get understood => '\n\nYou recognise the voice of the boy with the yellow umbrella. “I heard you, Adrian.” The crackle stops. Under your thumb, the transmit button is still up.';
+  String get understood => '\n\nFour knocks. His ring chimes on the last one. You keep your thumb off the transmit button and whisper, “I heard you, Adrian.” The static stops.';
   @override
   String get farewell => '\n\nOn the seat beside you, a yellow umbrella is held by a red thread. The driver’s radio speaks a single first name. Gently, you undo the knot.';
 }
@@ -999,7 +1005,7 @@ class _Translations$response$en extends Translations$response$fr {
   @override
   String get juggled => 'You throw the ball back up. Another one is already coming down.';
   @override
-  String get transmitted => 'One of Adrian’s syllables vanishes into the static.';
+  String get transmitted => 'One word of your weather report gets through.';
   @override
   String get escapedFlash => 'The shutter snaps. Your silhouette stays invisible.';
   @override
@@ -1116,7 +1122,7 @@ class _Translations$camp$talks$noir_photo$en extends Translations$camp$talks$noi
   @override
   String get ask => 'Do you still have your class photo?';
   @override
-  String get reply => '“At my mum’s, above the sideboard.” Freddy counts on his fingers. “There are four of us on it. You weren’t in our class yet.”';
+  String get reply => '“At Mum’s, over the sideboard. Left to right, Billy, Jason, Michael and me. I can even tell you who forgot to comb his hair.”';
   @override
   String get note => 'Freddy says his class photo shows four children. In his tale, it bore five names.';
 }
@@ -1131,9 +1137,9 @@ class _Translations$camp$talks$noir_crockery$en extends Translations$camp$talks$
   @override
   String get ask => 'Was Rose expecting a child for dinner?';
   @override
-  String get reply => '“Rose lived alone.” Freddy hesitates. “She still set an extra place. For the little one who never came.”';
+  String get reply => '“Every night at seven she’d set the table for two. I lived opposite. I never saw the little boy come.”';
   @override
-  String get note => 'Rose set an extra place “for the little one who never came.”';
+  String get note => 'Rose set a place for a boy Freddy never saw turn up.';
 }
 
 // Path: camp.talks.noir_versions
@@ -1174,7 +1180,7 @@ class _Translations$camp$talks$noir_rain$en extends Translations$camp$talks$noir
   @override
   String get ask => 'Were you scared?';
   @override
-  String get reply => '“Me?” Michael spins his coin. “Freddy’s stories always end in the rain. He’s the only one who can make it rain on a clear night.”';
+  String get reply => '“I was mostly scared he’d do all the tram stops. Last summer we got the whole trip back as well.” Freddy flicks a twig at him.';
 }
 
 // Path: camp.talks.noir_umbrella
@@ -1230,9 +1236,10 @@ class _Translations$camp$talks$stage_stairs$en extends Translations$camp$talks$s
   @override
   String get ask => 'How did you break your leg?';
   @override
-  String get reply => '“On the stage stairs, at the dress rehearsal.” Billy counts on his fingers. “Nine steps. Or thirteen. I never knew how many there were.”';
+  String get reply =>
+      '“Dress rehearsal. For once I’d got through the whole thing without a single prompt. I was so pleased I ran out to take my bow.” Billy winces. “Always thought it was the last step that got me.”';
   @override
-  String get note => 'Billy doesn’t know how many steps the staircase he fell down had. Adrian does.';
+  String get note => 'Billy thought he fell on the last step. Adrian remembers the ninth.';
 }
 
 // Path: camp.talks.stage_applause
@@ -1286,9 +1293,9 @@ class _Translations$camp$talks$stage_fall$en extends Translations$camp$talks$sta
   @override
   String get ask => 'Did anyone see Billy fall?';
   @override
-  String get reply => '“Nobody. We were all backstage.” Michael’s coin stops on his knee. “Well… almost all of us.”';
+  String get reply => '“I was holding the curtain. Freddy and Jason were trying to make me laugh.” Michael squints. “Whoever yelled at him to watch out was out in the audience.”';
   @override
-  String get note => 'Michael claims nobody saw Billy fall, then corrects himself: almost nobody.';
+  String get note => 'Michael heard someone in the audience warn Billy. On the sheet, a witness drew the fall.';
 }
 
 // Path: camp.talks.stage_role
@@ -1329,9 +1336,10 @@ class _Translations$camp$talks$forest_mother$en extends Translations$camp$talks$
   @override
   String get ask => 'Did your mother really disappear during the flood?';
   @override
-  String get reply => '“She brought two children back before the water rose.” Jason pokes the fire. “Me. And another one. Nobody ever told me who.”';
+  String get reply =>
+      '“Yes. She stayed on the bank ringing her bell. The ferrywoman brought us back, the little boy and me.” Jason shifts a log. “I wish I knew his name.” Beside you, Adrian turns round.';
   @override
-  String get note => 'Jason says he doesn’t know who the second child in the boat was. Yet his own tale names him.';
+  String get note => 'Jason can’t remember the name of the other boy in the boat. When he mentioned him, Adrian turned round.';
 }
 
 // Path: camp.talks.forest_vest
@@ -1344,9 +1352,9 @@ class _Translations$camp$talks$forest_vest$en extends Translations$camp$talks$fo
   @override
   String get ask => 'The little vest on the jetty, whose was it?';
   @override
-  String get reply => '“Mine.” Jason hesitates. “No. Mine was orange. That one was yellow, like an umbrella.”';
+  String get reply => '“Mine was orange. Mum sewed a whistle on it. The yellow one fit the little boy. You had to pull the straps all the way in.”';
   @override
-  String get note => 'Jason remembers a second vest, yellow “like an umbrella.”';
+  String get note => 'Jason remembers the straps on the yellow life jacket. Nothing about the name washed out of the collar.';
 }
 
 // Path: camp.talks.forest_flood
@@ -1359,7 +1367,7 @@ class _Translations$camp$talks$forest_flood$en extends Translations$camp$talks$f
   @override
   String get ask => 'Were you at the lake the year of the flood?';
   @override
-  String get reply => '“We were all there. The four of us on the jetty, watching the water rise.” Freddy thinks. “Or five. I don’t remember.”';
+  String get reply => '“I was at the lighthouse with Dad. At six he had me bring in the chairs. By ten past you couldn’t see the jetty.”';
 }
 
 // Path: camp.talks.forest_fish
@@ -1372,7 +1380,7 @@ class _Translations$camp$talks$forest_fish$en extends Translations$camp$talks$fo
   @override
   String get ask => 'Who carved fish on the trees?';
   @override
-  String get reply => '“None of us.” Billy smiles. “Well, Adrian drew them everywhere. He said they were the only ones who never talked.”';
+  String get reply => '“Adrian. He drew them everywhere, all over my scripts too. Said they were the only ones who could keep quiet through a play.”';
   @override
   String get note => 'Billy attributes the carved fish to Adrian. The shavings under the one on the trail were fresh.';
 }
@@ -1398,11 +1406,11 @@ class _Translations$camp$talks$forest_seedling$en extends Translations$camp$talk
 
   // Translations
   @override
-  String get ask => 'The child-shaped seedlings, at the nursery…';
+  String get ask => 'Have you ever been to the nursery?';
   @override
-  String get reply => '“Pretty, isn’t it?” Adrian doesn’t blink. “Someone wanted to be remembered. Plants, at least, do end up growing.”';
+  String get reply => '“Is it still holding?” You ask him what he means. “The red thread. Where the heart should beat.”';
   @override
-  String get note => 'Adrian knows about the seedling silhouette at the nursery, even though it isn’t his story.';
+  String get note => 'Just the word “nursery” was enough for Adrian to ask if the red thread was still holding where the heart should be.';
 }
 
 // Path: camp.talks.circus_emile
@@ -1415,7 +1423,8 @@ class _Translations$camp$talks$circus_emile$en extends Translations$camp$talks$c
   @override
   String get ask => 'Did Émile really exist?';
   @override
-  String get reply => '“He did the parade, the summer the circus stopped at the lake.” Michael rolls his coin. “He taught me this trick. He said you always keep a coin for the one who didn’t pay.”';
+  String get reply =>
+      '“Yes. He taught me this trick the summer the circus came to the lake. Watch.” Michael runs his thumb along his empty knuckles. “Ah. There’s one small thing I’ll need for the demonstration.”';
 }
 
 // Path: camp.talks.circus_wagon
@@ -1428,9 +1437,10 @@ class _Translations$camp$talks$circus_wagon$en extends Translations$camp$talks$c
   @override
   String get ask => 'Who slept in the last wagon?';
   @override
-  String get reply => 'Michael stops playing with his coin. “Nobody.” Then, lower: “Émile hid a kid from the camp in there. A kid nobody ever came to pick up.”';
+  String get reply =>
+      '“The kid Émile hid in the crate. Once they were on their way he made him a bed out of two clown jackets.” Michael smiles. “He slept with his nose in a buttonhole as big as my hand.”';
   @override
-  String get note => 'Michael first says nobody slept in the last wagon, then talks about a kid from the camp nobody came to pick up.';
+  String get note => 'Michael remembers the makeshift bed in the wagon. There was red thread on the blanket, still warm.';
 }
 
 // Path: camp.talks.circus_smile
@@ -1454,11 +1464,11 @@ class _Translations$camp$talks$circus_umbrella$en extends Translations$camp$talk
 
   // Translations
   @override
-  String get ask => 'Another yellow umbrella, under the big top…';
+  String get ask => 'Did you see the yellow umbrella under the big top?';
   @override
-  String get reply => 'Freddy goes pale. “In Michael’s story too?” He looks around for Adrian. “I didn’t put one in mine.”';
+  String get reply => '“Under the big top?” Freddy looks at Adrian. “I left it in my office. Behind the door with the black ones.”';
   @override
-  String get note => 'Freddy insists he didn’t put a yellow umbrella in his tale. Yet there was one in his office.';
+  String get note => 'Freddy recognises the umbrella from the circus. He even remembers where he put it in his office.';
 }
 
 // Path: camp.talks.circus_circus
@@ -1499,7 +1509,7 @@ class _Translations$camp$talks$circus_laugh$en extends Translations$camp$talks$c
   @override
   String get ask => 'Why was the clown still laughing at the end?';
   @override
-  String get reply => '“Because someone else was laughing in his place.” Jason stares at the fire. “Like a voice on the radio.”';
+  String get reply => '“Émile’s mouth was shut. It was the masks laughing.” Jason listens. “Can you still hear it too?”';
 }
 
 // Path: stories.circus
@@ -1520,7 +1530,7 @@ class _Translations$stories$circus$en extends Translations$stories$circus$fr wit
       'Michael rolls a coin across his knuckles. “A clown taught me that. His best trick was giving change to someone who hadn’t paid.”\n\nThe coin drops into the sawdust and rolls under the till at the circus. You look down. Your boots have turned into enormous red shoes.\n\n“Michael! We’re waiting for our little auguste!”\n\nThe ring is deserted. The big clown grins down at you from every poster. You work with him every night and you still have no idea what he looks like under the greasepaint. Someone is laughing inside the prop chest.';
   @override
   String get ending =>
-      'The last mask falls. The clown has your face, on a sad day. You give him back his real nose. The laughter goes on, even when the big top folds up over you like a music box.\n\nMichael’s coin has landed on its edge between two stones. Adrian picks it up before you can. In his palm, it casts no shadow.';
+      'As you make the last catch, Émile slips the portrait inside his jacket. “Thanks, kid. You can stop smiling now.”\n\nHe takes off his red nose. Underneath you see your own face on a day you were sad. The masks are still laughing as the big top folds around you like a music box.\n\nBack at the fire, Michael’s coin has landed on edge between two stones. Adrian picks it up before you can. It casts no shadow in his palm.';
   @override
   String get memento => 'The photo without a smile';
   @override
@@ -1619,7 +1629,7 @@ class _Translations$stories$circus$en extends Translations$stories$circus$fr wit
     'box': 'Make the punched card play.',
     'name': 'Find the big clown’s real name.',
     'photographer': 'Find out who repainted the smiles.',
-    'convoy': 'Understand what was in the organ crate.',
+    'convoy': 'Ask the tailor about the organ crate.',
     'wagons': 'Rebuild the convoy’s journey.',
     'restore': 'Print the photo Émile wanted to keep.',
     'gift': 'Give Émile back the photo he was asking for.',
@@ -1642,7 +1652,7 @@ class _Translations$stories$dawn$en extends Translations$stories$dawn$fr with St
   String get time => 'Before dawn';
   @override
   String get opening =>
-      'Freddy, Billy, Jason and Michael are no longer breathing. Next to the receiver, Adrian holds the five pages of his notebook. On the last one, you read your name. The ink is still wet.\n\n“If you tell the story all the way to the end, I can go home with you.” The voice comes from the radio, not from the boy. Around the fire, the night’s stories have left their sets among the pines. In the distance, the headlights of the first bus slide between the trunks.';
+      'You call each of them by name. You shake Freddy by the shoulder, then harder. None of the four is breathing.\n\nAdrian pins the last page of his notebook beside the ashes. Your name is there, the ink still wet. “Tell the ending into the mic. Then I can go home.” It’s his childhood voice on the radio. In front of you his lips are still.\n\nThe headlights of the first bus slip between the pines. You need to get help.';
   @override
   String get ending => 'You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.';
   @override
@@ -1726,7 +1736,7 @@ class _Translations$stories$forest$en extends Translations$stories$forest$fr wit
       'Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nYour mother’s shoes are waiting at the trailhead, neatly paired and dry. You last saw them the night of the flood, when she went out to check the markers. They’re still looking for the Bluestock ranger.\n\nAcross the river, the Shadow pulls up its hood. Someone calls the dog you had as a child. You know your mother’s voice. Then she calls your name.\n\n“Jason?”';
   @override
   String get ending =>
-      'At the water’s edge, by the alder, you find your mother. She hasn’t aged. You reach for her sleeve and your hand goes straight through it. On the far bank, a child wearing your shoes shouts “Mum!” The Shadow pulls its hood down over you both.\n\nJason puts another log on the fire. The wind smells of mud. On Adrian’s bag, someone has drawn the three trail markers, in the right order.';
+      'You find your mother by the alder. She hasn’t aged a day. “Did both boys get across?” You tell her that you and Adrian made it to the quay. Her shoulders relax. Your hand passes through her sleeve.\n\nAcross the water a child in your shoes cries out, “Mum!” The Shadow draws its hood over you both.\n\nJason puts another log on the fire. The wind smells of river mud. Someone has drawn the three trail markers on Adrian’s bag in the right order.';
   @override
   String get memento => 'The map of the long way';
   @override
@@ -1813,7 +1823,7 @@ class _Translations$stories$forest$en extends Translations$stories$forest$fr wit
     'cross': 'Cross the ford in the ranger’s footsteps.',
     'call': 'Drive off the false voice.',
     'ferry': 'Find the witness of the flood.',
-    'passenger': 'Give the second child in the boat back his name.',
+    'passenger': 'Help the ferrywoman identify the other boy.',
     'level': 'Read the height of the water.',
     'restore': 'Follow your mother’s last survey.',
     'lure': 'Lead the Shadow away from the trail, as your mother did.',
@@ -1839,7 +1849,7 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
       'Freddy hands you his hat. A drop hangs from the brim, though it hasn’t rained at the lake for weeks. “Here. It suits you better than me.”\n\nIn his story, you’re Freddy, a detective in a city where it never stops raining. Rose, the neighbourhood photographer, has been killed in Elm Alley. Two policemen are guarding the scene: a lieutenant in a hurry to leave, and Officer Blanc, whom you’ve known all your life.\n\n“Rose always kept a tram ticket in her pocket. Even on the days she walked.” Under the brim of the hat, you spot a ticket stuck in the gutter.';
   @override
   String get ending =>
-      'Blanc pins his badge back on. “Now watch who takes the picture.” In the viewfinder, you see yourself lying under the umbrella. The flash wipes out the street.\n\nAt the camp, Freddy takes his hat back. A trickle of water runs down his cheek. Adrian is turning a spool of red thread between his fingers. “You’ve forgotten the sound it made,” he says. Freddy stops smiling.';
+      'At the seventh porch you slip the print under the station door. On the other side the lieutenant swears softly. He’s seen the boy.\n\nBlanc aims his camera at you. In the viewfinder you see yourself lying under the umbrella. The flash wipes out the street.\n\nBack at camp Freddy takes his hat. Water trickles down his cheek. Adrian turns a spool of red thread between his fingers. “You forgot the sound it made.” Freddy stops smiling.';
   @override
   String get memento => 'Rose’s photo';
   @override
@@ -1931,7 +1941,7 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
   @override
   Map<String, String> get recipes => {
     'litTorch': 'The battery holds. The beam cuts a sharp circle on the wall.',
-    'wholeClassPhoto': 'The little face slips back into place, on the far right. Five children now. The fifth has his hair parted on the side and is looking away, like the boy on the tram.',
+    'wholeClassPhoto': 'The little face fits back in on the far right. Five children now. Only the last one is looking out of the frame.',
   };
   @override
   Map<String, String> get objectives => {
@@ -1968,7 +1978,7 @@ class _Translations$stories$radio$en extends Translations$stories$radio$fr with 
       'Adrian doesn’t look at anyone when he begins. “Which of you knows what your own voice sounds like when you’re asleep?” A crackle runs through the embers.\n\nThis time, nobody lends you their part. In Adrian’s story, you’re on the last watch at Radio Bluestock, the lake station. The station goes off air at midnight, but the clock has said one minute to midnight for almost an hour. On the return line, a boy is asking to tell one last story. His voice has your breathing.\n\nFind out who this boy is, and why nobody ever let him speak.';
   @override
   String get ending =>
-      'The child answers from the headset lying on the table. “Thank you for lending me your place.” Your voice goes on announcing the weather at the very hour the lake rises above the windows.\n\nAdrian falls silent. The fire goes out. When a branch cracks and the light comes back, four bodies are lying on the moss. Adrian stays standing, his finger on the transmit button. “I’m the one who made them be quiet. I wanted, just once, for someone to listen to me all the way to the end.” He lets go of the button. From the radio, his voice carries on and asks who will tell the sixth story.';
+      '“Thank you for lending me your place.” The boy takes off the headphones. You try to shout. Your voice keeps reading the weather, all alone inside the radio.\n\nAt camp the fire goes out. Four bodies lie on the moss. Adrian has his finger on the transmit button. Four voices on the radio are calling for help.\n\n“I made them go quiet. I wanted them to listen to me all the way to the end. Just once.”\n\nHe lets go. The calls stop. The child’s voice remains.';
   @override
   String get memento => 'The tape of first names';
   @override
@@ -2057,8 +2067,8 @@ class _Translations$stories$radio$en extends Translations$stories$radio$fr with 
     'switch': 'Make the closing call round.',
     'deck': 'Listen to the lake tape.',
     'tune': 'Tune the three watch knobs.',
-    'engineer': 'Find out where the fifth voice comes from.',
-    'curfew': 'Understand why Adrian never spoke on air.',
+    'engineer': 'Trace the voice drowning out the tape.',
+    'curfew': 'Ask the engineer why Adrian missed his turn.',
     'patch': 'Restore the link with the lake.',
     'pulsecode': 'Measure the silences on the tape.',
     'restore': 'Find who the first broadcast was meant for.',
@@ -2084,7 +2094,7 @@ class _Translations$stories$stage$en extends Translations$stories$stage$fr with 
       'Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\n“Billy! Two minutes to curtain.”\n\nSomeone drops the Moon’s costume into your arms. You’re Lise’s understudy. On opening night she vanished just before her entrance. Ever since, the actors have been whispering a warning. If the Mask takes a bow for you, he’s chosen your part to steal.\n\nIn the back row of the empty house, a masked spectator stands and bows.';
   @override
   String get ending =>
-      'The mask bows to you. On the other side of the curtain, a packed house rises. You want to step down and take your bow. Your shoes are painted on the boards. When the curtain falls, the painter erases your silhouette.\n\nBilly stays standing at the edge of the fire. “Where were you all when I broke my leg?” Freddy remembers the cast. Adrian remembers the number of steps. Billy had never told him.';
+      'A hand draws the curtain aside. Lise picks up her flowers and takes her bow at last. You try to join her. Your shoes are painted on the floorboards. As the curtain falls, the painter brushes you out.\n\nBilly rubs his shin. “First time I tried to take a bow I went tumbling down the stage stairs. Six weeks in a cast for one bow.”\n\n“You slipped on the ninth step,” Adrian says. Billy stares at him. “They always told me nobody saw me fall.”';
   @override
   String get memento => 'The paper flower';
   @override
@@ -2604,7 +2614,7 @@ class _Translations$stories$circus$discoveries$final$en extends Translations$sto
   @override
   String get name => 'Turn the ring';
   @override
-  String get text => 'The three masks go back to their real places. Behind the last one, someone finally stops laughing.';
+  String get text => 'The masks turn. The laughter is coming from their painted mouths. Émile steps between them and the photograph. He tosses you the first ball.';
   @override
   String get hint => 'The real mirror in the hall shows the artists back to front.';
 }
@@ -2737,9 +2747,10 @@ class _Translations$stories$circus$discoveries$convoy$en extends Translations$st
   @override
   String get name => 'The last morning’s loading';
   @override
-  String get text => 'The tailor stops winding his tape. “A child in the organ crate… That’s why Émile wouldn’t let anyone help.” He looks at the model. “And that’s why the red wagon left open.”';
+  String get text =>
+      '“So that’s where Émile hid him. In the organ crate! Five tickets sold, four children in the stands…” The tailor lifts the barrier on the model railway. “Nobody came to pick up the fifth.”';
   @override
-  String get hint => 'Before asking the tailor about the departure, open the organ crate and read the loading slips.';
+  String get hint => 'The tailor is watching over the model railway. The loading slips and the find inside the organ might jog his memory.';
 }
 
 // Path: stories.circus.discoveries.restore
@@ -2812,7 +2823,7 @@ class _Translations$stories$circus$witnesses$final$en extends Translations$stori
   @override
   String get aside => 'Listen to the sound of the wood. The stool keeps the time.';
   @override
-  String get greeting => 'Michael, watch my hands closely. As long as a ball is in the air, they think I’m smiling.';
+  String get greeting => 'Watch my hands, Michael. As long as there’s a ball in the air, they think I’m smiling. Help me finish the act.';
 }
 
 // Path: stories.circus.witnesses.photographer
@@ -2990,8 +3001,8 @@ class _Translations$stories$circus$puzzles$convoy$en extends Translations$storie
   ];
   @override
   List<String> get replies => [
-    '“Émile, alone. He wouldn’t let anyone help. He took forever to close the crate.”',
-    '“The latch wouldn’t hold from the inside any more. Someone had jammed it with a paper horse.”',
+    '“Émile, all on his own. I offered to help. He put a finger to his lips and started singing a lullaby.”',
+    '“I saw four little fingers under the lid of the crate. Émile wedged the wagon door open to let the air in.”',
     '“He counted the takings, not the children. Five seats sold, four kids in the stands.”',
   ];
 }
@@ -3053,7 +3064,7 @@ class _Translations$stories$dawn$rooms$ashes$en extends Translations$stories$daw
   @override
   String get name => 'Circle of ashes';
   @override
-  String get description => 'The fire is out. Freddy’s hat smells of wet wool. The pockets of your coat have been turned out.';
+  String get description => 'The fire is out. Freddy’s hat smells of wet wool. The sets of all five tales stand among the pines.';
 }
 
 // Path: stories.dawn.rooms.costumes
@@ -3281,7 +3292,8 @@ class _Translations$stories$dawn$discoveries$radio$en extends Translations$stori
   @override
   String get target => 'The emergency radio';
   @override
-  String get text => '“I can see your reflection in my window,” says the operator. She switches on the post’s lamp. “Keep the line open. The road is right behind you.”';
+  String get text =>
+      '“I can see your light through the trees,” says the operator. You tell her about the four by the lake. “I’m sending help. Can you see the headlights of the bus? The driver will wait for you.”';
   @override
   String get hint => 'Read the notice on the wall. Only one line answers live.';
 }
@@ -3298,7 +3310,8 @@ class _Translations$stories$dawn$discoveries$exit$en extends Translations$storie
   @override
   String get target => 'The headset';
   @override
-  String get text => 'You take off the headset. Between Adrian’s voice and the operator’s, you choose which one to follow.';
+  String get text =>
+      'You take off the headset. Freddy pleads with you through the speaker. “Stay. Tell us how it ends.” The last word splits in two. Beneath Freddy’s voice you hear Adrian as a child.';
   @override
   String get hint => 'First find the line that answers live.';
 }
@@ -3359,7 +3372,7 @@ class _Translations$stories$dawn$witnesses$driver$en extends Translations$storie
   @override
   String get aside => 'The lake is behind us. You can sit by the window.';
   @override
-  String get greeting => 'Hop in. The next one isn’t for an hour. Want me to leave the light on?';
+  String get greeting => 'The lookout called me. Help’s on the way. Hop in, I’ve kept the front seat for you. Shall I leave the light on?';
 }
 
 // Path: stories.dawn.witnesses.prompter
@@ -3839,7 +3852,7 @@ class _Translations$stories$forest$discoveries$final$en extends Translations$sto
   @override
   String get name => 'Reach the voice';
   @override
-  String get text => 'You slip round the Shadow without rustling a leaf. The voice calling you is very close now.';
+  String get text => 'You skirt the birch. Your mother’s bell is still swinging on the far side of the trail. The Shadow doubles back.';
   @override
   String get hint => 'The path you saw through the telescope, and the compass to keep to it.';
 }
@@ -3885,9 +3898,9 @@ class _Translations$stories$forest$discoveries$passenger$en extends Translations
   @override
   String get name => 'The second child';
   @override
-  String get text => 'The ferrywoman lets go of the rope. “Adrian. So it was him.” She looks at the empty seat at the bow. “I left him on the quay, thinking someone would come for him.”';
+  String get text => '“Adrian.” The ferrywoman says his name again, then frees the rope holding the gauge in place. “I left him on the quay. I thought someone would come for him.”';
   @override
-  String get hint => 'The ferrywoman doesn’t know the second child’s name. The heights marked at the lookout could give it back to her.';
+  String get hint => 'The ferrywoman has the gauge rope. She’s trying to remember the other boy’s name. Your mother marked your heights at the lookout.';
 }
 
 // Path: stories.forest.discoveries.depth
@@ -4060,7 +4073,7 @@ class _Translations$stories$forest$witnesses$final$en extends Translations$stori
   @override
   String get aside => 'Something turns its head in the hollow of the yew.';
   @override
-  String get greeting => 'Jason… Do you recognise the sound of that bell?';
+  String get greeting => 'Jason… If you want to find me, bring me my bell.';
 }
 
 // Path: stories.forest.witnesses.ferry
@@ -4073,9 +4086,9 @@ class _Translations$stories$forest$witnesses$ferry$en extends Translations$stori
   @override
   String get name => 'The ferrywoman';
   @override
-  String get aside => 'Since the flood, I always leave an empty seat in the bow.';
+  String get aside => 'Your mother used to measure the two of you up at the lookout. Said one day you’d be too tall to fit through the door.';
   @override
-  String get greeting => 'Both children climbed back into my boat, and that thing with them. It was the ranger’s bell that lured it onto the bank.';
+  String get greeting => 'I brought both boys back in my boat. That thing had climbed in with them. The ranger rang her bell on the bank to draw it away from us.';
 }
 
 // Path: stories.forest.witnesses.prompter
@@ -4200,8 +4213,8 @@ class _Translations$stories$forest$puzzles$passenger$en extends Translations$sto
   @override
   List<String> get replies => [
     '“A hand smaller than you. He didn’t talk, he listened to the water.”',
-    '“A spool of red thread. He’d tied one end to your wrist so he wouldn’t lose you.”',
-    '“Nobody. Your mother was supposed to come back for him.”',
+    '“A spool of red thread. He’d tied one end round your wrist so he wouldn’t lose you.”',
+    '“No one. I helped him out of the boat. Even in his boots he was a hand shorter than you.”',
   ];
 }
 
@@ -4385,7 +4398,8 @@ class _Translations$stories$noir$discoveries$show$en extends Translations$storie
   @override
   String get name => 'Present the evidence';
   @override
-  String get text => 'Blanc goes pale at the sight of the badge. At the edge of his umbrella, a drop stops in mid-fall.';
+  String get text =>
+      'The badge in the last picture has a broken point. Blanc goes pale. “I killed Rose for that print. And here you are making another one.” A drop of rain hangs in midair beneath his umbrella.\n\nThe police station light shines under the seventh porch.';
   @override
   String get hint => 'You need Blanc’s badge and the real order of the three negatives.';
 }
@@ -4400,7 +4414,7 @@ class _Translations$stories$noir$discoveries$alibi$en extends Translations$stori
   @override
   String get name => 'Challenge Blanc’s version';
   @override
-  String get text => 'Blanc stops smiling. “You’ll never prove who was holding the camera.” His hand searches his chest for a badge that isn’t there any more.';
+  String get text => '“Rose was still on her feet when the whistle blew, Blanc.” He feels for the badge on his chest. “There are twenty just like it at the station.”';
   @override
   String get hint => 'Before you contradict Blanc, read the clocks on the negatives on the landing.';
 }
@@ -4650,7 +4664,7 @@ class _Translations$stories$noir$discoveries$negatives$en extends Translations$s
   String get name => 'The negative strip';
   @override
   String get text =>
-      'Three negatives hang drying on a line. They show Rose in the alley and, in the background of each, a clock: the whistle at 6:11, the umbrella on the ground at 6:12, the flash at 6:13.';
+      'You can read the alley clock in all three negatives. At 6:11, as the whistle blows, Rose is still standing. At 6:12 she drops her umbrella. At 6:13 the flash catches a man facing her. His badge gleams.';
   @override
   String get hint => 'It’s too dark to make out the clocks.';
 }
@@ -4713,7 +4727,7 @@ class _Translations$stories$noir$discoveries$badge$en extends Translations$stori
   @override
   String get name => 'The breast pocket';
   @override
-  String get text => 'In the breast pocket, a badge in Officer Blanc’s name. The footprints led to his door.';
+  String get text => 'Officer Blanc’s badge is in the breast pocket of the jacket. One point has snapped off.';
 }
 
 // Path: stories.noir.discoveries.mirror
@@ -4739,8 +4753,7 @@ class _Translations$stories$noir$discoveries$rose$en extends Translations$storie
   @override
   String get name => 'Question Rose';
   @override
-  String get text =>
-      'Rose shows you two stubs with the same number. The conductor counted only one child, but there were two. She kept the second stub so the little one couldn’t be erased, and she opens her darkroom to you.';
+  String get text => 'The conductor counted just one child. Rose kept the second ticket to prove there were two. She meant to report Blanc to the lieutenant the next day.';
 }
 
 // Path: stories.noir.discoveries.clock
@@ -4946,7 +4959,7 @@ class _Translations$stories$noir$witnesses$rose$en extends Translations$stories$
   @override
   String get aside => 'Hold the stubs by the edges. The ink on the number is still wet.';
   @override
-  String get greeting => 'The conductor counted only one child. There were two. As long as I keep this stub, nobody can erase the little one.';
+  String get greeting => 'Blanc asked me to cut the little boy out of the picture. I said no. Tomorrow I’ll take the print and the second ticket to the lieutenant. He’ll see there were two of them.';
 }
 
 // Path: stories.noir.witnesses.prompter
@@ -4989,7 +5002,7 @@ class _Translations$stories$noir$puzzles$alibi$en extends Translations$stories$n
 
   // Translations
   @override
-  String get prompt => 'Blanc agrees to answer. Hear his version, then say what it hides.';
+  String get prompt => 'Compare Blanc’s account with the three negatives. What does the last picture prove?';
   @override
   List<String> get labels => [
     'When did you arrive?',
@@ -4998,15 +5011,15 @@ class _Translations$stories$noir$puzzles$alibi$en extends Translations$stories$n
   ];
   @override
   List<String> get positions => [
-    'Blanc arrived after the crime.',
-    'Rose took the last photo herself.',
+    'Blanc arrived after the murder.',
+    'Rose was alone in the alley.',
     'Someone was standing in front of Rose when the flash went off.',
   ];
   @override
   List<String> get replies => [
     '“At the whistle, like everyone else. Rose was already down when I came round the corner.”',
     '“Rose, of course. She’d press the shutter at the drop of a hat. She must have photographed her own fall.”',
-    '“Evidence. You know how it works, Freddy. Or maybe you’ve forgotten.”',
+    '“Evidence. Rose was going to file a complaint. She claimed I was making children disappear from her pictures.”',
   ];
 }
 
@@ -5516,7 +5529,7 @@ class _Translations$stories$radio$discoveries$final$en extends Translations$stor
   @override
   String get target => 'The control box on the mast';
   @override
-  String get text => 'A rectangle of sky opens between the guy wires. On the night channel, you hear your own chair creak.';
+  String get text => 'On the night channel you hear your chair creak. The boy has just sat down in it. You start the weather report. His lips move in time with yours.';
   @override
   String get hint => 'The studio bulletin hides the three night values.';
 }
@@ -5531,8 +5544,7 @@ class _Translations$stories$radio$discoveries$engineer$en extends Translations$s
   @override
   String get name => 'Listen to the engineer';
   @override
-  String get text =>
-      'Adrian was waiting for someone to hand him the microphone. The voice coming back through the valves is the other four, copied so many times they’ve become one. Under the wax, a trace of the first recording remains.';
+  String get text => 'The copy blends Freddy, Billy, Jason and Michael into one voice. On the original wax recording there are four knocks where Adrian’s name should have been.';
 }
 
 // Path: stories.radio.discoveries.curfew
@@ -5546,9 +5558,9 @@ class _Translations$stories$radio$discoveries$curfew$en extends Translations$sto
   String get name => 'Closing time';
   @override
   String get text =>
-      'The engineer lays her hand on the wax. “Midnight. His turn fell at midnight.” She looks at the clock stopped at one minute to. “Nobody cut him off on purpose. The rule did. He’s been holding the hand back ever since.”';
+      '“The transmitter used to cut out automatically at midnight. Just as his turn came.” The engineer unlocks the switchboard. “Ever since then Adrian’s been holding the clock at one minute to twelve.”';
   @override
-  String get hint => 'The engineer is talking about the closing rule. On the pier, the plate gives the calling order.';
+  String get hint => 'The engineer has the switchboard key. The tide plate on the pier lists the last calls in order.';
 }
 
 // Path: stories.radio.discoveries.wax
@@ -5680,7 +5692,7 @@ class _Translations$stories$radio$discoveries$restore$en extends Translations$st
   String get target => 'The wall receiver';
   @override
   String get text =>
-      'The hiss stops. Four knocks on the wood of a microphone. You recognise them before you even hear Freddy laugh. Someone did listen to the first broadcast. Adrian keeps the headphones on to the very end.';
+      'Four knocks recorded on wax. On the last one, the little chime of Adrian’s ring. At last a man answers from the lighthouse. “Adrian? Are you still there?”\n\nA little boy leans over your microphone. “He heard me.”';
   @override
   String get hint => 'Read the letter left in the slot, then plug a working headset into the receiver.';
 }
@@ -5711,7 +5723,7 @@ class _Translations$stories$radio$witnesses$engineer$en extends Translations$sto
   @override
   String get aside => 'Put your palm on the table. You’ll feel the groove before you hear it.';
   @override
-  String get greeting => 'Adrian was waiting for his turn to speak. I’ve copied the other four’s voices so many times they’ve run together. The very first take is still under the wax.';
+  String get greeting => 'You’re hearing all four boys at once. Here’s the first take, on wax. Listen to what Adrian did to make himself heard.';
 }
 
 // Path: stories.radio.witnesses.prompter
@@ -5803,7 +5815,7 @@ class _Translations$stories$radio$puzzles$engineer$en extends Translations$stori
 
   // Translations
   @override
-  String get prompt => 'Find out how the fifth voice was made.';
+  String get prompt => 'The voice on the copy reminds you of several people at once. Ask the engineer where it came from.';
   @override
   List<String> get labels => [
     'Who was at the mic?',
@@ -5818,8 +5830,8 @@ class _Translations$stories$radio$puzzles$engineer$en extends Translations$stori
   ];
   @override
   List<String> get replies => [
-    '“The four boys read the bulletins one after another. Behind the glass, Adrian had his hand up. The red light went out before his turn.”',
-    '“With every copy, we layered the tapes. After a while, even the silences had taken on a voice. Those silences are what you hear.”',
+    '“The four boys took turns reading the bulletins. On the copy they all draw breath at the very same instant.”',
+    '“I kept using the same tape. Each time it went round you could still hear a little of the take before.”',
     '“He’d been promised he could say his name on air. He’d practised all day. I heard him whisper it on the stairs, on his way out.”',
   ];
 }
@@ -5847,8 +5859,8 @@ class _Translations$stories$radio$puzzles$curfew$en extends Translations$stories
   ];
   @override
   List<String> get replies => [
-    '“The inventory girl. She passed the mic from hand to hand, in calling order.”',
-    '“Four voices, then a silence as long as a first name.”',
+    '“The girl reading the inventory. She handed him the mic right after the last studio call. The light had just gone out.”',
+    '“Four names. Then you can hear the clock start to strike midnight, right by the mic. The disc kept turning.”',
     '“At midnight on the dot. The last call of the evening was always the studio.”',
   ];
 }
@@ -6367,7 +6379,7 @@ class _Translations$stories$stage$discoveries$final$en extends Translations$stor
   @override
   String get name => 'Take the follow spot';
   @override
-  String get text => 'A single circle of light remains at the centre. The Mask steps into it, and the rest of the theatre vanishes into darkness.';
+  String get text => 'One pool of light remains at centre stage. The Mask steps over Lise’s flowers and bows to you. In the mirror you’re already bowing back.';
   @override
   String get hint => 'The prompt book locked in the stage desk gives the lighting for the bow.';
 }

@@ -3,7 +3,7 @@
   "who": "Michael",
   "time": "Dead of night",
   "opening": "Michael rolls a coin across his knuckles. “A clown taught me that. His best trick was giving change to someone who hadn’t paid.”\n\nThe coin drops into the sawdust and rolls under the till at the circus. You look down. Your boots have turned into enormous red shoes.\n\n“Michael! We’re waiting for our little auguste!”\n\nThe ring is deserted. The big clown grins down at you from every poster. You work with him every night and you still have no idea what he looks like under the greasepaint. Someone is laughing inside the prop chest.",
-  "ending": "The last mask falls. The clown has your face, on a sad day. You give him back his real nose. The laughter goes on, even when the big top folds up over you like a music box.\n\nMichael’s coin has landed on its edge between two stones. Adrian picks it up before you can. In his palm, it casts no shadow.",
+  "ending": "As you make the last catch, Émile slips the portrait inside his jacket. “Thanks, kid. You can stop smiling now.”\n\nHe takes off his red nose. Underneath you see your own face on a day you were sad. The masks are still laughing as the big top folds around you like a music box.\n\nBack at the fire, Michael’s coin has landed on edge between two stones. Adrian picks it up before you can. It casts no shadow in his palm.",
   "memento": "The photo without a smile",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -137,7 +137,7 @@
     },
     "final": {
       "name": "Turn the ring",
-      "text": "The three masks go back to their real places. Behind the last one, someone finally stops laughing.",
+      "text": "The masks turn. The laughter is coming from their painted mouths. Émile steps between them and the photograph. He tosses you the first ball.",
       "hint": "The real mirror in the hall shows the artists back to front."
     },
     "gift": {
@@ -180,8 +180,8 @@
     },
     "convoy": {
       "name": "The last morning’s loading",
-      "text": "The tailor stops winding his tape. “A child in the organ crate… That’s why Émile wouldn’t let anyone help.” He looks at the model. “And that’s why the red wagon left open.”",
-      "hint": "Before asking the tailor about the departure, open the organ crate and read the loading slips."
+      "text": "“So that’s where Émile hid him. In the organ crate! Five tickets sold, four children in the stands…” The tailor lifts the barrier on the model railway. “Nobody came to pick up the fifth.”",
+      "hint": "The tailor is watching over the model railway. The loading slips and the find inside the organ might jog his memory."
     },
     "restore": {
       "name": "Choose a frame on the negative",
@@ -206,7 +206,7 @@
     "final": {
       "name": "Émile",
       "aside": "Listen to the sound of the wood. The stool keeps the time.",
-      "greeting": "Michael, watch my hands closely. As long as a ball is in the air, they think I’m smiling."
+      "greeting": "Watch my hands, Michael. As long as there’s a ball in the air, they think I’m smiling. Help me finish the act."
     },
     "photographer": {
       "name": "The photographer",
@@ -297,8 +297,8 @@
         "A child stole the takings."
       ],
       "replies": [
-        "“Émile, alone. He wouldn’t let anyone help. He took forever to close the crate.”",
-        "“The latch wouldn’t hold from the inside any more. Someone had jammed it with a paper horse.”",
+        "“Émile, all on his own. I offered to help. He put a finger to his lips and started singing a lullaby.”",
+        "“I saw four little fingers under the lid of the crate. Émile wedged the wagon door open to let the air in.”",
         "“He counted the takings, not the children. Five seats sold, four kids in the stands.”"
       ]
     },
@@ -355,7 +355,7 @@
     "box": "Make the punched card play.",
     "name": "Find the big clown’s real name.",
     "photographer": "Find out who repainted the smiles.",
-    "convoy": "Understand what was in the organ crate.",
+    "convoy": "Ask the tailor about the organ crate.",
     "wagons": "Rebuild the convoy’s journey.",
     "restore": "Print the photo Émile wanted to keep.",
     "gift": "Give Émile back the photo he was asking for.",

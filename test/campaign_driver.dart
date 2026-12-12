@@ -69,7 +69,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
     if (chapter < 5) {
       await button('Listen to ${story.who}');
     }
-    await button(const ['Take the hat', 'Answer the call', 'Follow the trail markers', 'Step into the red shoes', 'Take the night shift', 'Stir the embers'][chapter]);
+    await button(const ['Take the hat', 'Answer the call', 'Follow the trail markers', 'Step into the red shoes', 'Take the night shift', 'Go for help'][chapter]);
     final Finder sideRoom = find.byWidgetPredicate((w) => w is Image && w.image is AssetImage && (w.image as AssetImage).assetName.startsWith('assets/exploration/rooms/'));
     if (chapter < 5) {
       expect(sideRoom, findsOneWidget, reason: story.id);
@@ -118,6 +118,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       }
       expect(s.seen, contains(id), reason: '${story.id}/$id');
       if (s.phase == Phase.fireside) {
+        expect(find.textContaining(s.place.residents.singleWhere((r) => r.action == id).greeting), findsOneWidget);
         await button('Ask Billy why he’s holding him back');
         await button('Back to the cutting lathe');
       } else if (!a.finish && !a.brief) {
@@ -129,6 +130,10 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       }
     }
     if (chapter < 5) {
+      expect(find.text(story.transition.text), findsOneWidget);
+      if (story.challenger case final Resident challenger) {
+        expect(find.textContaining(challenger.greeting), findsOneWidget);
+      }
       await button('Begin');
       final c = Confrontation(chapter);
       final List<int> moves = [
@@ -143,9 +148,10 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         c.act(move);
       }
       await button('See how the tale ends');
-      await button(chapter == 4 ? 'Relight the fire' : 'Rejoin the others');
+      await button(chapter == 4 ? 'Call out to the others' : 'Rejoin the others');
     }
   }
+  expect(find.text(stories.last.transition.text), findsOneWidget);
   expect(find.textContaining('I heard you, Adrian'), findsOneWidget, reason: 'every clue was found on the way');
   await button('Tell the ending into the microphone');
   expect(s.phase, Phase.trapped);

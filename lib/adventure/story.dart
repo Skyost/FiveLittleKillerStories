@@ -444,6 +444,12 @@ class Story {
   /// sixth camper's call takes place.
   late final int finale = rooms.indexWhere((room) => room.actions.any((action) => action.finish));
 
+  /// Last discovery, read as the confrontation or the final choice begins.
+  late final Discovery transition = rooms[finale].actions.singleWhere((action) => action.finish);
+
+  /// Only a first meeting gets a greeting. Blanc has already spoken by then.
+  late final Resident? challenger = rooms[finale].residents.where((person) => person.action == transition.id).firstOrNull;
+
   /// Discoveries indexed by their stable local key.
   late final Map<String, Discovery> discoveries = {
     for (final room in rooms)

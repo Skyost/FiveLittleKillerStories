@@ -3,7 +3,7 @@
   "who": "Billy",
   "time": "Crépuscule",
   "opening": "Billy ôte une écharde du banc. « À douze ans, je savais pleurer sur commande. Un soir, quelqu’un a applaudi avant que je commence. » Il frappe deux fois dans ses mains. Le bruit du lac devient un froissement de programmes.\n\n« Billy ! En scène dans deux minutes. »\n\nOn te met dans les bras le costume de la Lune. Tu es la doublure de Lise. Le soir de la première, elle a disparu juste avant son entrée. Depuis, les comédiens se passent le mot. Si le Masque te salue, c’est qu’il a choisi de te voler ton rôle.\n\nAu dernier rang de la salle vide, un spectateur masqué se lève et s’incline.",
-  "ending": "Le masque te fait une révérence. De l’autre côté du rideau, une salle comble se lève. Tu veux descendre saluer. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette.\n\nBilly reste debout au bord du feu. « Vous étiez où, vous, quand j’ai cassé ma jambe ? » Freddy se souvient du plâtre. Adrian se souvient du nombre de marches. Billy ne le lui avait jamais dit.",
+  "ending": "Une main écarte le rideau. Lise ramasse ses fleurs et salue, enfin. Tu veux la rejoindre. Tes souliers sont peints sur le plancher. Quand le rideau tombe, le peintre efface ta silhouette.\n\nBilly se frotte le tibia. « La première fois que j’ai voulu saluer, j’ai dégringolé l’escalier de scène. Six semaines de plâtre pour une révérence. »\n\n« Tu as glissé à la neuvième marche », dit Adrian. Billy le dévisage. « On m’a toujours dit que personne n’avait vu. »",
   "memento": "La fleur de papier",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -146,7 +146,7 @@
     },
     "final": {
       "name": "Prendre la poursuite",
-      "text": "Un seul rond de lumière reste au centre. Le Masque y avance, et le reste du théâtre disparaît dans le noir.",
+      "text": "Un seul rond de lumière reste au centre. Le Masque enjambe les fleurs de Lise et s’incline devant toi. Dans le miroir, tu salues déjà.",
       "hint": "Le livret enfermé dans le pupitre de la scène donne l’éclairage du salut."
     },
     "tribute": {

@@ -52,15 +52,21 @@ Some rooms are pitch dark. You only see what the lamps and your lantern light up
 
 ## Confrontations
 
-Each confrontation is played from the side, in the room where the tale ends: the alley against Blanc, the stage against the Mask, the ring against the clown, the mast against the voice. The forest keeps its grid board, over its clearing. Time only moves when you act. The full rules are shown before the first move, and a failed confrontation starts over on the spot.
+Each confrontation opens with the last lines of the scene and the rules. Page Up and Page Down scroll long passages. In the briefing you can also use Up and Down. Choose “Begin” or press Enter or Space when you are ready.
+
+Play continues from the side in the alley with Blanc, on stage with the Mask, in the ring with Émile and at the mast with the voice. The forest keeps its grid board over the clearing. Time only moves when you act. A failed confrontation starts over on the spot.
 
 ## Progress, keepsakes and clues
+
+Some witnesses have more to say once you find the right evidence. If an objective still names the ferrywoman, the tailor or the engineer, look for a new question when you speak to them again.
 
 The current objective is shown at the top left, and the number of objectives done appears after the first step. Object diamonds are off by default. Turn on “Diamonds over objects” in Settings to see them and, with a keyboard, their shortcut numbers. The game remembers your choice. Exit arrows and conversation bubbles work either way. Tapping the bubble talks to the witness. During a hunt, nearby hiding places show corner marks. When footsteps start, all hiding places show them. The eye lets you search nearby without revealing the whole room.
 
 Choose “Rejoin the others” at the end of a tale to speak to friends before the next storyteller starts. After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
+
+At dawn you can spend a moment with each friend by choosing their name before you go for help. The order is up to you. At the radio, scroll to the end of the call to choose your answer.
 
 ## Language
 

@@ -3,7 +3,7 @@
   "who": "Freddy",
   "time": "Fin d’après-midi",
   "opening": "Freddy te tend son chapeau. Une goutte pend au bord, alors qu’il n’a pas plu au lac depuis des semaines. « Tiens. Il t’ira mieux qu’à moi. »\n\nDans son histoire, tu deviens Freddy, détective dans une ville où il pleut sans arrêt. Rose, la photographe du quartier, a été tuée dans la ruelle des Ormes. Deux policiers gardent les lieux : un lieutenant pressé de partir, et l’officier Blanc, que tu connais depuis toujours.\n\n« Rose gardait toujours un ticket de tram dans sa poche. Même les jours où elle allait à pied. » Sous le bord du feutre, tu aperçois un billet collé au caniveau.",
-  "ending": "Blanc remet son insigne. « Maintenant, regarde bien qui prend la photo. » Dans le viseur, tu te vois étendu sous le parapluie. L’éclair du flash efface la rue.\n\nAu camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner entre ses doigts une bobine de fil rouge. « Tu as oublié le bruit que ça faisait », dit-il. Freddy cesse de sourire.",
+  "ending": "Au septième porche, tu glisses le tirage sous la porte du poste. De l’autre côté, le lieutenant jure tout bas. Il a vu le garçon.\n\nBlanc braque son appareil sur toi. Dans le viseur, tu te vois étendu sous le parapluie. L’éclair du flash efface la rue.\n\nAu camp, Freddy reprend son chapeau. Un filet d’eau lui coule sur la joue. Adrian fait tourner une bobine de fil rouge entre ses doigts. « Tu as oublié le bruit que ça faisait. » Freddy cesse de sourire.",
   "memento": "La photo de Rose",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -62,12 +62,12 @@
     },
     "show": {
       "name": "Présenter la preuve",
-      "text": "Devant l’insigne, Blanc pâlit. Au bord de son parapluie, une goutte s’arrête en pleine chute.",
+      "text": "Sur le dernier cliché, il manque une pointe à l’insigne. Blanc pâlit. « J’ai tué Rose pour ce tirage. Et vous m’en faites un autre. » Une goutte s’arrête en pleine chute au bord de son parapluie.\n\nLa lumière du poste brille sous le septième porche.",
       "hint": "Il te faut l’insigne de Blanc et l’ordre réel des trois négatifs."
     },
     "alibi": {
       "name": "Confronter la version de Blanc",
-      "text": "Blanc cesse de sourire. « Vous ne prouverez jamais qui tenait l’appareil. » Sa main cherche, sur sa poitrine, un insigne qui n’y est plus.",
+      "text": "« Au coup de sifflet, Rose était encore debout, Blanc. » Sa main cherche l’insigne à sa poitrine. « Des insignes comme le mien, il y en a vingt au poste. »",
       "hint": "Avant de contredire Blanc, lis les horloges sur les négatifs du palier."
     },
     "map": {
@@ -148,7 +148,7 @@
     },
     "negatives": {
       "name": "La planche de négatifs",
-      "text": "Trois négatifs sèchent, pincés à un fil. On y voit Rose dans la ruelle et, au fond de chaque image, une horloge : le coup de sifflet à 18 h 11, le parapluie à terre à 18 h 12, le flash à 18 h 13.",
+      "text": "Sur les trois négatifs, on lit l’horloge de la ruelle. À 18 h 11, au coup de sifflet, Rose est debout. À 18 h 12, son parapluie tombe. À 18 h 13, le flash éclaire un homme face à elle. Son insigne brille.",
       "hint": "Il fait trop sombre pour distinguer les horloges."
     },
     "latch": {
@@ -169,7 +169,7 @@
     },
     "badge": {
       "name": "La poche de poitrine",
-      "text": "Dans la poche de poitrine, un insigne au nom de l’officier Blanc. L’empreinte menait chez lui."
+      "text": "Dans la poche de la veste, l’insigne de l’officier Blanc. Une pointe en est cassée."
     },
     "mirror": {
       "name": "Le miroir fendu",
@@ -177,7 +177,7 @@
     },
     "rose": {
       "name": "Interroger Rose",
-      "text": "Rose te montre deux souches du même numéro. Le receveur n’a compté qu’un enfant, mais ils étaient deux. Elle a gardé la seconde souche pour qu’on ne puisse pas effacer le petit, et t’ouvre sa chambre noire."
+      "text": "Le receveur n’a compté qu’un enfant. Rose a gardé le deuxième billet pour prouver qu’ils étaient deux. Elle comptait dénoncer Blanc au lieutenant le lendemain."
     },
     "clock": {
       "name": "La pendule du dépôt",
@@ -245,7 +245,7 @@
     "rose": {
       "name": "Rose",
       "aside": "Tiens les souches par les bords. L’encre du numéro est encore fraîche.",
-      "greeting": "Le receveur n’a compté qu’un enfant. Ils étaient deux. Tant que je garde cette souche, personne ne peut effacer le petit."
+      "greeting": "Blanc voulait que je découpe le petit sur la photo. J’ai dit non. Demain, je porte le tirage au lieutenant, avec le deuxième billet. Il verra bien qu’ils étaient deux."
     },
     "prompter": {
       "name": "Le souffleur",
@@ -263,7 +263,7 @@
       ]
     },
     "alibi": {
-      "prompt": "Blanc accepte de répondre. Écoute sa version, puis dis ce qu’elle cache.",
+      "prompt": "Compare la version de Blanc aux trois négatifs. Que prouve le dernier cliché ?",
       "labels": [
         "Quand êtes-vous arrivé ?",
         "Qui a pris ces photos ?",
@@ -271,13 +271,13 @@
       ],
       "positions": [
         "Blanc est arrivé après le drame.",
-        "Rose a pris elle-même la dernière photo.",
+        "Rose était seule dans la ruelle.",
         "Quelqu’un se tenait devant Rose au moment du flash."
       ],
       "replies": [
         "« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »",
         "« Rose, pardi. Elle déclenchait pour un oui ou pour un non. Elle aura photographié sa propre chute. »",
-        "« Une pièce à conviction. Vous savez comment ça marche, Freddy. Ou alors vous avez oublié. »"
+        "« Une pièce à conviction. Rose voulait porter plainte. Elle disait que je faisais disparaître des enfants de ses photos. »"
       ]
     },
     "phone": {
@@ -368,7 +368,7 @@
   },
   "recipes(map,fallback)": {
     "litTorch": "La pile tient. Le faisceau découpe un rond net sur le mur.",
-    "wholeClassPhoto": "Le petit visage reprend sa place, tout à droite. Cinq enfants, maintenant. Le cinquième a la raie sur le côté et regarde ailleurs, comme le garçon du tram."
+    "wholeClassPhoto": "Le petit visage reprend sa place, tout à droite. Cinq enfants, maintenant. Le dernier est le seul à regarder en dehors du cadre."
   },
   "objectives(map,fallback)": {
     "phone": "Identifier le bon arrêt de tram pour le lieutenant.",

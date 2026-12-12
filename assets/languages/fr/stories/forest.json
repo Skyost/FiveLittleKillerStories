@@ -3,7 +3,7 @@
   "who": "Jason",
   "time": "Première nuit",
   "opening": "Jason écoute un instant les arbres. « Ma mère balisait les sentiers. Quand elle rentrait en retard, on disait qu’elle avait pris le chemin long. Il n’y a jamais eu de chemin long. »\n\nLes chaussures de ta mère t’attendent au départ du sentier, bien rangées et sèches. Tu les as vues pour la dernière fois le soir de la crue, quand elle est partie relever les balises. À Bluestock, on cherche encore la garde forestière.\n\nSur l’autre rive, l’Ombre rabat sa capuche. Quelqu’un appelle le chien de ton enfance. Tu reconnais la voix de ta mère. Puis elle appelle ton nom.\n\n« Jason ? »",
-  "ending": "Au bord de l’eau, près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. Tu veux toucher sa manche et ta main passe au travers. Sur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! ». L’Ombre rabat son capuchon sur vous deux.\n\nJason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.",
+  "ending": "Près de l’aulne, tu retrouves ta mère. Elle n’a pas vieilli. « Ils sont passés tous les deux ? » Tu lui dis qu’Adrian et toi, vous avez atteint le quai. Ses épaules se détendent. Ta main traverse sa manche.\n\nSur l’autre rive, un enfant qui porte tes chaussures crie « Maman ! » L’Ombre rabat son capuchon sur vous deux.\n\nJason remet une bûche dans le feu. Le vent sent la vase. Sur le sac d’Adrian, quelqu’un a tracé les trois balises du sentier, dans le bon ordre.",
   "memento": "La carte du chemin long",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -127,7 +127,7 @@
     },
     "final": {
       "name": "Rejoindre la voix",
-      "text": "Tu contournes l’Ombre sans froisser une feuille. La voix qui t’appelle est toute proche.",
+      "text": "Tu contournes le bouleau. La cloche de ta mère se balance encore, de l’autre côté du sentier. L’Ombre revient sur ses pas.",
       "hint": "Le chemin vu dans la lunette, et la boussole pour s’y tenir."
     },
     "lure": {
@@ -142,8 +142,8 @@
     },
     "passenger": {
       "name": "Le second enfant",
-      "text": "La passeuse lâche la corde. « Adrian. C’était donc lui. » Elle regarde la place vide à l’avant. « Je l’ai laissé sur le quai en croyant que quelqu’un viendrait le chercher. »",
-      "hint": "La passeuse ne connaît pas le nom du second enfant. Les tailles notées à la vigie pourraient le lui rendre."
+      "text": "« Adrian. » La passeuse répète le prénom, puis dégage la corde qui retient la jauge. « Je l’ai laissé sur le quai. Je croyais que quelqu’un viendrait le chercher. »",
+      "hint": "La passeuse tient la corde de la jauge. Elle cherche le nom du second enfant. Ta mère notait vos tailles à la vigie."
     },
     "depth": {
       "name": "Les repères de niveau",
@@ -200,12 +200,12 @@
     "final": {
       "name": "L’Ombre",
       "aside": "Quelque chose tourne la tête dans le creux de l’if.",
-      "greeting": "Jason… Tu reconnais le son de cette cloche ?"
+      "greeting": "Jason… Si tu veux me retrouver, rapporte-moi ma cloche."
     },
     "ferry": {
       "name": "La passeuse",
-      "aside": "Depuis la crue, je laisse toujours une place vide à l’avant.",
-      "greeting": "Les deux enfants sont remontés dans ma barque, et cette chose avec eux. C’est la cloche de la garde qui l’a attirée sur la rive."
+      "aside": "Ta mère vous mesurait à la vigie, tous les deux. Elle disait qu’un jour vous seriez trop grands pour passer sous la porte.",
+      "greeting": "J’ai ramené les deux petits dans ma barque. Cette chose avait grimpé avec eux. La garde a sonné sa cloche sur la berge pour l’attirer loin de nous."
     },
     "prompter": {
       "name": "Le souffleur",
@@ -273,7 +273,7 @@
       "replies": [
         "« Plus petit que toi d’une main. Il ne parlait pas, il écoutait l’eau. »",
         "« Une bobine de fil rouge. Il en avait noué un bout à ton poignet pour ne pas te perdre. »",
-        "« Personne. Ta mère devait revenir le chercher. »"
+        "« Personne. Je l’ai aidé à descendre. Même en bottes, il était plus petit que toi d’une main. »"
       ]
     }
   },
@@ -296,7 +296,7 @@
     "cross": "Franchir le gué sur les pas de la garde.",
     "call": "Dissiper la fausse voix.",
     "ferry": "Retrouver le témoin de la crue.",
-    "passenger": "Rendre un nom au second enfant de la barque.",
+    "passenger": "Identifier le second enfant avec la passeuse.",
     "level": "Relever la hauteur de l’eau.",
     "restore": "Suivre le dernier relevé de ta mère.",
     "lure": "Éloigner l’Ombre du sentier comme ta mère l’avait fait.",

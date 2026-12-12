@@ -267,6 +267,48 @@ void main() {
     expect(s.bag, isEmpty);
     expect(s.phase, Phase.opening);
   });
+  test('Missed interviews block the next mechanism and remain reachable from an older save at the finale', () {
+    for (final (int chapter, String witness, String interview, String mechanism) in const [
+      (2, 'ferry', 'passenger', 'level'),
+      (3, 'tailor', 'convoy', 'wagons'),
+      (4, 'engineer', 'curfew', 'patch'),
+    ]) {
+      final Story story = stories[chapter];
+      final Discovery reveal = story.discoveries[interview]!;
+      final List<String> route = walks[chapter].split(' ');
+      final s = Session(stories)
+        ..unlocked = chapter
+        ..replay(chapter)
+        ..begin();
+      s.seen.addAll(route.where((id) => !id.startsWith('&') && ![interview, mechanism, story.transition.id].contains(id)));
+      s.crafted.addAll(route.where((id) => id.startsWith('&')).map((id) => id.substring(1)));
+      s.travel(located(story, mechanism));
+      s.stand(s.place.world.targets[mechanism]!);
+      expect(s.blocked(story.discoveries[mechanism]!), reveal.hint);
+      expect(s.discover(story.discoveries[mechanism]!, solved: true), isFalse);
+
+      // Earlier versions let the player finish this mechanism without the interview.
+      s.seen.add(mechanism);
+      s.travel(story.finale);
+      s.stand(s.place.world.targets[story.transition.id]!);
+      if (story.transition.tools.isNotEmpty) {
+        s.equip(story.transition.tools.first);
+      }
+      final Session old = Session.decode(stories, s.encode());
+      expect(old.objective, story.milestones[interview]);
+      expect(old.blocked(story.transition), reveal.hint);
+      expect(old.discover(story.transition, solved: true), isFalse);
+      _walkToRoom(old, located(story, witness));
+      old.stand(old.place.world.targets[interview]!);
+      expect(old.place.residents.singleWhere((r) => r.action == witness).followUps, contains(interview));
+      expect(old.discover(reveal, solved: true), isTrue);
+      _walkToRoom(old, story.finale);
+      old.stand(old.place.world.targets[story.transition.id]!);
+      expect(old.discover(story.transition, solved: true), isTrue);
+      expect(Session.decode(stories, old.encode()).phase, Phase.encounter);
+    }
+  });
+
   test('Freddy’s clues and fireside questions outlast the tale, a reload and an older save', () {
     final s = Session(stories)
       ..startNewGame()
@@ -294,6 +336,10 @@ void main() {
     final Session legacy = Session.decode(stories, jsonEncode(older));
     expect(legacy.clues, isEmpty);
     expect(legacy.talks(3).map((t) => t.id), ['rain']);
+    legacy.ask(s.talks(3).last);
+    expect(legacy.asked, isEmpty);
+    older['asked'] = ['noir.umbrella'];
+    expect(Session.decode(stories, jsonEncode(older)).remarks, isEmpty);
     final Map<String, dynamic> damaged = jsonDecode(s.encode()) as Map<String, dynamic>
       ..['clues'] = ['noir.umbrella', 'noir.nothing']
       ..['asked'] = ['noir.unknown'];

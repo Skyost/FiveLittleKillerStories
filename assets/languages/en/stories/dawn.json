@@ -2,13 +2,13 @@
   "title": "The Sixth Voice",
   "who": "You",
   "time": "Before dawn",
-  "opening": "Freddy, Billy, Jason and Michael are no longer breathing. Next to the receiver, Adrian holds the five pages of his notebook. On the last one, you read your name. The ink is still wet.\n\n“If you tell the story all the way to the end, I can go home with you.” The voice comes from the radio, not from the boy. Around the fire, the night’s stories have left their sets among the pines. In the distance, the headlights of the first bus slide between the trunks.",
+  "opening": "You call each of them by name. You shake Freddy by the shoulder, then harder. None of the four is breathing.\n\nAdrian pins the last page of his notebook beside the ashes. Your name is there, the ink still wet. “Tell the ending into the mic. Then I can go home.” It’s his childhood voice on the radio. In front of you his lips are still.\n\nThe headlights of the first bus slip between the pines. You need to get help.",
   "ending": "You sit down right behind the driver. “Yes, leave it on, please.” He flips the little switch above the windscreen. On your sleeve, a raindrop stain is starting to dry.",
   "memento": "",
   "rooms(map,fallback,interface=RoomText)": {
     "ashes": {
       "name": "Circle of ashes",
-      "description": "The fire is out. Freddy’s hat smells of wet wool. The pockets of your coat have been turned out."
+      "description": "The fire is out. Freddy’s hat smells of wet wool. The sets of all five tales stand among the pines."
     },
     "costumes": {
       "name": "Costume tent",
@@ -84,13 +84,13 @@
     "radio": {
       "name": "Call the ranger post",
       "target": "The emergency radio",
-      "text": "“I can see your reflection in my window,” says the operator. She switches on the post’s lamp. “Keep the line open. The road is right behind you.”",
+      "text": "“I can see your light through the trees,” says the operator. You tell her about the four by the lake. “I’m sending help. Can you see the headlights of the bus? The driver will wait for you.”",
       "hint": "Read the notice on the wall. Only one line answers live."
     },
     "exit": {
       "name": "Take down the headset",
       "target": "The headset",
-      "text": "You take off the headset. Between Adrian’s voice and the operator’s, you choose which one to follow.",
+      "text": "You take off the headset. Freddy pleads with you through the speaker. “Stay. Tell us how it ends.” The last word splits in two. Beneath Freddy’s voice you hear Adrian as a child.",
       "hint": "First find the line that answers live."
     },
     "driver": {
@@ -112,7 +112,7 @@
     "driver": {
       "name": "The driver",
       "aside": "The lake is behind us. You can sit by the window.",
-      "greeting": "Hop in. The next one isn’t for an hour. Want me to leave the light on?"
+      "greeting": "The lookout called me. Help’s on the way. Hop in, I’ve kept the front seat for you. Shall I leave the light on?"
     },
     "prompter": {
       "name": "The prompter",

@@ -305,13 +305,16 @@ class _Interlude extends StatelessWidget {
         ),
       ],
       Phase.closing => [
-        _Button(s.isLastTale ? strings.camp.relight : strings.camp.rejoinGroup, Icons.local_fire_department_outlined, s.next, primary: true, autofocus: true),
+        if (s.isLastTale)
+          _Button(strings.camp.callFriends, Icons.record_voice_over_outlined, s.next, primary: true, autofocus: true)
+        else
+          _Button(strings.camp.rejoinGroup, Icons.local_fire_department_outlined, s.next, primary: true, autofocus: true),
         if (s.chapter == 0) _Button(strings.common.stories, Icons.auto_stories_outlined, library),
       ],
       Phase.fireside =>
         s.radioWitness == null
             ? [
-                _Button(strings.broadcast.askFreddy, Icons.hearing, () => s.hearWitness(RadioWitness.freddy), primary: true, autofocus: true),
+                _Button(strings.broadcast.askFreddy, Icons.hearing, () => s.hearWitness(RadioWitness.freddy), primary: true),
                 _Button(strings.broadcast.askBilly, Icons.hearing, () => s.hearWitness(RadioWitness.billy)),
               ]
             : [_Button(strings.broadcast.resume, Icons.radio_outlined, s.resumeBroadcast, primary: true, autofocus: true)],
@@ -346,6 +349,7 @@ class _Interlude extends StatelessWidget {
       ),
       panel: _NarrationPanel(
         key: ValueKey((p, s.radioWitness)),
+        choices: p == Phase.choice || p == Phase.fireside && s.radioWitness == null,
         buttons: buttons,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -355,7 +359,20 @@ class _Interlude extends StatelessWidget {
             Text(heading, style: _display(p == Phase.opening ? 38 : 34)),
             if (teller != null) ...[const SizedBox(height: 4), Text(teller, style: _prose(15, color: _quiet))],
             if (p == Phase.opening && s.chapter == 0) const _HatHandoff() else const _Ornament(),
+            if (p == Phase.fireside && s.radioWitness == null)
+              if (_residentFor(s.place, 'engineer') case final Resident engineer) ...[
+                Text(strings.explore.quotation(speech: engineer.greeting), style: _prose(16.5)),
+                const SizedBox(height: 12),
+              ],
+            if (p == Phase.choice) ...[
+              Text(s.story.transition.text, style: _prose(16.5)),
+              const SizedBox(height: 12),
+            ],
             Text(body, style: _prose(16.5)),
+            if (p == Phase.opening && last) ...[
+              const SizedBox(height: 12),
+              const _Goodbyes(),
+            ],
             if (p == Phase.closing && !last) ...[
               const SizedBox(height: 12),
               Row(
@@ -393,9 +410,31 @@ class _Interlude extends StatelessWidget {
   }
 }
 
+/// The player may linger with any friend before going for help.
+class _Goodbyes extends StatelessWidget {
+  const _Goodbyes();
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    runSpacing: 6,
+    children: [
+      for (final (int i, String memory) in strings.camp.goodbyes.indexed)
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10)),
+          onPressed: () => _note(context, _campers[i], memory),
+          child: Text(_campers[i]),
+        ),
+    ],
+  );
+}
+
 /// Keeps the scroll thumb attached to this page when a short window clips the prose.
 class _NarrationPanel extends StatefulWidget {
-  const _NarrationPanel({super.key, required this.buttons, required this.child});
+  const _NarrationPanel({super.key, required this.buttons, required this.child, this.choices = false});
+
+  /// A choice follows the line it answers. Simple navigation stays in reach.
+  final bool choices;
   final List<Widget> buttons;
   final Widget child;
   @override
@@ -411,26 +450,43 @@ class _NarrationPanelState extends State<_NarrationPanel> {
   }
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .78),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Flexible(
-          child: Scrollbar(
-            controller: scroll,
-            thumbVisibility: true,
-            child: SingleChildScrollView(controller: scroll, padding: const EdgeInsets.fromLTRB(16, 10, 16, 4), child: widget.child),
-          ),
+  Widget build(BuildContext context) {
+    final Widget actions = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+      child: Wrap(spacing: 8, runSpacing: 6, children: widget.buttons),
+    );
+    return Focus(
+      autofocus: widget.choices,
+      skipTraversal: true,
+      onKeyEvent: (node, event) => _scrollProse(scroll, event, arrows: node.hasPrimaryFocus),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .78),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: Scrollbar(
+                controller: scroll,
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  controller: scroll,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 4), child: widget.child),
+                      if (widget.choices) actions,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            if (!widget.choices) actions,
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-          child: Wrap(spacing: 8, runSpacing: 6, children: widget.buttons),
-        ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }
 
 /// The brim stays in Freddy's hand until the listener's fingers close on it.

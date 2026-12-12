@@ -295,6 +295,14 @@ class Session extends ChangeNotifier {
     if (canOfferTool(action)) {
       return strings.explore.keyInBag;
     }
+    // A witness may still have the missing evidence, even in an older save
+    // that reached the last room without the follow-up interview.
+    for (final String id in action.needs) {
+      final Discovery prerequisite = story.discoveries[id]!;
+      if (!seen.contains(id) && prerequisite.puzzle?.kind == PuzzleKind.interview && prerequisite.hint.isNotEmpty) {
+        return prerequisite.hint;
+      }
+    }
     final bool needsTool = action.tools.isNotEmpty && !action.tools.contains(held);
     if (needsTool || !action.needs.every(seen.contains)) {
       return action.hint.isEmpty ? strings.explore.missingClue : action.hint;
@@ -371,6 +379,8 @@ class Session extends ChangeNotifier {
   /// Tale the friends discuss at the current fire, if one has been told.
   Story? get lastTale => chapter > 0 && chapter < stories.length ? stories[chapter - 1] : null;
 
+  bool _knows(CampTalk talk) => talk.clue.isEmpty || clues.contains(talk.clueKey);
+
   /// Questions the player can ask [camper] before the next tale begins.
   List<CampTalk> talks(int camper) {
     final Story? tale = lastTale;
@@ -379,13 +389,13 @@ class Session extends ChangeNotifier {
     }
     return [
       for (final talk in tale.talks)
-        if (talk.camper == camper && (talk.clue.isEmpty || clues.contains(talk.clueKey))) talk,
+        if (talk.camper == camper && _knows(talk)) talk,
     ];
   }
 
   /// Remembers a question so its answer stays in the field notes.
   void ask(CampTalk talk) {
-    if (asked.add(talk.key)) {
+    if (talks(talk.camper).contains(talk) && asked.add(talk.key)) {
       notifyListeners();
     }
   }
@@ -394,7 +404,7 @@ class Session extends ChangeNotifier {
   List<CampTalk> get remarks => [
     for (final tale in stories)
       for (final talk in tale.talks)
-        if (talk.note.isNotEmpty && asked.contains(talk.key)) talk,
+        if (talk.note.isNotEmpty && asked.contains(talk.key) && _knows(talk)) talk,
   ];
 
   /// Enters the investigation from the fire.

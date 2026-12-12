@@ -3,7 +3,7 @@
   "who": "Billy",
   "time": "Dusk",
   "opening": "Billy pulls a splinter from the bench. “At twelve, I could cry on cue. One night, someone clapped before I’d even started.” He claps twice. The sound of the lake turns into a rustle of programmes.\n\n“Billy! Two minutes to curtain.”\n\nSomeone drops the Moon’s costume into your arms. You’re Lise’s understudy. On opening night she vanished just before her entrance. Ever since, the actors have been whispering a warning. If the Mask takes a bow for you, he’s chosen your part to steal.\n\nIn the back row of the empty house, a masked spectator stands and bows.",
-  "ending": "The mask bows to you. On the other side of the curtain, a packed house rises. You want to step down and take your bow. Your shoes are painted on the boards. When the curtain falls, the painter erases your silhouette.\n\nBilly stays standing at the edge of the fire. “Where were you all when I broke my leg?” Freddy remembers the cast. Adrian remembers the number of steps. Billy had never told him.",
+  "ending": "A hand draws the curtain aside. Lise picks up her flowers and takes her bow at last. You try to join her. Your shoes are painted on the floorboards. As the curtain falls, the painter brushes you out.\n\nBilly rubs his shin. “First time I tried to take a bow I went tumbling down the stage stairs. Six weeks in a cast for one bow.”\n\n“You slipped on the ninth step,” Adrian says. Billy stares at him. “They always told me nobody saw me fall.”",
   "memento": "The paper flower",
   "rooms(map,fallback,interface=RoomText)": {
     "foyer": {
@@ -146,7 +146,7 @@
     },
     "final": {
       "name": "Take the follow spot",
-      "text": "A single circle of light remains at the centre. The Mask steps into it, and the rest of the theatre vanishes into darkness.",
+      "text": "One pool of light remains at centre stage. The Mask steps over Lise’s flowers and bows to you. In the mirror you’re already bowing back.",
       "hint": "The prompt book locked in the stage desk gives the lighting for the bow."
     },
     "tribute": {

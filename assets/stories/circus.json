@@ -343,6 +343,7 @@
         {
           "id": "final",
           "needs": [
+            "convoy",
             "glass",
             "restore",
             "gift"
@@ -527,6 +528,7 @@
         {
           "id": "wagons",
           "needs": [
+            "convoy",
             "silks",
             "ticket"
           ],
@@ -550,6 +552,7 @@
         {
           "id": "convoy",
           "needs": [
+            "tailor",
             "song",
             "ticket"
           ],

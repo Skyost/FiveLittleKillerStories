@@ -326,6 +326,7 @@
         {
           "id": "final",
           "needs": [
+            "passenger",
             "restore",
             "lure"
           ],
@@ -414,6 +415,7 @@
         {
           "id": "passenger",
           "needs": [
+            "ferry",
             "tally"
           ],
           "puzzle": {
@@ -478,6 +480,7 @@
         {
           "id": "level",
           "needs": [
+            "passenger",
             "depth"
           ],
           "item": "carvedFloat"

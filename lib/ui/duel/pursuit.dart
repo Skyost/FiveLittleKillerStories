@@ -116,6 +116,7 @@ class _Pursuit extends StatelessWidget {
         // A duel resumed from a checkpoint or retried after a fall goes straight on.
         active: c.turn == 0 && c.feedback.isEmpty && !c.caught,
         title: c.title,
+        story: s.story,
         rules: c.rules,
         child: LayoutBuilder(
           builder: (context, box) {
@@ -216,11 +217,12 @@ class _Pursuit extends StatelessWidget {
 /// Lays the rules of a duel over its arena until the player starts. The
 /// short reminder in the panel takes over once they have read them.
 class _Briefing extends StatefulWidget {
-  const _Briefing({required this.active, required this.title, required this.rules, required this.child});
+  const _Briefing({required this.active, required this.title, required this.story, required this.rules, required this.child});
 
   /// Whether the duel is at its very start, before any gesture.
   final bool active;
   final String title;
+  final Story story;
   final String rules;
   final Widget child;
   @override
@@ -232,6 +234,7 @@ class _BriefingState extends State<_Briefing> {
 
   /// Taken from the duel, which already holds the focus when the card appears.
   final FocusNode _card = FocusNode(debugLabel: 'duel rules');
+  final ScrollController _scroll = ScrollController();
 
   @override
   void initState() {
@@ -244,6 +247,7 @@ class _BriefingState extends State<_Briefing> {
   @override
   void dispose() {
     _card.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -263,8 +267,11 @@ class _BriefingState extends State<_Briefing> {
         Focus(
           focusNode: _card,
           onKeyEvent: (_, event) {
-            if (event is KeyDownEvent && (event.logicalKey == LogicalKeyboardKey.enter || event.logicalKey == LogicalKeyboardKey.space)) {
+            final LogicalKeyboardKey key = event.logicalKey;
+            if (event is KeyDownEvent && (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space)) {
               _start();
+            } else {
+              _scrollProse(_scroll, event);
             }
             return KeyEventResult.handled;
           },
@@ -273,9 +280,10 @@ class _BriefingState extends State<_Briefing> {
             child: SafeArea(
               child: Center(
                 child: SingleChildScrollView(
+                  controller: _scroll,
                   padding: const EdgeInsets.all(16),
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 520),
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).height < 500 ? 700 : 520),
                     child: _Frame(
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
@@ -283,10 +291,19 @@ class _BriefingState extends State<_Briefing> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Text(widget.title, style: _display(30)),
+                            const SizedBox(height: 8),
+                            Text(widget.story.transition.text, style: _prose(17)),
+                            if (widget.story.challenger case final Resident speaker) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                strings.explore.quotation(speech: speaker.greeting),
+                                style: _prose(17, color: _ember),
+                              ),
+                            ],
+                            const _Ornament(),
                             Text(strings.encounter.rulesTitle.toUpperCase(), style: _label(color: _blood)),
                             const SizedBox(height: 4),
-                            Text(widget.title, style: _display(30)),
-                            const _Ornament(),
                             Text(widget.rules, style: _prose(17)),
                             const SizedBox(height: 16),
                             _Button(strings.encounter.start, Icons.play_arrow_rounded, _start, primary: true),

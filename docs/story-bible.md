@@ -32,6 +32,15 @@ Recurring objects of Adrian: the yellow umbrella sized for a child, the spool of
 
 “The sixth story” and “the sixth voice” always mean **the player**, never Adrian. Adrian’s voice is “the fifth voice”.
 
+## What survives each story
+
+- Freddy gets the photograph to the lieutenant. Rose refused to cut the boy out and meant to report Blanc. The broken point on Blanc’s badge places him opposite Rose in the last picture.
+- Billy gives Lise her bow back. At his own dress rehearsal he broke his leg on the ninth of thirteen steps. Adrian saw him fall.
+- The ferrywoman brought Jason and Adrian to the quay. Jason’s mother stayed on the bank, ringing her bell to draw the Shadow away. Jason can name both children in his story but cannot remember the other boy at the fire.
+- Émile hid a child in the organ crate. Michael helps him keep the masks fooled long enough to save the portrait. At the fire Adrian picks up Michael’s coin. Michael’s hands are empty from then on.
+- The engineer’s copy superimposes the four boys’ voices. Adrian never got to say his name on air. The transmitter cut out automatically at midnight, just as his turn came. The wax kept recording. His ring can be heard on the last knock, whichever friend answers at the fire.
+- The child in the broadcast borrows the listener’s seat. The voice left on the radio belongs to the person who gave it up. At dawn the player can hear Adrian beneath Freddy’s voice and recognise the danger before deciding whether to speak into the microphone. Keep the mechanism of the haunting unexplained.
+
 ## Other recurring characters
 
 - **Rose** is the neighbourhood photographer. Her studio and darkroom are at the old tram depot, where she photographed the passengers of the last tram. The conductor counted one child; Rose kept the second stub with the same number.

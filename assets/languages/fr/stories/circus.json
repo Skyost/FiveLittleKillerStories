@@ -3,7 +3,7 @@
   "who": "Michael",
   "time": "Nuit noire",
   "opening": "Michael fait rouler un sou sur ses jointures. « Un clown m’a appris ça. Sa spécialité, c’était de rendre la monnaie à quelqu’un qui n’avait rien payé. »\n\nLe sou tombe dans la sciure et roule sous la caisse du cirque. À la place de tes bottes, deux immenses souliers rouges.\n\n« Michael ! On attend le petit Auguste ! »\n\nLa piste est déserte. Sur chaque affiche, le grand clown te sourit. Tu travailles avec lui tous les soirs et tu ne sais toujours pas quelle tête il a sous le blanc. Quelqu’un rit dans la caisse aux accessoires.",
-  "ending": "Le dernier masque tombe. Le clown a ton visage, un jour de chagrin. Tu lui rends son vrai nez. Le rire continue, même quand le chapiteau se replie sur vous comme une boîte à musique.\n\nLa pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.",
+  "ending": "À la dernière prise, Émile glisse le portrait sous sa veste. « Merci, petit. Tu peux arrêter de sourire. »\n\nIl retire son nez rouge. Dessous, tu reconnais ton visage, un jour de chagrin. Les masques rient encore quand le chapiteau se replie sur vous comme une boîte à musique.\n\nAu feu, la pièce de Michael est tombée sur la tranche entre deux pierres. Adrian la ramasse avant toi. Dans sa paume, elle ne projette aucune ombre.",
   "memento": "La photo sans sourire",
   "rooms(map,fallback,interface=RoomText)": {
     "boxOffice": {
@@ -137,7 +137,7 @@
     },
     "final": {
       "name": "Tourner la piste",
-      "text": "Les trois masques reprennent leur vraie place. Derrière le dernier, quelqu’un cesse enfin de rire.",
+      "text": "Les masques tournent. Le rire vient de leurs bouches peintes. Émile se place entre eux et la photo. Il te lance la première balle.",
       "hint": "Le vrai miroir de la galerie montre les artistes à l’envers."
     },
     "gift": {
@@ -180,8 +180,8 @@
     },
     "convoy": {
       "name": "Le chargement du dernier matin",
-      "text": "Le tailleur cesse d’enrouler son mètre. « Un enfant dans la caisse de l’orgue… C’est pour ça qu’Émile ne voulait personne. » Il regarde la maquette. « Et c’est pour ça que le wagon rouge est parti ouvert. »",
-      "hint": "Avant d’interroger le tailleur sur le départ, il faut avoir ouvert la caisse de l’orgue et lu les bons de chargement."
+      "text": "« Alors c’est dans la caisse de l’orgue qu’Émile l’a caché ! Cinq places vendues, quatre gamins dans les gradins… » Le tailleur soulève la barrière de la maquette. « Le cinquième, personne n’était venu le chercher. »",
+      "hint": "Le tailleur garde la maquette. Les bons de chargement et la trouvaille dans l’orgue pourraient lui rappeler le départ."
     },
     "restore": {
       "name": "Choisir une vue sur le négatif",
@@ -206,7 +206,7 @@
     "final": {
       "name": "Émile",
       "aside": "Écoute le bruit du bois. C’est le tabouret qui donne la mesure.",
-      "greeting": "Michael, regarde bien mes mains. Tant qu’une balle est en l’air, ils croient que je souris."
+      "greeting": "Michael, regarde bien mes mains. Tant qu’une balle est en l’air, ils croient que je souris. Aide-moi à finir le numéro."
     },
     "photographer": {
       "name": "Le photographe",
@@ -297,8 +297,8 @@
         "Un enfant a volé la recette."
       ],
       "replies": [
-        "« Émile, seul. Il a refusé qu’on l’aide. Il a mis un temps fou à refermer la caisse. »",
-        "« Le loquet ne tenait plus de l’intérieur. Quelqu’un l’avait coincé avec un cheval en papier. »",
+        "« Émile, tout seul. Je lui ai proposé un coup de main. Il m’a fait signe de me taire et il s’est mis à chanter une berceuse. »",
+        "« J’ai vu quatre petits doigts sous le couvercle de la caisse. Émile a calé la porte du wagon pour laisser passer l’air. »",
         "« Il comptait la recette, pas les enfants. Cinq places vendues, quatre gamins dans les gradins. »"
       ]
     },
@@ -355,7 +355,7 @@
     "box": "Faire jouer le carton perforé.",
     "name": "Trouver le vrai nom du grand clown.",
     "photographer": "Comprendre qui repeignait les sourires.",
-    "convoy": "Comprendre ce que contenait la caisse de l’orgue.",
+    "convoy": "Interroger le tailleur sur la caisse de l’orgue.",
     "wagons": "Reconstituer le trajet du convoi.",
     "restore": "Tirer la photo qu’Émile voulait garder.",
     "gift": "Rendre à Émile la photo qu’il réclamait.",

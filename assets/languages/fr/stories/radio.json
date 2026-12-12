@@ -3,7 +3,7 @@
   "who": "Adrian",
   "time": "Dernières braises",
   "opening": "Adrian ne regarde personne quand il commence. « Lequel d’entre vous sait à quoi ressemble sa propre voix quand il dort ? » Un grésillement parcourt les braises.\n\nCette fois, personne ne te prête son rôle. Dans l’histoire d’Adrian, tu assures la dernière veille de Radio Bluestock, la station du lac. L’antenne ferme à minuit, mais l’horloge affiche minuit moins une depuis presque une heure. Sur la voie de retour, un garçon demande à raconter une dernière histoire. Sa voix a ta respiration.\n\nTrouve qui est ce garçon, et pourquoi personne ne l’a jamais laissé parler.",
-  "ending": "L’enfant répond depuis le casque posé sur la table. « Merci de m’avoir prêté ta place. » Ta voix continue d’annoncer la météo à l’heure exacte où le lac monte au-dessus des vitres.\n\nAdrian se tait. Le feu s’éteint. Quand une branche éclate et que la lumière revient, quatre corps sont allongés sur la mousse. Adrian reste debout, le doigt sur le bouton d’émission. « C’est moi qui les ai fait taire. Je voulais qu’au moins une fois on m’écoute jusqu’au bout. » Il relâche le bouton. De la radio, sa voix continue et demande qui racontera la sixième histoire.",
+  "ending": "« Merci de m’avoir prêté ta place. » Le garçon retire le casque. Tu essaies de crier. Ta voix continue à lire la météo, seule dans le poste.\n\nAu camp, le feu s’éteint. Quatre corps sont étendus sur la mousse. Adrian a le doigt sur le bouton d’émission. Du poste sortent quatre voix qui appellent au secours.\n\n« C’est moi qui les ai fait taire. Je voulais qu’une fois, une seule, ils m’écoutent jusqu’au bout. »\n\nIl lâche le bouton. Les appels cessent. La voix de l’enfant reste.",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -129,17 +129,17 @@
     "final": {
       "name": "Régler le canal de nuit",
       "target": "Le boîtier du mât",
-      "text": "Un rectangle de ciel s’ouvre entre les haubans. Sur le canal de nuit, tu entends ta propre chaise grincer.",
+      "text": "Sur le canal de nuit, tu entends ta chaise grincer. Le garçon vient de s’y asseoir. Tu commences le bulletin météo. Ses lèvres bougent en même temps que les tiennes.",
       "hint": "Le bulletin du studio cache les trois valeurs de nuit."
     },
     "engineer": {
       "name": "Écouter la technicienne",
-      "text": "Adrian attendait qu’on lui laisse le micro. La voix qui revient dans les tubes, ce sont les quatre autres, copiés tant de fois qu’ils n’en font plus qu’une. Sous la cire, il reste une trace du premier enregistrement."
+      "text": "La voix sur la copie mêle celles de Freddy, Billy, Jason et Michael. Sur la cire originale, à l’endroit où Adrian aurait dû dire son nom, on entend quatre coups."
     },
     "curfew": {
       "name": "L’heure de la fermeture",
-      "text": "La technicienne pose la main sur la cire. « Minuit. Son tour tombait à minuit. » Elle regarde l’horloge arrêtée à moins une. « Personne ne l’a coupé exprès. C’est la règle qui l’a coupé. Depuis, il retient l’aiguille. »",
-      "hint": "La technicienne parle de la règle de fermeture. Au ponton, la plaque donne l’ordre d’appel."
+      "text": "« À minuit, l’antenne se coupait toute seule. Ça tombait juste sur son tour. » La technicienne déverrouille le standard. « Depuis, Adrian retient l’aiguille à moins une. »",
+      "hint": "La technicienne a la clé du standard. Au ponton, la plaque des marées donne l’ordre des derniers appels."
     },
     "wax": {
       "name": "Le disque de cire",
@@ -181,7 +181,7 @@
     "restore": {
       "name": "Écouter les postes côtiers",
       "target": "Le récepteur mural",
-      "text": "Le souffle cesse. Quatre coups sur le bois d’un micro. Tu les reconnais avant même d’entendre Freddy rire. Quelqu’un avait bien écouté la première émission. Adrian garde le casque sur les oreilles jusqu’au bout.",
+      "text": "Quatre coups enregistrés sur la cire. Au dernier, le tintement de la bague d’Adrian. Du phare, une voix d’homme répond enfin. « Adrian ? Tu es toujours là ? »\n\nUn petit garçon se penche sur ton micro. « Il m’avait entendu. »",
       "hint": "Il faut lire le courrier resté dans le casier, puis brancher sur le récepteur un casque qui marche."
     },
     "prompter": {
@@ -193,7 +193,7 @@
     "engineer": {
       "name": "La technicienne",
       "aside": "Pose ta paume sur la table. Tu sentiras la gravure avant de l’entendre.",
-      "greeting": "Adrian attendait son tour pour parler. J’ai copié les voix des quatre autres tant de fois qu’elles se confondent. La toute première prise est encore sous la cire."
+      "greeting": "Tu entends les quatre garçons l’un sur l’autre. Voilà la première prise, sur la cire. Écoute ce qu’Adrian a fait pour qu’on l’entende."
     },
     "prompter": {
       "name": "Le souffleur",
@@ -240,7 +240,7 @@
       ]
     },
     "engineer": {
-      "prompt": "Écoute comment la cinquième voix a été fabriquée.",
+      "prompt": "La voix sur la copie te rappelle plusieurs personnes à la fois. Demande à la technicienne d’où elle vient.",
       "labels": [
         "Qui était au micro ?",
         "Combien de prises ?",
@@ -252,8 +252,8 @@
         "C’est la technicienne qui chante"
       ],
       "replies": [
-        "« Les quatre garçons ont lu les bulletins l’un après l’autre. Derrière la vitre Adrian levait la main. Le voyant rouge s’est éteint avant son tour. »",
-        "« À chaque copie on superposait les bandes. Au bout d’un moment les silences eux-mêmes avaient pris une voix. Ce sont ces silences que tu entends. »",
+        "« Les quatre garçons ont lu les bulletins à tour de rôle. Sur la copie, ils prennent tous leur souffle au même instant. »",
+        "« J’ai réutilisé la même bande. À chaque passage, on entendait encore un peu de la prise d’avant. »",
         "« On lui avait promis qu’il pourrait dire son nom à l’antenne. Il avait répété toute la journée. Je l’ai entendu le murmurer dans l’escalier, en repartant. »"
       ]
     },
@@ -270,8 +270,8 @@
         "Adrian a refusé de parler."
       ],
       "replies": [
-        "« La fille de l’inventaire. Elle passait le micro de main en main, dans l’ordre du tour. »",
-        "« Quatre voix, puis un silence de la longueur d’un prénom. »",
+        "« La fille de l’inventaire. Elle lui a tendu le micro dès le dernier appel du studio. Le voyant venait de s’éteindre. »",
+        "« Quatre prénoms. Puis on entend le premier coup de minuit, tout près du micro. La cire a continué à tourner. »",
         "« À minuit pile. Le dernier appel de la soirée, c’était toujours le studio. »"
       ]
     },
@@ -341,8 +341,8 @@
     "switch": "Effectuer le tour d’appel de fermeture.",
     "deck": "Écouter la bande du lac.",
     "tune": "Accorder les trois molettes de veille.",
-    "engineer": "Comprendre d’où vient la cinquième voix.",
-    "curfew": "Comprendre pourquoi Adrian n’a jamais parlé à l’antenne.",
+    "engineer": "Retrouver l’origine de la voix qui couvre la bande.",
+    "curfew": "Demander à la technicienne pourquoi Adrian a manqué son tour.",
     "patch": "Rétablir la liaison avec le lac.",
     "pulsecode": "Mesurer les silences de la bande.",
     "restore": "Retrouver le destinataire de la première émission.",

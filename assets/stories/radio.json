@@ -321,6 +321,7 @@
         {
           "id": "final",
           "needs": [
+            "curfew",
             "weather",
             "restore"
           ],
@@ -387,6 +388,7 @@
         {
           "id": "curfew",
           "needs": [
+            "engineer",
             "plate"
           ],
           "puzzle": {
@@ -452,6 +454,7 @@
         {
           "id": "patch",
           "needs": [
+            "curfew",
             "calls"
           ],
           "puzzle": {

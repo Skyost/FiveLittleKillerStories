@@ -1,5 +1,25 @@
 part of '../game_app.dart';
 
+/// Read long scenes with the keyboard while the game waits for a decision.
+KeyEventResult _scrollProse(ScrollController scroll, KeyEvent event, {bool arrows = true}) {
+  if (event is KeyUpEvent || !scroll.hasClients || scroll.position.maxScrollExtent == 0) {
+    return KeyEventResult.ignored;
+  }
+  final double page = scroll.position.viewportDimension * .8;
+  final double delta = switch (event.logicalKey) {
+    LogicalKeyboardKey.arrowDown when arrows => 48,
+    LogicalKeyboardKey.arrowUp when arrows => -48,
+    LogicalKeyboardKey.pageDown => page,
+    LogicalKeyboardKey.pageUp => -page,
+    _ => 0,
+  };
+  if (delta == 0) {
+    return KeyEventResult.ignored;
+  }
+  scroll.jumpTo((scroll.offset + delta).clamp(0, scroll.position.maxScrollExtent));
+  return KeyEventResult.handled;
+}
+
 class _Art extends StatelessWidget {
   const _Art(this.asset, {this.fit = BoxFit.cover, this.alignment = Alignment.center});
   final String asset;

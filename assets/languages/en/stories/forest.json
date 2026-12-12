@@ -3,7 +3,7 @@
   "who": "Jason",
   "time": "Nightfall",
   "opening": "Jason listens to the trees for a moment. “My mother marked the trails. When she came home late, we’d say she’d taken the long way. There never was a long way.”\n\nYour mother’s shoes are waiting at the trailhead, neatly paired and dry. You last saw them the night of the flood, when she went out to check the markers. They’re still looking for the Bluestock ranger.\n\nAcross the river, the Shadow pulls up its hood. Someone calls the dog you had as a child. You know your mother’s voice. Then she calls your name.\n\n“Jason?”",
-  "ending": "At the water’s edge, by the alder, you find your mother. She hasn’t aged. You reach for her sleeve and your hand goes straight through it. On the far bank, a child wearing your shoes shouts “Mum!” The Shadow pulls its hood down over you both.\n\nJason puts another log on the fire. The wind smells of mud. On Adrian’s bag, someone has drawn the three trail markers, in the right order.",
+  "ending": "You find your mother by the alder. She hasn’t aged a day. “Did both boys get across?” You tell her that you and Adrian made it to the quay. Her shoulders relax. Your hand passes through her sleeve.\n\nAcross the water a child in your shoes cries out, “Mum!” The Shadow draws its hood over you both.\n\nJason puts another log on the fire. The wind smells of river mud. Someone has drawn the three trail markers on Adrian’s bag in the right order.",
   "memento": "The map of the long way",
   "rooms(map,fallback,interface=RoomText)": {
     "trailhead": {
@@ -127,7 +127,7 @@
     },
     "final": {
       "name": "Reach the voice",
-      "text": "You slip round the Shadow without rustling a leaf. The voice calling you is very close now.",
+      "text": "You skirt the birch. Your mother’s bell is still swinging on the far side of the trail. The Shadow doubles back.",
       "hint": "The path you saw through the telescope, and the compass to keep to it."
     },
     "lure": {
@@ -142,8 +142,8 @@
     },
     "passenger": {
       "name": "The second child",
-      "text": "The ferrywoman lets go of the rope. “Adrian. So it was him.” She looks at the empty seat at the bow. “I left him on the quay, thinking someone would come for him.”",
-      "hint": "The ferrywoman doesn’t know the second child’s name. The heights marked at the lookout could give it back to her."
+      "text": "“Adrian.” The ferrywoman says his name again, then frees the rope holding the gauge in place. “I left him on the quay. I thought someone would come for him.”",
+      "hint": "The ferrywoman has the gauge rope. She’s trying to remember the other boy’s name. Your mother marked your heights at the lookout."
     },
     "depth": {
       "name": "The level markers",
@@ -200,12 +200,12 @@
     "final": {
       "name": "The Shadow",
       "aside": "Something turns its head in the hollow of the yew.",
-      "greeting": "Jason… Do you recognise the sound of that bell?"
+      "greeting": "Jason… If you want to find me, bring me my bell."
     },
     "ferry": {
       "name": "The ferrywoman",
-      "aside": "Since the flood, I always leave an empty seat in the bow.",
-      "greeting": "Both children climbed back into my boat, and that thing with them. It was the ranger’s bell that lured it onto the bank."
+      "aside": "Your mother used to measure the two of you up at the lookout. Said one day you’d be too tall to fit through the door.",
+      "greeting": "I brought both boys back in my boat. That thing had climbed in with them. The ranger rang her bell on the bank to draw it away from us."
     },
     "prompter": {
       "name": "The prompter",
@@ -272,8 +272,8 @@
       ],
       "replies": [
         "“A hand smaller than you. He didn’t talk, he listened to the water.”",
-        "“A spool of red thread. He’d tied one end to your wrist so he wouldn’t lose you.”",
-        "“Nobody. Your mother was supposed to come back for him.”"
+        "“A spool of red thread. He’d tied one end round your wrist so he wouldn’t lose you.”",
+        "“No one. I helped him out of the boat. Even in his boots he was a hand shorter than you.”"
       ]
     }
   },
@@ -296,7 +296,7 @@
     "cross": "Cross the ford in the ranger’s footsteps.",
     "call": "Drive off the false voice.",
     "ferry": "Find the witness of the flood.",
-    "passenger": "Give the second child in the boat back his name.",
+    "passenger": "Help the ferrywoman identify the other boy.",
     "level": "Read the height of the water.",
     "restore": "Follow your mother’s last survey.",
     "lure": "Lead the Shadow away from the trail, as your mother did.",

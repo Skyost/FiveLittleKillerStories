@@ -2,9 +2,9 @@
   "returnToRadio": "Revenir au poste",
   "followHeadlights": "Suivre les phares",
   "answer": "Raconter la fin au micro",
-  "trapped": "Tu racontes le trajet, les masques, la clairière. Quand tu arrives à la fin, le feu se rallume. Cinq amis se penchent vers toi. À la place de ta voix sort celle d’Adrian. Dehors, le car repart à vide.",
-  "radioCall": "Le récepteur appelle avec la voix de Freddy. « Reste. Raconte comment ça se termine. » Par la porte ouverte, tu vois deux phares descendre la route. Le micro attend sur son crochet.",
+  "trapped": "Tu appuies sur le bouton. Tu racontes le trajet, les masques, la clairière. Au dernier mot, le feu se rallume. Cinq amis se penchent vers toi.\n\n« Moi, je parlerai en dernier. » C’est la voix d’Adrian qui sort de ta bouche. Tu lâches le bouton. Ta propre voix appelle encore au secours dans le poste. Le car repart à vide.",
+  "radioCall": "« Tu me prêtes ta place ? »\n\nTu revois le garçon assis sur ta chaise. Si tu lui prêtes ta voix, qui restera dans le poste à sa place ?\n\nPar la porte ouverte, les phares du car éclairent le micro sur son crochet.",
   "reflections": "\n\nDans la vitre, cinq reflets. Émile tient sa photo par les coins. Rose a posé la sienne sur ses genoux.",
-  "understood": "\n\nTu reconnais la voix du garçon au parapluie jaune. « Je t’ai écouté, Adrian. » Le grésillement s’interrompt. Sous ton pouce, le bouton d’émission est encore levé.",
+  "understood": "\n\nQuatre coups. Sa bague tinte sur le dernier. Sans appuyer sur le bouton d’émission, tu murmures : « Je t’ai écouté, Adrian. » Le grésillement s’interrompt.",
   "farewell": "\n\nSur le siège d’à côté, un parapluie jaune est retenu par un fil rouge. La radio du chauffeur prononce un seul prénom. Tu défais doucement le nœud."
 }

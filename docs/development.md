@@ -40,6 +40,14 @@ The driver and the opening taunts use named speech bubbles. On a narrow forest b
 
 After changing a vignette, run `python tool/draw_performances.py`. After changing a sound, run `python tool/draw_foley.py`. Check the opening, the final pose with reduced motion, replay, skipping and the direct passage button in both orientations.
 
+### Playing back the vigil
+
+`adventure/vigil.dart` defines the positions on the three props and the recording. Only confirming the right position calls the existing return or witness action. A wrong answer, a selected column and a playback position stay local. `FireCircle` derives the friends’ reactions from the saved questions and current chapter. Chapter replays can use earlier answers without anticipating later tales. The seat positions used by pathfinding remain fixed.
+
+At eight frames per second, the first twenty frames of each opening form the transition from the clearing. They share the original subtitle and skip clock. The five sounds recur in order in the first five rooms at dawn. The double samples world coordinates, direction and walk pose every 60 ms while the player moves, with less delay from room to room. Hiding, a hunt, a room change or reduced motion removes the moving copy. A delayed image never controls movement or activates a target.
+
+`_Finale` starts inside the saved outcome. It can replay or skip without touching the session. Each window reflection reads one story ID from `Session.memories`. The umbrella and thread use `Session.understood`. Reduced motion keeps the full account visible. Run `flutter test test/vigil_test.dart` to check the props, interrupted playback, mirrored walk and saved outcomes.
+
 ### Translating the game
 
 See [Translating](translating.md). Any new text goes into the matching file of every language under `assets/languages/`, followed by `dart run slang`.

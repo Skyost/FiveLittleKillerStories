@@ -20,6 +20,7 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
   /// The question just asked, whose answer replaces the friend's aside.
   CampTalk? answered;
   int turn = 0;
+  FireCircle get circle => FireCircle(widget.s.chapter, widget.s.asked);
 
   // A reply can come from the far side of the fire. The selected friend
   // still owns the question list and the player's destination. A long
@@ -31,15 +32,16 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
 
   List<(int, String)> get _exchange {
     final int chapter = widget.s.chapter;
+    final bool changed = circle.changed(selected) && selected != chapter;
     final Map<String, String> responses = strings.camp.responses;
     return [
-      (selected, answered?.reply ?? _asides[chapter][selected]),
-      if (answered == null)
+      (selected, answered?.reply ?? (changed ? strings.vigil.watch[selected] : _asides[chapter][selected])),
+      if (answered == null && !changed)
         ...switch ((chapter, selected)) {
           (0, 1) => [(1, responses['room']!)],
           (0, 3) => [(1, responses['breakfast']!)],
           (1, 2) => [(1, responses['cup']!)],
-          (2, 3) => [(1, responses['leg']!)],
+          (2, 3) when !circle.shaken => [(1, responses['leg']!)],
           (2, 4) => [(2, responses['boat']!)],
           _ => <(int, String)>[],
         },
@@ -164,7 +166,8 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
       });
       return;
     }
-    _go(_meeting(i), person: i);
+    // Leave room for Adrian when he moves to the near end of the log.
+    _go(i == 4 && circle.isolated ? _campCell(const Offset(475, 255)) : _meeting(i), person: i);
   }
 
   Widget _seatArrow(IconData icon, int offset) {
@@ -268,9 +271,14 @@ class _CampVisitState extends State<_CampVisit> with SingleTickerProviderStateMi
           final _CampWorld world = _CampWorld(
             s.chapter,
             cue: widget.cue,
+            circle: circle,
             speaker: walking ? null : speaker,
             reply: walking ? null : answered?.key,
-            gesture: walking ? null : _campGesture(s.chapter, selected, answered?.key),
+            gesture: walking
+                ? null
+                : selected == 1 && circle.shaken && answered == null
+                ? _CampGesture.turnAway
+                : _campGesture(s.chapter, selected, answered?.key),
             turn: turn,
             onPerson: _talk,
             onGround: _go,

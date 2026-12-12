@@ -64,6 +64,7 @@ class _CampWorld extends StatelessWidget {
   const _CampWorld(
     this.chapter, {
     this.speaker,
+    this.circle,
     this.reply,
     this.gesture,
     this.turn = 0,
@@ -105,6 +106,7 @@ class _CampWorld extends StatelessWidget {
   final ValueChanged<int>? onCheck;
   Offset _rest(int i) => _seats[i] + const [Offset(0, -25), Offset(-14, -25), Offset(12, -25), Offset(-13, 26)][i];
   final int? speaker;
+  final FireCircle? circle;
   final String? reply;
   final _CampGesture? gesture;
   final int turn;
@@ -137,7 +139,14 @@ class _CampWorld extends StatelessWidget {
     if (fallen) {
       return seat;
     }
-    final Offset closer = Offset.lerp(seat, _hearth, chapter * .017)!;
+    final Offset move = switch (i) {
+      0 when circle?.wary ?? false => const Offset(-6, 0),
+      1 when circle?.shaken ?? false => const Offset(-4, 1),
+      2 when completed >= 3 => const Offset(6, -2),
+      4 when circle?.isolated ?? false => const Offset(-13, 6),
+      _ => Offset.zero,
+    };
+    final Offset closer = Offset.lerp(seat, _hearth, chapter * .017)! + move;
     return Offset(closer.dx.roundToDouble(), closer.dy.roundToDouble());
   }
 
@@ -162,15 +171,23 @@ class _CampWorld extends StatelessWidget {
       (_CampGesture.lake, 4) || (_CampGesture.listen, 2) => 1,
       (_CampGesture.turnAway, _) when talking => moment < 9 ? _look(_seat(i), _seat(4)) : 3,
       (_CampGesture.knocks, 1) => 1,
+      (_, 0) when (circle?.wary ?? false) && !talking => 1,
+      (_, 1) when (circle?.shaken ?? false) && !talking => 3,
+      (_, 2) when completed >= 3 && (focus == 4 || (circle?.remembers ?? false)) => 1,
+      (_, 4) when circle?.isolated ?? false => 3,
+      (_, 4) when vacant => 0,
       _ => _look(_seats[i], listening ? _seats[focus] : _hearth),
     };
     final int pose = switch ((gesture, i)) {
       (_CampGesture.room, 1) || (_CampGesture.burr, 2) || (_CampGesture.cup, 2) || (_CampGesture.spool, 4) || (_CampGesture.scar, 1) when moment < 12 => moment < 5 ? 4 : 5,
       (_CampGesture.clap, 1) || (_CampGesture.emptyHands, 3) when moment < 12 => moment % 4 < 2 ? 4 : 5,
+      (_, 1) when (circle?.shaken ?? false) && !talking => 0,
+      (_, 3) when completed >= 4 && tick % 38 < 13 => tick % 38 < 6 ? 4 : 5,
+      (_, 0) when (circle?.wary ?? false) && !talking => tick % 41 < 8 ? 4 : 0,
       (_CampGesture.knocks, 0) when moment >= 8 && moment < 16 => moment.isEven ? 4 : 5,
       (_CampGesture.holdCoin, 3) || (_CampGesture.sleeves, 3) => 0,
       _ =>
-        i == coinHolder && tick % 46 < 12
+        i == coinHolder && completed < 4 && tick % 46 < 12
             ? (tick % 46 < 5 ? 4 : 5)
             : still
             ? (tick % 91 == 76 ? 1 : 0)
@@ -248,6 +265,7 @@ class _CampWorld extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               const _ClearingBackdrop(),
+              if (circle != null) Positioned.fill(child: IgnorePointer(child: _ForestVoices(chapter, cue))),
               if (onGround != null) GestureDetector(excludeFromSemantics: true, behavior: HitTestBehavior.opaque, onTapUp: (event) => onGround!(_campCell(event.localPosition))),
               IgnorePointer(
                 child: fallen
@@ -282,17 +300,13 @@ class _CampWorld extends StatelessWidget {
                       cue?.call('static');
                     }
                   }
-                  if (!fallen && tick == 10 && completed >= 1) {
-                    cue?.call('drop');
-                  }
-                  if (!fallen && tick == 58 && completed >= 4) {
-                    cue?.call('coin');
-                  }
                 },
                 builder: (tick) {
                   final bool still = MediaQuery.disableAnimationsOf(context);
                   final int moment = still || turn > 0 ? 21 : tick;
-                  final int toss = gesture == _CampGesture.log
+                  final int toss = vacant
+                      ? (tick + 51) % 88 - 54
+                      : gesture == _CampGesture.log
                       ? moment
                       : fallen || speaker == 2
                       ? -1
@@ -309,7 +323,7 @@ class _CampWorld extends StatelessWidget {
                         pictures.add((seat.dy, _fall(i, tick)));
                         continue;
                       }
-                      if (i == 1 && gesture == null && completed >= 2 && tick % 140 >= 40 && tick % 140 < 66 && speaker != 1 && !onFoot) {
+                      if (i == 1 && !(circle?.shaken ?? false) && gesture == null && completed >= 2 && tick % 140 >= 40 && tick % 140 < 66 && speaker != 1 && !onFoot) {
                         final int beat = tick % 140 - 40;
                         final int step = beat < 13 ? beat : 25 - beat;
                         final double d = step * 1.12;
@@ -366,6 +380,14 @@ class _CampWorld extends StatelessWidget {
                             ),
                           ),
                         for (final picture in pictures) picture.$2,
+                        if (!fallen && (vacant || circle != null))
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: _CampManners(circle, tick, List.generate(6, position), completed),
+                              ),
+                            ),
+                          ),
                         if (!fallen && !vacant)
                           Positioned.fill(
                             child: IgnorePointer(

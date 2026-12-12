@@ -196,6 +196,11 @@ class _Interlude extends StatelessWidget {
     if (p == Phase.fireside) {
       return _RadioBreak(s, home, cue);
     }
+    return _Finale(key: ValueKey(p), s: s, cue: cue, summary: (art, still, replay) => _summary(context, art, still, replay));
+  }
+
+  Widget _summary(BuildContext context, Widget art, bool still, VoidCallback replay) {
+    final Phase p = s.phase;
     final bool trapped = p == Phase.trapped;
     final String kicker = trapped ? strings.camp.sixthTime(time: s.story.time) : strings.camp.epilogue;
     final String heading = trapped ? strings.camp.sixthStory : strings.camp.morningRoad;
@@ -209,10 +214,19 @@ class _Interlude extends StatelessWidget {
       ],
     };
     return _Stage(
-      art: _Film(chapter: s.chapter, shot: trapped ? _Shot.trapped : _Shot.road, cue: cue),
+      art: art,
       top: Align(
         alignment: Alignment.topLeft,
-        child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
+        child: _Frame(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _Tool(strings.common.titleScreen, Icons.arrow_back, home),
+              _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(context, heading, body)),
+              if (!still) _Tool(strings.vigil.again, Icons.replay, replay),
+            ],
+          ),
+        ),
       ),
       panel: _NarrationPanel(
         key: ValueKey(p),
@@ -226,7 +240,7 @@ class _Interlude extends StatelessWidget {
             const _Ornament(),
             _Subtitles([
               if (trapped) (_campers[4], strings.endings.last) else (strings.staging.hero, strings.endings.leaveOn),
-              ('', body),
+              if (still) ('', body),
             ], start: true),
           ],
         ),

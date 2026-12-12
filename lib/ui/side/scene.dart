@@ -130,26 +130,14 @@ class _SideScene extends StatelessWidget {
                 key: const ValueKey('side-backdrop'),
               ),
               Positioned.fill(child: IgnorePointer(child: _Aftermath(this, lens))),
+              if (!alert && hidden == null && s.story.id != 'noir')
+                Positioned.fill(
+                  child: IgnorePointer(child: _TaleStage(this, lens, animate, key: ValueKey(room.backdrop))),
+                ),
               if (animate) ...[
                 if (witness case final _WitnessWalk walk when walk.curtain > 0) _swingDoor(lens, room, s.seen, room.doors[7]!, walk.curtain * .52, key: const ValueKey('closing-flap')),
                 if (!alert && hidden == null && const {'forest-trailhead', 'forest-grove', 'radio-booth', 'radio-studio'}.contains(room.backdrop))
                   Positioned.fill(child: IgnorePointer(child: _FootstepEcho(this, lens))),
-                if (room.backdrop == 'circus-ring')
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(
-                          end: facing == 3
-                              ? -1
-                              : facing == 1
-                              ? 1
-                              : 0,
-                        ),
-                        duration: const Duration(milliseconds: 920),
-                        builder: (context, look, _) => CustomPaint(painter: _Audience(lens, x, look)),
-                      ),
-                    ),
-                  ),
                 for (final SceneryStrip strip in room.strips)
                   if ((strip.name != 'piano' || !s.seen.contains('piano')) && (strip.name != 'receiver' || s.readyToCall) && strip.active(s.seen, reactions, revisiting: revisiting))
                     lens.place(

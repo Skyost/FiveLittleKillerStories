@@ -51,13 +51,15 @@ Match a tram stop to its ticket punch by selecting it on the map. You can highli
 
 Turn the class photo over, compare the three negatives by time or turn the wax disc. You can fit the loose portrait to the class photo when you have both pieces. This also works through “Combine” in the bag. Handling a copy in the notebook leaves the bag alone.
 
+Choose “Reconstruct” below the three negatives to follow the events in the alley. Tap the picture or use the play button to pause and resume. Drag the picture or slider, press Left or Right to move a frame at a time, or pick a time to jump to one of the three photographs. The film is also available when Freddy restores the print.
+
 Try Lise’s steps in front of the mirror, line up the two sets of height marks or turn over the photograph from the circus. At the radio station, play the other side of the tape and unfold the letter. You can put these objects away at any time and return to them in the notebook.
 
 ## Mechanisms
 
 During an interview, ask about the details that might explain what happened. When you have enough to go on, bring out the evidence. Select a detail, show it to the witness and tell them what you think it means. If they object, you can question them again or try another detail. The book stays open to you throughout. Leaving early lets you start the exchange again.
 
-At the cutting lathe, slide along the two recordings or choose a passage with its button. Listen to the copy and then the original in each of the three sections. Each recording also has a visible trace and a written description. When the story breaks off, watch the log and Adrian’s hand. You can replay the four knocks before choosing a witness and again after hearing their answer.
+At the cutting lathe, slide along the two recordings or choose a passage with its button. Listen to the copy and then the original in each of the three sections. Each recording also has a visible trace and a written description. When the story breaks off, watch the log and Adrian’s hand. You can replay the four knocks before choosing a witness and again after hearing their answer. If you ask Freddy, choose the passage to play him and confirm it.
 
 A mechanism gives way as soon as it is set right. A set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like.
 
@@ -91,13 +93,19 @@ The current objective is shown at the top left, and the number of objectives don
 
 The eye lists only nearby objects and people. If there’s nothing nearby, walk a few steps and look again.
 
-At the end of each tale a friend brings something back to the fire. Use the object or activate the button below it to see what the others remember. After their exchange you can still walk around the fire and question friends before listening to the next storyteller.
+At the fire, point to a place on Freddy’s photograph, mark a step for Billy or choose which object to show Adrian. Tap or drag on the object, use the chevrons or press Left and Right. Confirm with the button below or press E. If someone objects, listen to what they remember and try again. A guess costs nothing. Jason’s measuring marks and Adrian’s transmitter have their own gestures.
 
-After your first return, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. The notebook keeps them across chapters alongside the friends’ answers under “What doesn’t add up”. Finding all fifteen adds a passage to both endings.
+Before the next story, you can get up and talk to the others. Some friends change where they sit, whom they look at or what they say after you question them. These conversations are optional.
+
+After your first return, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. The notebook keeps them across chapters alongside the friends’ answers under “What doesn’t add up”. Finding all fifteen lets you answer Adrian before you choose and adds a detail on the way home.
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
 
 At dawn, select a friend on the moss or choose a name to try to wake them. Continue to hear the radio, visit the others in any order or go for help. At the radio, walk left towards the microphone or right towards the headlights. You can change direction before confirming with E or the action button. Use the book to reread the entire call.
+
+Watch what happens to the scenery as you walk. Billy can move a hanging set and Michael can cue the artists by crossing their marks. At dawn, try stopping in front of the caravan window. You can finish the game without seeing any of these moments.
+
+Each ending plays once and waits for you. Skip with the on-screen button, E or Escape. Use the replay arrow to see it again or the book to read the full account. With reduced motion, the account and the final picture appear immediately. Each keepsake can appear in the coach window independently.
 
 ## Language
 

@@ -178,6 +178,11 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       await button(chapter == 4 ? strings.endings.returnToRadio : strings.camp.rejoinGroup);
       final List<String> exchange = strings.inquiry.returns[chapter];
       expect(find.text(exchange.first), findsOneWidget);
+      // Pick the position on the print, the stair and the evidence to show Adrian.
+      for (int i = 0; i < const [1, 5, 0, 1, 0][chapter]; i++) {
+        await tester.sendKeyEvent(chapter == 3 ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+      }
       await button(exchange[1]);
       expect(find.text(exchange[2]), findsOneWidget);
       await button(strings.common.proceed);

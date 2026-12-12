@@ -155,15 +155,15 @@
   "tape": "Your voice on the radio",
   "returns": [
     [
-      "Billy, Jason, Michael and me. That’s everyone.",
-      "Point to the cut-out face",
+      "Billy, Jason, Michael and me. Who am I missing?",
+      "Point here",
       "One, two, three, four… No. There were four of us. Why did Blanc cut this boy out?",
       "So people would say he was never there. Rose refused. That’s why he killed her."
     ],
     [
-      "Where were you, Adrian? The theatre was closed to the public.",
-      "Retrace Billy’s fall",
-      "Back row. You missed the ninth step. You laughed before you cried.",
+      "Adrian, you saw me fall? Show me where.",
+      "Mark step",
+      "I saw you miss the ninth step from the back row. You laughed before you cried.",
       "Wait… The boy in the photo, in the back row… Was that you?"
     ],
     [
@@ -173,8 +173,8 @@
       "Adrian? I… Why can’t I see you on the quay any more?"
     ],
     [
-      "I gave him back his portrait. Now where’s my coin?",
-      "Follow the coin",
+      "My coin’s gone. Adrian, would you know the hand that hid you?",
+      "Show",
       "Rose kept your picture. Émile hid you in his crate. They were both protecting you, Adrian.",
       "What about you, Michael? Can I keep your coin?"
     ],

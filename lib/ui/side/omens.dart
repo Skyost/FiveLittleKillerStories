@@ -171,7 +171,10 @@ class _Rustle extends CustomPainter {
 
 /// A row of painted spectators. They track Michael, even after their smiles go.
 class _Audience extends CustomPainter {
-  const _Audience(this.lens, this.x, this.look);
+  const _Audience(this.lens, this.x, this.look, this.cue, this.beat, this.encore);
+  final double? cue;
+  final int beat;
+  final bool encore;
   final _Lens lens;
   final double x;
   final double look;
@@ -223,9 +226,21 @@ class _Audience extends CustomPainter {
         }
       }
       box(at - 2, y + 9 - loss, 6, 1, mouth);
+      if (cue != null && (encore || (at - cue!).abs() < 58)) {
+        final int age = beat - ((at - cue!).abs() / 24).floor();
+        if (age >= 0 && age < 10) {
+          final double gap = age.isEven ? 1 : 4;
+          for (final double side in [-1.0, 1.0]) {
+            box(at + side * gap - 2, y + 7, 4, 7, _ink);
+            box(at + side * gap - 1, y + 5, 3, 5, _parchment);
+            box(at + side * gap, y + 4, 2, 2, _ember);
+          }
+        }
+      }
     }
   }
 
   @override
-  bool shouldRepaint(_Audience oldDelegate) => oldDelegate.x != x || oldDelegate.look != look || oldDelegate.lens != lens;
+  bool shouldRepaint(_Audience oldDelegate) =>
+      oldDelegate.x != x || oldDelegate.look != look || oldDelegate.lens != lens || oldDelegate.beat != beat || oldDelegate.encore != encore || oldDelegate.cue != cue;
 }

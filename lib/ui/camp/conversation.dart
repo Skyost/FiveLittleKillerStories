@@ -108,6 +108,30 @@ class _RadioBreak extends StatefulWidget {
 
 class _RadioBreakState extends State<_RadioBreak> {
   int take = 0;
+  bool comparing = false;
+  int section = 0;
+  int? hint;
+  void _seek(int value) {
+    if (section != value) {
+      setState(() {
+        section = value;
+        hint = null;
+      });
+      widget.cue('comparison-$section');
+    }
+  }
+
+  void _listen() {
+    final int? objection = FireProof.recording.objection(section);
+    if (objection != null) {
+      setState(() => hint = objection);
+      widget.cue('comparison-$section');
+    } else {
+      comparing = false;
+      _play(RadioWitness.freddy);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -134,25 +158,50 @@ class _RadioBreakState extends State<_RadioBreak> {
         alignment: Alignment.centerLeft,
         child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, widget.home)),
       ),
-      world: _CampWorld(widget.s.chapter, speaker: witness?.index ?? 4, gesture: _CampGesture.knocks, reply: 'knocks-$take'),
-      words: witness?.testimony ?? strings.broadcast.interruption,
+      world: _CampWorld(widget.s.chapter, speaker: comparing ? 0 : witness?.index ?? 4, gesture: comparing ? null : _CampGesture.knocks, reply: comparing ? 'listen-$section' : 'knocks-$take'),
+      words: comparing ? (hint == null ? strings.vigil.hear : strings.vigil.wrongTape[hint!]) : witness?.testimony ?? strings.broadcast.interruption,
       controls: _Frame(
-        child: _NarrationPanel(
-          key: ValueKey(witness),
-          choices: witness == null,
-          buttons: witness == null
-              ? [
-                  _Button(strings.broadcast.askFreddy, Icons.hearing, () => _play(RadioWitness.freddy), primary: true),
-                  _Button(strings.broadcast.askBilly, Icons.hearing, () => _play(RadioWitness.billy)),
-                ]
-              : [_Button(strings.broadcast.resume, Icons.radio_outlined, widget.s.resumeBroadcast, primary: true, autofocus: true)],
-          child: Row(
-            children: [
-              Expanded(child: Text(strings.broadcast.title, style: _display(22))),
-              _Tool(strings.broadcast.listen, Icons.replay, _play),
-            ],
-          ),
-        ),
+        child: comparing
+            ? Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
+                child: _EvidenceSelector(
+                  proof: FireProof.recording,
+                  index: section,
+                  select: _seek,
+                  confirm: _listen,
+                  label: strings.inquiry.sounds[section],
+                  action: strings.vigil.playFor,
+                  content: _SceneClock(
+                    key: ValueKey(section),
+                    lastTick: 16,
+                    builder: (tick) {
+                      final bool moving = tick < 16 && !MediaQuery.disableAnimationsOf(context);
+                      return FittedBox(
+                        child: SizedBox(width: 270, height: 64, child: CustomPaint(painter: _TakeComparison(section + (moving ? (tick % 8) / 8 : .5), moving ? tick ~/ 8 : null))),
+                      );
+                    },
+                  ),
+                ),
+              )
+            : _NarrationPanel(
+                key: ValueKey(witness),
+                choices: witness == null,
+                buttons: witness == null
+                    ? [
+                        _Button(strings.broadcast.askFreddy, Icons.hearing, () {
+                          setState(() => comparing = true);
+                          widget.cue('comparison-0');
+                        }, primary: true),
+                        _Button(strings.broadcast.askBilly, Icons.hearing, () => _play(RadioWitness.billy)),
+                      ]
+                    : [_Button(strings.broadcast.resume, Icons.radio_outlined, widget.s.resumeBroadcast, primary: true, autofocus: true)],
+                child: Row(
+                  children: [
+                    Expanded(child: Text(strings.broadcast.title, style: _display(22))),
+                    _Tool(strings.broadcast.listen, Icons.replay, _play),
+                  ],
+                ),
+              ),
       ),
     );
   }

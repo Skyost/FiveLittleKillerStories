@@ -65,6 +65,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final Translations$stories$fr stories = Translations$stories$fr.internal(_root);
   late final Translations$title$fr title = Translations$title$fr.internal(_root);
   late final Translations$travel$fr travel = Translations$travel$fr.internal(_root);
+  late final Translations$vigil$fr vigil = Translations$vigil$fr.internal(_root);
 }
 
 // Path: bag
@@ -317,7 +318,7 @@ class Translations$camp$fr {
     'Garde ma main, Michael. Demain, c’est moi qui fais le petit déjeuner.',
   ];
   Map<String, String> get responses => {
-    'room': 'Tiens, le meilleur siège de la salle.',
+    'room': 'Je te prête ma place. De là, tu vois tout.',
     'breakfast': 'Ça revient au même.',
     'cup': 'J’ai joué tout un acte comme ça !',
     'leg': 'Mieux que ta pièce. Regarde dans ta poche !',
@@ -1213,15 +1214,15 @@ class Translations$inquiry$fr {
 
   List<List<String>> get returns => [
     [
-      'Billy, Jason, Michael et moi. On y est tous.',
-      'Montrer la place découpée',
+      'Billy, Jason, Michael et moi. Qui est-ce que j’oublie ?',
+      'Montrer',
       'Un, deux, trois, quatre… Non. On était quatre. Pourquoi Blanc a découpé ce petit ?',
       'Pour qu’on dise qu’il n’était pas là. Rose a refusé. C’est pour ça qu’il l’a tuée.',
     ],
     [
-      'Tu étais où, Adrian ? Le théâtre était fermé au public.',
-      'Rejouer la chute de Billy',
-      'Au dernier rang. Tu as raté la neuvième. Tu as ri avant de pleurer.',
+      'Adrian, tu m’as vu tomber ? Montre-moi où.',
+      'Désigner',
+      'De tout en haut de la salle, je t’ai vu rater la neuvième. Tu as ri avant de pleurer.',
       'Attends… Le petit de la photo, au dernier rang… C’était toi ?',
     ],
     [
@@ -1231,8 +1232,8 @@ class Translations$inquiry$fr {
       'Adrian ? Je… Pourquoi je n’arrive plus à te voir sur le quai ?',
     ],
     [
-      'Je lui ai rendu son portrait. Maintenant, où est passé mon sou ?',
-      'Suivre le sou dans les mains',
+      'Mon sou a disparu. Adrian, tu reconnaîtrais la main qui t’a caché ?',
+      'Présenter',
       'Rose a gardé ta photo. Émile t’a caché dans sa caisse. Ils te protégeaient tous les deux, Adrian.',
       'Et toi, Michael ? Tu me le laisses, ce sou ?',
     ],
@@ -1948,6 +1949,92 @@ class Translations$travel$fr {
 
   /// fr: 'Les pas sont tout proches. Pour sortir, rejoins une porte à pied ou attends qu’ils s’éloignent.'
   String get danger => 'Les pas sont tout proches. Pour sortir, rejoins une porte à pied ou attends qu’ils s’éloignent.';
+}
+
+// Path: vigil
+class Translations$vigil$fr {
+  Translations$vigil$fr.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// fr: 'Choix précédent'
+  String get previous => 'Choix précédent';
+
+  /// fr: 'Choix suivant'
+  String get following => 'Choix suivant';
+
+  /// fr: 'Place'
+  String get seat => 'Place';
+
+  /// fr: 'Marche'
+  String get stair => 'Marche';
+
+  /// fr: 'Faire écouter'
+  String get playFor => 'Faire écouter';
+
+  List<String> get wrongFace => [
+    'Ça, c’est Billy. On a dû lui promettre la place du bord.',
+    'Jason, avec son col tout de travers.',
+    'Michael. Il faisait des grimaces entre les prises.',
+    'C’est moi. Regarde à ma droite, il y a encore une manche.',
+  ];
+  List<String> get wrongStair => [
+    'Plus haut. J’avais déjà dépassé le milieu.',
+    'Plus bas. Il restait quatre marches avant le plateau.',
+  ];
+  List<String> get wrongGift => [
+    'J’ai vu ce nez au fond de la caisse. Mais qui m’y a caché ?',
+    'Ce fil tenait le sou. Tu n’as rien gardé du photographe ?',
+  ];
+  List<String> get wrongTape => [
+    'C’est le souffle du poste. Fais-moi écouter la fin.',
+    'Quatre respirations, oui. Et quand elles s’arrêtent ?',
+  ];
+
+  /// fr: 'Passe-moi le moment où ça tinte.'
+  String get hear => 'Passe-moi le moment où ça tinte.';
+
+  List<String> get watch => [
+    'Depuis que tu m’as parlé de la photo, je surveille Adrian. Il me regarde compter.',
+    'Avant, je faisais rire tout le monde avec cette chute. Ce soir, j’ai du mal.',
+    'Je le vois très bien, assis là. Dès que je pense à la barque, il disparaît.',
+    'Tu te rappelles mon tour ? Ma poche est toujours vide.',
+    'Tu peux t’asseoir ici. Ils se sont tous un peu poussés.',
+  ];
+
+  /// fr: 'Passer la scène'
+  String get skip => 'Passer la scène';
+
+  /// fr: 'Revoir la fin'
+  String get again => 'Revoir la fin';
+
+  /// fr: 'Reconstituer'
+  String get closeUp => 'Reconstituer';
+
+  /// fr: 'Dérouler le film'
+  String get run => 'Dérouler le film';
+
+  List<String> get moment => [
+    'Au sifflet, Rose est debout.',
+    'Son parapluie tombe.',
+    'Le flash révèle un insigne.',
+  ];
+
+  /// fr: 'Image précédente'
+  String get back => 'Image précédente';
+
+  /// fr: 'Image suivante'
+  String get ahead => 'Image suivante';
+
+  /// fr: 'Arrêt sur image'
+  String get pause => 'Arrêt sur image';
+
+  List<String> get warm => [
+    'C’est le rondin qui grince ou c’est toi, Billy ?',
+    'Je te prête ma place, tu verras !',
+  ];
 }
 
 // Path: camp.talks.noir_photo

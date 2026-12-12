@@ -237,6 +237,11 @@ class _ContactSheetState extends State<_ContactSheet> {
             ),
         ],
       ),
+      TextButton.icon(
+        onPressed: () => _reconstruct(context, widget.cue),
+        icon: const Icon(Icons.movie_filter_outlined),
+        label: Text(strings.vigil.closeUp),
+      ),
     ],
   );
 }
@@ -300,9 +305,14 @@ class _NegativeFrame extends StatelessWidget {
             ],
             if (frame == 1)
               Positioned(
-                left: 54,
-                top: 33,
-                child: Transform.rotate(angle: 1.2, child: const Icon(Icons.umbrella, color: _paper, size: 36)),
+                left: 64,
+                top: 39,
+                width: 12,
+                height: 30,
+                child: Transform.rotate(
+                  angle: math.pi / 2,
+                  child: const CustomPaint(painter: _FoldedUmbrella()),
+                ),
               ),
             const ColoredBox(color: Color(0x33b63b31)),
           ],
@@ -310,4 +320,29 @@ class _NegativeFrame extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The same silhouette on the negative and in the alley reconstruction.
+class _FoldedUmbrella extends CustomPainter {
+  const _FoldedUmbrella();
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 12, size.height / 30);
+    final Paint ink = Paint()..isAntiAlias = false;
+    void box(double x, double y, double w, double h, Color color) => canvas.drawRect(Rect.fromLTWH(x, y, w, h), ink..color = color);
+    box(1, 1, 2, 5, _emberDeep);
+    box(2, 0, 4, 2, _lampLight);
+    box(5, 1, 2, 29, _emberDeep);
+    box(5, 1, 1, 6, _lampLight);
+    for (int i = 0; i < 5; i++) {
+      box(1.0 + i, 7.0 + i * 4, 10.0 - i * 2, 4, _emberDeep);
+      box(2.0 + i, 7.0 + i * 4, 8.0 - i * 1.5, 1, _ember);
+      box(5, 7.0 + i * 4, 2, 4, _lampLight);
+    }
+    box(2, 10, 8, 2, _wine);
+    box(1, 10, 4, 1, _blood);
+  }
+
+  @override
+  bool shouldRepaint(_FoldedUmbrella old) => false;
 }

@@ -142,13 +142,26 @@ class _PrologueState extends State<_Prologue> with TickerProviderStateMixin {
                             if (t < .38 && (still || bus.value < .41))
                               Positioned.fill(
                                 child: IgnorePointer(
-                                  child: _Bubble(
-                                    name: strings.prologue.driver,
-                                    text: strings.prologue.bus,
-                                    anchor: Offset(
-                                      box.maxWidth / 2 + (342 - 506 * (still ? 0 : bus.value * bus.value) - cameraX) * scale,
-                                      math.min(box.maxHeight - 86, box.maxHeight / 2 + (292 - cameraY) * scale),
-                                    ),
+                                  child: _SceneClock(
+                                    lastTick: 84,
+                                    builder: (tick) {
+                                      // Overhear a joke if you linger on the road. The
+                                      // driver and the invitation to walk stay available.
+                                      final int? seat = switch (tick) {
+                                        >= 32 && < 59 => 3,
+                                        >= 59 && < 84 => 1,
+                                        _ => null,
+                                      };
+                                      final Offset source = seat == null ? Offset(342 - 506 * (still ? 0 : bus.value * bus.value), 292) : _seats[seat] - const Offset(0, 40);
+                                      return _Bubble(
+                                        name: seat == null ? strings.prologue.driver : _campers[seat],
+                                        text: seat == null ? strings.prologue.bus : strings.vigil.warm[seat == 3 ? 0 : 1],
+                                        anchor: Offset(
+                                          box.maxWidth / 2 + (source.dx - cameraX) * scale,
+                                          math.min(box.maxHeight - 86, box.maxHeight / 2 + (source.dy - cameraY) * scale),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                               ),

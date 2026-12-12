@@ -2,33 +2,63 @@ part of '../game_app.dart';
 
 /// The player carries a small part of each tale back to the fire. The
 /// checkpoint advances on a gesture, never on a timer or on a film skip.
-class _ReturnToFire extends StatelessWidget {
+class _ReturnToFire extends StatefulWidget {
   const _ReturnToFire(this.s, this.home, this.cue);
   final Session s;
   final VoidCallback home;
   final ValueChanged<String> cue;
 
   @override
+  State<_ReturnToFire> createState() => _ReturnToFireState();
+}
+
+class _ReturnToFireState extends State<_ReturnToFire> {
+  int index = 0;
+  String? answer;
+  void select(int value) {
+    setState(() {
+      index = value;
+      answer = null;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final Session s = widget.s;
     final int chapter = s.chapter;
     final int step = s.returnStep;
     final List<String> script = strings.inquiry.returns[chapter];
-    final int speaker = switch (step) {
-      1 => chapter,
-      2 => const [0, 4, 5, 5, 5][chapter],
-      _ => const [5, 1, 2, 4, 4][chapter],
-    };
+    final FireProof? proof = step == 1 ? FireProof.atReturn(chapter) : null;
+    final int speaker = answer != null && chapter == 3
+        ? 4
+        : switch (step) {
+            1 => chapter,
+            2 => const [0, 4, 5, 5, 5][chapter],
+            _ => const [5, 1, 2, 4, 4][chapter],
+          };
     void advance() {
       if (step != s.returnStep) {
         return;
       }
       if (step == 1) {
-        cue(const ['shutter', 'step-wood-0', 'step-wood-1', 'coin', 'static'][chapter]);
+        final int? hint = proof?.objection(index);
+        if (hint != null) {
+          setState(() {
+            answer = switch (proof!) {
+              FireProof.portrait => strings.vigil.wrongFace[hint],
+              FireProof.staircase => strings.vigil.wrongStair[hint],
+              FireProof.negative => strings.vigil.wrongGift[hint],
+              FireProof.recording => throw StateError('The recording plays at the lathe'),
+            };
+          });
+          return;
+        }
+        widget.cue(const ['shutter', 'step-wood-0', 'step-wood-1', 'coin', 'static'][chapter]);
       }
       s.next();
     }
 
-    final String words = script[step == 1 ? 0 : step];
+    final String words = answer ?? script[step == 1 ? 0 : step];
     final String action = step == 1
         ? script[1]
         : step == 3 && chapter == 4
@@ -39,26 +69,41 @@ class _ReturnToFire extends StatelessWidget {
       world: _CampWorld(chapter, returning: true, fallen: chapter == 4, hatOff: chapter == 0, speaker: recorded ? 4 : speaker, reply: words, confronted: step > 1),
       top: Align(
         alignment: Alignment.centerLeft,
-        child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, home)),
+        child: _Frame(child: _Tool(strings.common.titleScreen, Icons.arrow_back, widget.home)),
       ),
       words: words,
       name: recorded ? strings.inquiry.tape : null,
       controls: _Frame(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(8, 5, 8, 7),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: AspectRatio(
-                  aspectRatio: 2.4,
-                  child: _ReturnProp(chapter: chapter, revealed: step > 1, act: advance),
+          child: proof != null
+              ? _EvidenceSelector(
+                  proof: proof,
+                  index: index,
+                  select: select,
+                  confirm: advance,
+                  action: action,
+                  label: switch (proof) {
+                    FireProof.portrait => '${strings.vigil.seat} ${index + 1} / 5',
+                    FireProof.staircase => '${strings.vigil.stair} ${index + 1} / 13',
+                    FireProof.negative => s.story.itemName(FireProof.circusEvidence[index]),
+                    FireProof.recording => throw StateError('The recording plays at the lathe'),
+                  },
+                  content: _ReturnProp(chapter: chapter, revealed: false, act: advance, selection: index),
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: AspectRatio(
+                        aspectRatio: 2.4,
+                        child: _ReturnProp(chapter: chapter, revealed: step > 1, act: advance),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    _Button(action, step == 1 ? Icons.touch_app_outlined : Icons.arrow_forward, advance, primary: true, autofocus: true),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 6),
-              _Button(action, step == 1 ? Icons.touch_app_outlined : Icons.arrow_forward, advance, primary: true, autofocus: true),
-            ],
-          ),
         ),
       ),
     );
@@ -66,7 +111,8 @@ class _ReturnToFire extends StatelessWidget {
 }
 
 class _ReturnProp extends StatefulWidget {
-  const _ReturnProp({required this.chapter, required this.revealed, required this.act});
+  const _ReturnProp({required this.chapter, required this.revealed, required this.act, this.selection});
+  final int? selection;
   final int chapter;
   final bool revealed;
   final VoidCallback act;
@@ -104,7 +150,7 @@ class _ReturnPropState extends State<_ReturnProp> {
           child: TweenAnimationBuilder<double>(
             duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : Duration(milliseconds: chapter == 1 ? 1450 : 920),
             curve: Curves.easeInOut,
-            tween: Tween(end: widget.revealed ? 1 : 0),
+            tween: Tween(begin: 0, end: widget.revealed ? 1 : 0),
             builder: (context, t, _) {
               final double u = math.max(t, drag);
               if (chapter == 0) {
@@ -118,24 +164,11 @@ class _ReturnPropState extends State<_ReturnProp> {
                         top: 110,
                         child: const Icon(Icons.arrow_drop_up, size: 32, color: _ember),
                       ),
-                    if (!widget.revealed)
+                    if (widget.selection case final int selected)
                       Positioned(
-                        left: 266,
-                        top: 21,
-                        width: 76,
-                        height: 94,
-                        child: MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            key: const ValueKey('missing-child'),
-                            behavior: HitTestBehavior.opaque,
-                            onTap: activate,
-                            child: const Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Icon(Icons.touch_app_outlined, color: _lampLight, size: 26),
-                            ),
-                          ),
-                        ),
+                        left: 35 + selected * 63.0,
+                        top: 111,
+                        child: const Icon(Icons.arrow_drop_up, size: 32, color: _lampLight),
                       ),
                   ],
                 );
@@ -161,9 +194,31 @@ class _ReturnPropState extends State<_ReturnProp> {
                   ],
                 );
               }
+              if (chapter == 3 && !widget.revealed) {
+                return Row(
+                  children: [
+                    for (final (i, id) in FireProof.circusEvidence.indexed)
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SizedBox(width: 90, height: 90, child: _Art(itemIcon(id), fit: BoxFit.contain)),
+                            Icon(Icons.arrow_drop_up, size: 34, color: i == widget.selection ? _lampLight : _ink),
+                          ],
+                        ),
+                      ),
+                  ],
+                );
+              }
               return Stack(
                 children: [
                   Positioned.fill(child: CustomPaint(painter: _EchoProp(chapter, t))),
+                  if (widget.selection case final int selected)
+                    Positioned(
+                      left: 20 + selected * 24.0,
+                      top: 103 - selected * 7.0,
+                      child: const Icon(Icons.arrow_drop_down, size: 32, color: _lampLight),
+                    ),
                   if (chapter == 1)
                     Positioned(
                       left: 12 + 24 * math.min(8, (u * 10).floor()).toDouble(),
@@ -204,6 +259,10 @@ class _EchoProp extends CustomPainter {
     if (chapter == 1) {
       for (int i = 0; i < 13; i++) {
         box(24 + i * 24, 140 - i * 7, 24, 7 + i * 7, _panel);
+        if (i == 8) {
+          box(32 + i * 24, 141 - i * 7, 4, 8, _ink);
+          box(36 + i * 24, 148 - i * 7, 4, 6, _ink);
+        }
         box(23 + i * 24, 138 - i * 7, 26, 3, i == 8 && t > .7 ? _ember : _rim);
       }
     } else if (chapter == 4) {

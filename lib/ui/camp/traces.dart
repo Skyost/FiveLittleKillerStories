@@ -48,9 +48,26 @@ class _Traces extends CustomPainter {
     if (hide) {
       return;
     }
+    if (chapter >= 4) {
+      // The coin turns on the timber. Adrian keeps both hands in sight.
+      final double x = bag.dx - 12;
+      final double y = bag.dy + 2;
+      final double time = math.min(1, (tick % 65) / 15);
+      final double edge = math.cos(time * time * math.pi * 11).abs();
+      final double width = time == 1 ? 4 : 1 + edge * 3;
+      final double height = 4 - 2 * time;
+      canvas.drawOval(Rect.fromCenter(center: Offset(x, y), width: 11, height: 4), ink..color = _night);
+      canvas.drawOval(Rect.fromCenter(center: Offset(x, y - height + 1), width: width * 2, height: height * 2), ink..color = _ember);
+      box(x - 1, y - height, 2, 2, _ink);
+      if (time < 1) {
+        box(x + 5, y - 6, 1, 3, _paper);
+        box(x + 4, y - 5, 3, 1, _paper);
+      }
+      return;
+    }
     final double t = hold ? 0 : (tick % 46).clamp(0, 12) / 12;
     final double y = owner.dy - 15 - 90 * t * (1 - t);
-    final double x = owner.dx + (chapter >= 4 ? -12 : 12);
+    final double x = owner.dx + 12;
     final int width = 1 + (2 * math.cos(3 * math.pi * t)).abs().round();
     box(x - width, y - 2, 2 * width, 6, _ink);
     box(x - width + 1, y - 2, 2 * width - 1, 5, _emberDeep);

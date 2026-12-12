@@ -21,6 +21,7 @@ Interview close-ups reuse the current backdrop and actor sheets. The negatives a
 | `assets/puzzles/` | The depot illustration, made with ImageGen, is cut into tiles for Freddy’s photo puzzle. The three frames of Émile’s negative are composed from the circus characters. |
 | `assets/items/` | 16 × 16 pixel icons drawn by `tool/draw_items.py` in a shared palette with a dark outline. The variants distinguish, among others, the two states of the viewer and the magnet before and after assembly. |
 | `assets/audio/` | The camp ambience, six original tale scores, footsteps and effects. The drop, handclaps, wind, coin, static, tram brakes, replayed footsteps, shutter, receiver and cut-off applause are synthesised by `scene_cue` in `tool/draw_foley.py`. The instrumental recordings use Frank Wen’s FluidR3 GM SoundFont (MIT). The editable scores are in [tool/music/](../tool/music/). `tool/draw_foley.py` synthesises the office telephone’s two bells and the three radio call signs from the pulses in the script. |
+| `assets/audio/board.wav`, `bell.wav`, `spin.wav`, `knocks.wav`, `far-clap.wav`, `embers-radio.wav` | Original effects generated with seeded noise, decaying partials and filtered impulses by `signatures()` in `tool/draw_foley.py`. The fourth knock adds a short chime. Freddy reuses the camera shutter. |
 | `assets/audio/comparison-0.wav` through `comparison-2.wav` | Original paired samples synthesised in `tool/draw_foley.py`. Each plays the copy followed by the wax original. Filtered noise, breaths, knocks and a ringing decay correspond to the visible traces in `investigation/exhibits.dart`. |
 | `assets/fonts/` | Barlow Condensed and Spectral, with their SIL Open Font License texts. |
 | `assets/camp/flame.png` and application icons | `tool/draw_app_icon.py` draws eight flame poses at two intensities. It combines one bright frame with the painted stone ring for the transparent README and Web loading icons. Launcher and window icons use a night background. |
@@ -31,7 +32,7 @@ Lamps, rain, mist, hiding places and each room’s `ambience` (dust, moths, leav
 
 ## Music at the fire and in the tales
 
-The camp has its own recording. Entering a tale starts its score, which continues between rooms and into the confrontation. A conversation back at the fire returns to the camp ambience. At dawn the final choice and its aftermath stay with the piano theme.
+The camp has its own recording. Entering a tale starts its score, which continues between rooms and into the confrontation. Jason’s score plays more quietly so the distant bell carries. The camp ambience returns between tales until the end of Adrian’s broadcast, when the woods fall silent. At dawn the final choice and its aftermath stay with the piano theme.
 
 | Tale | Score | Arrangement |
 | --- | --- | --- |
@@ -63,3 +64,7 @@ The ticket, tram line and printed clues in `lib/ui/investigation/evidence.dart` 
 The school portrait and its torn piece are drawn in `lib/ui/investigation/prints.dart`. The negatives use Rose’s alley, the actors and Blanc’s badge. The tram, shifting headlights, lit stage, spectators, footsteps, radio needle and traces around the campfire are original pixel drawings painted by the game. They use the coordinate system of the existing sets and require no image export.
 
 The photograph on the landing uses the depot backdrop. In `lib/ui/camp/negative.dart` the driver’s side-view sprite turns in the tram window and a painted fold in the print hides Freddy’s fingertips. The close-up uses Rose’s existing dialogue portrait. The two sides of the mirror reuse Billy’s actor sheet. The doorposts, unpainted portrait of Émile and tape reels are pixel drawings in `lib/ui/investigation/keepsakes.dart`. The duel entrances use the room’s own camera position, figures, light and weather. The transitions in `lib/ui/duel/entrance.dart` are painted at runtime.
+
+The transitions in `camp/raccord.dart` combine the clearing, flame and performer sheets with painted light, hands, ripples, a spinning rim and radio noise. The lake uses the top right of the clearing twice, with the second view inverted. The silhouette crosses only the reflection. The travelling flat, forest figures, circus bows, studio window and delayed footsteps in `side/stagecraft.dart` and `side/echoes.dart` reuse the existing room and actor sheets. The makeup signs, chalk marks and reflected props are drawn at runtime.
+
+The ending films use a 288 × 144 frame. The camera pulls back across the original 600 × 400 clearing to the prologue coach in `camp/finale.dart`. The moving trees, cabin, seats, lamp, umbrella and five miniature keepsakes in `camp/coach.dart` are original pixel drawings. The outside view crops the morning road before the painted coach. The reconstruction in `investigation/reconstruction.dart` uses Rose’s alley, the two performers, the existing badge icon and a folded umbrella painted on the same pixel grid as the contact sheet.

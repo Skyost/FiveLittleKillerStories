@@ -490,6 +490,14 @@ void main() {
       expect(find.text('ADRIAN'), findsOneWidget);
       await tester.tap(find.text(strings.broadcast.askFreddy));
       await tester.pumpAndSettle();
+      await tester.tap(find.text(strings.vigil.playFor));
+      await tester.pumpAndSettle();
+      expect(find.text(strings.vigil.wrongTape.first), findsOneWidget);
+      expect(s.radioWitness, isNull);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(strings.vigil.playFor));
+      await tester.pumpAndSettle();
       final String save = s.encode();
       await tester.tap(replay);
       await tester.pumpAndSettle();

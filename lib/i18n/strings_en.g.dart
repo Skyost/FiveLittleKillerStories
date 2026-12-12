@@ -89,6 +89,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _Translations$title$en title = _Translations$title$en._(_root);
   @override
   late final _Translations$travel$en travel = _Translations$travel$en._(_root);
+  @override
+  late final _Translations$vigil$en vigil = _Translations$vigil$en._(_root);
 }
 
 // Path: bag
@@ -301,7 +303,7 @@ class _Translations$camp$en extends Translations$camp$fr {
   ];
   @override
   Map<String, String> get responses => {
-    'room': 'Here. Best seat in the house.',
+    'room': 'Here, borrow my seat. You can see everything from here.',
     'breakfast': 'Same thing.',
     'cup': 'I did a whole act like that!',
     'leg': 'Better than your coin. Check your pocket!',
@@ -971,15 +973,15 @@ class _Translations$inquiry$en extends Translations$inquiry$fr {
   @override
   List<List<String>> get returns => [
     [
-      'Billy, Jason, Michael and me. That’s everyone.',
-      'Point to the cut-out face',
+      'Billy, Jason, Michael and me. Who am I missing?',
+      'Point here',
       'One, two, three, four… No. There were four of us. Why did Blanc cut this boy out?',
       'So people would say he was never there. Rose refused. That’s why he killed her.',
     ],
     [
-      'Where were you, Adrian? The theatre was closed to the public.',
-      'Retrace Billy’s fall',
-      'Back row. You missed the ninth step. You laughed before you cried.',
+      'Adrian, you saw me fall? Show me where.',
+      'Mark step',
+      'I saw you miss the ninth step from the back row. You laughed before you cried.',
       'Wait… The boy in the photo, in the back row… Was that you?',
     ],
     [
@@ -989,8 +991,8 @@ class _Translations$inquiry$en extends Translations$inquiry$fr {
       'Adrian? I… Why can’t I see you on the quay any more?',
     ],
     [
-      'I gave him back his portrait. Now where’s my coin?',
-      'Follow the coin',
+      'My coin’s gone. Adrian, would you know the hand that hid you?',
+      'Show',
       'Rose kept your picture. Émile hid you in his crate. They were both protecting you, Adrian.',
       'What about you, Michael? Can I keep your coin?',
     ],
@@ -1601,6 +1603,82 @@ class _Translations$travel$en extends Translations$travel$fr {
   String get unlockHint => 'New passages will open as you make discoveries.';
   @override
   String get danger => 'The footsteps are very close. To get out, walk to a door or wait for them to fade.';
+}
+
+// Path: vigil
+class _Translations$vigil$en extends Translations$vigil$fr {
+  _Translations$vigil$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get previous => 'Previous choice';
+  @override
+  String get following => 'Next choice';
+  @override
+  String get seat => 'Place';
+  @override
+  String get stair => 'Step';
+  @override
+  String get playFor => 'Play it';
+  @override
+  List<String> get wrongFace => [
+    'That’s Billy. We had to promise him the spot on the end.',
+    'Jason, with his collar all crooked.',
+    'Michael. He kept pulling faces between shots.',
+    'That’s me. See the sleeve on my right?',
+  ];
+  @override
+  List<String> get wrongStair => [
+    'Higher up. I was past halfway.',
+    'Lower down. There were four steps left to the stage.',
+  ];
+  @override
+  List<String> get wrongGift => [
+    'I saw that nose at the bottom of the crate. But who hid me there?',
+    'That thread held the coin. Did you keep anything from the photographer?',
+  ];
+  @override
+  List<String> get wrongTape => [
+    'That’s the hiss on the line. Let me hear the end.',
+    'Four breaths, yes. And when they stop?',
+  ];
+  @override
+  String get hear => 'Play me the bit where it rings.';
+  @override
+  List<String> get watch => [
+    'Since you asked about that photo, I’ve been watching Adrian. He watches me count.',
+    'I used to get a laugh out of that fall. Hard to do tonight.',
+    'I can see him sitting right there. When I picture the boat, he’s gone.',
+    'Remember my trick? My pocket’s still empty.',
+    'You can sit here. They’ve all moved away a bit.',
+  ];
+  @override
+  String get skip => 'Skip scene';
+  @override
+  String get again => 'Replay ending';
+  @override
+  String get closeUp => 'Reconstruct';
+  @override
+  String get run => 'Run the film';
+  @override
+  List<String> get moment => [
+    'Rose is standing at the whistle.',
+    'Her umbrella falls.',
+    'The flash catches a badge.',
+  ];
+  @override
+  String get back => 'Previous frame';
+  @override
+  String get ahead => 'Next frame';
+  @override
+  String get pause => 'Freeze frame';
+  @override
+  List<String> get warm => [
+    'Is that the log creaking or is it you, Billy?',
+    'Here, borrow my seat and find out!',
+  ];
 }
 
 // Path: camp.talks.noir_photo

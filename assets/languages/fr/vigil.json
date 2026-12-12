@@ -1,0 +1,49 @@
+{
+  "previous": "Choix précédent",
+  "following": "Choix suivant",
+  "seat": "Place",
+  "stair": "Marche",
+  "playFor": "Faire écouter",
+  "wrongFace": [
+    "Ça, c’est Billy. On a dû lui promettre la place du bord.",
+    "Jason, avec son col tout de travers.",
+    "Michael. Il faisait des grimaces entre les prises.",
+    "C’est moi. Regarde à ma droite, il y a encore une manche."
+  ],
+  "wrongStair": [
+    "Plus haut. J’avais déjà dépassé le milieu.",
+    "Plus bas. Il restait quatre marches avant le plateau."
+  ],
+  "wrongGift": [
+    "J’ai vu ce nez au fond de la caisse. Mais qui m’y a caché ?",
+    "Ce fil tenait le sou. Tu n’as rien gardé du photographe ?"
+  ],
+  "wrongTape": [
+    "C’est le souffle du poste. Fais-moi écouter la fin.",
+    "Quatre respirations, oui. Et quand elles s’arrêtent ?"
+  ],
+  "hear": "Passe-moi le moment où ça tinte.",
+  "watch": [
+    "Depuis que tu m’as parlé de la photo, je surveille Adrian. Il me regarde compter.",
+    "Avant, je faisais rire tout le monde avec cette chute. Ce soir, j’ai du mal.",
+    "Je le vois très bien, assis là. Dès que je pense à la barque, il disparaît.",
+    "Tu te rappelles mon tour ? Ma poche est toujours vide.",
+    "Tu peux t’asseoir ici. Ils se sont tous un peu poussés."
+  ],
+  "skip": "Passer la scène",
+  "again": "Revoir la fin",
+  "closeUp": "Reconstituer",
+  "run": "Dérouler le film",
+  "moment": [
+    "Au sifflet, Rose est debout.",
+    "Son parapluie tombe.",
+    "Le flash révèle un insigne."
+  ],
+  "back": "Image précédente",
+  "ahead": "Image suivante",
+  "pause": "Arrêt sur image",
+  "warm": [
+    "C’est le rondin qui grince ou c’est toi, Billy ?",
+    "Je te prête ma place, tu verras !"
+  ]
+}

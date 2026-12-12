@@ -29,8 +29,6 @@ class _Tableau extends StatelessWidget {
       _Shot.closing => const ['noir-alley-without-ticket', 'stage-curtainCall', 'forest-ford', 'circus-ring', 'radio-studio'][chapter],
       _Shot.crossing => _past[chapter],
       _Shot.restore => _revelations[chapter],
-      _Shot.road => 'dawn-road',
-      _Shot.trapped => 'dawn-rescue',
     };
     final double entry = crossing ? _part(t, 0, .7) : _part(t, .22, .73);
     final double pan = arriving
@@ -41,7 +39,6 @@ class _Tableau extends StatelessWidget {
     final Alignment anchor = Alignment(switch (room) {
       'circus-boxOffice-without-coin' => -.38,
       'stage-curtainCall' => .96,
-      'dawn-road' => 1,
       'noir-depot' => .87,
       _ => pan,
     }, 0);
@@ -142,33 +139,32 @@ class _Tableau extends StatelessWidget {
           actor('dawn', -16, facing: 1, pose: 3, opacity: 1 - entry),
           actor('radio', -16, facing: 1, height: 35, pose: 3, opacity: entry),
         ],
-        if (shot == _Shot.trapped) actor('dawn', 0, pose: 3),
-        if (shot == _Shot.road) actor('dawn', -61 + 64 * entry, facing: 1, pose: stride, opacity: 1 - _part(t, .65, .76)),
         if (arriving && chapter == 0 && t < .42) ...[
-          ColoredBox(color: _ink.withValues(alpha: 1 - _part(t, .29, .42))),
           Positioned(
             left: 84,
             top: 44,
             width: 120,
             height: 33,
-            child: Opacity(opacity: 1 - _part(t, .28, .39), child: _Actor.campStrip('handoff', (_part(t, .01, .27) * 9).round(), columns: 10)),
+            child: Opacity(opacity: _part(t, .11, .22) * (1 - _part(t, .28, .39)), child: _Actor.campStrip('handoff', (_part(t, .01, .27) * 9).round(), columns: 10)),
           ),
         ],
         CustomPaint(painter: _Effects(chapter, shot, t)),
-        if (arriving && chapter == 1 && t < .29) guest(3, const [0, 1, 2, 3, 0, 1, 2, 3, 2, 1, 0, 0, 0, 0][(t * 48).round().clamp(0, 13)], 0, scale: 1.75, feet: 124, opacity: 1 - _part(t, .19, .28)),
+        if (arriving && t * _FilmState._openings[chapter] < 20) _MatchCut(chapter, (t * _FilmState._openings[chapter]).round()),
+        if (arriving && chapter == 1 && t >= .20 && t < .29)
+          guest(3, const [0, 1, 2, 3, 0, 1, 2, 3, 2, 1, 0, 0, 0, 0][(t * 48).round().clamp(0, 13)], 0, scale: 1.75, feet: 124, opacity: 1 - _part(t, .19, .28)),
       ],
     );
     // Cut to the listener or the decisive detail, keeping both figures
     // inside a narrow portrait crop. The zoom is independent of the walk.
     final (double zoom, double focusX, double focusY) = switch (shot) {
       _Shot.crossing when t < .22 => (1.28 - .28 * t / .22, 119.0, 86.0),
+      _Shot.opening when t * _FilmState._openings[chapter] < 20 => (1.0, 144.0, 72.0),
       _Shot.opening when chapter == 4 && t < .36 => (1.9, 144.0, 45.0),
       _Shot.opening when chapter == 0 && t > .63 => (1.30, 154.0, 85.0),
       _Shot.opening when chapter == 2 && t > .52 && t < .78 => (1.65, 161.0, 76.0),
       _Shot.opening when chapter == 3 && t < .36 => (1.75, 115.0, 79.0),
       _Shot.restore when t > .44 && t < .90 => (chapter == 2 ? 1.26 : 1.55, 144.0, chapter == 2 ? 72.0 : 82.0),
       _Shot.closing when t > .29 && t < .76 => (1.56, 145.0, 85.0),
-      _Shot.trapped when t > .42 => (1.42, 144.0, 77.0),
       _ => (1.0, 144.0, 72.0),
     };
     return ClipRect(
@@ -399,13 +395,6 @@ class _Effects extends CustomPainter {
         staticNoise(t);
       }
       box(0, 0, 288, 144, _ink.withValues(alpha: _part(t, .85, 1)));
-    } else if (shot == _Shot.trapped) {
-      signal();
-      staticNoise(_part(t, .25, .96));
-    } else {
-      for (int i = 0; i < 56; i++) {
-        box(123 - i * 3, 98 - i * .25, 3, 5 + i * .6, _lampLight.withValues(alpha: (56 - i) / 145 * _part(t, .1, .68)));
-      }
     }
   }
 

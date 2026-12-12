@@ -168,6 +168,60 @@ def comparison(section):
             yield needle + sample * min(1, (1 - t) * 40)
 
 
+
+def motif(name):
+    """Character sounds. Leave headroom for the score and short footfalls."""
+    rng = Random(922)
+    length = {'board': 1.0, 'bell': 1.7, 'knocks': 1.32,
+              'embers-radio': 2.8, 'far-clap': 1.7, 'spin': 1.8}[name]
+    low = hiss = 0
+    impulse = 0
+    for i in range(round(RATE * length)):
+        t = i / RATE
+        noise = rng.uniform(-1, 1)
+        low = low * .94 + .06 * noise
+        hiss = .46 * hiss + .54 * noise
+        if name == 'board':
+            # Flex, slip on the fastening, and settle again.
+            bend = 169 * t + 38 * t*t + 1.25 * sin(21*t)
+            tone = sin(2*pi*bend) + .43*sin(4*pi*bend) + .28*sin(6*pi*bend)
+            sample = .55 * hiss * exp(-46*t) + .20 * sin(pi*t)**2 * (tone + 1.7*low)
+            if t > .63:
+                sample += .34 * (hiss + sin(2*pi*106*t)) * exp(-41*(t-.63))
+        elif name == 'bell':
+            sample = sum(amp * sin(2*pi*hz*t) * exp(-fade*t)
+                         for hz, amp, fade in ((823, .25, 2.7), (829, .12, 3.2),
+                                              (1467, .14, 4), (2141, .10, 7), (3276, .08, 12)))
+            sample += .36 * hiss * exp(-69*t)
+        elif name == 'knocks':
+            sample = 0
+            for k in range(4):
+                age = t - .08 - k * .23
+                if age >= 0:
+                    sample += (.40*sin(2*pi*143*age) + .39*hiss) * exp(-32*age)
+                    if k == 3:
+                        sample += .21*sin(2*pi*1810*age)*exp(-9*age)
+        elif name == 'embers-radio':
+            u = min(1, max(0, (t-.26)/2.15))
+            impulse *= .991
+            if rng.random() < .00087:
+                impulse = rng.uniform(.26,.86)
+            sample = (1-u) * (.4 * low + impulse * hiss) + u * (.43*hiss + .048*sin(2*pi*462*t))
+        elif name == 'far-clap':
+            sample = sum(weight * (low + .52*hiss) * exp(-29*(t-delay))
+                         for delay, weight in ((.08, .83),(.095, .46),(.34, .27),(.63, .14),(.88,.07)) if t>=delay)
+        else:
+            # The coin precesses faster as it lies down.
+            phase = 4*t + 3.6*t*t + 2.2*t**4
+            sample = (hiss*.22 + .18*sin(2*pi*1789*t)) * exp(-7*(phase%1)) * (1-t/length)**.5
+        yield sample * min(1, t*900, (length-t)*10)
+
+
+def signatures():
+    for name in ('board','bell','knocks','embers-radio','far-clap','spin'):
+        write(name, motif(name))
+
+
 if __name__ == '__main__':
     argparse.ArgumentParser(description=__doc__).parse_args()
     radio = json.loads((OUT.parent / 'stories' / 'radio.json').read_text(encoding='utf-8'))
@@ -175,6 +229,7 @@ if __name__ == '__main__':
                     if action.get('puzzle', {}).get('kind') == 'receiver')
 
     OUT.mkdir(parents=True, exist_ok=True)
+    signatures()
     for material in SURFACES:
         for foot in range(2):
             write(f'step-{material}-{foot}', steps(material, foot))

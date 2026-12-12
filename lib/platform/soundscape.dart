@@ -25,9 +25,15 @@ class Soundscape {
       }
       try {
         await _player.stop();
-        if (track != null) {
+        // After the transmitter cuts, there are no insects or music.
+        // Keep the effects channel available for the player's own steps.
+        if (track == 'silence') {
+          for (final AudioPlayer voice in _effects.values) {
+            await voice.stop();
+          }
+        } else if (track != null) {
           await _player.setReleaseMode(ReleaseMode.loop);
-          await _player.play(AssetSource('audio/$track.mp3'), volume: .55);
+          await _player.play(AssetSource('audio/$track.mp3'), volume: track == 'forest' ? .29 : .55);
         }
         failure = '';
       } catch (error, stack) {
@@ -96,7 +102,7 @@ class Soundscape {
     _current = null;
     _cueRevision++;
     await Future.wait([_pending, _foley]);
-    await Future.wait([_player.dispose(), for (final voice in _effects.values) voice.dispose()]);
+    await Future.wait([_player.dispose(), for (final AudioPlayer voice in _effects.values) voice.dispose()]);
     _effects.clear();
   }
 }

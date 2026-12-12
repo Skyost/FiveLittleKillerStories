@@ -1,0 +1,49 @@
+{
+  "previous": "Previous choice",
+  "following": "Next choice",
+  "seat": "Place",
+  "stair": "Step",
+  "playFor": "Play it",
+  "wrongFace": [
+    "That’s Billy. We had to promise him the spot on the end.",
+    "Jason, with his collar all crooked.",
+    "Michael. He kept pulling faces between shots.",
+    "That’s me. See the sleeve on my right?"
+  ],
+  "wrongStair": [
+    "Higher up. I was past halfway.",
+    "Lower down. There were four steps left to the stage."
+  ],
+  "wrongGift": [
+    "I saw that nose at the bottom of the crate. But who hid me there?",
+    "That thread held the coin. Did you keep anything from the photographer?"
+  ],
+  "wrongTape": [
+    "That’s the hiss on the line. Let me hear the end.",
+    "Four breaths, yes. And when they stop?"
+  ],
+  "hear": "Play me the bit where it rings.",
+  "watch": [
+    "Since you asked about that photo, I’ve been watching Adrian. He watches me count.",
+    "I used to get a laugh out of that fall. Hard to do tonight.",
+    "I can see him sitting right there. When I picture the boat, he’s gone.",
+    "Remember my trick? My pocket’s still empty.",
+    "You can sit here. They’ve all moved away a bit."
+  ],
+  "skip": "Skip scene",
+  "again": "Replay ending",
+  "closeUp": "Reconstruct",
+  "run": "Run the film",
+  "moment": [
+    "Rose is standing at the whistle.",
+    "Her umbrella falls.",
+    "The flash catches a badge."
+  ],
+  "back": "Previous frame",
+  "ahead": "Next frame",
+  "pause": "Freeze frame",
+  "warm": [
+    "Is that the log creaking or is it you, Billy?",
+    "Here, borrow my seat and find out!"
+  ]
+}

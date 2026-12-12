@@ -58,10 +58,17 @@ void main() {
     await audio.cue('telephone');
     await audio.cue('brakes');
     expect(audio.effectFailure, isEmpty);
-    for (final effect in ['replay-step', 'shutter', 'receiver', 'applause']) {
+    for (final effect in ['replay-step', 'shutter', 'receiver', 'applause', 'board', 'bell', 'spin', 'far-clap', 'embers-radio']) {
       await audio.cue(effect);
       expect(audio.effectFailure, isEmpty, reason: effect);
     }
+    // The transmitter cuts the music. A single foreground cue must still work.
+    await audio.select('silence');
+    expect(audio.failure, isEmpty);
+    await audio.cue('knocks');
+    expect(audio.effectFailure, isEmpty);
+    await audio.select('noir');
+    expect(audio.failure, isEmpty);
     await walkNear(tester, s, stages[s.story.id]!.rooms[s.room], 'torch');
     await tap('Look around');
     await tap('The empty torch');

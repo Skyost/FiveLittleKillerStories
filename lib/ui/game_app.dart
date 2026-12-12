@@ -9,6 +9,7 @@ import 'package:five_little_killer_stories/adventure/prowler.dart';
 import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
 import 'package:five_little_killer_stories/adventure/story.dart';
+import 'package:five_little_killer_stories/adventure/vigil.dart';
 import 'package:five_little_killer_stories/adventure/world_map.dart';
 import 'package:five_little_killer_stories/i18n/strings.g.dart';
 import 'package:five_little_killer_stories/platform/language.dart';
@@ -19,11 +20,15 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 part 'camp/traces.dart';
+part 'camp/atmosphere.dart';
 part 'camp/walk_on.dart';
 part 'camp/arrival.dart';
+part 'camp/finale.dart';
+part 'camp/coach.dart';
 part 'camp/camp_world.dart';
 part 'camp/cinema.dart';
 part 'camp/shots.dart';
+part 'camp/raccord.dart';
 part 'camp/negative.dart';
 part 'camp/campfire.dart';
 part 'camp/conversation.dart';
@@ -41,11 +46,13 @@ part 'duel/forest_board.dart';
 part 'duel/pursuit.dart';
 part 'duel/entrance.dart';
 part 'investigation/prints.dart';
+part 'investigation/reconstruction.dart';
 part 'investigation/keepsakes.dart';
 part 'investigation/evidence.dart';
 part 'investigation/interview.dart';
 part 'investigation/exhibits.dart';
 part 'camp/return.dart';
+part 'camp/evidence.dart';
 part 'investigation/field_note.dart';
 part 'investigation/inventory.dart';
 part 'investigation/investigation.dart';
@@ -56,6 +63,8 @@ part 'puzzles/devices.dart';
 part 'puzzles/machines.dart';
 part 'side/consequences.dart';
 part 'side/omens.dart';
+part 'side/echoes.dart';
+part 'side/stagecraft.dart';
 part 'side/exploration.dart';
 part 'side/scene.dart';
 part 'side/witnesses.dart';
@@ -141,6 +150,8 @@ class _GameAppState extends State<GameApp> with WidgetsBindingObserver {
     final String? track = !foreground || menu || !s.sound
         ? null
         : switch (s.phase) {
+            Phase.opening when s.isDawn => 'silence',
+            Phase.closing when s.isLastTale => 'silence',
             Phase.opening || Phase.closing || Phase.fireside => 'camp',
             Phase.explore || Phase.encounter || Phase.choice || Phase.trapped => s.story.id,
             Phase.survived => 'dawn',

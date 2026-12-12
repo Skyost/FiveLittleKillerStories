@@ -1,6 +1,6 @@
 part of '../game_app.dart';
 
-enum _Shot { opening, crossing, restore, closing, road, trapped }
+enum _Shot { opening, crossing, restore, closing }
 
 /// A short performance can be replayed or left immediately. Its clock
 /// never advances the campaign. The final pose stays until the player acts.
@@ -37,15 +37,15 @@ class _FilmState extends State<_Film> {
   static const _openings = [103, 86, 93, 79, 104];
   static const _closings = [112, 160, 111, 106, 122];
   static const _reveals = [65, 74, 73, 72, 96];
-  static const _entrySounds = [(23, 'drop'), (3, 'clap'), (2, 'wind'), (22, 'coin'), (1, 'static')];
+  static const _entrySounds = [(13, 'shutter'), (3, 'clap'), (2, 'bell'), (4, 'spin'), (1, 'embers-radio')];
 
   @override
   Widget build(BuildContext context) {
     final _Shot shot = widget.shot;
     final int chapter = widget.chapter;
     final List<(int, String)> sounds = switch (shot) {
-      _Shot.opening => [_entrySounds[chapter]],
-      _Shot.closing => [(_campCut[chapter] - 4, 'passage')],
+      _Shot.opening => [_entrySounds[chapter], if (chapter == 0) (27, 'drop'), if (chapter == 1) (11, 'applause'), if (chapter == 1) (27, 'board'), if (chapter == 2) (21, 'wind')],
+      _Shot.closing => [if (chapter == 2) (48, 'bell') else if (chapter == 4) (39, 'knocks') else (_campCut[chapter] - 4, 'passage')],
       _Shot.crossing => chapter == 0 ? [(_Negative.brakes, 'brakes')] : [(10, 'passage')],
       _Shot.restore => const [
         [(12, 'brakes'), (44, 'shutter')],
@@ -54,7 +54,6 @@ class _FilmState extends State<_Film> {
         [(14, 'coin'), (48, 'shutter')],
         [(17, 'replay-step'), (35, 'replay-step'), (52, 'replay-step'), (69, 'coin')],
       ][chapter],
-      _ => const [],
     };
     final bool still = MediaQuery.disableAnimationsOf(context);
     final int length = switch (shot) {
@@ -62,15 +61,12 @@ class _FilmState extends State<_Film> {
       _Shot.closing => _closings[chapter],
       _Shot.restore => _reveals[chapter],
       _Shot.crossing => chapter == 0 ? _Negative.frames : 66,
-      _Shot.road => 72,
-      _Shot.trapped => 60,
     };
     final List<int> lines = switch (shot) {
       _Shot.opening => _openLines[chapter],
       _Shot.closing => _closeLines[chapter],
       _Shot.crossing => [if (chapter == 0) _Negative.recognition else 56],
       _Shot.restore => [(length * .74).round()],
-      _ => const [],
     };
     return _SceneClock(
       lastTick: length,
@@ -91,6 +87,9 @@ class _FilmState extends State<_Film> {
       builder: (tick) {
         final int end = shot == _Shot.closing ? _campCut[chapter] : length;
         final double t = still ? 1 : (tick / end).clamp(0, 1);
+        if (shot == _Shot.closing && chapter == 2 && !still && tick >= 48 && tick < end) {
+          return _LakeSurface((tick - 48) / (end - 48), true);
+        }
         if (shot == _Shot.closing && t == 1) {
           final int? speaker = switch (chapter) {
             0 => 4,
@@ -371,6 +370,7 @@ Future<void> _showDiscovery(BuildContext context, int chapter, Discovery action,
                       Expanded(
                         child: Text(action.name, style: _display(23), textAlign: TextAlign.center),
                       ),
+                      if (chapter == 0 && action.id == 'restore') _Tool(strings.vigil.closeUp, Icons.movie_filter_outlined, () => _reconstruct(ctx, cue)),
                       _Tool(strings.staging.recall, Icons.menu_book_outlined, () => _note(ctx, action.name, action.text)),
                       if (!MediaQuery.disableAnimationsOf(context))
                         _Tool(

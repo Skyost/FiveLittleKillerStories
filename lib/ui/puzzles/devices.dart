@@ -25,10 +25,6 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
   String feedback = '';
   int audition = 0;
 
-  /// The last witness answer, kept on screen while the player weighs a
-  /// deduction, so the panel does not jump and the clue stays readable.
-  String testimony = '';
-
   @override
   void dispose() {
     release.dispose();
@@ -42,9 +38,6 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
     setState(() {
       m.press(i);
       final Puzzle p = m.puzzle;
-      if (p.kind == PuzzleKind.interview && i < p.labels.length) {
-        testimony = m.detail;
-      }
       if (p.kind == PuzzleKind.receiver && i < p.grid.length) {
         audition++;
         widget.cue('callsign-$i');
@@ -54,7 +47,6 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
         feedback =
             reply ??
             switch (p.kind) {
-              PuzzleKind.interview => strings.device.responsesAgree,
               PuzzleKind.receiver => strings.device.heardCall,
               PuzzleKind.path => strings.device.pathFound,
               PuzzleKind.mosaic => strings.device.imageRestored,
@@ -70,10 +62,8 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
         feedback = reply ?? strings.device.wrong;
       } else if (p.kind == PuzzleKind.shunt && m.line.isEmpty && m.yard.isEmpty) {
         feedback = strings.device.wrongTrain;
-      } else if (p.kind == PuzzleKind.interview && i >= p.labels.length && m.heard.length >= 2) {
-        feedback = strings.device.wrongDeduction;
       } else {
-        feedback = p.kind == PuzzleKind.interview ? '' : m.detail;
+        feedback = m.detail;
       }
     });
   }
@@ -109,31 +99,7 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
         ],
       ),
       PuzzleKind.mosaic => _Mosaic(m: m, image: 'assets/puzzles/${p.image}.png', press: _press),
-      PuzzleKind.interview => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(strings.device.questions, style: _label(color: _quiet)),
-          const SizedBox(height: 8),
-          _Keys(p.labels, _press, mark: m.heard.contains),
-          if (testimony.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: _Frame(
-                fill: const Color(0xff22333b),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-                  child: Text(testimony, style: _prose(17).copyWith(fontStyle: FontStyle.italic)),
-                ),
-              ),
-            ),
-          if (m.heard.length >= 2) ...[
-            const SizedBox(height: 16),
-            Text(strings.device.deduction, style: _label()),
-            const SizedBox(height: 8),
-            _Keys(p.positions, (i) => _press(p.labels.length + i), lit: (i) => m.values.firstOrNull == i),
-          ],
-        ],
-      ),
+      PuzzleKind.interview => throw StateError('Interviews take place in the room.'),
       PuzzleKind.measure => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -289,7 +255,6 @@ class _DeviceState extends State<_Device> with SingleTickerProviderStateMixin {
           setState(() {
             m.reset();
             feedback = '';
-            testimony = '';
           });
         }),
       ],

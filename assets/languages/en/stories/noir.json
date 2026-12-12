@@ -3,7 +3,7 @@
   "who": "Freddy",
   "time": "Late afternoon",
   "opening": "You are Freddy, detective. Three weeks without a drop of rain, and yet your hat is dripping.\n\nThe lieutenant calls to you from the alley. “Freddy! Someone’s killed Rose, the photographer. She always kept a tram ticket on her. Can you see it anywhere?”",
-  "ending": "The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\nBack at the fire, Adrian spins his spool of red thread. “You’d forgotten that sound,” he tells Freddy.",
+  "ending": "The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\n“Still got the class photo, Freddy?” Adrian turns his spool of red thread.",
   "memento": "Rose’s photo",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -240,7 +240,7 @@
     "lieutenant": {
       "name": "The lieutenant",
       "aside": "Dispatch still owes me a radio that works in the rain.",
-      "greeting": "The driver said he came off the rails where the photographer gets off. Then the rain did my radio in. Where did Rose get off, Freddy? Ring dispatch from your office. Get me the address and number 17’s yours."
+      "greeting": "My radio’s soaked. The tram came off the rails at Rose’s stop. Remember where she got off? Call dispatch from your office. I’ll open number 17."
     },
     "rose": {
       "name": "Rose",
@@ -270,9 +270,9 @@
         "Why keep this portrait?"
       ],
       "positions": [
-        "Blanc arrived after the murder.",
-        "Rose was alone in the alley.",
-        "Someone was standing in front of Rose when the flash went off."
+        "You got there too late, Blanc.",
+        "Rose was alone when the flash went off.",
+        "Someone was facing Rose. Look at that badge."
       ],
       "replies": [
         "“At the whistle, like everyone else. Rose was already down when I came round the corner.”",
@@ -281,7 +281,7 @@
       ]
     },
     "phone": {
-      "prompt": "“Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?”",
+      "prompt": "Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?",
       "labels": [
         "Theatre",
         "Market hall",
@@ -289,10 +289,10 @@
         "Town hall"
       ],
       "replies": [
-        "“At Bridge? The tram is already past the theatre. Got another building, Freddy?”",
-        "“Bells? I’ll put you through to the line chief.”",
-        "“The depot’s still waiting for the tram. Read me what’s on the back of the ticket again.”",
-        "“The town hall is on the other line. Which way did Rose’s tram go?”"
+        "At Bridge? The tram is already past the theatre. Got another building, Freddy?",
+        "Bells? I’ll put you through to the line chief.",
+        "The depot’s still waiting for the tram. Read me what’s on the back of the ticket again.",
+        "The town hall is on the other line. Which way did Rose’s tram go?"
       ]
     },
     "rose": {
@@ -371,17 +371,17 @@
     "wholeClassPhoto": "The little face fits back in on the far right. Five children now. Only the last one is looking out of the frame."
   },
   "objectives(map,fallback)": {
-    "phone": "Identify the right tram stop for the lieutenant.",
-    "door": "Open Rose’s bedroom.",
+    "phone": "Where did Rose get off? Tell dispatch.",
+    "door": "What was Rose hiding in her room?",
     "foot": "Follow the trail that daylight erases.",
     "breaker": "Get the power back on the landing.",
     "badge": "Find out whose uniform it is.",
-    "threshold": "Examine the depot photograph on the landing.",
+    "threshold": "Who did Rose see at the depot? Check the photograph.",
     "bath": "Develop Rose’s plate.",
     "dispatch": "Send the last tram back to the depot.",
     "camera": "Frame the boy in the view camera.",
     "restore": "Bring the boy back into the photograph.",
-    "alibi": "Catch Blanc out on his version.",
-    "show": "Confront Blanc with the evidence."
+    "alibi": "When did Blanc arrive? Compare the negatives.",
+    "show": "Whose badge is in the last picture?"
   }
 }

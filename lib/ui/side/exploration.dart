@@ -160,8 +160,16 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       _pickup = text;
       _destination = destination;
     });
+    _timeNotice();
+  }
+
+  void _timeNotice() {
+    _putAway?.cancel();
+    if (_pickup.isEmpty || _speech != null) {
+      return;
+    }
     _putAway = Timer(
-      Duration(seconds: math.max(6, text.length ~/ 12)),
+      Duration(seconds: math.max(6, _pickup.length ~/ 12)),
       () => setState(() {
         _pickup = '';
         _destination = null;
@@ -179,6 +187,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       speaker: speaker,
       at: voice == null || source == null ? null : Offset(source.x, math.min(_Bubble.head, source.y - 10)),
     );
+    _putAway?.cancel();
     setState(() => _speech = words);
     _turnPageLater();
     return words.done.future;
@@ -212,6 +221,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
       return;
     }
     _speech = null;
+    _timeNotice();
     if (mounted) {
       setState(() {});
     }
@@ -760,6 +770,7 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
     if (person != null && !_present(s, person)) {
       return;
     }
+    _endSpeech();
     final StageSpot spot = _spotOf(a)!;
     setState(() {
       facing = (spot.x - x).abs() < 3 ? 2 : (spot.x > x ? 1 : 3);
@@ -1116,7 +1127,8 @@ class _SideExplorationState extends State<_SideExploration> with TickerProviderS
               _hud(
                 short: short,
                 alarm: alarm,
-                pickup: _pickup,
+                // A travel shortcut must never intercept the tap on a bubble.
+                pickup: _speech == null ? _pickup : '',
                 destination: _destination,
                 hint: teach
                     ? lesson

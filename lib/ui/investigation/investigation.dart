@@ -62,11 +62,40 @@ mixin _Investigation on State<_SideExploration> {
     }
   }
 
+  // Once a witness has given the player a lead, let them repeat it while
+  // it still matters. Later touches return to their ordinary aside.
+  String _reminder(Resident person) {
+    final String? change = switch (person.sprite) {
+      'blanc' when s.seen.contains('badge') => 'alibi',
+      'rose' => 'camera',
+      'usher' => 'testimony',
+      'ferry' => 'passenger',
+      'tailor' => 'convoy',
+      'engineer' => 'curfew',
+      _ => null,
+    };
+    if (change != null && s.seen.contains(change)) {
+      return strings.inquiry.after[person.sprite]!;
+    }
+    final String? pending = switch ((s.story.id, person.action)) {
+      ('noir', 'lieutenant') => 'phone',
+      ('noir', 'blanc') => 'negatives',
+      ('noir', 'rose') => 'restore',
+      ('stage', 'seam') => 'testimony',
+      ('forest', 'ferry') => 'passenger',
+      ('circus', 'photographer') => 'song',
+      ('circus', 'tailor') => 'wagons',
+      ('radio', 'engineer') => 'wax',
+      ('dawn', 'driver') => 'bus',
+      _ => null,
+    };
+    return pending != null && !s.seen.contains(pending) ? person.greeting : person.aside;
+  }
+
   /// Opens a discovery: its missing clue, its puzzle, then its account.
   ///
-  /// Three channels never mix. Whatever someone says aloud, the hero
-  /// included, appears in bubbles above them. What the hero sees or learns
-  /// opens a field note. The top of the screen only carries the interface.
+  /// A spoken reaction replaces the first field note. The notebook keeps
+  /// the account. Only pickups and navigation use the notice above the set.
   Future<void> _examine(Discovery a, Resident? person) async {
     final Widget? document = _document(s, a.id, cue, handle: true);
     final Widget? view = s.story.id == 'forest' && a.id == 'scope' ? const _LookoutView() : null;
@@ -84,14 +113,17 @@ mixin _Investigation on State<_SideExploration> {
     }
     if (s.seen.contains(a.id)) {
       if (person != null && a.opensFieldNote) {
-        await _speak(person.aside, speaker: person);
+        unawaited(_speak(_reminder(person), speaker: person));
       } else {
         await _note(context, a.name, a.text, illustration: view, document: document);
       }
       return;
     }
-    if (a.puzzle != null) {
-      final bool? result = await _sheet<bool>(context, a.name, _Device(a.puzzle!, s, cue));
+    final bool interview = a.puzzle?.kind == PuzzleKind.interview;
+    if (a.puzzle case final Puzzle puzzle) {
+      final bool? result = interview || (s.story.id == 'noir' && (a.id == 'phone' || a.id == 'show'))
+          ? await showDialog<bool>(context: context, builder: (_) => _Interview(s, stage.rooms[s.room], a, person, cue))
+          : await _sheet<bool>(context, a.name, _Device(puzzle, s, cue));
       if (result != true || !mounted) {
         return;
       }
@@ -114,7 +146,7 @@ mixin _Investigation on State<_SideExploration> {
     final bool greeting = person != null && person.action == a.id;
     if (a.brief) {
       // Something picked up on the way: the bag tells it, the walk goes on.
-      _notify(a.text);
+      _notify(strings.explore.holding(item: s.story.itemName(a.item)));
     } else if (a.opensFieldNote && s.phase == Phase.explore) {
       final int unlocked = s.story.rooms.indexWhere((r) => r.gate == a.id);
       final (String, VoidCallback)? passage = _canTravel && unlocked >= 0
@@ -127,24 +159,25 @@ mixin _Investigation on State<_SideExploration> {
               },
             )
           : null;
-      if (greeting) {
+      if (interview || greeting || line != null) {
         if (passage != null) {
           _notify(strings.explore.unlocked(place: passage.$1), destination: unlocked);
+        } else if (a.item.isNotEmpty) {
+          _notify(strings.explore.holding(item: s.story.itemName(a.item)));
         }
-        // A witness keeps talking while they lead the way or the player
-        // moves on. Only the Prompter's page waits for the last word.
-        final Future<void> said = _speak(person.greeting, speaker: person);
-        if (a.cameo || person.curtainCall) {
-          await said;
-        }
-      } else {
-        // Words said aloud come first, then what the hero sees and learns.
-        if (line != null) {
-          await _speak(line, voice: voice, from: a.id);
-          if (!mounted) {
-            return;
+        // The interview has already played its final reply. An ordinary
+        // reaction never queues a second account or delays the room motion.
+        if (!interview) {
+          if (greeting) {
+            final Future<void> said = _speak(person.greeting, speaker: person);
+            if (a.cameo || person.curtainCall) {
+              await said;
+            }
+          } else if (line != null) {
+            unawaited(_speak(line, voice: voice, from: a.id));
           }
         }
+      } else {
         if (_hasScene(s, a.id)) {
           await _showDiscovery(context, s.chapter, a, cue, passage);
         } else {
@@ -163,6 +196,18 @@ mixin _Investigation on State<_SideExploration> {
                 ? strings.common.fieldNotes
                 : strings.explore.holding(item: s.story.itemName(a.item)),
           );
+          if (mounted && document != null) {
+            // The hidden handwriting and repainted smile belong to the
+            // observer, not to the person who wrote the original note.
+            final String? reaction = switch (key) {
+              'stage_lise' => strings.inquiry.handwriting,
+              'circus_diary' => strings.inquiry.paint,
+              _ => null,
+            };
+            if (reaction != null) {
+              unawaited(_speak(reaction));
+            }
+          }
         }
       }
     }
@@ -180,7 +225,7 @@ mixin _Investigation on State<_SideExploration> {
     if (_teachCombination) {
       setState(() => _teachCombination = false);
     }
-    _inventory(context, s);
+    _inventory(context, s, cue);
   }
 
   void _map() {

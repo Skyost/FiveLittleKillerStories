@@ -400,6 +400,9 @@
           "id": "ferry",
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 1],
+            "exhibit": 0,
+            "samples": [],
             "answer": [
               1
             ]
@@ -420,6 +423,9 @@
           ],
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 1],
+            "exhibit": 1,
+            "samples": [],
             "answer": [
               1
             ]

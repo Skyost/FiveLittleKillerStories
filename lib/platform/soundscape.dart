@@ -56,7 +56,12 @@ class Soundscape {
       // All presets feed one physical receiver. Switching stations cuts
       // the previous carrier even if its call sign is still playing.
       final bool receiver = name.startsWith('callsign-');
-      final String channel = receiver ? 'receiver' : name;
+      final bool comparison = name.startsWith('comparison-');
+      final String channel = receiver
+          ? 'radio-calls'
+          : comparison
+          ? 'radio-comparison'
+          : name;
       try {
         AudioPlayer? voice = _effects[channel];
         final bool first = voice == null;
@@ -69,7 +74,7 @@ class Soundscape {
         } else {
           await voice.stop();
         }
-        if (first || receiver) {
+        if (first || receiver || comparison) {
           await voice.setSource(AssetSource('audio/$name.wav'));
         }
         if (_current != null && _closed == null && ticket == _cueRevision) {

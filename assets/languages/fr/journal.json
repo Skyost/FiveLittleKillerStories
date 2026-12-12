@@ -2,16 +2,32 @@
   "current": "EN COURS",
   "understood": "CE QUE TU AS COMPRIS",
   "insights(map)": {
-    "tales": "Au feu, chacun de tes amis raconte une histoire et t’y donne son rôle.",
-    "stray": "Dans ces histoires traînent les affaires d’un enfant dont personne ne parle.",
-    "same": "D’une histoire à l’autre, les mêmes objets reviennent. C’est le même enfant.",
-    "four": "Tes amis se souviennent de quatre enfants. Les indices en comptent cinq.",
-    "adrian": "Le cinquième s’appelle Adrian. Il n’a jamais pu dire son prénom à l’antenne.",
-    "prompter": "Le souffleur compte toujours une personne de plus que prévu."
+    "tales": "Au feu, chacun raconte une histoire. Tu entres dans le rôle qu’on te confie.",
+    "photo": "Au dos de la photo de classe, cinq prénoms. Le dernier est presque effacé.",
+    "rose": "Blanc voulait découper le garçon. Rose a refusé et comptait le dénoncer.",
+    "motive": "Blanc a tué Rose pour effacer le tirage qui prouvait la présence du petit.",
+    "four": "Freddy ne compte que quatre camarades, lui compris. La photo en montre cinq.",
+    "missing": "Quelqu’un a-t-il aussi effacé le garçon de leurs souvenirs ?",
+    "fall": "Billy croyait être seul. Adrian connaît la marche exacte où il est tombé.",
+    "witness": "Le garçon de la photo aurait-il vu Billy tomber ?",
+    "passenger": "La passeuse a ramené deux garçons au quai, Jason et Adrian.",
+    "forgot": "Au feu, Jason ne se souvient plus d’Adrian dans la barque.",
+    "hidden": "Rose a gardé son visage sur la photo. Émile l’a caché dans la caisse de l’orgue.",
+    "silence": "À minuit, l’antenne a coupé juste avant le prénom d’Adrian. La cire a continué de tourner.",
+    "borrow": "Adrian garde les lèvres closes. Ta voix continue dans le poste.",
+    "seat": "Si tu lui prêtes ta voix, qui restera dans le poste ?",
+    "umbrella": "Le parapluie jaune du bureau de Freddy est aussi au cirque.",
+    "thread": "Une bobine de fil rouge au dépôt et dans le manteau n° 5.",
+    "prompter": "Le souffleur change de métier et compte toujours une personne de trop."
   },
   "keepsakes": "SOUVENIRS DE LA VEILLÉE",
   "empty": "Tes premières observations seront consignées ici.",
   "remarks": "CE QUI NE COLLE PAS",
   "hunt": "ON TE CHERCHE",
-  "prompter": "LE CARNET DU SOUFFLEUR · ${met}/${total}"
+  "prompter": "LE CARNET DU SOUFFLEUR · ${met}/${total}",
+  "groups": [
+    "Faits",
+    "Contradictions",
+    "Hypothèses"
+  ]
 }

@@ -71,7 +71,7 @@ void main() {
     expect(s.held, 'emptyTorch');
     await tester.pump(const Duration(milliseconds: 420));
     expect(find.text('Continue'), findsNothing);
-    expect(find.text(s.story.discoveries['torch']!.text), findsOneWidget);
+    expect(find.text(strings.explore.holding(item: s.story.itemName('emptyTorch'))), findsOneWidget);
     await store.save(s);
     final (Session, bool) restored = await store.open(stories);
     expect(restored.$2, isTrue);

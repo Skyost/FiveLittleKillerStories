@@ -83,11 +83,23 @@ class Puzzle {
       prompt = text.prompt,
       labels = text.labels,
       answer = _values(data, 'answer'),
+      testimony = _values(data, 'testimony'),
+      exhibit = data['exhibit'] as int?,
+      samples = _values(data, 'samples'),
       start = _values(data, 'start'),
       positions = text.positions ?? const [],
       grid = _words(data, 'grid'),
       replies = text.replies ?? const [],
       image = data['image'] as String? ?? '';
+
+  /// Questions whose answers are material to this testimony.
+  final List<int> testimony;
+
+  /// Detail to confront the witness with, indexed from zero.
+  final int? exhibit;
+
+  /// Sections that must actually be compared before choosing a detail.
+  final List<int> samples;
 
   /// Spoken replies indexed by interview question or single-choice answer.
   final List<String> replies;

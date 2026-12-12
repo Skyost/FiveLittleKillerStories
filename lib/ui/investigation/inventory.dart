@@ -1,9 +1,10 @@
 part of '../game_app.dart';
 
-Future<void> _inventory(BuildContext context, Session s) => _sheet<void>(context, strings.bag.title, _Bag(s));
+Future<void> _inventory(BuildContext context, Session s, ValueChanged<String> cue) => _sheet<void>(context, strings.bag.title, _Bag(s, cue));
 
 class _Bag extends StatefulWidget {
-  const _Bag(this.s);
+  const _Bag(this.s, this.cue);
+  final ValueChanged<String> cue;
   final Session s;
   @override
   State<_Bag> createState() => _BagState();
@@ -107,9 +108,27 @@ class _BagState extends State<_Bag> {
               );
             },
           ),
+        if (!combining && s.seen.any(_isEvidence)) ...[
+          const Divider(),
+          Text(strings.inquiry.pocket.toUpperCase(), style: _label()),
+          for (final String id in s.seen.where(_isEvidence))
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(s.story.discoveries[id]!.name),
+              onTap: () {
+                final Discovery proof = s.story.discoveries[id]!;
+                _note(context, proof.name, proof.text, document: _document(s, id, widget.cue));
+              },
+            ),
+        ],
       ],
     );
   }
+
+  bool _isEvidence(String id) => switch ((widget.s.story.id, id)) {
+    ('noir', 'negatives' || 'ticket') || ('forest', 'tally') || ('radio', 'wax') => true,
+    _ => false,
+  };
 }
 
 /// Pixel icon of a bag item. The file in `assets/items/` is named after the

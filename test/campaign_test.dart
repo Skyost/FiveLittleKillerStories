@@ -137,6 +137,9 @@ void main() {
     expect(expected.difference(pictures), isEmpty, reason: 'Missing pictures');
   });
   test('Every illustrated location, recording, and dependency exists in the bundle', () async {
+    for (int section = 0; section < 3; section++) {
+      expect((await rootBundle.load('assets/audio/comparison-$section.wav')).lengthInBytes, greaterThan(10000));
+    }
     final Map<String, Stage> stages = await loadStages();
     for (final story in stories) {
       expect((await rootBundle.load('assets/audio/${story.id}.mp3')).lengthInBytes, greaterThan(10000));
@@ -176,98 +179,176 @@ void main() {
       expect(story.discoveries.keys, containsAll(story.milestones.keys));
     }
   });
-  test('Six chapters from a blank save, all tools, every clue, five duels and both endings', () {
-    Session s = Session(stories);
-    for (int i = 0; i < stories.length; i++) {
-      final Story story = stories[i];
-      expect(s.phase, Phase.opening);
-      s.begin();
-      expect(s.chapter, i);
-      s.travel(5);
-      expect(s.room, 0);
-      for (final String id in walks[i].split(' ')) {
-        if (id.startsWith('&')) {
-          final Recipe r = walkthroughRecipe(story, id);
-          expect(s.bag, containsAll(r.parts));
-          expect(s.combine(r.parts.first, r.parts.last), r.text);
-          expect(s.bag, contains(r.result));
-          expect(s.bag, isNot(contains(r.parts.first)));
+  for (final thorough in [false, true]) {
+    test(
+      thorough ? 'Six chapters from a blank save, all tools, every clue, five duels and both endings' : 'The main path carries the mystery without clues, keepsakes, cameos or optional conversations',
+      () {
+        Session s = Session(stories);
+        for (int i = 0; i < stories.length; i++) {
+          final Story story = stories[i];
+          expect(s.phase, Phase.opening);
+          s.begin();
+          expect(s.chapter, i);
+          s.travel(5);
+          expect(s.room, 0);
+          for (final String id in walks[i].split(' ')) {
+            if (id.startsWith('&')) {
+              final Recipe r = walkthroughRecipe(story, id);
+              expect(s.bag, containsAll(r.parts));
+              expect(s.combine(r.parts.first, r.parts.last), r.text);
+              expect(s.bag, contains(r.result));
+              expect(s.bag, isNot(contains(r.parts.first)));
+              continue;
+            }
+            final Discovery a = story.discoveries[id]!;
+            if (!thorough && (a.secret || a.cameo || a.clue)) {
+              continue;
+            }
+            _walkToRoom(s, located(story, id));
+            expect(s.place.actions, contains(a), reason: '${story.id}/$id');
+            s.stand(s.place.world.targets[id]!);
+            if (a.tools.isNotEmpty && !a.tools.contains(s.held)) {
+              s.equip(a.tools.firstWhere(s.bag.contains));
+            }
+            expect(s.blocked(a), isEmpty, reason: '${story.id}/$id');
+            if (a.puzzle case final Puzzle p) {
+              expect(s.discover(a), isFalse);
+              final m = Mechanism(p);
+              expect(m.solved, isFalse, reason: id);
+              for (final String ch in controlScripts[story.id]![id]!.split('')) {
+                final int i = int.parse(ch, radix: 36);
+                if (p.kind == PuzzleKind.interview && i >= p.labels.length) {
+                  expect(m.canCompare, isTrue, reason: id);
+                  exhibits[id]!.forEach(m.inspect);
+                  expect(m.present(), isTrue, reason: id);
+                }
+                m.press(i);
+              }
+              expect(m.solved, isTrue, reason: '${story.id}/$id: ${m.values}, ${m.detail}, cell ${m.spot}');
+            }
+            expect(s.discover(a, solved: a.puzzle != null), isTrue);
+            final String before = s.encode();
+            s = Session.decode(stories, before);
+            expect(s.encode(), before);
+            if (s.phase == Phase.fireside) {
+              expect(id, 'engineer');
+              s.hearWitness(RadioWitness.freddy);
+              s = Session.decode(stories, s.encode());
+              expect(s.radioWitness, RadioWitness.freddy);
+              s.resumeBroadcast();
+            }
+          }
+          if (thorough) {
+            expect(s.seen, story.discoveries.keys.where((id) => i < 5 || !['prompter', 'driver', 'bus'].contains(id)).toSet(), reason: story.id);
+          } else {
+            expect(s.clues, isEmpty);
+            expect(s.asked, isEmpty);
+            expect(s.cameos, isEmpty);
+          }
+          expect(s.beats, story.milestones.length - (i == 5 ? 1 : 0));
+          if (i < 5) {
+            expect(s.phase, Phase.encounter);
+            final List<int> actions = switch (i) {
+              0 => [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+              1 => [2, 0, 0, 1, 2, 1, 2, 0, 0, 2, 0, 1, 2, 0],
+              2 => woodWalk,
+              3 => [1, 0, 2, 0, 2, 1, 2, 1, 0],
+              _ => [2, 1, 0, 0, 2, 2],
+            };
+            for (final int action in actions) {
+              s.playEncounter(action);
+              final Session loaded = Session.decode(stories, s.encode());
+              expect(loaded.encounter.checkpoint(), s.encounter.checkpoint());
+              s = loaded;
+            }
+            final Confrontation c = s.encounter;
+            expect(c.won, isTrue, reason: '${story.id} score ${c.score}, hiker ${c.hiker}, shadow ${c.shadow}, ${c.feedback}');
+            s.endEncounter();
+            expect(s.phase, Phase.closing);
+            for (int moment = 1; moment <= 3; moment++) {
+              s.next();
+              s = Session.decode(stories, s.encode());
+              expect(s.returnStep, moment);
+              expect(s.phase, Phase.closing);
+            }
+            expect(s.insights, contains([Insight.four, Insight.fall, Insight.forgot, Insight.hidden, Insight.borrow][i]));
+            s.next();
+          }
+        }
+        expect(
+          s.insights,
+          containsAll([Insight.photo, Insight.rose, Insight.motive, Insight.four, Insight.fall, Insight.passenger, Insight.forgot, Insight.hidden, Insight.silence, Insight.borrow, Insight.seat]),
+        );
+        expect(s.memories.length, thorough ? 5 : 0);
+        expect(s.phase, Phase.choice);
+        s.answer(followRoad: false);
+        expect(s.phase, Phase.trapped);
+        s.retry();
+        expect(s.phase, Phase.choice);
+        s.answer(followRoad: true);
+        expect(s.room, 5);
+        expect(s.cameos, thorough ? chapterIds.take(5) : isEmpty);
+        expect(s.present(s.place.residents.firstWhere((r) => r.curtainCall)), thorough);
+        for (final id in [if (thorough) 'prompter', 'driver', 'bus']) {
+          s.stand(s.place.world.targets[id]!);
+          expect(s.discover(s.story.discoveries[id]!), isTrue);
+        }
+        expect(s.phase, Phase.survived);
+        expect(s.won, isTrue);
+        s.replay(1);
+        expect(s.memories.length, thorough ? 5 : 0);
+        expect(s.bag, isEmpty);
+        expect(s.phase, Phase.opening);
+      },
+    );
+  }
+
+  test('An answer needs material testimony and a matching exhibit, including after a refusal', () {
+    int count = 0;
+    for (final story in stories) {
+      for (final Discovery action in story.discoveries.values) {
+        final Puzzle? p = action.puzzle;
+        if (p == null || p.kind != PuzzleKind.interview) {
           continue;
         }
-        final Discovery a = story.discoveries[id]!;
-        _walkToRoom(s, located(story, id));
-        expect(s.place.actions, contains(a), reason: '${story.id}/$id');
-        s.stand(s.place.world.targets[id]!);
-        if (a.tools.isNotEmpty && !a.tools.contains(s.held)) {
-          s.equip(a.tools.firstWhere(s.bag.contains));
+        count++;
+        final m = Mechanism(p);
+        final int answer = p.labels.length + p.answer.single;
+        p.testimony.skip(1).forEach(m.press);
+        m.inspect(p.exhibit!);
+        expect(m.present(), isFalse);
+        m.press(answer);
+        expect(m.solved, isFalse);
+        m.press(p.testimony.first);
+        expect(m.canCompare, isTrue);
+        m.inspect(p.exhibit!);
+        if (p.samples.isNotEmpty) {
+          expect(m.present(), isFalse);
+          p.samples.forEach(m.inspect);
         }
-        expect(s.blocked(a), isEmpty, reason: '${story.id}/$id');
-        if (a.puzzle case final Puzzle p) {
-          expect(s.discover(a), isFalse);
-          final m = Mechanism(p);
-          expect(m.solved, isFalse, reason: id);
-          for (final String ch in controlScripts[story.id]![id]!.split('')) {
-            m.press(int.parse(ch, radix: 36));
-          }
-          expect(m.solved, isTrue, reason: '${story.id}/$id: ${m.values}, ${m.detail}, cell ${m.spot}');
-        }
-        expect(s.discover(a, solved: a.puzzle != null), isTrue);
-        final String before = s.encode();
-        s = Session.decode(stories, before);
-        expect(s.encode(), before);
-        if (s.phase == Phase.fireside) {
-          expect(id, 'engineer');
-          s.hearWitness(RadioWitness.freddy);
-          s = Session.decode(stories, s.encode());
-          expect(s.radioWitness, RadioWitness.freddy);
-          s.resumeBroadcast();
-        }
-      }
-      expect(s.seen, story.discoveries.keys.where((id) => i < 5 || !['prompter', 'driver', 'bus'].contains(id)).toSet(), reason: story.id);
-      expect(s.beats, story.milestones.length - (i == 5 ? 1 : 0));
-      if (i < 5) {
-        expect(s.phase, Phase.encounter);
-        final List<int> actions = switch (i) {
-          0 => [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
-          1 => [2, 0, 0, 1, 2, 1, 2, 0, 0, 2, 0, 1, 2, 0],
-          2 => woodWalk,
-          3 => [1, 0, 2, 0, 2, 1, 2, 1, 0],
-          _ => [2, 1, 0, 0, 2, 2],
-        };
-        for (final int action in actions) {
-          s.playEncounter(action);
-          final Session loaded = Session.decode(stories, s.encode());
-          expect(loaded.encounter.checkpoint(), s.encounter.checkpoint());
-          s = loaded;
-        }
-        final Confrontation c = s.encounter;
-        expect(c.won, isTrue, reason: '${story.id} score ${c.score}, hiker ${c.hiker}, shadow ${c.shadow}, ${c.feedback}');
-        s.endEncounter();
-        expect(s.phase, Phase.closing);
-        s.next();
+        m.inspect((p.exhibit! + 1) % 3);
+        expect(m.present(), isFalse);
+        m.press(answer);
+        expect(m.solved, isFalse);
+        m.inspect(p.exhibit!);
+        expect(m.present(), isTrue);
+        m.press(p.labels.length + (p.answer.single + 1) % 3);
+        expect(m.accepted, isFalse);
+        m.press(answer);
+        expect(m.solved, isFalse, reason: action.id);
+        m.inspect(p.exhibit!);
+        expect(m.present(), isTrue);
+        m.press(answer);
+        expect(m.solved, isTrue);
+        m.reset();
+        expect(m.heard, isEmpty);
+        expect(m.inspected, isEmpty);
+        expect(m.solved, isFalse);
       }
     }
-    expect(s.memories.length, 5);
-    expect(s.phase, Phase.choice);
-    s.answer(followRoad: false);
-    expect(s.phase, Phase.trapped);
-    s.retry();
-    expect(s.phase, Phase.choice);
-    s.answer(followRoad: true);
-    expect(s.room, 5);
-    expect(s.cameos, chapterIds.take(5), reason: 'the walkthrough meets the prompter in every tale');
-    expect(s.present(s.place.residents.firstWhere((r) => r.curtainCall)), isTrue);
-    for (final id in ['prompter', 'driver', 'bus']) {
-      s.stand(s.place.world.targets[id]!);
-      expect(s.discover(s.story.discoveries[id]!), isTrue);
-    }
-    expect(s.phase, Phase.survived);
-    expect(s.won, isTrue);
-    s.replay(1);
-    expect(s.memories.length, 5);
-    expect(s.bag, isEmpty);
-    expect(s.phase, Phase.opening);
+    expect(count, 11);
   });
+
   test('Missed interviews block the next mechanism and remain reachable from an older save at the finale', () {
     for (final (int chapter, String witness, String interview, String mechanism) in const [
       (2, 'ferry', 'passenger', 'level'),

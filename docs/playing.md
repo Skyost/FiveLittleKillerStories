@@ -43,9 +43,11 @@ A locked door and its lock respond to the same action. When you have the bedroom
 
 The friends turn towards the speaker at the fire. In a tale, standing still for a few seconds gives each storyteller time for a personal gesture. Some details in the scenery react to what you have just read or change when you come back. You can solve every puzzle with the system’s reduced motion setting on. It skips these effects and makes pickups and door crossings immediate once you reach them.
 
-Whoever speaks, a witness, a voice on the line or your own character, does so in a bubble above their head, with their name. A long speech continues in the next bubble: an arrow shows that more is coming. Touch the bubble or press E, Enter or Space to move on, or wait for it to turn by itself. You can keep walking while a witness talks or leads the way. What you see and learn opens a field note after any words said aloud. Interviews, documents and mechanisms pause the action. Simple pickups and opened passages appear as a short notice at the top of the screen, which is kept for the game’s own messages.
+A bubble identifies whoever is speaking. A voice on the phone comes from the receiver. An arrow marks a longer speech. Touch the bubble or press E, Enter or Space to advance, or let the next line appear on its own. You can walk while someone speaks. Ask again if you missed a request. Simple pickups and opened passages appear at the top of the screen.
 
-The notebook opens with “What you have worked out”: a few plain sentences that add up what the clues have shown so far, across the tales. Examine an object again or read the notebook to revisit a full observation.
+The notebook keeps the full account, including the witness’s initial request. “What you have worked out” separates facts, contradictions and open questions. Some questions disappear when you learn the answer.
+
+Match a tram stop to its ticket punch by selecting it on the map. You can highlight a line on a poster or unfold a note to see the rest of the page. Look in the bag for the evidence you’ve collected. You can handle a copy again in the notebook.
 
 Turn the class photo over, compare the three negatives by time or turn the wax disc. You can fit the loose portrait to the class photo when you have both pieces. This also works through “Combine” in the bag. Handling a copy in the notebook leaves the bag alone.
 
@@ -53,7 +55,11 @@ Try Lise’s steps in front of the mirror, line up the two sets of height marks 
 
 ## Mechanisms
 
-A mechanism gives way as soon as it is set right: there is nothing to confirm. Some react to every move: a set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like, and the notebook stays one tap away.
+During an interview, ask about the details that might explain what happened. When you have enough to go on, bring out the evidence. Select a detail, show it to the witness and tell them what you think it means. If they object, you can question them again or try another detail. The book stays open to you throughout. Leaving early lets you start the exchange again.
+
+At the cutting lathe, slide along the two recordings or choose a passage with its button. Listen to the copy and then the original in each of the three sections. Each recording also has a visible trace and a written description.
+
+A mechanism gives way as soon as it is set right. A set of points immediately shows the tram’s new route, a vane drags its neighbours along, and a siding gives the wagons back in reverse order. You can retry any mechanism as often as you like.
 
 ## The hunt
 
@@ -85,7 +91,9 @@ The current objective is shown at the top left, and the number of objectives don
 
 The eye lists only nearby objects and people. If there’s nothing nearby, walk a few steps and look again.
 
-Choose “Rejoin the others” at the end of a tale to speak to friends before the next storyteller starts. After your first return to the fire, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. They are kept from one tale to the next, and the notebook gathers them, with the friends’ answers that don’t add up, under “What doesn’t add up”. Whoever finds them all discovers, at dawn, another ending to both paths.
+At the end of each tale a friend brings something back to the fire. Use the object or activate the button below it to see what the others remember. After their exchange you can still walk around the fire and question friends before listening to the next storyteller.
+
+After your first return, “Tales heard” lets you replay finished chapters and complete your keepsake collection. Each of the five tales also hides three optional unsettling details. The notebook keeps them across chapters alongside the friends’ answers under “What doesn’t add up”. Finding all fifteen adds a passage to both endings.
 
 A small man in a bowler hat also turns up in every tale, always in the same suit, always with his notebook open. Talking to him is optional; the notebook keeps what he wrote.
 

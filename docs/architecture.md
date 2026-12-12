@@ -48,8 +48,12 @@ The inventory is never stored. It is rebuilt from discoveries and assemblies, so
 | `explore` | Side-view exploration of the tale |
 | `fireside` | The radio cuts back to the fire during Adrian’s tale |
 | `encounter` | The confrontation with the tale’s monster |
-| `closing` | The storyteller finishes |
+| `closing` | The closing shot and the playable exchange around the fire |
 | `choice`, `trapped`, `survived` | The three outcomes of the dawn chapter |
+
+Version 1 saves store the optional `returnStep` within `closing`. The film is step 0, the object is step 1 and the two replies are steps 2 and 3. Older saves resume at the film. Only leaving the last reply advances the chapter. The notebook derives facts, contradictions and hypotheses from discoveries, completed returns and specific pairs of clues.
+
+Interview attempts live in `Mechanism`. Leaving an exchange discards its unfinished choices. The session records a successful conversation under the existing discovery ID.
 
 ## Rules
 

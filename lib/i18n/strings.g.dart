@@ -4,7 +4,7 @@
 /// To regenerate, run: `dart run slang`
 ///
 /// Locales: 2
-/// Strings: 3458 (1729 per locale)
+/// Strings: 3824 (1912 per locale)
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -209,6 +209,51 @@ mixin CampTalkText {
     ask,
     reply,
     note,
+  ];
+}
+
+mixin ExchangeText {
+  String get opening;
+  String get object;
+  List<String> get details;
+  String get refusal;
+  String get recognition;
+  String get objection;
+  String get closing;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ExchangeText) return false;
+
+    final fields = $fields;
+    final otherFields = other.$fields;
+    for (int i = 0; i < fields.length; i++) {
+      if (fields[i] != otherFields[i]) return false;
+    }
+
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final fields = $fields;
+    int result = fields.first.hashCode;
+    for (final element in fields.skip(1)) {
+      result *= element.hashCode;
+    }
+
+    return result;
+  }
+
+  List<Object?> get $fields => [
+    opening,
+    object,
+    details,
+    refusal,
+    recognition,
+    objection,
+    closing,
   ];
 }
 

@@ -6,6 +6,8 @@ The ticket in the gutter, the coin below the circus till and the metal reel on t
 
 Freddy’s office has three versions of the class photograph. Removing the red clip leaves the print in its mount. Taking the print leaves the backing exposed. Rose’s copy shows the fifth child that is missing from Freddy’s print, and the smallest portrait on the landing has the matching sailor collar.
 
+Interview close-ups reuse the current backdrop and actor sheets. The negatives and height marks share the notebook artwork. Flutter paints the other evidence, traces, staircase and transmitter in `investigation/exhibits.dart` and `camp/return.dart`. The return to the fire reuses the class portrait, the stage and circus actors and the pierced coin.
+
 | Shipped asset | Origin and use |
 | --- | --- |
 | `assets/exploration/rooms/` | Sets drawn by `tool/draw_side_rooms.py`. Walls, floors, skies and weather are drawn room by room in `tool/side/<tale>.py`; furniture, doors, lamps and far silhouettes come from `tool/side/props.py`. Colour ramps give each tale its identity. The moss floor is used for Jason’s board. |
@@ -19,6 +21,7 @@ Freddy’s office has three versions of the class photograph. Removing the red c
 | `assets/puzzles/` | The depot illustration, made with ImageGen, is cut into tiles for Freddy’s photo puzzle. The three frames of Émile’s negative are composed from the circus characters. |
 | `assets/items/` | 16 × 16 pixel icons drawn by `tool/draw_items.py` in a shared palette with a dark outline. The variants distinguish, among others, the two states of the viewer and the magnet before and after assembly. |
 | `assets/audio/` | The camp ambience, six original tale scores, footsteps and effects. The drop, handclaps, wind, coin, static, tram brakes, replayed footsteps, shutter, receiver and cut-off applause are synthesised by `scene_cue` in `tool/draw_foley.py`. The instrumental recordings use Frank Wen’s FluidR3 GM SoundFont (MIT). The editable scores are in [tool/music/](../tool/music/). `tool/draw_foley.py` synthesises the office telephone’s two bells and the three radio call signs from the pulses in the script. |
+| `assets/audio/comparison-0.wav` through `comparison-2.wav` | Original paired samples synthesised in `tool/draw_foley.py`. Each plays the copy followed by the wax original. Filtered noise, breaths, knocks and a ringing decay correspond to the visible traces in `investigation/exhibits.dart`. |
 | `assets/fonts/` | Barlow Condensed and Spectral, with their SIL Open Font License texts. |
 | `assets/camp/flame.png` and application icons | `tool/draw_app_icon.py` draws eight flame poses at two intensities. It combines one bright frame with the painted stone ring for the transparent README and Web loading icons. Launcher and window icons use a night background. |
 

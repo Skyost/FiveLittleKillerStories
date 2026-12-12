@@ -29,7 +29,7 @@ Widget? _document(Session s, String id, ValueChanged<String> cue, {bool handle =
   ('circus', 'poster') => _Broadside(strings.explore.fares, const [Icons.star, Icons.nightlight_round, Icons.wb_sunny, Icons.confirmation_number], _wine),
   ('radio', 'plate') => _Broadside(strings.explore.channels, const [Icons.cloud, Icons.anchor, Icons.mic], _blueInk),
   ('dawn', 'page') => _Broadside(strings.explore.lights, const [Icons.lightbulb_outline, Icons.lightbulb, Icons.lightbulb_outline], _blueInk),
-  _ => null,
+  _ => _page('${s.story.id}_$id'),
 };
 
 const _parchment = Color(0xffeed9af);
@@ -132,8 +132,15 @@ class _BridgeStamp extends CustomPainter {
   bool shouldRepaint(_BridgeStamp oldDelegate) => false;
 }
 
-class _TramLine extends StatelessWidget {
+class _TramLine extends StatefulWidget {
   const _TramLine();
+  @override
+  State<_TramLine> createState() => _TramLineState();
+}
+
+class _TramLineState extends State<_TramLine> {
+  int? stop;
+
   @override
   Widget build(BuildContext context) => _Paper(
     Row(
@@ -141,37 +148,51 @@ class _TramLine extends StatelessWidget {
       children: [
         for (int i = 0; i < 4; i++)
           Expanded(
-            child: Column(
-              children: [
-                Text(
-                  strings.explore.stops[i],
-                  style: _display(17, color: _blueInk),
-                  textAlign: TextAlign.center,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    children: [
-                      Expanded(child: Container(height: 4, color: i == 0 ? _parchment : _wine)),
-                      Container(
-                        width: 14,
-                        height: 14,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(width: 4, color: _wine),
-                        ),
+            child: Semantics(
+              selected: stop == i,
+              child: InkWell(
+                onTap: () => setState(() => stop = stop == i ? null : i),
+                child: Column(
+                  children: [
+                    Text(
+                      strings.explore.stops[i],
+                      style: _display(17, color: _blueInk),
+                      textAlign: TextAlign.center,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(
+                        children: [
+                          Expanded(child: Container(height: 4, color: i == 0 ? _parchment : _wine)),
+                          Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: stop == i ? _blueInk : _parchment,
+                              border: Border.all(width: 3, color: _wine),
+                            ),
+                          ),
+                          Expanded(child: Container(height: 4, color: i == 3 ? _parchment : _wine)),
+                        ],
                       ),
-                      Expanded(child: Container(height: 4, color: i == 3 ? _parchment : _wine)),
-                    ],
-                  ),
+                    ),
+                    if (i == 1 || i == 2)
+                      Text(
+                        strings.explore.landmarks[i - 1],
+                        style: _display(15, color: _wine),
+                        textAlign: TextAlign.center,
+                      ),
+                    if (stop == i)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: i == 1
+                            ? const SizedBox(width: 38, height: 27, child: CustomPaint(painter: _BridgeStamp()))
+                            : Icon(const [Icons.park, Icons.account_balance, Icons.notifications, Icons.tram][i], size: 28, color: _blueInk),
+                      ),
+                  ],
                 ),
-                if (i == 1 || i == 2)
-                  Text(
-                    strings.explore.landmarks[i - 1],
-                    style: _display(15, color: _wine),
-                    textAlign: TextAlign.center,
-                  ),
-              ],
+              ),
             ),
           ),
       ],
@@ -180,30 +201,96 @@ class _TramLine extends StatelessWidget {
 }
 
 /// The pictures and localised inscriptions are in reading order.
-class _Broadside extends StatelessWidget {
+class _Broadside extends StatefulWidget {
   const _Broadside(this.lines, this.symbols, this.color);
   final List<String> lines;
   final List<IconData> symbols;
   final Color color;
   @override
+  State<_Broadside> createState() => _BroadsideState();
+}
+
+/// Slide the reading marker from one instruction to the next.
+class _BroadsideState extends State<_Broadside> {
+  int? lineIndex;
+  @override
   Widget build(BuildContext context) => _Paper(
     Column(
       children: [
-        for (final (i, line) in lines.indexed)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 10),
-            child: Row(
-              children: [
-                Icon(symbols[i], color: color, size: 22),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(line, style: _display(19, color: color)),
-                ),
-              ],
+        for (final (i, line) in widget.lines.indexed)
+          Semantics(
+            selected: lineIndex == i,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: widget.color,
+                backgroundColor: lineIndex == i ? widget.color : Colors.transparent,
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+              ),
+              onPressed: () => setState(() => lineIndex = lineIndex == i ? null : i),
+              child: Row(
+                children: [
+                  Icon(widget.symbols[i], color: lineIndex == i ? _parchment : widget.color, size: 22),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(line, style: _display(19, color: lineIndex == i ? _parchment : widget.color)),
+                  ),
+                ],
+              ),
             ),
           ),
       ],
     ),
-    color: color,
+    color: widget.color,
   );
+}
+
+Widget? _page(String key) {
+  final List<String>? page = strings.inquiry.papers[key];
+  return page == null ? null : _FoldedPage(page);
+}
+
+/// The player can uncover the bottom half without leaving the discovery.
+/// The accessible account survives in the notebook regardless of the fold.
+class _FoldedPage extends StatefulWidget {
+  const _FoldedPage(this.lines);
+  final List<String> lines;
+  @override
+  State<_FoldedPage> createState() => _FoldedPageState();
+}
+
+class _FoldedPageState extends State<_FoldedPage> {
+  bool open = false;
+  void _fold() => setState(() => open = !open);
+  @override
+  Widget build(BuildContext context) {
+    final Widget margin = open
+        ? Text(
+            widget.lines.last,
+            textAlign: TextAlign.center,
+            style: _prose(19, color: _wine).copyWith(fontStyle: FontStyle.italic),
+          )
+        : const Icon(Icons.expand_more, color: _wine);
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: _fold,
+          excludeFromSemantics: true,
+          child: _Paper(
+            Column(
+              children: [
+                Text(
+                  widget.lines.first,
+                  textAlign: TextAlign.center,
+                  style: _display(20, color: _blueInk),
+                ),
+                const Divider(color: _wine),
+                if (MediaQuery.disableAnimationsOf(context)) margin else AnimatedSize(alignment: Alignment.topCenter, duration: const Duration(milliseconds: 220), child: margin),
+              ],
+            ),
+          ),
+        ),
+        TextButton.icon(onPressed: _fold, icon: Icon(open ? Icons.unfold_less : Icons.unfold_more), label: Text(open ? strings.inquiry.fold : strings.inquiry.unfold)),
+      ],
+    );
+  }
 }

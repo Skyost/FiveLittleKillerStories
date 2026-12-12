@@ -6,6 +6,7 @@ import 'package:five_little_killer_stories/adventure/confrontation.dart';
 import 'package:five_little_killer_stories/adventure/session.dart';
 import 'package:five_little_killer_stories/adventure/stage.dart';
 import 'package:five_little_killer_stories/adventure/story.dart';
+import 'package:five_little_killer_stories/i18n/strings.g.dart';
 import 'package:five_little_killer_stories/ui/game_app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
   reduceMotion(tester);
   useWindow(tester, const Size(1280, 900));
   final s = Session(stories)..chase = false;
+  final Set<String> spoken = {};
   String? lastSave;
   await tester.pumpWidget(
     GameApp(
@@ -49,7 +51,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
       await tester.pump(const Duration(milliseconds: 90));
     }
     await tester.pump();
-    // Spoken words come in bubbles before any field note.
+    // Finish the current speech before trying to interact again.
     await readSpeech(tester);
     await tester.pumpAndSettle();
   }
@@ -104,19 +106,37 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
           } else if (p.kind == PuzzleKind.path) {
             await tap(find.byTooltip(p.labels[i]));
           } else if (p.kind == PuzzleKind.interview && i >= p.labels.length) {
+            await button(strings.inquiry.cases[id]!.object);
+            for (final int detail in exhibits[id]!) {
+              await tap(find.byKey(ValueKey('detail-$detail')));
+            }
+            await button(strings.inquiry.show);
             await button(p.positions[i - p.labels.length]);
+            expect(find.text(strings.inquiry.cases[id]!.closing), findsOneWidget);
+            await button(strings.common.proceed);
           } else {
             await button(p.labels[i]);
           }
+        }
+        if (story.id == 'noir' && id == 'show') {
+          expect(find.text(strings.inquiry.confession), findsNothing);
+          await button(strings.inquiry.badge);
+          expect(find.text(strings.inquiry.confession), findsOneWidget);
+          await button(strings.common.proceed);
         }
         // A device closes on its own once set right, after a short success beat.
         await tester.pumpAndSettle();
         await readSpeech(tester);
         await tester.pumpAndSettle();
       }
+      final String key = '${story.id}_$id';
+      if (strings.staging.lines.containsKey(key)) {
+        spoken.add(key);
+        expect(find.byType(Dialog), findsNothing, reason: 'A second account followed $key');
+      }
       expect(s.seen, contains(id), reason: '${story.id}/$id');
       if (s.phase == Phase.fireside) {
-        expect(find.textContaining(s.place.residents.singleWhere((r) => r.action == id).greeting), findsOneWidget);
+        expect(find.text(strings.broadcast.interruption), findsOneWidget);
         await button('Ask Billy why he’s holding him back');
         await button('Back to the cutting lathe');
       } else if (id == 'threshold') {
@@ -129,6 +149,7 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
           expect(find.text('THE PROMPTER’S PAGE'), findsOneWidget, reason: 'the prompter shows his notebook after speaking');
         }
         await button('Continue');
+        await readSpeech(tester);
       }
     }
     if (chapter < 5) {
@@ -151,9 +172,17 @@ Future<void> playCampaign(WidgetTester tester, List<Story> stories, {required Ma
         c.act(move);
       }
       await button('See how the tale ends');
-      await button(chapter == 4 ? 'Call out to the others' : 'Rejoin the others');
+      await button(chapter == 4 ? strings.endings.returnToRadio : strings.camp.rejoinGroup);
+      final List<String> exchange = strings.inquiry.returns[chapter];
+      expect(find.text(exchange.first), findsOneWidget);
+      await button(exchange[1]);
+      expect(find.text(exchange[2]), findsOneWidget);
+      await button(strings.common.proceed);
+      expect(find.text(exchange[3]), findsOneWidget);
+      await button(chapter == 4 ? strings.camp.callFriends : strings.common.proceed);
     }
   }
+  expect(spoken, strings.staging.lines.keys.toSet());
   expect(find.textContaining(stories.last.transition.text), findsOneWidget);
   await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
   await tester.pumpAndSettle();

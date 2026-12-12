@@ -159,22 +159,32 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         final List<String> labels = [...puzzle.labels, ...puzzle.positions];
         for (final String digit in controlScripts[story.id]![id]!.split('')) {
+          if (puzzle.kind == PuzzleKind.interview && int.parse(digit) >= puzzle.labels.length) {
+            await tester.tap(find.text(strings.inquiry.cases[id]!.object));
+            await tester.pump();
+            await tester.tap(find.byKey(ValueKey('detail-${exhibits[id]!.single}')));
+            await tester.pump();
+            await tester.tap(find.text(strings.inquiry.show));
+            await tester.pump();
+          }
           final Finder button = find.text(labels[int.parse(digit)]).last;
           await tester.ensureVisible(button);
           await tester.pump();
           await tester.tap(button);
           await tester.pump();
         }
+        if (puzzle.kind == PuzzleKind.interview) {
+          await tester.tap(find.text(strings.common.proceed));
+        }
       }
       await pumpUntil(tester, () => s.seen.contains(id));
-      // A witness talks on while the doors open; a hero line comes first.
+      // The room reacts without a field note or a travel button over speech.
       if (!s.place.residents.any((r) => r.action == id)) {
         await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byType(Dialog), findsNothing);
+        expect(find.byKey(const ValueKey('speech-bubble')), findsOneWidget);
         await readSpeech(tester);
-      }
-      if (find.text(strings.common.proceed).evaluate().isNotEmpty) {
-        await tester.pump(const Duration(milliseconds: 400));
-        await tester.tap(find.text(strings.common.proceed));
+        expect(s.room, located(story, id));
       }
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 250));
@@ -463,7 +473,8 @@ void main() {
     await tapClue(tester, kitchen, 236, 88, pickup: 'cell');
     expect(find.byType(Dialog), findsNothing);
     final String text = kitchen.story.discoveries['cell']!.text;
-    expect(find.text(text), findsOneWidget);
+    expect(find.text(strings.explore.holding(item: kitchen.story.itemName('battery'))), findsOneWidget);
+    expect(find.text(text), findsNothing);
     await tester.pump(const Duration(seconds: 7));
     expect(find.text(text), findsNothing);
     await tapClue(tester, kitchen, 236, 88);
@@ -567,6 +578,11 @@ void main() {
       expect(pages.length, greaterThan(1), reason: 'the greeting is too long for one bubble');
       expect(pages.join(' '), lieutenant.greeting);
       expect(find.byType(Dialog), findsNothing);
+      // A missed instruction is still available before the phone call.
+      await tester.tap(find.byKey(const ValueKey('side-witness-lieutenant')));
+      await pumpUntil(tester, () => bubble.evaluate().isNotEmpty);
+      expect(find.descendant(of: bubble, matching: find.text(pages.first)), findsOneWidget);
+      expect(find.text(lieutenant.aside), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
   }
@@ -1110,6 +1126,10 @@ void main() {
     expect(find.byKey(const ValueKey('camp-embers')), findsOneWidget);
     for (int i = 0; i < 4; i++) {
       expect(find.descendant(of: find.byKey(ValueKey('seat-$i')), matching: find.byType(Transform)), findsWidgets);
+    }
+    for (final String label in [strings.endings.returnToRadio, strings.inquiry.returns[4][1], strings.common.proceed]) {
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
     }
     await tester.ensureVisible(find.text(strings.camp.callFriends));
     await tester.pumpAndSettle();

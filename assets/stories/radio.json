@@ -376,6 +376,9 @@
           "id": "engineer",
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 1],
+            "exhibit": 1,
+            "samples": [0, 1, 2],
             "answer": [
               1
             ]
@@ -393,6 +396,9 @@
           ],
           "puzzle": {
             "kind": "interview",
+            "testimony": [1, 2],
+            "exhibit": 2,
+            "samples": [],
             "answer": [
               1
             ]

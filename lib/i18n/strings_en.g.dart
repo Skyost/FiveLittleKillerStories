@@ -66,6 +66,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _Translations$guide$en guide = _Translations$guide$en._(_root);
   @override
+  late final _Translations$inquiry$en inquiry = _Translations$inquiry$en._(_root);
+  @override
   late final _Translations$journal$en journal = _Translations$journal$en._(_root);
   @override
   late final _Translations$juggling$en juggling = _Translations$juggling$en._(_root);
@@ -403,11 +405,7 @@ class _Translations$device$en extends Translations$device$fr {
   @override
   String get terminus => 'TERMINUS';
   @override
-  String get questions => 'QUESTIONS';
-  @override
   String get restart => 'Start over';
-  @override
-  String get deduction => 'YOUR DEDUCTION';
   @override
   String get referencePhoto => 'REFERENCE PHOTO';
   @override
@@ -423,8 +421,6 @@ class _Translations$device$en extends Translations$device$fr {
   @override
   String get routeComplete => 'The route is complete.';
   @override
-  String get responsesAgree => 'The answers line up.';
-  @override
   String get rollPlays => 'The roll plays straight through.';
   @override
   String get pathFound => 'You found the right way through.';
@@ -438,8 +434,6 @@ class _Translations$device$en extends Translations$device$fr {
   String checkpoints({required Object done, required Object total}) => 'MARKERS ${done} / ${total}';
   @override
   String get incoming => 'INCOMING · THE FIRST WAGON IS AT THE POINTS';
-  @override
-  String get wrongDeduction => 'That conclusion doesn’t account for the testimony.';
   @override
   String get siding => 'SIDING · THE LAST ONE IN COMES OUT FIRST';
   @override
@@ -911,6 +905,170 @@ class _Translations$guide$en extends Translations$guide$fr {
   String get escapeKey => 'Esc';
 }
 
+// Path: inquiry
+class _Translations$inquiry$en extends Translations$inquiry$fr {
+  _Translations$inquiry$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  Map<String, ExchangeText> get cases => {
+    'alibi': _Translations$inquiry$cases$alibi$en._(_root),
+    'rose': _Translations$inquiry$cases$rose$en._(_root),
+    'seam': _Translations$inquiry$cases$seam$en._(_root),
+    'testimony': _Translations$inquiry$cases$testimony$en._(_root),
+    'ferry': _Translations$inquiry$cases$ferry$en._(_root),
+    'passenger': _Translations$inquiry$cases$passenger$en._(_root),
+    'photographer': _Translations$inquiry$cases$photographer$en._(_root),
+    'convoy': _Translations$inquiry$cases$convoy$en._(_root),
+    'engineer': _Translations$inquiry$cases$engineer$en._(_root),
+    'curfew': _Translations$inquiry$cases$curfew$en._(_root),
+    'radio': _Translations$inquiry$cases$radio$en._(_root),
+  };
+  @override
+  String get show => 'Present this detail';
+  @override
+  String get consider => 'That means…';
+  @override
+  String get back => 'Listen again';
+  @override
+  String get copy => 'Copy';
+  @override
+  String get wax => 'Wax';
+  @override
+  String get listen => 'Listen to all three sections';
+  @override
+  String get operatorName => 'Emergency line';
+  @override
+  String get pocket => 'Evidence';
+  @override
+  String get tape => 'Your voice on the radio';
+  @override
+  List<List<String>> get returns => [
+    [
+      'Billy, Jason, Michael and me. That’s everyone.',
+      'Point to the cut-out face',
+      'One, two, three, four… No. There were four of us. Why did Blanc cut this boy out?',
+      'So people would say he was never there. Rose refused. That’s why he killed her.',
+    ],
+    [
+      'Where were you, Adrian? The theatre was closed to the public.',
+      'Retrace Billy’s fall',
+      'Front row. You missed the ninth step. You laughed before you cried.',
+      'Wait… The boy in the photo, in the front row… Was that you?',
+    ],
+    [
+      'Mum saved me in the flood. I was alone in the boat.',
+      'Bring the two marks together',
+      'Jason, you just said his name. Adrian. He’s sitting right there.',
+      'Adrian? I… Why can’t I see you on the quay any more?',
+    ],
+    [
+      'I gave him back his portrait. Now where’s my coin?',
+      'Follow the coin',
+      'Rose kept your picture. Émile hid you in his crate. They were both protecting you, Adrian.',
+      'What about you, Michael? Can I keep your coin?',
+    ],
+    [
+      'At midnight they cut me off before my name. Are you listening?',
+      'Lift Adrian’s finger off the button',
+      '… and tomorrow, clear skies over the lake…',
+      'You lent me your seat. Now even when you go quiet, I can tell my story in your voice.',
+    ],
+  ];
+  @override
+  String get badge => 'Show the broken point';
+  @override
+  String get deny => 'A silhouette and a glint. Is that all you’ve got, Freddy?';
+  @override
+  String get order => 'The times, Freddy. Read the times.';
+  @override
+  String get point => 'One point missing, all right. Have you got the badge to compare it with, Freddy?';
+  @override
+  List<String> get sounds => [
+    'The same hiss on both takes.',
+    'One breath on the copy. Four on wax.',
+    'The copy cuts out. Four knocks on wax. The last one rings.',
+  ];
+  @override
+  Map<String, String> get after => {
+    'blanc': 'Show me a broken point on a scrap of paper if you like. I’m going home.',
+    'rose': 'You found his face… Don’t let him slip out of the picture again.',
+    'usher': 'You’ve got her card. I’ll let you take her the flowers, Billy.',
+    'ferry': 'Adrian. This time I’ll paint his name on the quay.',
+    'tailor': 'Don’t shut the door. Let him breathe, just like Émile did.',
+    'engineer': 'I never erased that last take. Even when they told me to.',
+  };
+  @override
+  String get unfold => 'Unfold the page';
+  @override
+  String get fold => 'Fold back';
+  @override
+  Map<String, List<String>> get papers => {
+    'noir_clock': [
+      'Last departure  ·  6:10',
+      'After the last stop, send the tram back to the depot. Otherwise I can’t get into the studio.\nRose',
+    ],
+    'noir_signals': [
+      'Elms    •\nBridge    • •\nBells    ━',
+      'Last trip     ━      •      • •',
+    ],
+    'stage_mirror': [
+      'I raise my right hand. My reflection raises its left.',
+      'In the centre we bow together.\nLise',
+    ],
+    'stage_lise': [
+      'Don’t be ashamed to clap when you’re scared.',
+      'I clap too, to check I still have hands.\nLise',
+    ],
+    'stage_lining': [
+      'Silver    ·    linen\nCopper    ·    silk\nGold    ·    wool',
+      'Hems, left to right\nKing   ·   Bird   ·   Moon',
+    ],
+    'forest_ledger': [
+      'Footbridge under water. Cross by the stones.',
+      'Alder first, then cedar. Never touch the birch on the island.',
+    ],
+    'forest_wind': [
+      'Nursery weathervanes\nEach tree has a favourite wind.',
+      'Birch   ↑   north\nAlder   ←   west\nCedar   →   east',
+    ],
+    'circus_diary': [
+      'Let me keep one photo where I’m frowning.',
+      'Just one.',
+    ],
+    'radio_manual': [
+      'Night setting\n2   ·   0   ·   3',
+      'Return from the archives\n○ ─────── ○',
+    ],
+    'radio_weather': [
+      'Lake   −1\nWind   +2\nRain   −3',
+      'For the night channel, ignore the signs.',
+    ],
+    'radio_calls': [
+      'Small plug   ·   lake\nMedium   ·   switchboard\nLarge   ·   archives',
+      'Last call\nSwitchboard → Archives → Lake',
+    ],
+    'dawn_label': [
+      'Two lines are still replaying the midnight tests.',
+      'Before sending anyone out on the road, ask the person on the line what they can see from their window.',
+    ],
+  };
+  @override
+  String get confession => 'I killed Rose to get rid of that print. And here you are making another one.';
+  @override
+  List<String> get stations => [
+    'The jetty',
+    'The lookout',
+    'The studios',
+  ];
+  @override
+  String get handwriting => 'The next line… That’s my handwriting.';
+  @override
+  String get paint => 'Someone painted his smile back on. In every photo.';
+}
+
 // Path: journal
 class _Translations$journal$en extends Translations$journal$fr {
   _Translations$journal$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -924,12 +1082,23 @@ class _Translations$journal$en extends Translations$journal$fr {
   String get understood => 'WHAT YOU HAVE WORKED OUT';
   @override
   Map<String, String> get insights => {
-    'tales': 'At the fire, each of your friends tells a story and hands you their part.',
-    'stray': 'These stories are littered with the belongings of a child nobody mentions.',
-    'same': 'The same objects keep coming back from one story to the next. It is the same child.',
-    'four': 'Your friends remember four children. The clues count five.',
-    'adrian': 'The fifth is called Adrian. He never got to say his name on air.',
-    'prompter': 'The Prompter always counts one more person than expected.',
+    'tales': 'At the fire, each friend tells a story. You play the part they give you.',
+    'photo': 'Five names on the back of the class photo. The last is almost rubbed away.',
+    'rose': 'Blanc wanted the boy cut out. Rose refused and meant to report him.',
+    'motive': 'Blanc killed Rose to destroy the print that proved the boy was there.',
+    'four': 'Freddy remembers four children including himself. The photo shows five.',
+    'missing': 'Did someone erase the boy from their memories too?',
+    'fall': 'Billy thought he was alone. Adrian knows the exact step he fell on.',
+    'witness': 'Could the boy in the picture have seen Billy fall?',
+    'passenger': 'The ferrywoman brought two boys to the quay, Jason and Adrian.',
+    'forgot': 'At the fire, Jason no longer remembers Adrian in the boat.',
+    'hidden': 'Rose kept his face in the picture. Émile hid him in the organ crate.',
+    'silence': 'At midnight the station cut out just before Adrian’s name. The wax kept turning.',
+    'borrow': 'Adrian’s lips are shut. Your voice keeps going on the radio.',
+    'seat': 'If you lend him your voice, who will be left on the radio?',
+    'umbrella': 'Freddy’s yellow umbrella from the office turns up at the circus.',
+    'thread': 'A spool of red thread at the depot and in coat no. 5.',
+    'prompter': 'The Prompter changes jobs and always counts one extra person.',
   };
   @override
   String get keepsakes => 'KEEPSAKES FROM THE VIGIL';
@@ -941,6 +1110,12 @@ class _Translations$journal$en extends Translations$journal$fr {
   String get hunt => 'SOMEONE’S LOOKING FOR YOU';
   @override
   String prompter({required Object met, required Object total}) => 'THE PROMPTER’S NOTEBOOK · ${met}/${total}';
+  @override
+  List<String> get groups => [
+    'Facts',
+    'Contradictions',
+    'Theories',
+  ];
 }
 
 // Path: juggling
@@ -1158,7 +1333,7 @@ class _Translations$staging$en extends Translations$staging$fr {
   Map<String, String> get lines => {
     'noir_phone': 'Bells market hall, copy that. No. 17 is open.',
     'noir_clip': 'The photo’s slipping…',
-    'noir_key': 'On the key’s envelope, “For whoever starts again.”',
+    'noir_key': 'Rose wrote “For the one who starts again”.',
     'noir_letter': 'A note from Rose: close the shutters before reading.',
     'noir_door': 'That smell of darkroom chemicals…',
     'noir_shutters': 'Four dots on the paper.',
@@ -1181,7 +1356,7 @@ class _Translations$staging$en extends Translations$staging$fr {
     'stage_diagram': 'They rehearse in total darkness.',
     'stage_practice': 'There! Steps down to the pit.',
     'stage_piano': 'Who’s coming up to take a bow?',
-    'stage_tribute': 'That’s Lise’s spot.',
+    'stage_tribute': 'The Mask stopped… He can’t steal Lise’s bow now.',
     'stage_model': 'A door between the shadows.',
     'stage_cast': 'Silver Moon. Gold Bird. Copper King.',
     'stage_coat': 'Lise’s steps, sewn into the lining!',
@@ -1211,12 +1386,12 @@ class _Translations$staging$en extends Translations$staging$fr {
     'circus_silks': 'Organ first, then costumes, then stands.',
     'circus_wagons': 'The train’s heading for the terminus.',
     'radio_buoy': 'Five notches. “One of the names never went out on air.”',
-    'radio_switch': 'The last voice came from the archives. I’ll take the cord.',
+    'radio_switch': 'The last voice came from the archives.',
     'radio_headset': 'Red thread on the headset. The plug’s been cut off.',
     'radio_catalog': 'Lake, drawer 3. Rain, 1. Wind, 7.',
     'radio_cabinet': 'The night watch manual!',
     'radio_tune': 'The studio lights come on.',
-    'radio_mic': 'This is Radio Bluestock…',
+    'radio_mic': 'This is Radio Bluestock… The mast hatch just opened.',
     'radio_patch': 'A light underwater.',
     'radio_pulse': 'Pulses at 1, 4, 6 and 10 seconds.',
     'radio_pulsecode': 'The mail drawers just sprang open.',
@@ -1744,6 +1919,303 @@ class _Translations$camp$talks$circus_laugh$en extends Translations$camp$talks$c
   String get reply => '“Émile’s mouth was shut. It was the masks laughing.” Jason listens. “Can you still hear it too?”';
 }
 
+// Path: inquiry.cases.alibi
+class _Translations$inquiry$cases$alibi$en extends Translations$inquiry$cases$alibi$fr with ExchangeText {
+  _Translations$inquiry$cases$alibi$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'I told the lieutenant everything.';
+  @override
+  String get object => 'Take the negatives out of your bag';
+  @override
+  List<String> get details => [
+    'Rose standing',
+    'The umbrella',
+    'Badge in the flash',
+  ];
+  @override
+  String get refusal => 'Rose, her umbrella… Where am I in that picture?';
+  @override
+  String get recognition => 'Just a reflection. Twenty of us wear that badge.';
+  @override
+  String get objection => 'Look again. What’s shining across from her?';
+  @override
+  String get closing => 'You’ll never prove that badge is mine.';
+}
+
+// Path: inquiry.cases.rose
+class _Translations$inquiry$cases$rose$en extends Translations$inquiry$cases$rose$fr with ExchangeText {
+  _Translations$inquiry$cases$rose$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'Freddy! Do you still have my ticket?';
+  @override
+  String get object => 'Match your ticket to the stubs';
+  @override
+  List<String> get details => [
+    '16 and 17',
+    '17 and 17',
+    '17 and 18',
+  ];
+  @override
+  String get refusal => 'He never advanced the counter between them.';
+  @override
+  String get recognition => 'Same number. Two little hands asking me for their tickets.';
+  @override
+  String get objection => 'The fare was right. Look who’s missing.';
+  @override
+  String get closing => 'Blanc asked me to cut the little boy out of the picture. I refused. Tomorrow I’ll report him.';
+}
+
+// Path: inquiry.cases.seam
+class _Translations$inquiry$cases$seam$en extends Translations$inquiry$cases$seam$fr with ExchangeText {
+  _Translations$inquiry$cases$seam$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'I was still holding the needle. I can hear it like it was yesterday.';
+  @override
+  String get object => 'Match the sounds on opening night';
+  @override
+  List<String> get details => [
+    'Voice and applause',
+    'Thunder and steps',
+    'Needle and thread',
+  ];
+  @override
+  String get refusal => 'What could we hear on both sides of that wall at once?';
+  @override
+  String get recognition => 'I was holding Lise’s hand as they called her name.';
+  @override
+  String get objection => 'Then who held out her sleeve to me?';
+  @override
+  String get closing => 'Two Moons… Her sound cues are still in the booth.';
+}
+
+// Path: inquiry.cases.testimony
+class _Translations$inquiry$cases$testimony$en extends Translations$inquiry$cases$testimony$fr with ExchangeText {
+  _Translations$inquiry$cases$testimony$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'I’d know Lise’s coat anywhere.';
+  @override
+  String get object => 'Unfold the seamstress’s swatches';
+  @override
+  List<String> get details => [
+    'Wool · gold',
+    'Silk · copper',
+    'Linen · silver',
+  ];
+  @override
+  String get refusal => 'What about the Moon? I mean the silver coat.';
+  @override
+  String get recognition => 'Linen? But I saw that lining shine!';
+  @override
+  String get objection => 'The Moon was on time. I’d stake my life on it.';
+  @override
+  String get closing => 'Then it wasn’t Lise… Here’s the card from her bouquet.';
+}
+
+// Path: inquiry.cases.ferry
+class _Translations$inquiry$cases$ferry$en extends Translations$inquiry$cases$ferry$fr with ExchangeText {
+  _Translations$inquiry$cases$ferry$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'The night of the flood? Are you sure you want to know?';
+  @override
+  String get object => 'Trace the bell';
+  @override
+  List<String> get details => [
+    'On the bank',
+    'In the boat',
+    'Out on the lake',
+  ];
+  @override
+  String get refusal => 'I saw her arm, on land. She was waving at us.';
+  @override
+  String get recognition => 'Yes. The Shadow dived towards that bell.';
+  @override
+  String get objection => 'The boys and I were huddled in the boat.';
+  @override
+  String get closing => 'Your mother saved us. I wish I could tell you she got aboard too.';
+}
+
+// Path: inquiry.cases.passenger
+class _Translations$inquiry$cases$passenger$en extends Translations$inquiry$cases$passenger$fr with ExchangeText {
+  _Translations$inquiry$cases$passenger$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'The little one… I never asked his name.';
+  @override
+  String get object => 'Show the lookout height marks';
+  @override
+  List<String> get details => [
+    'Same height',
+    'One hand shorter',
+    'One hand taller',
+  ];
+  @override
+  String get refusal => 'Take off his boots. He barely reached your forehead.';
+  @override
+  String get recognition => 'There, below your mark. Is that the name she wrote?';
+  @override
+  String get objection => 'Read the name by the lower mark again.';
+  @override
+  String get closing => 'Adrian… I left him on the quay. I thought someone would come for him.';
+}
+
+// Path: inquiry.cases.photographer
+class _Translations$inquiry$cases$photographer$en extends Translations$inquiry$cases$photographer$fr with ExchangeText {
+  _Translations$inquiry$cases$photographer$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'The posters? They never let me sign them.';
+  @override
+  String get object => 'Inspect the print under the glass';
+  @override
+  List<String> get details => [
+    'The eyes',
+    'The nose',
+    'The mouth',
+  ];
+  @override
+  String get refusal => 'Lower down, where the brush slipped.';
+  @override
+  String get recognition => 'See the red crescent over those closed lips?';
+  @override
+  String get objection => 'He sat still. The painter came the next day.';
+  @override
+  String get closing => 'Keep the lens. Émile’s negative is hidden in the organ crate.';
+}
+
+// Path: inquiry.cases.convoy
+class _Translations$inquiry$cases$convoy$en extends Translations$inquiry$cases$convoy$fr with ExchangeText {
+  _Translations$inquiry$cases$convoy$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'I made the curtains for all three cars. Why?';
+  @override
+  String get object => 'Unfold the freight slips';
+  @override
+  List<String> get details => [
+    'Blue · costumes',
+    'Yellow · stands',
+    'Red · organ',
+  ];
+  @override
+  String get refusal => 'Nothing in that one could play a lullaby.';
+  @override
+  String get recognition => 'The crate moved on its own. And those little fingers…';
+  @override
+  String get objection => 'Émile had the key. He let the air in.';
+  @override
+  String get closing => 'Five tickets, four children in the stands. He got the fifth one out under their noses.';
+}
+
+// Path: inquiry.cases.engineer
+class _Translations$inquiry$cases$engineer$en extends Translations$inquiry$cases$engineer$fr with ExchangeText {
+  _Translations$inquiry$cases$engineer$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'You heard my copy. The wax is the original.';
+  @override
+  String get object => 'Compare the copy and the wax';
+  @override
+  List<String> get details => [
+    'Lead-in',
+    'Voices',
+    'Last groove',
+  ];
+  @override
+  String get refusal => 'Listen to the boys breathing, just before the silence.';
+  @override
+  String get recognition => 'Four separate breaths on wax. Just one on the copy.';
+  @override
+  String get objection => 'Each time I used the tape, another voice stayed on it.';
+  @override
+  String get closing => 'And when it’s Adrian’s turn… Listen to the knocks.';
+}
+
+// Path: inquiry.cases.curfew
+class _Translations$inquiry$cases$curfew$en extends Translations$inquiry$cases$curfew$fr with ExchangeText {
+  _Translations$inquiry$cases$curfew$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'I was at the desk that night. The clock was right.';
+  @override
+  String get object => 'Find the last call on the plate';
+  @override
+  List<String> get details => [
+    'Weather · 2',
+    'Harbour · 4',
+    'Studio · 6',
+  ];
+  @override
+  String get refusal => 'There was still a call to make before we went off air.';
+  @override
+  String get recognition => 'The studio. The red light went out on the last word.';
+  @override
+  String get objection => 'He was holding the mic. What about the light?';
+  @override
+  String get closing => 'He’s kept the clock at a minute to midnight ever since. He still wants his turn.';
+}
+
+// Path: inquiry.cases.radio
+class _Translations$inquiry$cases$radio$en extends Translations$inquiry$cases$radio$fr with ExchangeText {
+  _Translations$inquiry$cases$radio$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get opening => 'Three lines. Who’s live this morning?';
+  @override
+  String get object => 'Isolate the sound of the road';
+  @override
+  List<String> get details => [
+    'Midnight on repeat',
+    'The bus rounding the bend',
+    'A tape looping',
+  ];
+  @override
+  String get refusal => '… Midnight sharp… Midnight sharp…';
+  @override
+  String get recognition => 'Those headlights just swept across my window!';
+  @override
+  String get objection => '… Night test… Test…';
+  @override
+  String get closing => 'I can see your light. I’m sending help to the lake. The bus driver will wait for you.';
+}
+
 // Path: stories.circus
 class _Translations$stories$circus$en extends Translations$stories$circus$fr with StoryText {
   _Translations$stories$circus$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -1860,9 +2332,9 @@ class _Translations$stories$circus$en extends Translations$stories$circus$fr wit
     'box': 'Make the punched card play.',
     'name': 'Find the big clown’s real name.',
     'photographer': 'Find out who repainted the smiles.',
-    'convoy': 'Ask the tailor about the organ crate.',
+    'convoy': 'What did Émile hide in the organ? Ask the tailor.',
     'wagons': 'Rebuild the convoy’s journey.',
-    'restore': 'Print the photo Émile wanted to keep.',
+    'restore': 'Who was with Émile in the negative?',
     'gift': 'Give Émile back the photo he was asking for.',
     'final': 'Put the three masks back in the right order.',
   };
@@ -1943,8 +2415,8 @@ class _Translations$stories$dawn$en extends Translations$stories$dawn$fr with St
     'play': 'Find the right lighting.',
     'cross': 'Cross the woods.',
     'wheel': 'Open Michael’s caravan.',
-    'radio': 'Hear a voice from outside the camp.',
-    'exit': 'Choose which voice to follow.',
+    'radio': 'Which line is still live?',
+    'exit': 'Who’s asking you to take their place?',
     'bus': 'Reach the bus on the morning road.',
   };
 }
@@ -2052,8 +2524,8 @@ class _Translations$stories$forest$en extends Translations$stories$forest$fr wit
     'drawer': 'Pick up Mum’s trail on the cabin map.',
     'cross': 'Cross the ford in the ranger’s footsteps.',
     'call': 'Drive off the false voice.',
-    'ferry': 'Find the witness of the flood.',
-    'passenger': 'Help the ferrywoman identify the other boy.',
+    'ferry': 'Who saved the children? Find the ferrywoman.',
+    'passenger': 'Who was with you? Show the ferrywoman the height marks.',
     'level': 'Read the height of the water.',
     'restore': 'Follow your mother’s last survey.',
     'lure': 'Lead the Shadow away from the trail, as your mother did.',
@@ -2079,7 +2551,7 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
       'You are Freddy, detective. Three weeks without a drop of rain, and yet your hat is dripping.\n\nThe lieutenant calls to you from the alley. “Freddy! Someone’s killed Rose, the photographer. She always kept a tram ticket on her. Can you see it anywhere?”';
   @override
   String get ending =>
-      'The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\nBack at the fire, Adrian spins his spool of red thread. “You’d forgotten that sound,” he tells Freddy.';
+      'The lieutenant looks at the print for a long time. “You were right, Freddy. There really was a boy.”\n\n“Still got the class photo, Freddy?” Adrian turns his spool of red thread.';
   @override
   String get memento => 'Rose’s photo';
   @override
@@ -2175,18 +2647,18 @@ class _Translations$stories$noir$en extends Translations$stories$noir$fr with St
   };
   @override
   Map<String, String> get objectives => {
-    'phone': 'Identify the right tram stop for the lieutenant.',
-    'door': 'Open Rose’s bedroom.',
+    'phone': 'Where did Rose get off? Tell dispatch.',
+    'door': 'What was Rose hiding in her room?',
     'foot': 'Follow the trail that daylight erases.',
     'breaker': 'Get the power back on the landing.',
     'badge': 'Find out whose uniform it is.',
-    'threshold': 'Examine the depot photograph on the landing.',
+    'threshold': 'Who did Rose see at the depot? Check the photograph.',
     'bath': 'Develop Rose’s plate.',
     'dispatch': 'Send the last tram back to the depot.',
     'camera': 'Frame the boy in the view camera.',
     'restore': 'Bring the boy back into the photograph.',
-    'alibi': 'Catch Blanc out on his version.',
-    'show': 'Confront Blanc with the evidence.',
+    'alibi': 'When did Blanc arrive? Compare the negatives.',
+    'show': 'Whose badge is in the last picture?',
   };
 }
 
@@ -2207,8 +2679,7 @@ class _Translations$stories$radio$en extends Translations$stories$radio$fr with 
   String get opening =>
       'This time Adrian is telling, and you keep your own name. You’re on watch at Radio Bluestock, with three stations to call before midnight. But for an hour now, the clock has read 11:59.\n\n“Can I tell my story this time?”';
   @override
-  String get ending =>
-      '“Thanks for lending me your seat.” On the radio, your voice goes on reading the weather by itself.\n\nBack at the fire, Adrian lets go of the button. “I silenced them. Just once, I wanted them to hear me out.”';
+  String get ending => '“Thanks for lending me your seat.”\n\nAdrian holds down the button. “I silenced them. Just once, I wanted them to hear me out.”';
   @override
   String get memento => 'The tape of first names';
   @override
@@ -2297,8 +2768,8 @@ class _Translations$stories$radio$en extends Translations$stories$radio$fr with 
     'switch': 'Call all three stations before midnight.',
     'deck': 'Listen to the lake tape.',
     'tune': 'Tune the three watch knobs.',
-    'engineer': 'Trace the voice drowning out the tape.',
-    'curfew': 'Ask the engineer why Adrian missed his turn.',
+    'engineer': 'Whose voice is on the copy?',
+    'curfew': 'Why didn’t Adrian speak at midnight?',
     'patch': 'Restore the link with the lake.',
     'pulsecode': 'Measure the silences on the tape.',
     'restore': 'Find who the first broadcast was meant for.',
@@ -2422,11 +2893,11 @@ class _Translations$stories$stage$en extends Translations$stories$stage$fr with 
     'bell': 'Call the three entrances to raise the curtain.',
     'lift': 'Climb up to the flies.',
     'practice': 'Black out the stage.',
-    'piano': 'Silence the applause.',
+    'piano': 'Who steps onstage when the piano stops?',
     'model': 'Find the hidden door in the model.',
     'coat': 'Find the coat’s linings.',
-    'testimony': 'Confront the box-office woman with the seamstress’s statement.',
-    'cue': 'Replay the sounds of the disappearance.',
+    'testimony': 'Who wore Lise’s coat? Ask at the box office.',
+    'cue': 'What did the audience hear when Lise vanished?',
     'restore': 'Give Lise back her entrance.',
     'tribute': 'Give Lise the bow that was stolen from her.',
     'final': 'Set the light for the bow.',
@@ -3694,9 +4165,9 @@ class _Translations$stories$dawn$puzzles$radio$en extends Translations$stories$d
   ];
   @override
   List<String> get replies => [
-    '“Midnight on the dot. Quay test.” Something falls to the floor. When you call back, you hear it fall at the same point in the sentence.',
-    '“Hang on, I’ve got headlights in my eyes… There. The bus just took the bend under my window.”',
-    '“Night test, studio two. One, two…” A tape flaps against its reel, then the voice starts over from the first word.',
+    'Midnight sharp. Pier test… Midnight sharp. Pier test…',
+    'Wait, those headlights are blinding me… The bus just came round the bend below my window.',
+    'Night test, studio two… Night test, studio two…',
   ];
 }
 
@@ -5173,8 +5644,7 @@ class _Translations$stories$noir$witnesses$lieutenant$en extends Translations$st
   @override
   String get aside => 'Dispatch still owes me a radio that works in the rain.';
   @override
-  String get greeting =>
-      'The driver said he came off the rails where the photographer gets off. Then the rain did my radio in. Where did Rose get off, Freddy? Ring dispatch from your office. Get me the address and number 17’s yours.';
+  String get greeting => 'My radio’s soaked. The tram came off the rails at Rose’s stop. Remember where she got off? Call dispatch from your office. I’ll open number 17.';
 }
 
 // Path: stories.noir.witnesses.rose
@@ -5241,9 +5711,9 @@ class _Translations$stories$noir$puzzles$alibi$en extends Translations$stories$n
   ];
   @override
   List<String> get positions => [
-    'Blanc arrived after the murder.',
-    'Rose was alone in the alley.',
-    'Someone was standing in front of Rose when the flash went off.',
+    'You got there too late, Blanc.',
+    'Rose was alone when the flash went off.',
+    'Someone was facing Rose. Look at that badge.',
   ];
   @override
   List<String> get replies => [
@@ -5261,7 +5731,7 @@ class _Translations$stories$noir$puzzles$phone$en extends Translations$stories$n
 
   // Translations
   @override
-  String get prompt => '“Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?”';
+  String get prompt => 'Dispatch here. We’ll send a crew. Which building is next to the stop where the tram came off the rails?';
   @override
   List<String> get labels => [
     'Theatre',
@@ -5271,10 +5741,10 @@ class _Translations$stories$noir$puzzles$phone$en extends Translations$stories$n
   ];
   @override
   List<String> get replies => [
-    '“At Bridge? The tram is already past the theatre. Got another building, Freddy?”',
-    '“Bells? I’ll put you through to the line chief.”',
-    '“The depot’s still waiting for the tram. Read me what’s on the back of the ticket again.”',
-    '“The town hall is on the other line. Which way did Rose’s tram go?”',
+    'At Bridge? The tram is already past the theatre. Got another building, Freddy?',
+    'Bells? I’ll put you through to the line chief.',
+    'The depot’s still waiting for the tram. Read me what’s on the back of the ticket again.',
+    'The town hall is on the other line. Which way did Rose’s tram go?',
   ];
 }
 

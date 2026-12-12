@@ -67,6 +67,7 @@ class _CampWorld extends StatelessWidget {
     this.fallen = false,
     this.hatOff = false,
     this.returning = false,
+    this.confronted = false,
     this.cue,
     this.vacant = false,
     this.checking,
@@ -83,6 +84,7 @@ class _CampWorld extends StatelessWidget {
   final bool fallen;
   final bool hatOff;
   final bool returning;
+  final bool confronted;
   final ValueChanged<String>? cue;
   int get completed => returning ? chapter + 1 : chapter;
   int get coinHolder => completed >= 4 ? 4 : 3;
@@ -112,9 +114,13 @@ class _CampWorld extends StatelessWidget {
     return Offset(closer.dx.roundToDouble(), closer.dy.roundToDouble());
   }
 
-  Widget _seated(int i, int tick, int toss) {
+  Widget _seated(BuildContext context, int i, int tick, int toss) {
     if (i == 2 && toss >= 0 && toss < 10) {
       return _Actor.scenery('firewood', const [0, 1, 1, 2, 3, 3, 4, 4, 5, 0][toss], columns: 6);
+    }
+    if (confronted && chapter == 0 && (i == 0 || i == 4)) {
+      final bool turns = tick >= (i == 0 ? 5 : 7) || MediaQuery.disableAnimationsOf(context);
+      return _Actor.topDown(chapterIds[i], turns ? 1 : (i == 4 ? 3 : 0), _expression(tick, i, speaking: speaker == i));
     }
     final int focus = speaker ?? (tick ~/ 50) % 5;
     final bool talking = focus == i;
@@ -268,7 +274,7 @@ class _CampWorld extends StatelessWidget {
                           top: seat.dy - 44,
                           width: 48,
                           height: 56,
-                          child: IgnorePointer(child: _seated(i, tick, toss)),
+                          child: IgnorePointer(child: _seated(context, i, tick, toss)),
                         ),
                       ));
                     }

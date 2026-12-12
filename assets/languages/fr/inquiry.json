@@ -1,0 +1,265 @@
+{
+  "cases(map,interface=ExchangeText)": {
+    "alibi": {
+      "opening": "J’ai déjà tout dit au lieutenant.",
+      "object": "Sortir les négatifs du sac",
+      "details": [
+        "Rose debout",
+        "Le parapluie",
+        "L’insigne au flash"
+      ],
+      "refusal": "Rose, son parapluie… Et moi, où suis-je là-dessus ?",
+      "recognition": "Un reflet. Ces insignes, on en a vingt au poste.",
+      "objection": "Regardez mieux ce qui brille en face d’elle.",
+      "closing": "Vous ne prouverez jamais que cet insigne est à moi."
+    },
+    "rose": {
+      "opening": "Freddy ! Tu as encore mon billet ?",
+      "object": "Rapprocher le billet et les souches",
+      "details": [
+        "16 et 17",
+        "17 et 17",
+        "17 et 18"
+      ],
+      "refusal": "Il n’a pas avancé le compteur entre les deux.",
+      "recognition": "Même numéro. Et deux petites mains qui me réclament leur billet.",
+      "objection": "Le receveur avait bien son compte. Regarde qui manque.",
+      "closing": "Blanc m’a demandé de découper le petit sur la photo. J’ai refusé. Demain, je le dénonce."
+    },
+    "seam": {
+      "opening": "J’avais encore l’aiguille en main. Je l’entends comme si c’était hier.",
+      "object": "Superposer les bruits de la première",
+      "details": [
+        "Voix et applaudissements",
+        "Orage et pas",
+        "Aiguille et fil"
+      ],
+      "refusal": "Qu’est-ce qu’on entendait des deux côtés du mur à la fois ?",
+      "recognition": "La main de Lise était dans la mienne quand la salle a crié son nom.",
+      "objection": "Alors qui me tendait sa manche ?",
+      "closing": "Deux Lunes… Sa feuille de bruitages est encore dans la cabine."
+    },
+    "testimony": {
+      "opening": "Je reconnaîtrais le manteau de Lise entre mille.",
+      "object": "Déplier le nuancier de la couturière",
+      "details": [
+        "Laine · or",
+        "Soie · cuivre",
+        "Lin · argent"
+      ],
+      "refusal": "Et pour la Lune ? Je te parle du manteau d’argent.",
+      "recognition": "Du lin ? Mais je l’ai vue briller, cette doublure !",
+      "objection": "La Lune était à l’heure. J’en mettrais ma main au feu.",
+      "closing": "Alors ce n’était pas Lise… Tiens, la carte de son bouquet."
+    },
+    "ferry": {
+      "opening": "La nuit de la crue ? Tu as vraiment envie de savoir ?",
+      "object": "Situer le son de la cloche",
+      "details": [
+        "Sur la berge",
+        "Dans la barque",
+        "Au milieu du lac"
+      ],
+      "refusal": "J’ai vu son bras, à terre. Elle nous faisait signe.",
+      "recognition": "Oui. C’est vers cette cloche que l’Ombre a plongé.",
+      "objection": "Les petits et moi, on était serrés dans la barque.",
+      "closing": "Ta mère nous a sauvés. Je voudrais pouvoir te dire qu’elle est montée aussi."
+    },
+    "passenger": {
+      "opening": "Le petit… Je ne lui ai jamais demandé son nom.",
+      "object": "Montrer le relevé des tailles de la vigie",
+      "details": [
+        "Même taille",
+        "Une main de moins",
+        "Une main de plus"
+      ],
+      "refusal": "Enlève-lui ses bottes. Il t’arrivait à peine au front.",
+      "recognition": "Là, sous ton trait. C’est le prénom qu’elle a écrit ?",
+      "objection": "Relis le nom près du trait du bas.",
+      "closing": "Adrian… Je l’ai laissé sur le quai. Je croyais que quelqu’un viendrait le chercher."
+    },
+    "photographer": {
+      "opening": "Les affiches ? On ne me laissait jamais signer.",
+      "object": "Examiner le tirage à la loupe",
+      "details": [
+        "Les yeux",
+        "Le nez",
+        "La bouche"
+      ],
+      "refusal": "Plus bas, là où le pinceau a débordé.",
+      "recognition": "Tu vois le croissant rouge sur les lèvres fermées ?",
+      "objection": "Il restait assis, sans bouger. Le peintre arrivait le lendemain.",
+      "closing": "Garde la lentille. Le négatif d’Émile est caché dans la caisse de l’orgue."
+    },
+    "convoy": {
+      "opening": "J’ai cousu les rideaux des trois wagons. Pourquoi ?",
+      "object": "Déplier les bons de chargement",
+      "details": [
+        "Bleu · costumes",
+        "Jaune · gradins",
+        "Rouge · orgue"
+      ],
+      "refusal": "Dans celui-là, rien qui puisse jouer une berceuse.",
+      "recognition": "La caisse bougeait toute seule. Et ces petits doigts…",
+      "objection": "Émile avait la clé. C’est lui qui a laissé entrer l’air.",
+      "closing": "Cinq places vendues, quatre gamins dans les gradins. Il a fait sortir le cinquième sous leur nez."
+    },
+    "engineer": {
+      "opening": "Ce que tu as entendu, c’est ma copie. La cire, c’est l’original.",
+      "object": "Comparer la copie et la cire",
+      "details": [
+        "Amorce",
+        "Les voix",
+        "Dernier sillon"
+      ],
+      "refusal": "Écoute la respiration des garçons, juste avant le silence.",
+      "recognition": "Sur la cire, quatre souffles séparés. Sur la copie, un seul.",
+      "objection": "À chaque passage, une voix de plus restait sur la bande.",
+      "closing": "Et quand vient le tour d’Adrian… Écoute les coups."
+    },
+    "curfew": {
+      "opening": "Je tenais la console ce soir-là. La pendule était juste.",
+      "object": "Repérer le dernier appel sur la plaque",
+      "details": [
+        "Météo · 2",
+        "Port · 4",
+        "Studio · 6"
+      ],
+      "refusal": "Il restait encore un appel avant la coupure.",
+      "recognition": "Le studio. Le voyant rouge s’est éteint au dernier mot.",
+      "objection": "Il avait le micro en main. Mais le voyant ?",
+      "closing": "Depuis, il bloque l’horloge à une minute de minuit. Il veut encore son tour."
+    },
+    "radio": {
+      "opening": "Trois lignes. Laquelle répond ce matin ?",
+      "object": "Isoler le son de la route",
+      "details": [
+        "Minuit en boucle",
+        "Le car au virage",
+        "Une bande qui tourne"
+      ],
+      "refusal": "… Minuit pile… Minuit pile…",
+      "recognition": "Les phares viennent de balayer ma fenêtre !",
+      "objection": "… Essai de nuit… Essai…",
+      "closing": "Je vois ta lumière. J’envoie les secours au lac. Le chauffeur du car va t’attendre."
+    }
+  },
+  "show": "Présenter ce détail",
+  "consider": "Ce que j’en déduis…",
+  "back": "Réécouter",
+  "copy": "Copie",
+  "wax": "Cire",
+  "listen": "Écouter les trois passages",
+  "operatorName": "Le poste de secours",
+  "pocket": "Pièces à conviction",
+  "tape": "Ta voix dans le poste",
+  "returns": [
+    [
+      "Billy, Jason, Michael et moi. On y est tous.",
+      "Montrer la place découpée",
+      "Un, deux, trois, quatre… Non. On était quatre. Pourquoi Blanc a découpé ce petit ?",
+      "Pour qu’on dise qu’il n’était pas là. Rose a refusé. C’est pour ça qu’il l’a tuée."
+    ],
+    [
+      "Tu étais où, Adrian ? Le théâtre était fermé au public.",
+      "Rejouer la chute de Billy",
+      "Au premier rang. Tu as raté la neuvième. Tu as ri avant de pleurer.",
+      "Attends… Le petit de la photo, au premier rang… C’était toi ?"
+    ],
+    [
+      "Maman m’a sauvé de la crue. J’étais seul dans la barque.",
+      "Rapprocher les deux tailles",
+      "Jason, tu viens de dire son nom. Adrian. Il est assis là.",
+      "Adrian ? Je… Pourquoi je n’arrive plus à te voir sur le quai ?"
+    ],
+    [
+      "Je lui ai rendu son portrait. Maintenant, où est passé mon sou ?",
+      "Suivre le sou dans les mains",
+      "Rose a gardé ta photo. Émile t’a caché dans sa caisse. Ils te protégeaient tous les deux, Adrian.",
+      "Et toi, Michael ? Tu me le laisses, ce sou ?"
+    ],
+    [
+      "À minuit, ils ont coupé avant mon prénom. Tu m’écoutes, toi ?",
+      "Ôter le doigt d’Adrian du bouton",
+      "… et demain, ciel clair sur le lac…",
+      "Tu m’as prêté ta place. Maintenant, même quand tu te tais, je peux raconter avec ta voix."
+    ]
+  ],
+  "badge": "Montrer la pointe cassée",
+  "deny": "Une silhouette et un reflet. Vous avez mieux que ça, Freddy ?",
+  "order": "Les heures, Freddy. Lisez les heures.",
+  "point": "Une pointe en moins, d’accord. Vous avez l’insigne pour comparer, Freddy ?",
+  "sounds": [
+    "Même souffle de fond sur les deux prises.",
+    "Un souffle sur la copie. Quatre sur la cire.",
+    "La copie s’arrête. Quatre coups sur la cire, le dernier tinte."
+  ],
+  "after(map)": {
+    "blanc": "Montrez-moi une pointe cassée sur un bout de papier, si vous y tenez. Moi, je rentre.",
+    "rose": "Tu as retrouvé son visage… Ne le laisse plus sortir du cadre.",
+    "usher": "Tu as sa carte. Je te laisse lui porter les fleurs, Billy.",
+    "ferry": "Adrian. Cette fois, son nom, je vais le peindre sur le quai.",
+    "tailor": "Ne referme pas la porte. Laisse-lui de l’air, comme Émile.",
+    "engineer": "Je n’ai jamais effacé cette dernière prise. Même quand on me l’a demandé."
+  },
+  "unfold": "Déplier la page",
+  "fold": "Replier",
+  "papers(map)": {
+    "noir_clock": [
+      "Dernier départ  ·  18 h 10",
+      "Après le dernier arrêt, renvoyer le tram au dépôt. Sinon, plus moyen d’entrer dans l’atelier.\nRose"
+    ],
+    "noir_signals": [
+      "Ormes    •\nPont    • •\nCloches    ━",
+      "Dernier trajet     ━      •      • •"
+    ],
+    "stage_mirror": [
+      "Je lève la main droite. Mon reflet lève la gauche.",
+      "Au centre, nous saluons ensemble.\nLise"
+    ],
+    "stage_lise": [
+      "N’ayez pas honte d’applaudir quand vous avez peur.",
+      "Moi aussi, j’applaudis pour savoir si j’ai encore des mains.\nLise"
+    ],
+    "stage_lining": [
+      "Argent    ·    lin\nCuivre    ·    soie\nOr    ·    laine",
+      "Ourlets, de gauche à droite\nRoi   ·   Oiseau   ·   Lune"
+    ],
+    "forest_ledger": [
+      "Passerelle noyée. Passer par les pierres.",
+      "D’abord l’aulne, puis le cèdre. Ne jamais toucher le bouleau de l’îlot."
+    ],
+    "forest_wind": [
+      "Girouettes de la pépinière\nÀ chaque arbre son vent.",
+      "Bouleau   ↑   nord\nAulne   ←   ouest\nCèdre   →   est"
+    ],
+    "circus_diary": [
+      "Qu’on me laisse une photo où je fais la tête.",
+      "Une seule."
+    ],
+    "radio_manual": [
+      "Réglage de nuit\n2   ·   0   ·   3",
+      "Retour des archives\n○ ─────── ○"
+    ],
+    "radio_weather": [
+      "Lac   −1\nVent   +2\nPluie   −3",
+      "Pour le canal de nuit, ignorer les signes."
+    ],
+    "radio_calls": [
+      "Petite fiche   ·   lac\nMoyenne   ·   standard\nGrosse   ·   archives",
+      "Dernier appel\nStandard → Archives → Lac"
+    ],
+    "dawn_label": [
+      "Deux lignes rediffusent encore les essais de minuit.",
+      "Avant d’envoyer quelqu’un sur la route, demandez à votre correspondant ce qu’il voit par sa fenêtre."
+    ]
+  },
+  "confession": "J’ai tué Rose pour faire disparaître ce tirage. Et vous, vous en faites un autre.",
+  "stations": [
+    "La jetée",
+    "La vigie",
+    "Les studios"
+  ],
+  "handwriting": "La suite… C’est mon écriture.",
+  "paint": "Quelqu’un lui a repeint le sourire. Sur toutes les photos."
+}

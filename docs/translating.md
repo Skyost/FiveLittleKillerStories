@@ -13,8 +13,12 @@ Each file is a Slang namespace, and its name is the first part of the key in the
 | `camp.json`, `broadcast.json`, `endings.json` | The campfire, the questions to friends, the radio interruption and the endings |
 | `explore.json`, `bag.json`, `journal.json`, `travel.json`, `chapters.json` | Exploration, the bag, the notebook, travelling and “Tales heard” |
 | `device.json`, `rails.json`, `direction.json`, `juggling.json` | Mechanism panels and their accessible descriptions |
+| `staging.json` | Short spoken reactions, named voices and film controls |
+| `inquiry.json` | Interview openings, evidence, objections, responses to later visits, folded pages, audio descriptions and the five exchanges after the tales |
 | `encounter.json`, `duel.json`, `response.json` | Confrontations: rules, controls and feedback |
 | `stories/<tale>.json` | One tale: title, opening, ending, rooms, discoveries, witnesses, puzzles, items, recipes and objectives |
+
+In `inquiry.returns` each tale has four entries in order. Write the opening line, the action label, the first reaction and the last reply. In `inquiry.papers` keep the visible half first and the folded half second. Check the paper against the discovery’s full text. Preserve the order of evidence details and recording passages across languages.
 
 The Web loading screen is shown before Flutter and its translations load, so its five lines live in `translations` inside `web/index.html`.
 

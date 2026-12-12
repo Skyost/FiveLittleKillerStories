@@ -1,0 +1,265 @@
+{
+  "cases(map,interface=ExchangeText)": {
+    "alibi": {
+      "opening": "I told the lieutenant everything.",
+      "object": "Take the negatives out of your bag",
+      "details": [
+        "Rose standing",
+        "The umbrella",
+        "Badge in the flash"
+      ],
+      "refusal": "Rose, her umbrella… Where am I in that picture?",
+      "recognition": "Just a reflection. Twenty of us wear that badge.",
+      "objection": "Look again. What’s shining across from her?",
+      "closing": "You’ll never prove that badge is mine."
+    },
+    "rose": {
+      "opening": "Freddy! Do you still have my ticket?",
+      "object": "Match your ticket to the stubs",
+      "details": [
+        "16 and 17",
+        "17 and 17",
+        "17 and 18"
+      ],
+      "refusal": "He never advanced the counter between them.",
+      "recognition": "Same number. Two little hands asking me for their tickets.",
+      "objection": "The fare was right. Look who’s missing.",
+      "closing": "Blanc asked me to cut the little boy out of the picture. I refused. Tomorrow I’ll report him."
+    },
+    "seam": {
+      "opening": "I was still holding the needle. I can hear it like it was yesterday.",
+      "object": "Match the sounds on opening night",
+      "details": [
+        "Voice and applause",
+        "Thunder and steps",
+        "Needle and thread"
+      ],
+      "refusal": "What could we hear on both sides of that wall at once?",
+      "recognition": "I was holding Lise’s hand as they called her name.",
+      "objection": "Then who held out her sleeve to me?",
+      "closing": "Two Moons… Her sound cues are still in the booth."
+    },
+    "testimony": {
+      "opening": "I’d know Lise’s coat anywhere.",
+      "object": "Unfold the seamstress’s swatches",
+      "details": [
+        "Wool · gold",
+        "Silk · copper",
+        "Linen · silver"
+      ],
+      "refusal": "What about the Moon? I mean the silver coat.",
+      "recognition": "Linen? But I saw that lining shine!",
+      "objection": "The Moon was on time. I’d stake my life on it.",
+      "closing": "Then it wasn’t Lise… Here’s the card from her bouquet."
+    },
+    "ferry": {
+      "opening": "The night of the flood? Are you sure you want to know?",
+      "object": "Trace the bell",
+      "details": [
+        "On the bank",
+        "In the boat",
+        "Out on the lake"
+      ],
+      "refusal": "I saw her arm, on land. She was waving at us.",
+      "recognition": "Yes. The Shadow dived towards that bell.",
+      "objection": "The boys and I were huddled in the boat.",
+      "closing": "Your mother saved us. I wish I could tell you she got aboard too."
+    },
+    "passenger": {
+      "opening": "The little one… I never asked his name.",
+      "object": "Show the lookout height marks",
+      "details": [
+        "Same height",
+        "One hand shorter",
+        "One hand taller"
+      ],
+      "refusal": "Take off his boots. He barely reached your forehead.",
+      "recognition": "There, below your mark. Is that the name she wrote?",
+      "objection": "Read the name by the lower mark again.",
+      "closing": "Adrian… I left him on the quay. I thought someone would come for him."
+    },
+    "photographer": {
+      "opening": "The posters? They never let me sign them.",
+      "object": "Inspect the print under the glass",
+      "details": [
+        "The eyes",
+        "The nose",
+        "The mouth"
+      ],
+      "refusal": "Lower down, where the brush slipped.",
+      "recognition": "See the red crescent over those closed lips?",
+      "objection": "He sat still. The painter came the next day.",
+      "closing": "Keep the lens. Émile’s negative is hidden in the organ crate."
+    },
+    "convoy": {
+      "opening": "I made the curtains for all three cars. Why?",
+      "object": "Unfold the freight slips",
+      "details": [
+        "Blue · costumes",
+        "Yellow · stands",
+        "Red · organ"
+      ],
+      "refusal": "Nothing in that one could play a lullaby.",
+      "recognition": "The crate moved on its own. And those little fingers…",
+      "objection": "Émile had the key. He let the air in.",
+      "closing": "Five tickets, four children in the stands. He got the fifth one out under their noses."
+    },
+    "engineer": {
+      "opening": "You heard my copy. The wax is the original.",
+      "object": "Compare the copy and the wax",
+      "details": [
+        "Lead-in",
+        "Voices",
+        "Last groove"
+      ],
+      "refusal": "Listen to the boys breathing, just before the silence.",
+      "recognition": "Four separate breaths on wax. Just one on the copy.",
+      "objection": "Each time I used the tape, another voice stayed on it.",
+      "closing": "And when it’s Adrian’s turn… Listen to the knocks."
+    },
+    "curfew": {
+      "opening": "I was at the desk that night. The clock was right.",
+      "object": "Find the last call on the plate",
+      "details": [
+        "Weather · 2",
+        "Harbour · 4",
+        "Studio · 6"
+      ],
+      "refusal": "There was still a call to make before we went off air.",
+      "recognition": "The studio. The red light went out on the last word.",
+      "objection": "He was holding the mic. What about the light?",
+      "closing": "He’s kept the clock at a minute to midnight ever since. He still wants his turn."
+    },
+    "radio": {
+      "opening": "Three lines. Who’s live this morning?",
+      "object": "Isolate the sound of the road",
+      "details": [
+        "Midnight on repeat",
+        "The bus rounding the bend",
+        "A tape looping"
+      ],
+      "refusal": "… Midnight sharp… Midnight sharp…",
+      "recognition": "Those headlights just swept across my window!",
+      "objection": "… Night test… Test…",
+      "closing": "I can see your light. I’m sending help to the lake. The bus driver will wait for you."
+    }
+  },
+  "show": "Present this detail",
+  "consider": "That means…",
+  "back": "Listen again",
+  "copy": "Copy",
+  "wax": "Wax",
+  "listen": "Listen to all three sections",
+  "operatorName": "Emergency line",
+  "pocket": "Evidence",
+  "tape": "Your voice on the radio",
+  "returns": [
+    [
+      "Billy, Jason, Michael and me. That’s everyone.",
+      "Point to the cut-out face",
+      "One, two, three, four… No. There were four of us. Why did Blanc cut this boy out?",
+      "So people would say he was never there. Rose refused. That’s why he killed her."
+    ],
+    [
+      "Where were you, Adrian? The theatre was closed to the public.",
+      "Retrace Billy’s fall",
+      "Front row. You missed the ninth step. You laughed before you cried.",
+      "Wait… The boy in the photo, in the front row… Was that you?"
+    ],
+    [
+      "Mum saved me in the flood. I was alone in the boat.",
+      "Bring the two marks together",
+      "Jason, you just said his name. Adrian. He’s sitting right there.",
+      "Adrian? I… Why can’t I see you on the quay any more?"
+    ],
+    [
+      "I gave him back his portrait. Now where’s my coin?",
+      "Follow the coin",
+      "Rose kept your picture. Émile hid you in his crate. They were both protecting you, Adrian.",
+      "What about you, Michael? Can I keep your coin?"
+    ],
+    [
+      "At midnight they cut me off before my name. Are you listening?",
+      "Lift Adrian’s finger off the button",
+      "… and tomorrow, clear skies over the lake…",
+      "You lent me your seat. Now even when you go quiet, I can tell my story in your voice."
+    ]
+  ],
+  "badge": "Show the broken point",
+  "deny": "A silhouette and a glint. Is that all you’ve got, Freddy?",
+  "order": "The times, Freddy. Read the times.",
+  "point": "One point missing, all right. Have you got the badge to compare it with, Freddy?",
+  "sounds": [
+    "The same hiss on both takes.",
+    "One breath on the copy. Four on wax.",
+    "The copy cuts out. Four knocks on wax. The last one rings."
+  ],
+  "after(map)": {
+    "blanc": "Show me a broken point on a scrap of paper if you like. I’m going home.",
+    "rose": "You found his face… Don’t let him slip out of the picture again.",
+    "usher": "You’ve got her card. I’ll let you take her the flowers, Billy.",
+    "ferry": "Adrian. This time I’ll paint his name on the quay.",
+    "tailor": "Don’t shut the door. Let him breathe, just like Émile did.",
+    "engineer": "I never erased that last take. Even when they told me to."
+  },
+  "unfold": "Unfold the page",
+  "fold": "Fold back",
+  "papers(map)": {
+    "noir_clock": [
+      "Last departure  ·  6:10",
+      "After the last stop, send the tram back to the depot. Otherwise I can’t get into the studio.\nRose"
+    ],
+    "noir_signals": [
+      "Elms    •\nBridge    • •\nBells    ━",
+      "Last trip     ━      •      • •"
+    ],
+    "stage_mirror": [
+      "I raise my right hand. My reflection raises its left.",
+      "In the centre we bow together.\nLise"
+    ],
+    "stage_lise": [
+      "Don’t be ashamed to clap when you’re scared.",
+      "I clap too, to check I still have hands.\nLise"
+    ],
+    "stage_lining": [
+      "Silver    ·    linen\nCopper    ·    silk\nGold    ·    wool",
+      "Hems, left to right\nKing   ·   Bird   ·   Moon"
+    ],
+    "forest_ledger": [
+      "Footbridge under water. Cross by the stones.",
+      "Alder first, then cedar. Never touch the birch on the island."
+    ],
+    "forest_wind": [
+      "Nursery weathervanes\nEach tree has a favourite wind.",
+      "Birch   ↑   north\nAlder   ←   west\nCedar   →   east"
+    ],
+    "circus_diary": [
+      "Let me keep one photo where I’m frowning.",
+      "Just one."
+    ],
+    "radio_manual": [
+      "Night setting\n2   ·   0   ·   3",
+      "Return from the archives\n○ ─────── ○"
+    ],
+    "radio_weather": [
+      "Lake   −1\nWind   +2\nRain   −3",
+      "For the night channel, ignore the signs."
+    ],
+    "radio_calls": [
+      "Small plug   ·   lake\nMedium   ·   switchboard\nLarge   ·   archives",
+      "Last call\nSwitchboard → Archives → Lake"
+    ],
+    "dawn_label": [
+      "Two lines are still replaying the midnight tests.",
+      "Before sending anyone out on the road, ask the person on the line what they can see from their window."
+    ]
+  },
+  "confession": "I killed Rose to get rid of that print. And here you are making another one.",
+  "stations": [
+    "The jetty",
+    "The lookout",
+    "The studios"
+  ],
+  "handwriting": "The next line… That’s my handwriting.",
+  "paint": "Someone painted his smile back on. In every photo."
+}

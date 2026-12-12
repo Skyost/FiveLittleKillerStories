@@ -3,7 +3,7 @@
   "who": "Adrian",
   "time": "Last embers",
   "opening": "This time Adrian is telling, and you keep your own name. You’re on watch at Radio Bluestock, with three stations to call before midnight. But for an hour now, the clock has read 11:59.\n\n“Can I tell my story this time?”",
-  "ending": "“Thanks for lending me your seat.” On the radio, your voice goes on reading the weather by itself.\n\nBack at the fire, Adrian lets go of the button. “I silenced them. Just once, I wanted them to hear me out.”",
+  "ending": "“Thanks for lending me your seat.”\n\nAdrian holds down the button. “I silenced them. Just once, I wanted them to hear me out.”",
   "memento": "The tape of first names",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -341,8 +341,8 @@
     "switch": "Call all three stations before midnight.",
     "deck": "Listen to the lake tape.",
     "tune": "Tune the three watch knobs.",
-    "engineer": "Trace the voice drowning out the tape.",
-    "curfew": "Ask the engineer why Adrian missed his turn.",
+    "engineer": "Whose voice is on the copy?",
+    "curfew": "Why didn’t Adrian speak at midnight?",
     "patch": "Restore the link with the lake.",
     "pulsecode": "Measure the silences on the tape.",
     "restore": "Find who the first broadcast was meant for.",

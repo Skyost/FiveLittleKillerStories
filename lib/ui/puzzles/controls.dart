@@ -48,7 +48,7 @@ class _HandleState extends State<_Handle> {
 
 /// A row of keys, one per caption, that wraps on narrow panels.
 class _Keys extends StatelessWidget {
-  const _Keys(this.labels, this.press, {this.lit, this.mark, this.keyed = false});
+  const _Keys(this.labels, this.press, {this.lit, this.keyed = false});
   final List<String> labels;
 
   /// Receives the index of the key in [labels].
@@ -56,9 +56,6 @@ class _Keys extends StatelessWidget {
 
   /// Keys shown pressed in, such as the chosen deduction or station.
   final bool Function(int)? lit;
-
-  /// Keys stamped with a check, such as questions already asked.
-  final bool Function(int)? mark;
 
   /// Whether each key carries a `control-<index>` key for tests.
   final bool keyed;
@@ -68,7 +65,7 @@ class _Keys extends StatelessWidget {
     spacing: 8,
     runSpacing: 8,
     children: [
-      for (int i = 0; i < labels.length; i++) _Press(key: keyed ? ValueKey('control-$i') : null, labels[i], () => press(i), lit: lit?.call(i) ?? false, mark: mark?.call(i) ?? false),
+      for (int i = 0; i < labels.length; i++) _Press(key: keyed ? ValueKey('control-$i') : null, labels[i], () => press(i), lit: lit?.call(i) ?? false),
     ],
   );
 }
@@ -78,12 +75,11 @@ class _Keys extends StatelessWidget {
 /// It answers to pointer, touch, Enter and Space, shows keyboard focus with
 /// an ember rim and keeps its [label] as visible text.
 class _Press extends StatefulWidget {
-  const _Press(this.label, this.onTap, {super.key, this.glyph, this.lit = false, this.tooltip, this.mark = false});
+  const _Press(this.label, this.onTap, {super.key, this.glyph, this.lit = false, this.tooltip});
   final String label;
   final VoidCallback onTap;
   final Widget? glyph;
   final bool lit;
-  final bool mark;
   final String? tooltip;
   @override
   State<_Press> createState() => _PressState();
@@ -121,7 +117,6 @@ class _PressState extends State<_Press> {
                     Flexible(
                       child: Text(widget.label, style: _display(17, color: widget.lit ? _ink : _paper)),
                     ),
-                  if (widget.mark) ...[const SizedBox(width: 7), const _Tick()],
                 ],
               ),
             ),
@@ -162,27 +157,6 @@ class _KeyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_KeyPainter old) => down != old.down || lit != old.lit || focused != old.focused;
-}
-
-/// A small inked check stamped on what has already been heard.
-class _Tick extends StatelessWidget {
-  const _Tick();
-  @override
-  Widget build(BuildContext context) => const SizedBox(width: 12, height: 10, child: CustomPaint(painter: _TickPainter()));
-}
-
-class _TickPainter extends CustomPainter {
-  const _TickPainter();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint p = Paint()..color = _ember;
-    for (final (x, y) in const [(0, 5), (1, 6), (2, 7), (3, 8), (4, 7), (5, 6), (6, 5), (7, 4), (8, 3), (9, 2), (10, 1), (11, 0)]) {
-      canvas.drawRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 2), p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_TickPainter old) => false;
 }
 
 /// The metal tray every device sits in, with rivets at its corners.

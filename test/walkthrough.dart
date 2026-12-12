@@ -23,12 +23,12 @@ Recipe walkthroughRecipe(Story story, String token) {
 /// Deliberately wrong intermediate configurations must remain retryable. One
 /// base-36 digit per press, so a punched roll can reach its later holes.
 const controlScripts = <String, Map<String, String>>{
-  'noir': {'phone': '1', 'alibi': '0135', 'show': '210', 'rose': '015', 'bath': '043404', 'dispatch': '1103', 'restore': '1034763478'},
-  'stage': {'testimony': '014', 'bell': '210', 'score': '0001122222', 'practice': '02', 'final': '2', 'seam': '013', 'coat': '210', 'cue': '2156b', 'restore': '0122'},
+  'noir': {'phone': '1', 'alibi': '025', 'show': '210', 'rose': '015', 'bath': '043404', 'dispatch': '1103', 'restore': '1034763478'},
+  'stage': {'testimony': '014', 'bell': '210', 'score': '0001122222', 'practice': '02', 'final': '2', 'seam': '023', 'coat': '210', 'cue': '2156b', 'restore': '0122'},
   'forest': {'passenger': '014', 'cross': '11211222', 'bearings': '01112', 'final': '221300112110', 'ferry': '014'},
-  'circus': {'convoy': '013', 'till': '1111111', 'rehearse': '1', 'box': '0146b', 'final': '10', 'photographer': '013', 'wagons': '0112', 'restore': '01'},
-  'radio': {'curfew': '014', 'switch': '012', 'tune': '00112', 'final': '0122', 'engineer': '014', 'patch': '2203', 'pulsecode': '000112222', 'restore': '0323'},
-  'dawn': {'play': '0', 'cross': '11211222', 'wheel': '1', 'radio': '014'},
+  'circus': {'convoy': '013', 'till': '1111111', 'rehearse': '1', 'box': '0146b', 'final': '10', 'photographer': '123', 'wagons': '0112', 'restore': '01'},
+  'radio': {'curfew': '124', 'switch': '012', 'tune': '00112', 'final': '0122', 'engineer': '014', 'patch': '2203', 'pulsecode': '000112222', 'restore': '0323'},
+  'dawn': {'play': '0', 'cross': '11211222', 'wheel': '1', 'radio': '0124'},
 };
 
 /// Chosen moves for taking the forest bell to the exit.
@@ -36,3 +36,18 @@ const woodWalk = [1, 1, 0, 0, 1, 1, 1, 4, 0, 0, 0];
 
 /// Resolves an authored hotspot to a location.
 int located(Story story, String id) => story.rooms.indexWhere((room) => room.actions.any((action) => action.id == id));
+
+/// Independent choices of the physical evidence before each conclusion.
+const exhibits = {
+  'alibi': [2],
+  'rose': [1],
+  'testimony': [2],
+  'seam': [0],
+  'ferry': [0],
+  'passenger': [1],
+  'photographer': [2],
+  'convoy': [2],
+  'engineer': [0, 2, 1],
+  'curfew': [2],
+  'radio': [1],
+};

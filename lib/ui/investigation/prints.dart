@@ -159,6 +159,8 @@ class _SchoolPortrait extends CustomPainter {
     }
 
     if (!faceOnly) {
+      canvas.save();
+      canvas.clipRect(const Rect.fromLTWH(0, 0, 120, 50));
       box(0, 0, 120, 50, _parchment);
       box(3, 3, 114, 42, grey);
       for (int i = 0; i < 112; i += 5) {
@@ -183,6 +185,7 @@ class _SchoolPortrait extends CustomPainter {
         canvas.restore();
       }
       box(0, 45, 120, 5, _parchment);
+      canvas.restore();
     }
     if (faceOnly || found) {
       canvas.save();
@@ -219,34 +222,7 @@ class _ContactSheetState extends State<_ContactSheet> {
       SizedBox(
         width: 320,
         height: 136,
-        child: ClipRect(
-          child: FittedBox(
-            fit: BoxFit.cover,
-            child: SizedBox(
-              width: 160,
-              height: 68,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  const _Art('assets/exploration/rooms/noir-alley-without-ticket.png'),
-                  if (frame != 1) Positioned(left: 34, top: 15, width: 32, height: 48, child: _Actor.side('rose', 1, frame == 0 ? 0 : 4)),
-                  if (frame == 2) ...[
-                    const Positioned(left: 93, top: 15, width: 32, height: 48, child: _Actor.side('blanc', 3, 4)),
-                    const ColoredBox(color: Color(0x55ffe9cb)),
-                    Positioned(left: 104, top: 37, width: 6, height: 6, child: _Art(itemIcon('blancBadge'))),
-                  ],
-                  if (frame == 1)
-                    Positioned(
-                      left: 54,
-                      top: 33,
-                      child: Transform.rotate(angle: 1.2, child: const Icon(Icons.umbrella, color: _paper, size: 36)),
-                    ),
-                  const ColoredBox(color: Color(0x33b63b31)),
-                ],
-              ),
-            ),
-          ),
-        ),
+        child: _NegativeFrame(frame),
       ),
       Wrap(
         alignment: WrapAlignment.center,
@@ -298,5 +274,40 @@ class _WaxDiscState extends State<_WaxDisc> {
       ),
       if (turns.isOdd) Text(strings.staging.grooves, style: _prose(18), textAlign: TextAlign.center),
     ],
+  );
+}
+
+/// One negative can be viewed in the book or held up to Blanc.
+class _NegativeFrame extends StatelessWidget {
+  const _NegativeFrame(this.frame);
+  final int frame;
+  @override
+  Widget build(BuildContext context) => ClipRect(
+    child: FittedBox(
+      fit: BoxFit.cover,
+      child: SizedBox(
+        width: 160,
+        height: 68,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const _Art('assets/exploration/rooms/noir-alley-without-ticket.png'),
+            if (frame != 1) Positioned(left: 34, top: 15, width: 32, height: 48, child: _Actor.side('rose', 1, frame == 0 ? 0 : 4)),
+            if (frame == 2) ...[
+              const Positioned(left: 93, top: 15, width: 32, height: 48, child: _Actor.side('blanc', 3, 4)),
+              const ColoredBox(color: Color(0x55ffe9cb)),
+              Positioned(left: 104, top: 37, width: 6, height: 6, child: _Art(itemIcon('blancBadge'))),
+            ],
+            if (frame == 1)
+              Positioned(
+                left: 54,
+                top: 33,
+                child: Transform.rotate(angle: 1.2, child: const Icon(Icons.umbrella, color: _paper, size: 36)),
+              ),
+            const ColoredBox(color: Color(0x33b63b31)),
+          ],
+        ),
+      ),
+    ),
   );
 }

@@ -50,6 +50,9 @@
           "item": "bouquetCard",
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 1],
+            "exhibit": 2,
+            "samples": [],
             "answer": [
               1
             ]
@@ -492,6 +495,9 @@
           "id": "seam",
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 2],
+            "exhibit": 0,
+            "samples": [],
             "answer": [
               0
             ]

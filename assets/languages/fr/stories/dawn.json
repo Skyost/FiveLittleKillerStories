@@ -158,9 +158,9 @@
         "Garder les studios"
       ],
       "replies": [
-        "« Minuit pile. Essai du quai. » Un objet tombe par terre. En rappelant, tu l’entends tomber au même endroit dans la phrase.",
-        "« Attends, j’ai des phares dans les yeux… Voilà. Le car vient de prendre le virage sous ma fenêtre. »",
-        "« Essai de nuit, studio deux. Un, deux… » Une bande bat contre sa bobine, puis la voix reprend au premier mot."
+        "Minuit pile. Essai du quai… Minuit pile. Essai du quai…",
+        "Attends, j’ai des phares dans les yeux… Le car vient de prendre le virage sous ma fenêtre.",
+        "Essai de nuit, studio deux… Essai de nuit, studio deux…"
       ]
     }
   },
@@ -177,8 +177,8 @@
     "play": "Trouver le bon éclairage.",
     "cross": "Traverser le bois.",
     "wheel": "Ouvrir la roulotte de Michael.",
-    "radio": "Joindre quelqu’un hors du camp.",
-    "exit": "Choisir la voix à suivre.",
+    "radio": "Quelle ligne répond encore en direct ?",
+    "exit": "Qui te demande de prendre sa place ?",
     "bus": "Rejoindre le car sur la route du matin."
   }
 }

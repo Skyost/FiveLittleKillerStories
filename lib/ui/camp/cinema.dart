@@ -150,6 +150,9 @@ class _StorySceneState extends State<_StoryScene> {
 
   @override
   Widget build(BuildContext context) {
+    if (!opening && s.returnStep > 0) {
+      return _ReturnToFire(s, widget.home, widget.cue);
+    }
     void lookUp() => setState(() => checked = null);
     final bool short = MediaQuery.sizeOf(context).height < 520;
     final bool replayable = !dawn && !MediaQuery.disableAnimationsOf(context);
@@ -170,7 +173,7 @@ class _StorySceneState extends State<_StoryScene> {
     final String label = opening
         ? strings.camp.enterStory[s.story.id]!
         : s.isLastTale
-        ? strings.camp.callFriends
+        ? strings.endings.returnToRadio
         : strings.camp.rejoinGroup;
     return ColoredBox(
       color: _ink,

@@ -50,15 +50,18 @@ void main() {
   test('The notebook states what the player has worked out, one proof at a time, and keeps it on reload', () {
     final s = Session(stories);
     expect(s.insights, [Insight.tales]);
-    s.clues.add(stories[0].clueKey(stories[0].discoveries['umbrella']!));
-    expect(s.insights, [Insight.tales, Insight.stray]);
+    s.seen.add('class');
+    expect(s.insights, [Insight.tales, Insight.photo]);
     s.unlocked = 1;
-    expect(s.insights, [Insight.tales, Insight.stray, Insight.four]);
-    s.clues.add(stories[1].clueKey(stories[1].discoveries['cloak']!));
+    expect(s.insights, containsAll([Insight.photo, Insight.four, Insight.missing]));
+    s.clues.addAll(['noir.umbrella', 'stage.cloak']);
+    expect(s.insights, isNot(contains(Insight.thread)));
+    expect(s.insights, isNot(contains(Insight.umbrella)));
+    s.clues.addAll(['noir.spool', 'circus.umbrella']);
     s.cameos.addAll(['noir', 'stage']);
-    expect(s.insights, [Insight.tales, Insight.stray, Insight.same, Insight.four, Insight.prompter]);
+    expect(s.insights, containsAll([Insight.umbrella, Insight.thread, Insight.prompter]));
     s.unlocked = 5;
-    expect(Session.decode(stories, s.encode()).insights, Insight.values);
+    expect(Session.decode(stories, s.encode()).insights, Insight.values.where((entry) => entry != Insight.missing && entry != Insight.witness));
     for (final AppLocale locale in AppLocale.values) {
       expect(locale.translations.journal.insights.keys.toSet(), {for (final Insight insight in Insight.values) insight.name}, reason: locale.languageTag);
     }
@@ -78,6 +81,50 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
   }
+
+  testWidgets('Blanc keeps the floor during a refusal and a cancelled interview consumes no evidence', (tester) async {
+    reduceMotion(tester);
+    final s = Session(stories)
+      ..phase = Phase.explore
+      ..sideX = 120;
+    s.seen.addAll(['blanc', 'ticket', 'phone', 'negatives', 'breaker']);
+    await start(tester, s, size: const Size(390, 844));
+    final Puzzle puzzle = s.story.discoveries['alibi']!.puzzle!;
+    final ExchangeText copy = strings.inquiry.cases['alibi']!;
+    final Set<String> before = {...s.seen};
+
+    Future<void> tap(Finder found) async {
+      await tester.ensureVisible(found);
+      await tester.pumpAndSettle();
+      await tester.tap(found);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pumpAndSettle();
+    expect(find.text(copy.opening), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check), findsOneWidget);
+    await tap(find.text(puzzle.labels[1]));
+    expect(find.text(copy.object), findsNothing);
+    await tap(find.text(puzzle.labels[2]));
+    await tap(find.text(copy.object));
+    await tap(find.byKey(const ValueKey('detail-0')));
+    await tap(find.text(strings.inquiry.show));
+    expect(find.text(copy.refusal), findsOneWidget);
+    expect(find.text(puzzle.positions.last), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text(copy.refusal), findsNothing);
+    expect(s.seen, before);
+    expect(s.phase, Phase.explore);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pumpAndSettle();
+    expect(find.text(copy.opening), findsOneWidget);
+    expect(find.text(copy.object), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   testWidgets('A crossing stops and reverses before Rose appears, then waits for confirmation', (tester) async {
     final s = Session(stories)
@@ -335,7 +382,7 @@ void main() {
   });
 
   for (final String code in ['fr', 'en']) {
-    testWidgets('The five new notebook props can be handled without rewriting evidence ($code)', (tester) async {
+    testWidgets('Notebook props and folded pages can be handled without rewriting evidence ($code)', (tester) async {
       final AppLocale original = LocaleSettings.currentLocale;
       addTearDown(() => LocaleSettings.setLocaleSync(original));
       LocaleSettings.setLocaleSync(code == 'fr' ? AppLocale.fr : AppLocale.en);
@@ -347,6 +394,7 @@ void main() {
         (3, 'photo', strings.staging.turn, strings.staging.inscription),
         (4, 'voices', strings.staging.playTape, strings.staging.invite),
         (4, 'envelope', strings.staging.unfold, strings.staging.unfinished),
+        for (final entry in strings.inquiry.papers.entries) (tales.indexWhere((story) => story.id == entry.key.split('_').first), entry.key.split('_').last, strings.inquiry.unfold, entry.value.last),
       ]) {
         final s = Session(tales)
           ..chapter = chapter

@@ -246,11 +246,6 @@ class _Interlude extends StatelessWidget {
             const SizedBox(height: 6),
             Text(heading, style: _display(34)),
             const _Ornament(),
-            if (p == Phase.fireside && s.radioWitness == null)
-              if (_residentFor(s.place, 'engineer') case final Resident engineer) ...[
-                Text(strings.explore.quotation(speech: engineer.greeting), style: _prose(16.5)),
-                const SizedBox(height: 12),
-              ],
             Text(body, style: _prose(16.5)),
           ],
         ),

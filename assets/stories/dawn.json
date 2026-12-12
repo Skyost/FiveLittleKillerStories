@@ -252,6 +252,9 @@
           ],
           "puzzle": {
             "kind": "interview",
+            "testimony": [0, 1, 2],
+            "exhibit": 1,
+            "samples": [],
             "answer": [
               1
             ]

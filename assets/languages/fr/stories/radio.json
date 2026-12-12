@@ -3,7 +3,7 @@
   "who": "Adrian",
   "time": "Dernières braises",
   "opening": "Cette fois, c’est Adrian qui raconte, et tu gardes ton propre nom. Tu es de veille à Radio Bluestock, avec trois postes à appeler avant minuit. Mais depuis une heure, l’horloge indique 23 h 59.\n\n« Je peux raconter mon histoire, cette fois ? »",
-  "ending": "« Merci de m’avoir prêté ta place. » Dans le poste, ta voix continue toute seule de lire la météo.\n\nAu feu, Adrian relâche le bouton. « C’est moi qui les ai fait taire. Pour une fois, je voulais qu’ils m’écoutent jusqu’au bout. »",
+  "ending": "« Merci de m’avoir prêté ta place. »\n\nAdrian tient le bouton enfoncé. « C’est moi qui les ai fait taire. Pour une fois, je voulais qu’ils m’écoutent jusqu’au bout. »",
   "memento": "La bande des prénoms",
   "rooms(map,fallback,interface=RoomText)": {
     "pier": {
@@ -341,8 +341,8 @@
     "switch": "Appeler les trois postes avant minuit.",
     "deck": "Écouter la bande du lac.",
     "tune": "Régler les trois molettes de veille.",
-    "engineer": "Retrouver l’origine de la voix qui couvre la bande.",
-    "curfew": "Demander à la technicienne pourquoi Adrian a manqué son tour.",
+    "engineer": "À qui appartient la voix sur la copie ?",
+    "curfew": "Pourquoi Adrian n’a-t-il pas parlé à minuit ?",
     "patch": "Rétablir la liaison avec le lac.",
     "pulsecode": "Mesurer les silences entre les impulsions.",
     "restore": "Retrouver le destinataire de la première émission.",

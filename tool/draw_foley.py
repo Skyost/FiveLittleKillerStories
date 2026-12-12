@@ -136,6 +136,38 @@ def scene_cue(name):
         yield sample * min(1, t * 850, (2 - t) * 3)
 
 
+def comparison(section):
+    """Two needle drops, copy then wax. The pattern is also drawn in _Tracks."""
+    rng = Random(340 + section)
+    for take in range(2):
+        hiss = 0
+        for n in range(RATE):
+            t = n / RATE
+            hiss = .71 * hiss + .29 * rng.uniform(-1, 1)
+            needle = .18 * hiss * exp(-80 * t)
+            if section == 0:
+                # The lead-in has the same periodic surface noise on both.
+                sample = .06 * hiss + .12 * hiss * exp(-35 * (t % .2))
+            elif section == 1:
+                # Four pitched breaths, laid over one another on the copy.
+                sample = .022 * hiss
+                for i, pitch in enumerate((154, 185, 218, 243)):
+                    age = t - (.39 if take == 0 else .06 + .23 * i)
+                    if 0 < age < .17:
+                        envelope = sin(pi * age / .17) ** 2
+                        sample += envelope * (.11 * sin(2 * pi * pitch * age) + .27 * hiss)
+            else:
+                sample = .02 * hiss
+                if take == 1:
+                    for i in range(4):
+                        age = t - .08 - .23 * i
+                        if age > 0:
+                            sample += (.33 * sin(2 * pi * 143 * age) + .35 * hiss) * exp(-35 * age)
+                            if i == 3:
+                                sample += .16 * sin(2 * pi * 1810 * age) * exp(-20 * age)
+            yield needle + sample * min(1, (1 - t) * 40)
+
+
 if __name__ == '__main__':
     argparse.ArgumentParser(description=__doc__).parse_args()
     radio = json.loads((OUT.parent / 'stories' / 'radio.json').read_text(encoding='utf-8'))
@@ -151,5 +183,7 @@ if __name__ == '__main__':
     write('telephone', telephone())
     for station, marks in enumerate(receiver['grid']):
         write(f'callsign-{station}', callsign(marks))
+    for section in range(3):
+        write(f'comparison-{section}', comparison(section))
     for effect in ('drop', 'clap', 'wind', 'coin', 'static', 'brakes', 'replay-step', 'shutter', 'receiver', 'applause'):
         write(effect, scene_cue(effect))

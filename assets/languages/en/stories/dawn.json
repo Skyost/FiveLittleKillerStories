@@ -158,9 +158,9 @@
         "Keep the studios"
       ],
       "replies": [
-        "“Midnight on the dot. Quay test.” Something falls to the floor. When you call back, you hear it fall at the same point in the sentence.",
-        "“Hang on, I’ve got headlights in my eyes… There. The bus just took the bend under my window.”",
-        "“Night test, studio two. One, two…” A tape flaps against its reel, then the voice starts over from the first word."
+        "Midnight sharp. Pier test… Midnight sharp. Pier test…",
+        "Wait, those headlights are blinding me… The bus just came round the bend below my window.",
+        "Night test, studio two… Night test, studio two…"
       ]
     }
   },
@@ -177,8 +177,8 @@
     "play": "Find the right lighting.",
     "cross": "Cross the woods.",
     "wheel": "Open Michael’s caravan.",
-    "radio": "Hear a voice from outside the camp.",
-    "exit": "Choose which voice to follow.",
+    "radio": "Which line is still live?",
+    "exit": "Who’s asking you to take their place?",
     "bus": "Reach the bus on the morning road."
   }
 }

@@ -2,16 +2,32 @@
   "current": "IN PROGRESS",
   "understood": "WHAT YOU HAVE WORKED OUT",
   "insights(map)": {
-    "tales": "At the fire, each of your friends tells a story and hands you their part.",
-    "stray": "These stories are littered with the belongings of a child nobody mentions.",
-    "same": "The same objects keep coming back from one story to the next. It is the same child.",
-    "four": "Your friends remember four children. The clues count five.",
-    "adrian": "The fifth is called Adrian. He never got to say his name on air.",
-    "prompter": "The Prompter always counts one more person than expected."
+    "tales": "At the fire, each friend tells a story. You play the part they give you.",
+    "photo": "Five names on the back of the class photo. The last is almost rubbed away.",
+    "rose": "Blanc wanted the boy cut out. Rose refused and meant to report him.",
+    "motive": "Blanc killed Rose to destroy the print that proved the boy was there.",
+    "four": "Freddy remembers four children including himself. The photo shows five.",
+    "missing": "Did someone erase the boy from their memories too?",
+    "fall": "Billy thought he was alone. Adrian knows the exact step he fell on.",
+    "witness": "Could the boy in the picture have seen Billy fall?",
+    "passenger": "The ferrywoman brought two boys to the quay, Jason and Adrian.",
+    "forgot": "At the fire, Jason no longer remembers Adrian in the boat.",
+    "hidden": "Rose kept his face in the picture. Émile hid him in the organ crate.",
+    "silence": "At midnight the station cut out just before Adrian’s name. The wax kept turning.",
+    "borrow": "Adrian’s lips are shut. Your voice keeps going on the radio.",
+    "seat": "If you lend him your voice, who will be left on the radio?",
+    "umbrella": "Freddy’s yellow umbrella from the office turns up at the circus.",
+    "thread": "A spool of red thread at the depot and in coat no. 5.",
+    "prompter": "The Prompter changes jobs and always counts one extra person."
   },
   "keepsakes": "KEEPSAKES FROM THE VIGIL",
   "empty": "Your first observations will be written down here.",
   "remarks": "WHAT DOESN’T ADD UP",
   "hunt": "SOMEONE’S LOOKING FOR YOU",
-  "prompter": "THE PROMPTER’S NOTEBOOK · ${met}/${total}"
+  "prompter": "THE PROMPTER’S NOTEBOOK · ${met}/${total}",
+  "groups": [
+    "Facts",
+    "Contradictions",
+    "Theories"
+  ]
 }

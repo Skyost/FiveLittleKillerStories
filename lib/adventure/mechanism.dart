@@ -32,6 +32,37 @@ class Mechanism {
   /// Lines of testimony already heard in this attempt.
   final Set<int> heard = {};
 
+  /// Parts of the exhibit inspected in this conversation.
+  final Set<int> inspected = {};
+
+  /// Detail currently under the player's finger.
+  int? selected;
+
+  /// Whether this witness has recognised the evidence.
+  bool accepted = false;
+
+  /// Has the player heard the specific facts needed to challenge this account?
+  bool get canCompare => puzzle.kind == PuzzleKind.interview && heard.containsAll(puzzle.testimony);
+
+  /// Examines a detail without submitting a conclusion.
+  void inspect(int index) {
+    if (canCompare && !solved && index >= 0 && index < 3) {
+      selected = index;
+      inspected.add(index);
+      accepted = false;
+      values.clear();
+    }
+  }
+
+  /// Offers the chosen detail. Changing it invalidates a previous deduction.
+  bool present() {
+    if (solved || !canCompare || selected == null) {
+      return false;
+    }
+    accepted = selected == puzzle.exhibit && inspected.containsAll(puzzle.samples);
+    return accepted;
+  }
+
   /// Wagons still waiting on the incoming line, the first one at the points.
   final List<int> line = [];
 
@@ -84,7 +115,7 @@ class Mechanism {
   bool get solved => switch (puzzle.kind) {
     PuzzleKind.path => tile(spot) == 'E' && passed == puzzle.answer.length,
     PuzzleKind.measure => values.first == puzzle.answer.first,
-    PuzzleKind.interview => heard.length >= 2 && listEquals(values, puzzle.answer),
+    PuzzleKind.interview => accepted && canCompare && listEquals(values, puzzle.answer),
     PuzzleKind.rails => route.arrived && listEquals(route.stops, puzzle.answer),
     _ => listEquals(values, puzzle.answer),
   };
@@ -101,6 +132,9 @@ class Mechanism {
     };
     station = -1;
     heard.clear();
+    inspected.clear();
+    selected = null;
+    accepted = false;
     line
       ..clear()
       ..addAll(puzzle.kind == PuzzleKind.shunt ? puzzle.start : const []);
@@ -189,8 +223,13 @@ class Mechanism {
         if (index < puzzle.labels.length) {
           heard.add(index);
           detail = puzzle.replies[index];
-        } else if (heard.length >= 2) {
+        } else if (accepted && !solved) {
           values = [index - puzzle.labels.length];
+          if (!solved) {
+            // The witness objects. Reconsider the evidence before trying again.
+            accepted = false;
+            selected = null;
+          }
         }
       case PuzzleKind.measure:
         if (index < 2) {

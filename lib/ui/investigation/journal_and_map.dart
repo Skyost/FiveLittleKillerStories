@@ -49,21 +49,28 @@ Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) =
       const SizedBox(height: 18),
       Text(strings.journal.understood, style: _label()),
       const SizedBox(height: 6),
-      for (final Insight insight in s.insights)
-        Padding(
-          key: ValueKey('insight-${insight.name}'),
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: 5, right: 8),
-                child: Icon(Icons.lightbulb_outline, size: 16, color: _ember),
-              ),
-              Expanded(child: Text(strings.journal.insights[insight.name]!, style: _prose(16))),
-            ],
+      for (final EvidenceKind kind in EvidenceKind.values)
+        if (s.insights.any((entry) => entry.kind == kind)) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 4),
+            child: Text(strings.journal.groups[kind.index], style: _display(20)),
           ),
-        ),
+          for (final Insight insight in s.insights.where((entry) => entry.kind == kind))
+            Padding(
+              key: ValueKey('insight-${insight.name}'),
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 8),
+                    child: Icon([Icons.visibility_outlined, Icons.compare_arrows, Icons.help_outline][kind.index], size: 16, color: _ember),
+                  ),
+                  Expanded(child: Text(strings.journal.insights[insight.name]!, style: _prose(16))),
+                ],
+              ),
+            ),
+        ],
       const SizedBox(height: 12),
       if (s.hunting) ...[
         Text(strings.journal.hunt, style: _label()),
@@ -77,6 +84,14 @@ Future<void> _notes(BuildContext context, Session s, ValueChanged<String> cue) =
           tilePadding: EdgeInsets.zero,
           title: Text(s.story.discoveries[id]!.name),
           children: [
+            for (final person in s.story.rooms.expand((room) => room.residents).where((person) => person.action == id))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(
+                  strings.explore.quotation(speech: person.greeting),
+                  style: _prose(16, color: _ember),
+                ),
+              ),
             if (_hasScene(s, id))
               TextButton.icon(icon: const Icon(Icons.replay), label: Text(strings.explore.replayScene), onPressed: () => _showDiscovery(context, s.chapter, s.story.discoveries[id]!, cue, null)),
             if (_document(s, id, cue) case final Widget document) Padding(padding: const EdgeInsets.only(bottom: 14), child: document),

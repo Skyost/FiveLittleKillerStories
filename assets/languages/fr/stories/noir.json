@@ -3,7 +3,7 @@
   "who": "Freddy",
   "time": "Fin d’après-midi",
   "opening": "Tu es Freddy, détective. Trois semaines sans une goutte de pluie, et pourtant ton chapeau ruisselle.\n\nLe lieutenant t’appelle depuis la ruelle : « Freddy ! On a tué Rose, la photographe. Elle gardait toujours un billet de tram sur elle. Tu le vois quelque part ? »",
-  "ending": "Le lieutenant regarde longtemps le tirage. « Tu avais raison, Freddy. Il y avait bien un garçon. »\n\nAu feu, Adrian fait tourner sa bobine de fil rouge. « Tu avais oublié ce bruit-là », dit-il à Freddy.",
+  "ending": "Le lieutenant regarde longtemps le tirage. « Tu avais raison, Freddy. Il y avait bien un garçon. »\n\n« Tu as encore la photo de classe, Freddy ? » Adrian fait tourner sa bobine de fil rouge.",
   "memento": "La photo de Rose",
   "rooms(map,fallback,interface=RoomText)": {
     "alley": {
@@ -240,7 +240,7 @@
     "lieutenant": {
       "name": "Le lieutenant",
       "aside": "Le central me doit toujours une radio qui marche sous la pluie.",
-      "greeting": "Le conducteur m’a dit qu’il avait déraillé à l’arrêt où descend la photographe, et là, ma fichue radio a pris l’eau. Rose descendait où, Freddy ? Préviens le central depuis ton bureau. Dès que j’ai l’arrêt, je te laisse l’immeuble."
+      "greeting": "Ma radio a pris l’eau. Le tram a déraillé à l’arrêt de Rose. Tu te souviens où elle descendait ? Appelle le central depuis ton bureau, je t’ouvre le 17."
     },
     "rose": {
       "name": "Rose",
@@ -270,9 +270,9 @@
         "Pourquoi garder ce portrait ?"
       ],
       "positions": [
-        "Blanc est arrivé après le drame.",
-        "Rose était seule dans la ruelle.",
-        "Quelqu’un se tenait devant Rose au moment du flash."
+        "Vous êtes arrivé trop tard, Blanc.",
+        "Rose était seule au moment du flash.",
+        "Il y avait quelqu’un face à Rose. Regardez cet insigne."
       ],
       "replies": [
         "« Au coup de sifflet, comme tout le monde. Rose était déjà à terre quand j’ai tourné le coin. »",
@@ -281,7 +281,7 @@
       ]
     },
     "phone": {
-      "prompt": "« Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ? »",
+      "prompt": "Central à l’écoute. On envoie une équipe. Quel bâtiment borde l’arrêt où le tram a déraillé ?",
       "labels": [
         "Théâtre",
         "Halle",
@@ -289,10 +289,10 @@
         "Mairie"
       ],
       "replies": [
-        "« Au Pont ? La rame a déjà dépassé le théâtre. Tu as un autre bâtiment, Freddy ? »",
-        "« La halle, aux Cloches ? Bien reçu, je préviens le chef de ligne. »",
-        "« Le dépôt attend toujours la rame. Relis-moi ce qu’il y a au dos du billet. »",
-        "« La mairie est sur l’autre ligne. Par où est passée la rame de Rose ? »"
+        "Au Pont ? La rame a déjà dépassé le théâtre. Tu as un autre bâtiment, Freddy ?",
+        "La halle, aux Cloches ? Bien reçu, je préviens le chef de ligne.",
+        "Le dépôt attend toujours la rame. Relis-moi ce qu’il y a au dos du billet.",
+        "La mairie est sur l’autre ligne. Par où est passée la rame de Rose ?"
       ]
     },
     "rose": {
@@ -371,17 +371,17 @@
     "wholeClassPhoto": "Le petit visage reprend sa place, tout à droite. Cinq enfants, maintenant. Le dernier est le seul à regarder en dehors du cadre."
   },
   "objectives(map,fallback)": {
-    "phone": "Identifier le bon arrêt de tram pour le lieutenant.",
-    "door": "Ouvrir la chambre de Rose.",
+    "phone": "Où Rose descendait-elle ? Préviens le central.",
+    "door": "Que cachait Rose dans sa chambre ?",
     "foot": "Suivre la trace que le jour efface.",
     "breaker": "Rétablir le courant sur le palier.",
     "badge": "Découvrir à qui appartient l’uniforme.",
-    "threshold": "Examiner la photo du dépôt sur le palier.",
+    "threshold": "Qui Rose a-t-elle vu au dépôt ? Examine sa photo.",
     "bath": "Développer la plaque de Rose.",
     "dispatch": "Faire rentrer le dernier tram au dépôt.",
     "camera": "Cadrer le garçon dans la chambre photographique.",
     "restore": "Ramener le garçon dans la photographie.",
-    "alibi": "Mettre en défaut la version de Blanc.",
-    "show": "Confronter Blanc avec les preuves."
+    "alibi": "Quand Blanc est-il arrivé ? Compare les négatifs.",
+    "show": "À qui est l’insigne du dernier cliché ?"
   }
 }

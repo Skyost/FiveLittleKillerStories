@@ -6,26 +6,75 @@ import 'package:five_little_killer_stories/adventure/world_map.dart';
 import 'package:five_little_killer_stories/i18n/strings.g.dart';
 import 'package:flutter/foundation.dart';
 
-/// A conclusion the notebook states plainly once the player has the
-/// evidence for it. It never explains how the haunting works.
+/// How certain the player can be of a notebook entry.
+enum EvidenceKind {
+  /// Direct observations and named testimony.
+  fact,
+
+  /// Two accounts that cannot both be true.
+  contradiction,
+
+  /// A possibility the player has yet to confirm.
+  theory,
+}
+
+/// A named observation, retained across chapters without a second save log.
 enum Insight {
-  /// Each friend at the fire lends the player a part in a story.
+  /// The player's role at the fire.
   tales,
 
-  /// A child nobody mentions has left belongings in a story.
-  stray,
+  /// The fifth name on the class photo.
+  photo,
 
-  /// The same belongings come back in two stories or more.
-  same,
+  /// Rose refuses Blanc's demand.
+  rose,
 
-  /// The friends remember four children, the clues count five.
-  four,
+  /// Blanc's motive.
+  motive,
 
-  /// The fifth child has a name.
-  adrian,
+  /// Freddy remembers four children.
+  four(EvidenceKind.contradiction),
 
-  /// The Prompter counts one person too many.
-  prompter,
+  /// Is a child missing from their memories?
+  missing(EvidenceKind.theory),
+
+  /// Adrian saw Billy fall.
+  fall(EvidenceKind.contradiction),
+
+  /// Did the child in the picture witness the fall?
+  witness(EvidenceKind.theory),
+
+  /// The ferrywoman remembers both boys.
+  passenger,
+
+  /// Jason forgets one at the fire.
+  forgot(EvidenceKind.contradiction),
+
+  /// Rose and Émile protected the boy.
+  hidden,
+
+  /// The transmitter shut off before Adrian's turn.
+  silence,
+
+  /// The player's voice continues without them.
+  borrow(EvidenceKind.contradiction),
+
+  /// The risk of lending Adrian a voice.
+  seat(EvidenceKind.theory),
+
+  /// A matching yellow umbrella.
+  umbrella,
+
+  /// Red thread in two tales.
+  thread,
+
+  /// The Prompter counts the player as well.
+  prompter(EvidenceKind.contradiction);
+
+  const Insight([this.kind = EvidenceKind.fact]);
+
+  /// Which page of the notebook carries the entry.
+  final EvidenceKind kind;
 }
 
 /// Persisted phases. Menus are overlays and never replace the checkpoint.
@@ -136,16 +185,33 @@ class Session extends ChangeNotifier {
       ? _heard
       : unlocked;
 
-  /// What the player has worked out so far, in the order it was understood.
+  /// Film, prop, reaction and last reply. Older closing saves start on the film.
+  int _returnStep = 0;
+
+  /// Moment reached during the return to the fire.
+  int get returnStep => _returnStep;
+
+  /// A completed return guarantees its central evidence even after [seen]
+  /// has been cleared. Optional parallels need the actual matching objects.
   List<Insight> get insights {
-    final Set<String> cluedTales = {for (final String key in clues) key.split('.').first};
-    final int radio = stories.indexWhere((story) => story.id == 'radio');
+    bool found(String tale, String action) => story.id == tale && seen.contains(action);
+    bool returned(int index) => unlocked > index || chapter == index && _returnStep == 3;
     return [
       Insight.tales,
-      if (cluedTales.isNotEmpty) Insight.stray,
-      if (cluedTales.length >= 2) Insight.same,
-      if (cluedTales.isNotEmpty && heardCount >= 1) Insight.four,
-      if (radio >= 0 && (heardCount > radio || memories.contains('radio'))) Insight.adrian,
+      if (returned(0) || found('noir', 'class')) Insight.photo,
+      if (returned(0) || found('noir', 'rose')) Insight.rose,
+      if (returned(0) || found('noir', 'show')) Insight.motive,
+      if (returned(0)) Insight.four,
+      if (returned(0) && !returned(2)) Insight.missing,
+      if (returned(1)) Insight.fall,
+      if (returned(1) && !returned(2)) Insight.witness,
+      if (returned(2) || found('forest', 'passenger')) Insight.passenger,
+      if (returned(2)) Insight.forgot,
+      if (returned(3) || found('circus', 'convoy')) Insight.hidden,
+      if (returned(4) || found('radio', 'curfew')) Insight.silence,
+      if (returned(4)) ...[Insight.borrow, Insight.seat],
+      if (clues.containsAll(const ['noir.umbrella', 'circus.umbrella'])) Insight.umbrella,
+      if (clues.containsAll(const ['noir.spool', 'stage.cloak'])) Insight.thread,
       if (cameos.length >= 2) Insight.prompter,
     ];
   }
@@ -499,9 +565,14 @@ class Session extends ChangeNotifier {
     }
   }
 
-  /// Starts the next tale after the last line of this one.
+  /// Goes from the closing shot through the exchange before the next tale.
   void next() {
     if (phase == Phase.closing && chapter < stories.length - 1) {
+      if (_returnStep < 3) {
+        _returnStep++;
+        notifyListeners();
+        return;
+      }
       _start(chapter + 1);
     }
   }
@@ -529,6 +600,7 @@ class Session extends ChangeNotifier {
 
   void _start(int index) {
     _encounter = null;
+    _returnStep = 0;
     chapter = index;
     if (index > unlocked) {
       unlocked = index;
@@ -591,6 +663,7 @@ class Session extends ChangeNotifier {
     'chapter': chapter,
     'room': room,
     'phase': phase.name,
+    if (phase == Phase.closing && _returnStep > 0) 'returnStep': _returnStep,
     if (phase == Phase.encounter) 'encounter': encounter.checkpoint(),
     'seen': seen.toList(),
     'crafted': crafted.toList(),
@@ -620,6 +693,9 @@ class Session extends ChangeNotifier {
       throw const FormatException('Unknown chapter.');
     }
     s.phase = Phase.values.byName(data['phase'] as String);
+    if (s.phase == Phase.closing) {
+      s._returnStep = (data['returnStep'] as int? ?? 0).clamp(0, 3);
+    }
     s._heard = (data['heard'] as int? ?? (s.phase == Phase.closing ? s.chapter + 1 : s.unlocked)).clamp(0, s.unlocked + 1);
     if (s.phase == Phase.encounter) {
       if (s.isDawn) {

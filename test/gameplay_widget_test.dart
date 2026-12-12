@@ -438,7 +438,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.held, 'emptyTorch');
     expect(find.text('Continue'), findsNothing);
-    expect(find.text(s.story.discoveries['torch']!.text), findsOneWidget);
+    expect(find.text(strings.explore.holding(item: s.story.itemName('emptyTorch'))), findsOneWidget);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();

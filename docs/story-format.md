@@ -79,11 +79,16 @@ The ferrywoman’s `passenger`, the tailor’s `convoy` and the engineer’s `cu
 | --- | --- |
 | `kind` | One of the `PuzzleKind` values in `lib/adventure/story.dart`: `sequence`, `interview`, `measure`, `dials`, `coupled`, `lights`, `carousel`, `mosaic`, `path`, `rails`, `vanes`, `roll`, `shunt`, `contact`, `receiver` |
 | `answer` | The configuration, order or choice that solves it |
+| `testimony` | For interviews, the question indices the player must hear before bringing out evidence |
+| `exhibit` | Index of the one detail in `inquiry.cases` that supports the deduction |
+| `samples` | Indices the player must inspect before presenting a detail. Empty for single comparisons. The two recordings require all three passages |
 | `start` | The initial configuration, when it matters |
 | `grid` | Rows of a trail, a track plan or a punched roll |
 | `image` | The picture of a `mosaic`, in `assets/puzzles/` |
 
 The labels, positions, replies and prompt are in the translation, under `puzzles`. Their lists must keep the same length in every language, since `answer` refers to them by index.
+
+An interview uses one discovery ID throughout. Keep that ID unique across `inquiry.cases`. Each question has a reply. The three exhibit details have a stable order in both languages. The correct conclusion is an index into `positions`, independent of the detail index. A wrong conclusion clears the presented detail and leaves earlier testimony available. Only accepting the closing reply records the discovery.
 
 ### Resident
 
